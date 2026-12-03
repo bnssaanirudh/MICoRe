@@ -1,0 +1,227 @@
+{
+  "audit_date": "2026-10-22",
+  "fuse_notebook_status": [
+    {
+      "notebook": "01_Leakage_and_Protocol_Audit.ipynb",
+      "executed_file": "01_Leakage_and_Protocol_Audit_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 14439
+    },
+    {
+      "notebook": "02_Paired_SCM_and_Missingness.ipynb",
+      "executed_file": "02_Paired_SCM_and_Missingness_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 14458
+    },
+    {
+      "notebook": "03_Anchor_Only_Multiview_Encoder.ipynb",
+      "executed_file": "03_Anchor_Only_Multiview_Encoder_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 14162
+    },
+    {
+      "notebook": "04_MVCIR_EM_Missingness.ipynb",
+      "executed_file": "04_MVCIR_EM_Missingness_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 14105
+    },
+    {
+      "notebook": "05_Uncertain_Graph_Priors.ipynb",
+      "executed_file": "05_Uncertain_Graph_Priors_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 15011
+    },
+    {
+      "notebook": "06_Inductive_Frozen_Benchmark.ipynb",
+      "executed_file": "06_Inductive_Frozen_Benchmark_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 15620
+    },
+    {
+      "notebook": "07_Missingness_and_Nuisance_Shift.ipynb",
+      "executed_file": "07_Missingness_and_Nuisance_Shift_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 14521
+    },
+    {
+      "notebook": "08_Conformal_Null_Shift_Stress.ipynb",
+      "executed_file": "08_Conformal_Null_Shift_Stress_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 14498
+    },
+    {
+      "notebook": "09_Wrong_Graph_Ensemble.ipynb",
+      "executed_file": "09_Wrong_Graph_Ensemble_EXECUTED.ipynb",
+      "status": "PASS in local CPU Python notebook kernel",
+      "executed_cells": 2,
+      "saved_error_outputs": 0,
+      "bytes": 16240
+    }
+  ],
+  "fuse_primary_summary": {
+    "independent": {
+      "blind_any_intervention_AUPRC": 0.92834,
+      "blind_any_intervention_AUROC": 0.836362
+    },
+    "joint": {
+      "blind_any_intervention_AUPRC": 0.929044,
+      "blind_any_intervention_AUROC": 0.833711
+    },
+    "view0": {
+      "blind_any_intervention_AUPRC": 0.916672,
+      "blind_any_intervention_AUROC": 0.806204
+    },
+    "view1": {
+      "blind_any_intervention_AUPRC": 0.914394,
+      "blind_any_intervention_AUROC": 0.796878
+    }
+  },
+  "fuse_joint_vs_independent_auprc_delta": 0.0007037364504221236,
+  "fuse_primary_prevalence": 0.764983164983165,
+  "fuse_conformal_fpr": {
+    "exchangeable": 0.09799999999999995,
+    "instrument_mean_shift": 0.30377777777777776
+  },
+  "fuse_wrong_graph_mean": {
+    "expert_wrong_only": 0.9445126805816922,
+    "uniform_ensemble": 0.9439902308192712,
+    "validation_weighted_ensemble": 0.9439902308192712
+  },
+  "fuse_roadmap": [
+    {
+      "stage": "00",
+      "task": "Evidence reconciliation",
+      "status": "Partial",
+      "details": "October 12 historical provenance audit and claim-evidence register exist; 10-seed publication raw logs missing"
+    },
+    {
+      "stage": "01",
+      "task": "Leakage guards",
+      "status": "Prototype completed",
+      "details": "Notebook 01 deliberate leakage test passes; not proof that final model APIs are leakage-free"
+    },
+    {
+      "stage": "02",
+      "task": "Paired SCM and source missingness",
+      "status": "Prototype completed",
+      "details": "Notebook 02 generated independent sample IDs, two synthetic paired views, MCAR masks"
+    },
+    {
+      "stage": "03",
+      "task": "Real physical-data manifest",
+      "status": "Missing",
+      "details": "No validated Causal Chambers optical/image\u2013sensor pairing and native target annotations"
+    },
+    {
+      "stage": "04",
+      "task": "Anchor representation model",
+      "status": "Baseline only",
+      "details": "Notebook 03 CCA and shift matching; proposed full nonlinear causal encoder not implemented"
+    },
+    {
+      "stage": "05",
+      "task": "Uncertain graph priors",
+      "status": "Prototype completed",
+      "details": "Notebook 05 13 candidates d=8 with heuristic validation weights; not calibrated probabilities"
+    },
+    {
+      "stage": "06",
+      "task": "Dependence-aware MV-CIR",
+      "status": "Prototype completed",
+      "details": "Notebook 04 joint residual EM vs independence/single view; preliminary binary detection"
+    },
+    {
+      "stage": "07",
+      "task": "Control-null conformal testing",
+      "status": "Prototype completed",
+      "details": "Notebook 08 exchangeability FAR near 0.10, shifted controls FAR near 0.30"
+    },
+    {
+      "stage": "08",
+      "task": "Frozen primary baseline suite",
+      "status": "Incomplete",
+      "details": "Notebook 06 four basic prototype approaches, no strong matched CRL baseline suite"
+    },
+    {
+      "stage": "09",
+      "task": "Primary 10-seed confirmatory experiment",
+      "status": "Missing",
+      "details": "Notebook 06 only 3 seeds by 3 novel regimes and no raw full-model checkpoints"
+    },
+    {
+      "stage": "10",
+      "task": "Genuine inductive support/query protocol",
+      "status": "Partial",
+      "details": "Notebook 06 uses split support/query but not final neural encoder or full localization target"
+    },
+    {
+      "stage": "11",
+      "task": "Replicated graph-uncertainty stress",
+      "status": "Partial",
+      "details": "Notebooks 05 and 09 single-world graph diagnostics; no full replicated edge-error sweep"
+    },
+    {
+      "stage": "12",
+      "task": "Sensor dependence and missingness",
+      "status": "Partial",
+      "details": "Notebook 07 synthetic 3x3 stress grid at one seed, without confidence intervals"
+    },
+    {
+      "stage": "13",
+      "task": "Sensitivity to compliance/effect/scale",
+      "status": "Missing",
+      "details": "No complete publication-grade independent-replica sensitivity matrix"
+    },
+    {
+      "stage": "14",
+      "task": "Deintervention counterfactual study",
+      "status": "Missing",
+      "details": "Historical KG assisted diagnostic does not satisfy FUSE learned-space leakage-free study"
+    },
+    {
+      "stage": "15",
+      "task": "Causal Chambers physical validation",
+      "status": "Missing",
+      "details": "No paired real-image/physical-sensor benchmark execution"
+    },
+    {
+      "stage": "16",
+      "task": "Sachs biological data test",
+      "status": "Missing",
+      "details": "Only historical protocol; no recovered completed Sachs outputs"
+    },
+    {
+      "stage": "17",
+      "task": "Precommitted statistics and source archive",
+      "status": "Missing",
+      "details": "No complete ten-seed method-matched raw predictions, p-values/CIs tied to run manifests"
+    },
+    {
+      "stage": "18",
+      "task": "Frozen final paper with sourced figures",
+      "status": "Missing",
+      "details": "Prospective paper draft only; research evidence not sufficient for final submission"
+    }
+  ],
+  "evidence_boundaries": [
+    "MICoRe-KG historical 10-seed manuscript values do not have full recovered raw model artifacts",
+    "FUSE AUPRC reports sample-level binary any-intervention labels only",
+    "9 notebooks execute but full proposed architecture not implemented"
+  ]
+}
