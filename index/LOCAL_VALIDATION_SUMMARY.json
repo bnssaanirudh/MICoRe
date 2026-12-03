@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03",
+  "scope": "Local verification before disconnection; not remote completeness",
+  "status": "PASS",
+  "training_rerun": false,
+  "source_sha256_checks": 1282,
+  "zip_crc_checks": 47,
+  "notebooks_parsed": 85,
+  "saved_error_outputs": 0,
+  "v4a_primary_worlds": 32,
+  "v4a_AP_rows": 416,
+  "v4a_prediction_hashes": 290,
+  "v4a_primary_means_match": true,
+  "v4a_paired_deltas_match": true,
+  "bootstrap_intervals_recomputed": false,
+  "v4b_AP_rows": 9,
+  "v4b_prediction_hash_match": true,
+  "physical_independent_run_validation": false
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "repository": "bnssaanirudh/MICoRe",
+  "status": "PARTIAL_SOURCE_COMPUTER_UNAVAILABLE",
+  "prepared_local": {
+    "unique_source_files": 1282,
+    "notebooks": 85,
+    "archives": 47,
+    "source_occurrences": 3481,
+    "unique_bytes": 890729598,
+    "identified_records": 97,
+    "original_source_files_not_recovered": 17
+  },
+  "published_subset": {
+    "notebooks": 24,
+    "complete_original_archive": "archives/MICoRe_FUSE_V4B_Results.zip",
+    "archive_git_blob": "87448e98780827167ed2aee173ce877add520e87",
+    "archive_bytes": 5426752,
+    "PDF_text_extractions": 12
+  },
+  "pending": "PENDING_UPLOADS.md",
+  "legacy_parent": "0a0b710fdeb9a5d8a0eb925ed74b347110fecf4e"
+}
