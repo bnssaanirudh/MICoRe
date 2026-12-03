@@ -1,0 +1,283 @@
+[
+  {
+    "path": "code/v4/micore_common.py",
+    "source_library_id": "libfile_3dbc1c9ac8d48191b021fbc7f080ab58",
+    "recorded_size_bytes": 19603,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/v4/MICoRe_FUSE_V4_B_Physical_External_PAPER.ipynb",
+    "source_library_id": "libfile_79dbacf2db90819196c6351311f41667",
+    "recorded_size_bytes": 53617,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "code/v4/micore_physical.py",
+    "source_library_id": "libfile_79dbacf2db90819196c6351311f41667",
+    "recovery": "decoded notebook embedded string literal without execution",
+    "size_bytes": 13016
+  },
+  {
+    "path": "notebooks/v4/MICoRe_FUSE_V4_A_Synthetic_PAPER.ipynb",
+    "source_library_id": "libfile_1b0fd36c967481918f69cc8050cfafe5",
+    "recorded_size_bytes": 39999,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "records/MICoRe_FUSE_RESEARCH_GATES_2026-10-22.json",
+    "source_library_id": "libfile_220849d4f3b88191856a382ea1504640",
+    "recorded_size_bytes": 7922,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": false
+  },
+  {
+    "path": "records/MICoRe_SECOND_PASS_AUDIT_2026-10-22.md",
+    "source_library_id": "libfile_d4a82ec81b048191ba0ebefff782d575",
+    "recorded_size_bytes": 11209,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "records/MICoRe_KG_Complete_Research_Record.md",
+    "source_library_id": "libfile_ce172fe9f4608191b14c20670fed1c62",
+    "recorded_size_bytes": 16138,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_KBS_PUBLICATION_MASTER.ipynb",
+    "source_library_id": "libfile_e0158e4880088191b5bf52261e564fe7",
+    "recorded_size_bytes": 93698,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_KBS_PUBLICATION_MASTER_executed.ipynb",
+    "source_library_id": "libfile_5e983d4fb2888191a40dd546cadc650e",
+    "recorded_size_bytes": 518598,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "records/MICoRe_KG_Full_Provenance_Audit.md",
+    "source_library_id": "libfile_116f8b807e548191a3ab08eda2e9251a",
+    "recorded_size_bytes": 13345,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_KBS_ADVANCED_executed.ipynb",
+    "source_library_id": "libfile_94bd7af5d73481919bfa48a01b05a0d3",
+    "recorded_size_bytes": 105459,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_KBS_ADVANCED.ipynb",
+    "source_library_id": "libfile_113c4c9671c48191a67eacaa7dc01616",
+    "recorded_size_bytes": 58762,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_KBS_anchor_final_executed.ipynb",
+    "source_library_id": "libfile_15dbc250b9988191ab784b48e8324b79",
+    "recorded_size_bytes": 50198,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_KBS_anchor_final.ipynb",
+    "source_library_id": "libfile_ee3108b3e1288191842b44bac5ed242c",
+    "recorded_size_bytes": 31078,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_ARM_5seed_validation_executed.ipynb",
+    "source_library_id": "libfile_81564bc9ebdc8191b08648db9b442ba9",
+    "recorded_size_bytes": 115611,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_ARM_FINAL_verified_executed.ipynb",
+    "source_library_id": "libfile_054c9d70b910819182fe180bfb0bf2f7",
+    "recorded_size_bytes": 105476,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_ARM_FINAL_verified.ipynb",
+    "source_library_id": "libfile_4b9860f3e0d08191927fd3606d16b9ea",
+    "recorded_size_bytes": 40693,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_RS_residual_separable_representation_executed.ipynb",
+    "source_library_id": "libfile_0734cd5d50e881918441c904064406d2",
+    "recorded_size_bytes": 257399,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_RS_residual_separable_representation.ipynb",
+    "source_library_id": "libfile_0fcb550f37848191a01cd750421dc79d",
+    "recorded_size_bytes": 57037,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_FINAL_definitive_v2_executed.ipynb",
+    "source_library_id": "libfile_fdf3b0c9214c8191ac4409e54822163f",
+    "recorded_size_bytes": 244741,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_FINAL_definitive_v2.ipynb",
+    "source_library_id": "libfile_ec54418a42d08191ae0143bd17ca6c00",
+    "recorded_size_bytes": 63819,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_CIR_oracle_first_executed.ipynb",
+    "source_library_id": "libfile_21fdb9ab61408191a13e37fc4b2b1509",
+    "recorded_size_bytes": 103990,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_CIR_oracle_first.ipynb",
+    "source_library_id": "libfile_262e350ba1208191af145721b5e1c55e",
+    "recorded_size_bytes": 32831,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_CH_research_notebook_executed.ipynb",
+    "source_library_id": "libfile_33187b2cee34819194c93c660be8398a",
+    "recorded_size_bytes": 147260,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_CH_research_notebook.ipynb",
+    "source_library_id": "libfile_8f6dd5bdb92481918a31a6afcd65a404",
+    "recorded_size_bytes": 50496,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_Diagnostics_and_FullRun_Gate.ipynb",
+    "source_library_id": "libfile_7bdeb0c746948191bce1cd51e63be160",
+    "recorded_size_bytes": 43143,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_H_research_notebook_executed.ipynb",
+    "source_library_id": "libfile_195945e13f28819186d68ff08166fa28",
+    "recorded_size_bytes": 138598,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_H_research_notebook.ipynb",
+    "source_library_id": "libfile_326a522f14ac819180d008f6dc8f5d65",
+    "recorded_size_bytes": 53281,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_full_experiment_suite.ipynb",
+    "source_library_id": "libfile_8b34e82a7f7081919f9b76b1e7241545",
+    "recorded_size_bytes": 47019,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "notebooks/historical/MICoRe_full_experiment_suite_executed.ipynb",
+    "source_library_id": "libfile_7938d82b19308191b277a2ebfe2249fe",
+    "recorded_size_bytes": 136674,
+    "recovery": "complete contiguous source-text read",
+    "terminal_LF_restored": true
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_10_Page_Proposal.extracted.md",
+    "source_library_id": "libfile_b59f372a0ce88191a9d7f8e95ac16db3",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 532
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_V3_Reviewed_Experimental_Supplement.extracted.md",
+    "source_library_id": "libfile_1b7a1e006bb48191851d199ae9431dfd",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 667
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_V3_Reviewed_Revised_Elsevier_Manuscript.extracted.md",
+    "source_library_id": "libfile_f942bfc88d208191a526d7f4495dc21c",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 1748
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_V3_Reviewed_Combined_Manuscript.extracted.md",
+    "source_library_id": "libfile_f0024e66191081918d7949f72438a999",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 2415
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_Complete_Combined_Manuscript_and_Supplement.extracted.md",
+    "source_library_id": "libfile_ca24ac7aa5c48191ad9072541b4ad29b",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 1692
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_Complete_Supplementary_Research_Record.extracted.md",
+    "source_library_id": "libfile_1745e9abca408191872c757a4e56918c",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 487
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_Complete_Anonymous_Elsevier_Manuscript.extracted.md",
+    "source_library_id": "libfile_21c854e06e64819189fcdedb75e4b132",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 1205
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_Elsevier_Updated_Results_Charts.extracted.md",
+    "source_library_id": "libfile_17f18f3a6e9881919413e62124319c2e",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 856
+  },
+  {
+    "path": "documents/text/MICoRe_FUSE_Anonymous_Elsevier_Draft.extracted.md",
+    "source_library_id": "libfile_6c0837d6f2d4819191c6df355e0ed0f0",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 619
+  },
+  {
+    "path": "documents/text/MICoRe_KG_Complete_Manuscript_and_Supplement.extracted.md",
+    "source_library_id": "libfile_36283b65be7c8191b6524ef4224a6e08",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 772
+  },
+  {
+    "path": "documents/text/MICoRe_KG_Supplementary_Diagnostics_Agasthya_Anirudh_Badampudi.extracted.md",
+    "source_library_id": "libfile_ae7f4c0caa208191be5bf7fdd93698cb",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 79
+  },
+  {
+    "path": "documents/text/MICoRe_KG_KBS_Manuscript_Agasthya_Anirudh_Badampudi.extracted.md",
+    "source_library_id": "libfile_61c4b26c424081919df4723dc27b3a70",
+    "recovery": "complete contiguous PDF text extraction; original binary pending",
+    "source_lines": 693
+  }
+]

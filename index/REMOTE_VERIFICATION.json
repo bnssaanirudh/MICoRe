@@ -1,0 +1,13 @@
+{
+  "notebooks": 24,
+  "PDF_text_extractions": 12,
+  "archive_bytes": 5426752,
+  "archive_git_sha": "87448e98780827167ed2aee173ce877add520e87",
+  "source_receipt_files": 42,
+  "legacy_files": 45,
+  "all_source_paths_and_recorded_sizes_match": true,
+  "stage_head": "6f97a70b343fc02ec27730d118559d9467714e66",
+  "stage_tree": "a9938dc3bfffc113f6a95f4c70311172a22f45ed",
+  "original_training_not_rerun": true,
+  "remaining_large_upload": "source computer unavailable"
+}

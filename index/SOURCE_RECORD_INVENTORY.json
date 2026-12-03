@@ -1,0 +1,584 @@
+[
+  {
+    "name": "MICoRe_FUSE_10_Page_Proposal.pdf",
+    "library_file_id": "libfile_b59f372a0ce88191a9d7f8e95ac16db3",
+    "size_bytes": 270050,
+    "modified_at": "2026-12-02T12:02:33.061607Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4B_Results.zip",
+    "library_file_id": "libfile_b9cd7702acc88191b4935360a7568043",
+    "size_bytes": 5426752,
+    "modified_at": "2026-11-27T15:26:16.093657Z"
+  },
+  {
+    "name": "micore_common.py",
+    "library_file_id": "libfile_3dbc1c9ac8d48191b021fbc7f080ab58",
+    "size_bytes": 19603,
+    "modified_at": "2026-11-27T14:52:27.606016Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4A_Results(1).zip",
+    "library_file_id": "libfile_24c52d356648819197a52f02821519f6",
+    "size_bytes": 342171009,
+    "modified_at": "2026-11-27T14:29:30.260780Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4A_Results.zip",
+    "library_file_id": "libfile_f13a6f404c048191b68262311eb93b74",
+    "size_bytes": 342171009,
+    "modified_at": "2026-11-27T13:45:43.950199Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4_B_Physical_External_PAPER.ipynb",
+    "library_file_id": "libfile_79dbacf2db90819196c6351311f41667",
+    "size_bytes": 53617,
+    "modified_at": "2026-11-27T12:45:50.603342Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4_A_Synthetic_PAPER.ipynb",
+    "library_file_id": "libfile_1b0fd36c967481918f69cc8050cfafe5",
+    "size_bytes": 39999,
+    "modified_at": "2026-11-27T12:45:47.763617Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4_ALL_PAPER_MODE_STANDALONE_CODES.zip",
+    "library_file_id": "libfile_cb9c3e0338548191a377806eb5208fb5",
+    "size_bytes": 611500,
+    "modified_at": "2026-11-06T12:54:02.454005Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4_First_Executed_PAPER_Results.zip",
+    "library_file_id": "libfile_eafa9f1d6ba08191ad93edd5e5d22e5c",
+    "size_bytes": 216914,
+    "modified_at": "2026-11-06T08:13:39.396453Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4_START_N22_N23_N30.zip",
+    "library_file_id": "libfile_908caf5f400c81919448b1b456a73313",
+    "size_bytes": 120345,
+    "modified_at": "2026-11-06T08:13:35.898506Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V4_Next_Experiments_ALL_Notebooks.zip",
+    "library_file_id": "libfile_d02ca0ef90408191a7868a2b3b72d4b6",
+    "size_bytes": 325524,
+    "modified_at": "2026-11-06T08:13:32.573148Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V3_Reviewed_Experimental_Supplement.pdf",
+    "library_file_id": "libfile_1b7a1e006bb48191851d199ae9431dfd",
+    "size_bytes": 409910,
+    "modified_at": "2026-11-06T07:47:14.353572Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V3_Reviewed_Revised_Elsevier_Manuscript.pdf",
+    "library_file_id": "libfile_f942bfc88d208191a526d7f4495dc21c",
+    "size_bytes": 618801,
+    "modified_at": "2026-11-06T07:47:10.809357Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V3_Executed_PAPER_Results_and_Code.zip",
+    "library_file_id": "libfile_f8dd3c3d0cf88191a8a5b98c8ffdc7db",
+    "size_bytes": 33474501,
+    "modified_at": "2026-11-06T07:47:07.194337Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V3_Reviewed_Overleaf_Source.zip",
+    "library_file_id": "libfile_94234c95592c8191b294adcbbd0082ad",
+    "size_bytes": 1123848,
+    "modified_at": "2026-11-06T07:47:03.732275Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V3_Reviewed_Combined_Manuscript.pdf",
+    "library_file_id": "libfile_f0024e66191081918d7949f72438a999",
+    "size_bytes": 1020021,
+    "modified_at": "2026-11-06T07:47:00.015030Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Complete_Combined_Manuscript_and_Supplement.pdf",
+    "library_file_id": "libfile_ca24ac7aa5c48191ad9072541b4ad29b",
+    "size_bytes": 841385,
+    "modified_at": "2026-11-06T06:54:17.086131Z"
+  },
+  {
+    "name": "MICoRe_Complete_Research_Records_and_Manuscript.zip",
+    "library_file_id": "libfile_42c522cdd0d881918051f6b930bbaf15",
+    "size_bytes": 46669087,
+    "modified_at": "2026-11-06T06:46:44.549795Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Complete_Elsevier_Overleaf_Source.zip",
+    "library_file_id": "libfile_d088d72577548191837e958edd38e61d",
+    "size_bytes": 921653,
+    "modified_at": "2026-11-06T06:46:35.947927Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Complete_Supplementary_Research_Record.pdf",
+    "library_file_id": "libfile_1745e9abca408191872c757a4e56918c",
+    "size_bytes": 306744,
+    "modified_at": "2026-11-06T06:46:29.914479Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Complete_Anonymous_Elsevier_Manuscript.pdf",
+    "library_file_id": "libfile_21c854e06e64819189fcdedb75e4b132",
+    "size_bytes": 482092,
+    "modified_at": "2026-11-06T06:46:18.227342Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Elsevier_Updated_Results_Charts_Overleaf.zip",
+    "library_file_id": "libfile_2d2b495db1b48191b637d27422171fa4",
+    "size_bytes": 1255246,
+    "modified_at": "2026-10-30T08:27:17.279061Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Elsevier_Updated_Results_Charts.pdf",
+    "library_file_id": "libfile_17f18f3a6e9881919413e62124319c2e",
+    "size_bytes": 493391,
+    "modified_at": "2026-10-30T08:27:13.886627Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Anonymous_Elsevier_Draft.pdf",
+    "library_file_id": "libfile_6c0837d6f2d4819191c6df355e0ed0f0",
+    "size_bytes": 353893,
+    "modified_at": "2026-10-30T04:55:16.262546Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Anonymous_Elsevier_Manuscript.zip",
+    "library_file_id": "libfile_c23affec15148191b6af93a95e01b9a2",
+    "size_bytes": 363185,
+    "modified_at": "2026-10-30T04:55:12.773036Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V3_NEXT_4_PAPER_READY.zip",
+    "library_file_id": "libfile_60c80ba1053481919a5bea29230c981f",
+    "size_bytes": 61184,
+    "modified_at": "2026-10-28T16:32:56.184440Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V3_ALL_12_PAPER_READY.zip",
+    "library_file_id": "libfile_5e8750cc06388191ba47c0e8933a6a6d",
+    "size_bytes": 145559,
+    "modified_at": "2026-10-28T16:32:52.766391Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_V3_ALL_NOTEBOOKS(1).zip",
+    "library_file_id": "libfile_5f936e41dd2c8191a73f90c693c37dc6",
+    "size_bytes": 144661,
+    "modified_at": "2026-10-28T16:29:12.011075Z"
+  },
+  {
+    "name": "MICoRe_FUSE_V3_NEXT_N10_N13.zip",
+    "library_file_id": "libfile_043672c31b088191928b75e3087dbd3c",
+    "size_bytes": 55640,
+    "modified_at": "2026-10-28T16:29:07.407013Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_V3_ALL_NOTEBOOKS.zip",
+    "library_file_id": "libfile_2162f5d13310819195e1db5a7aee7b96",
+    "size_bytes": 144661,
+    "modified_at": "2026-10-23T07:16:45.934188Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_V3_VERIFIED_SMOKE_OUTPUTS.zip",
+    "library_file_id": "libfile_019ed04c1f7481918a7ebf8762fad4a1",
+    "size_bytes": 2210110,
+    "modified_at": "2026-10-22T15:12:45.931083Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_V3_BATCH_C.zip",
+    "library_file_id": "libfile_c40507fbf0ec819187a04b390b4e2096",
+    "size_bytes": 63596,
+    "modified_at": "2026-10-22T15:12:40.957499Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_V3_BATCH_B.zip",
+    "library_file_id": "libfile_8ec766a426588191b053d4ab9a44067b",
+    "size_bytes": 61062,
+    "modified_at": "2026-10-22T15:12:36.568510Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_V3_BATCH_A.zip",
+    "library_file_id": "libfile_27cb08e2f3848191aa371de0aa321eff",
+    "size_bytes": 61547,
+    "modified_at": "2026-10-22T15:12:31.987608Z"
+  },
+  {
+    "name": "MICoRe_FUSE_RESEARCH_GATES_2026-10-22(1).json",
+    "library_file_id": "libfile_51baffdad9808191a6b5449851a7ebd5",
+    "size_bytes": 7922,
+    "modified_at": "2026-10-22T09:24:29.341014Z"
+  },
+  {
+    "name": "MICoRe_FUSE_RESEARCH_GATES_2026-10-22.json",
+    "library_file_id": "libfile_220849d4f3b88191856a382ea1504640",
+    "size_bytes": 7922,
+    "modified_at": "2026-10-22T09:24:19.741449Z"
+  },
+  {
+    "name": "MICoRe_SECOND_PASS_AUDIT_2026-10-22.md",
+    "library_file_id": "libfile_d4a82ec81b048191ba0ebefff782d575",
+    "size_bytes": 11209,
+    "modified_at": "2026-10-22T09:24:12.800270Z"
+  },
+  {
+    "name": "MICoRe_ALL_RESEARCH_RECHECKED_2026-10-22.zip",
+    "library_file_id": "libfile_7319553d025081919bf74df2255b43b9",
+    "size_bytes": 41042279,
+    "modified_at": "2026-10-22T09:24:08.910996Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_Research_Upgrade_Package(2).zip",
+    "library_file_id": "libfile_75688c081e588191979894dce0da2cda",
+    "size_bytes": 31574,
+    "modified_at": "2026-10-22T09:11:37.184036Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Phase2_9_Standalone_Notebooks_TESTED(2).zip",
+    "library_file_id": "libfile_6b59603b5b348191959aa9bd6bc64857",
+    "size_bytes": 523240,
+    "modified_at": "2026-10-22T09:11:32.040163Z"
+  },
+  {
+    "name": "MICoRe_KG_KBS_Overleaf_Package(3).zip",
+    "library_file_id": "libfile_a337227e92748191a78d19485ca10198",
+    "size_bytes": 2296190,
+    "modified_at": "2026-10-22T09:11:27.490303Z"
+  },
+  {
+    "name": "MICoRe_KG_Full_History_and_Recovered_Notebooks(2).zip",
+    "library_file_id": "libfile_a1f5a27f95a88191bbe67b031291bb12",
+    "size_bytes": 6730939,
+    "modified_at": "2026-10-22T09:11:22.773292Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_Research_Upgrade_Package(1).zip",
+    "library_file_id": "libfile_195cc632ee848191aad09209418c10bc",
+    "size_bytes": 31574,
+    "modified_at": "2026-10-22T09:11:18.355305Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Phase2_9_Standalone_Notebooks_TESTED(1).zip",
+    "library_file_id": "libfile_96c16f96c8a08191991a7f981fb6af98",
+    "size_bytes": 523240,
+    "modified_at": "2026-10-22T09:11:13.978558Z"
+  },
+  {
+    "name": "MICoRe_KG_KBS_Overleaf_Package(2).zip",
+    "library_file_id": "libfile_e4cb69e4cb28819185112460498163d7",
+    "size_bytes": 2296190,
+    "modified_at": "2026-10-22T09:11:09.622325Z"
+  },
+  {
+    "name": "MICoRe_KG_Full_History_and_Recovered_Notebooks(1).zip",
+    "library_file_id": "libfile_c9c02fe1fd488191853003f89fe0fc24",
+    "size_bytes": 6730939,
+    "modified_at": "2026-10-22T09:11:05.425314Z"
+  },
+  {
+    "name": "MICoRe_ALL_HISTORY_NOTEBOOKS_RESULTS_2026-10-22.zip",
+    "library_file_id": "libfile_6118d28f9b6881918613a4bd25c6a7a2",
+    "size_bytes": 41035031,
+    "modified_at": "2026-10-22T09:11:00.827785Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Phase2_9_Standalone_Notebooks_TESTED.zip",
+    "library_file_id": "libfile_7e0d3b5e19fc819185c40db0bff81041",
+    "size_bytes": 523240,
+    "modified_at": "2026-10-12T16:13:06.010642Z"
+  },
+  {
+    "name": "MICoRe_FUSE_Q1_Research_Upgrade_Package.zip",
+    "library_file_id": "libfile_a5f6d42c0a488191a27405e05789c6cf",
+    "size_bytes": 31574,
+    "modified_at": "2026-10-12T15:56:55.741514Z"
+  },
+  {
+    "name": "MICoRe_KG_Complete_Research_Record.md",
+    "library_file_id": "libfile_ce172fe9f4608191b14c20670fed1c62",
+    "size_bytes": 16138,
+    "modified_at": "2026-10-12T15:37:49.383225Z"
+  },
+  {
+    "name": "MICoRe_KG_Full_History_and_Recovered_Notebooks.zip",
+    "library_file_id": "libfile_500978bbfd4c8191a73a9c59e0cbfaa9",
+    "size_bytes": 6730939,
+    "modified_at": "2026-10-12T15:37:44.962341Z"
+  },
+  {
+    "name": "MICoRe_KBS_PUBLICATION_MASTER(2).ipynb",
+    "library_file_id": "libfile_c93c93db16b88191808c9d14fecf658d",
+    "size_bytes": 93698,
+    "modified_at": "2026-10-12T15:20:38.455536Z"
+  },
+  {
+    "name": "MICoRe_KBS_PUBLICATION_MASTER_executed(2).ipynb",
+    "library_file_id": "libfile_5da97fb38c608191a3d82dc5dccc47a8",
+    "size_bytes": 518598,
+    "modified_at": "2026-10-12T15:20:33.441333Z"
+  },
+  {
+    "name": "MICoRe_KG_Full_Provenance_Audit.md",
+    "library_file_id": "libfile_116f8b807e548191a3ab08eda2e9251a",
+    "size_bytes": 13345,
+    "modified_at": "2026-10-12T15:20:25.815285Z"
+  },
+  {
+    "name": "MICoRe_KG_KBS_Overleaf_Package(1).zip",
+    "library_file_id": "libfile_97a6cdbbf3f881918174d564f398fdf4",
+    "size_bytes": 2296190,
+    "modified_at": "2026-10-12T15:19:44.991181Z"
+  },
+  {
+    "name": "MICoRe_KBS_PUBLICATION_MASTER(1).ipynb",
+    "library_file_id": "libfile_9a28fa73b1508191b018f1527cd74aac",
+    "size_bytes": 93698,
+    "modified_at": "2026-10-12T15:19:43.500887Z"
+  },
+  {
+    "name": "MICoRe_KBS_PUBLICATION_MASTER_executed(1).ipynb",
+    "library_file_id": "libfile_d19ab0514db8819189c76ffaf02103e6",
+    "size_bytes": 518598,
+    "modified_at": "2026-10-12T15:19:38.206621Z"
+  },
+  {
+    "name": "MICoRe_KG_Draft_Results_Notebooks_Provenance.zip",
+    "library_file_id": "libfile_189f826cd6608191bd93f6cce5765a11",
+    "size_bytes": 2629998,
+    "modified_at": "2026-10-12T15:19:27.669654Z"
+  },
+  {
+    "name": "MICoRe_KG_KBS_Overleaf_Package.zip",
+    "library_file_id": "libfile_fdda51100ae081918c85d464a6360c69",
+    "size_bytes": 2296190,
+    "modified_at": "2026-10-12T10:07:49.485135Z"
+  },
+  {
+    "name": "MICoRe_KBS_REVISED_90_PACKAGE_UPDATED_AUTHORS.zip",
+    "library_file_id": "libfile_dba96e1f0cd08191aca9a180954c34aa",
+    "size_bytes": 1321088,
+    "modified_at": "2026-08-28T14:42:56.724010Z"
+  },
+  {
+    "name": "MICoRe_KBS_UPDATED_PDFS.zip",
+    "library_file_id": "libfile_db08e048197481918b38372e788d4536",
+    "size_bytes": 969220,
+    "modified_at": "2026-08-28T14:42:53.915076Z"
+  },
+  {
+    "name": "MICoRe_KG_Complete_Manuscript_and_Supplement.pdf",
+    "library_file_id": "libfile_36283b65be7c8191b6524ef4224a6e08",
+    "size_bytes": 611298,
+    "modified_at": "2026-08-28T14:42:51.053666Z"
+  },
+  {
+    "name": "MICoRe_KG_Supplementary_Diagnostics_Agasthya_Anirudh_Badampudi.pdf",
+    "library_file_id": "libfile_ae7f4c0caa208191be5bf7fdd93698cb",
+    "size_bytes": 142657,
+    "modified_at": "2026-08-28T14:42:48.442850Z"
+  },
+  {
+    "name": "MICoRe_KG_KBS_Manuscript_Agasthya_Anirudh_Badampudi.pdf",
+    "library_file_id": "libfile_61c4b26c424081919df4723dc27b3a70",
+    "size_bytes": 492725,
+    "modified_at": "2026-08-28T14:42:45.373486Z"
+  },
+  {
+    "name": "MICoRe_KBS_REVISED_90_PACKAGE.zip",
+    "library_file_id": "libfile_e5f3932317888191b720315bb79d6e6f",
+    "size_bytes": 1260863,
+    "modified_at": "2026-08-28T14:36:14.365005Z"
+  },
+  {
+    "name": "MICoRe_KBS_PUBLICATION_MASTER_executed.ipynb",
+    "library_file_id": "libfile_5e983d4fb2888191a40dd546cadc650e",
+    "size_bytes": 518598,
+    "modified_at": "2026-08-28T12:02:53.595798Z"
+  },
+  {
+    "name": "MICoRe_KBS_PUBLICATION_MASTER.ipynb",
+    "library_file_id": "libfile_e0158e4880088191b5bf52261e564fe7",
+    "size_bytes": 93698,
+    "modified_at": "2026-08-28T12:02:50.445468Z"
+  },
+  {
+    "name": "MICoRe_KBS_PUBLICATION_MASTER_BUNDLE.zip",
+    "library_file_id": "libfile_5d9759ade2ec81918ebe4ec26c9370a3",
+    "size_bytes": 914081,
+    "modified_at": "2026-08-28T12:02:46.615859Z"
+  },
+  {
+    "name": "MICoRe_KBS_ADVANCED_executed.ipynb",
+    "library_file_id": "libfile_94bd7af5d73481919bfa48a01b05a0d3",
+    "size_bytes": 105459,
+    "modified_at": "2026-08-28T11:48:21.305629Z"
+  },
+  {
+    "name": "MICoRe_KBS_ADVANCED.ipynb",
+    "library_file_id": "libfile_113c4c9671c48191a67eacaa7dc01616",
+    "size_bytes": 58762,
+    "modified_at": "2026-08-28T11:48:18.557749Z"
+  },
+  {
+    "name": "MICoRe_KBS_ADVANCED_PACKAGE.zip",
+    "library_file_id": "libfile_61feb0a349ec819183903d2c4e9b22b1",
+    "size_bytes": 1273214,
+    "modified_at": "2026-08-28T11:47:49.853622Z"
+  },
+  {
+    "name": "MICoRe_KBS_anchor_final_executed.ipynb",
+    "library_file_id": "libfile_15dbc250b9988191ab784b48e8324b79",
+    "size_bytes": 50198,
+    "modified_at": "2026-08-28T11:27:27.964869Z"
+  },
+  {
+    "name": "MICoRe_KBS_anchor_final.ipynb",
+    "library_file_id": "libfile_ee3108b3e1288191842b44bac5ed242c",
+    "size_bytes": 31078,
+    "modified_at": "2026-08-28T11:27:25.256527Z"
+  },
+  {
+    "name": "MICoRe_KBS_SUBMISSION_PACKAGE.zip",
+    "library_file_id": "libfile_8eeb1f1b0eb0819194d09c7d03de1e38",
+    "size_bytes": 990812,
+    "modified_at": "2026-08-28T11:27:13.203452Z"
+  },
+  {
+    "name": "MICoRe_ARM_5seed_validation_executed.ipynb",
+    "library_file_id": "libfile_81564bc9ebdc8191b08648db9b442ba9",
+    "size_bytes": 115611,
+    "modified_at": "2026-08-28T10:51:18.844311Z"
+  },
+  {
+    "name": "MICoRe_ARM_FINAL_verified_executed.ipynb",
+    "library_file_id": "libfile_054c9d70b910819182fe180bfb0bf2f7",
+    "size_bytes": 105476,
+    "modified_at": "2026-08-28T10:51:16.531421Z"
+  },
+  {
+    "name": "MICoRe_ARM_FINAL_verified.ipynb",
+    "library_file_id": "libfile_4b9860f3e0d08191927fd3606d16b9ea",
+    "size_bytes": 40693,
+    "modified_at": "2026-08-28T10:51:14.015482Z"
+  },
+  {
+    "name": "MICoRe_COMPLETE_PROJECT.zip",
+    "library_file_id": "libfile_95002e11bd308191b834e4dc898e65f1",
+    "size_bytes": 228263,
+    "modified_at": "2026-08-28T10:51:11.520318Z"
+  },
+  {
+    "name": "MICoRe_RS_residual_separable_representation_executed.ipynb",
+    "library_file_id": "libfile_0734cd5d50e881918441c904064406d2",
+    "size_bytes": 257399,
+    "modified_at": "2026-08-28T10:29:17.331121Z"
+  },
+  {
+    "name": "MICoRe_RS_residual_separable_representation.ipynb",
+    "library_file_id": "libfile_0fcb550f37848191a01cd750421dc79d",
+    "size_bytes": 57037,
+    "modified_at": "2026-08-28T10:29:15.001470Z"
+  },
+  {
+    "name": "MICoRe_RS_notebook_bundle.zip",
+    "library_file_id": "libfile_06ebb73ffadc8191a8a173e88c3ad555",
+    "size_bytes": 398836,
+    "modified_at": "2026-08-28T10:29:12.136315Z"
+  },
+  {
+    "name": "MICoRe_FINAL_definitive_v2_executed.ipynb",
+    "library_file_id": "libfile_fdf3b0c9214c8191ac4409e54822163f",
+    "size_bytes": 244741,
+    "modified_at": "2026-08-28T09:44:51.071020Z"
+  },
+  {
+    "name": "MICoRe_FINAL_definitive_v2.ipynb",
+    "library_file_id": "libfile_ec54418a42d08191ae0143bd17ca6c00",
+    "size_bytes": 63819,
+    "modified_at": "2026-08-28T09:44:48.144476Z"
+  },
+  {
+    "name": "MICoRe_FINAL_complete_bundle.zip",
+    "library_file_id": "libfile_74bbb855889481919ba16c11a52118e3",
+    "size_bytes": 339362,
+    "modified_at": "2026-08-28T09:44:45.257778Z"
+  },
+  {
+    "name": "MICoRe_CIR_oracle_first_executed.ipynb",
+    "library_file_id": "libfile_21fdb9ab61408191a13e37fc4b2b1509",
+    "size_bytes": 103990,
+    "modified_at": "2026-08-28T09:20:12.636825Z"
+  },
+  {
+    "name": "MICoRe_CIR_oracle_first.ipynb",
+    "library_file_id": "libfile_262e350ba1208191af145721b5e1c55e",
+    "size_bytes": 32831,
+    "modified_at": "2026-08-28T09:20:09.726925Z"
+  },
+  {
+    "name": "MICoRe_CIR_oracle_bundle.zip",
+    "library_file_id": "libfile_8dce1e4fc08c8191991f50f3c0f68ae4",
+    "size_bytes": 77997,
+    "modified_at": "2026-08-28T09:20:06.781547Z"
+  },
+  {
+    "name": "MICoRe_CH_research_notebook_executed.ipynb",
+    "library_file_id": "libfile_33187b2cee34819194c93c660be8398a",
+    "size_bytes": 147260,
+    "modified_at": "2026-08-28T08:55:23.614508Z"
+  },
+  {
+    "name": "MICoRe_CH_research_notebook.ipynb",
+    "library_file_id": "libfile_8f6dd5bdb92481918a31a6afcd65a404",
+    "size_bytes": 50496,
+    "modified_at": "2026-08-28T08:55:20.603295Z"
+  },
+  {
+    "name": "MICoRe_CH_notebook_bundle.zip",
+    "library_file_id": "libfile_34d95016fa888191844f867a7b81958a",
+    "size_bytes": 162070,
+    "modified_at": "2026-08-28T08:55:17.658634Z"
+  },
+  {
+    "name": "MICoRe_Diagnostics_and_FullRun_Gate.ipynb",
+    "library_file_id": "libfile_7bdeb0c746948191bce1cd51e63be160",
+    "size_bytes": 43143,
+    "modified_at": "2026-08-28T08:47:15.013102Z"
+  },
+  {
+    "name": "MICoRe_H_research_notebook_executed.ipynb",
+    "library_file_id": "libfile_195945e13f28819186d68ff08166fa28",
+    "size_bytes": 138598,
+    "modified_at": "2026-08-28T08:39:25.010848Z"
+  },
+  {
+    "name": "MICoRe_H_research_notebook.ipynb",
+    "library_file_id": "libfile_326a522f14ac819180d008f6dc8f5d65",
+    "size_bytes": 53281,
+    "modified_at": "2026-08-28T08:39:22.106419Z"
+  },
+  {
+    "name": "MICoRe_H_notebook_bundle.zip",
+    "library_file_id": "libfile_9e6d25e9eb74819185c56d4715dde155",
+    "size_bytes": 145704,
+    "modified_at": "2026-08-28T08:39:19.178920Z"
+  },
+  {
+    "name": "MICoRe_full_experiment_suite.ipynb",
+    "library_file_id": "libfile_8b34e82a7f7081919f9b76b1e7241545",
+    "size_bytes": 47019,
+    "modified_at": "2026-08-28T07:48:03.745583Z"
+  },
+  {
+    "name": "MICoRe_full_experiment_suite_executed.ipynb",
+    "library_file_id": "libfile_7938d82b19308191b277a2ebfe2249fe",
+    "size_bytes": 136674,
+    "modified_at": "2026-08-28T07:48:00.629774Z"
+  },
+  {
+    "name": "MICoRe_experiment_bundle.zip",
+    "library_file_id": "libfile_652b5f451d748191a3533ce0613ae921",
+    "size_bytes": 173500,
+    "modified_at": "2026-08-28T07:47:57.876761Z"
+  }
+]

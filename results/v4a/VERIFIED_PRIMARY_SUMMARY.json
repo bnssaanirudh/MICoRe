@@ -1,0 +1,38 @@
+{
+  "provenance": "Transcribed from original V4A analysis.json inspected locally before disconnection; all primary AP means independently recomputed then. Original full ZIP pending upload.",
+  "primary_worlds": 32,
+  "campaign_units": 290,
+  "primary_means": {
+    "HGB": 0.721408224729224,
+    "V3_inspired_residual": 0.8442978060029588,
+    "V4_sparse": 0.9318434265373086,
+    "diagonal_sparse": 0.8647456679105379,
+    "graph_free_sparse": 0.8338398475444475,
+    "graph_robust_lower": 0.9301784421460437,
+    "independent_matched_filter": 0.6455076135633453,
+    "joint_matched_filter": 0.9209456925327578,
+    "mixture_diagnostic": 0.9277212859334985,
+    "oracle_graph_diagnostic": 0.9318434265373086,
+    "source_0": 0.7699141101910278,
+    "source_1": 0.7376863883493491,
+    "weak_logistic": 0.5681236785462364
+  },
+  "paired_comparison": {
+    "joint_matched_filter": {
+      "mean_delta": 0.010897734004550758,
+      "archived_bootstrap_95": [
+        0.009239605641913241,
+        0.01246798659571917
+      ]
+    },
+    "diagonal_sparse": {
+      "mean_delta": 0.06709775862677084,
+      "archived_bootstrap_95": [
+        0.06401745762733972,
+        0.0702326347306274
+      ]
+    }
+  },
+  "paper_claims_allowed": false,
+  "bootstrap_intervals_recomputed": false
+}
