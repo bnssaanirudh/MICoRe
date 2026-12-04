@@ -1,6 +1,6 @@
 # Text extraction: MICoRe_KG_KBS_Manuscript_Agasthya_Anirudh_Badampudi.pdf
 
-Source ID: libfile_61c4b26c424081919df4723dc27b3a70. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary upload remains pending.
+Source ID: libfile_61c4b26c424081919df4723dc27b3a70. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary availability is recorded in index/MISSING_SOURCE_BYTES.csv.
 
 <PARSED TEXT FOR PAGE: 1 / 21>
 Knowledge-Guided Causal Residual Alignment for
@@ -695,3 +695,4 @@ exposure
 Pending Real-data validation Sachs experiment not yet
 completed
 21
+

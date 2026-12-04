@@ -1,6 +1,6 @@
 # Text extraction: MICoRe_KG_Complete_Manuscript_and_Supplement.pdf
 
-Source ID: libfile_36283b65be7c8191b6524ef4224a6e08. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary upload remains pending.
+Source ID: libfile_36283b65be7c8191b6524ef4224a6e08. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary availability is recorded in index/MISSING_SOURCE_BYTES.csv.
 
 <PARSED TEXT FOR PAGE: 1 / 24>
 Knowledge-Guided Causal Residual Alignment for
@@ -774,3 +774,4 @@ small support set after the encoder is frozen; (6) use a higher-dimensional grap
 deletion/addition corruption; and (7) add Sachs real-data validation. No architecture change should
 be made after the final test set is opened.
 3
+

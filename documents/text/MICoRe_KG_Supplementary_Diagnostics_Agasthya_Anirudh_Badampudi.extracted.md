@@ -1,6 +1,6 @@
 # Text extraction: MICoRe_KG_Supplementary_Diagnostics_Agasthya_Anirudh_Badampudi.pdf
 
-Source ID: libfile_ae7f4c0caa208191be5bf7fdd93698cb. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary upload remains pending.
+Source ID: libfile_ae7f4c0caa208191be5bf7fdd93698cb. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary availability is recorded in index/MISSING_SOURCE_BYTES.csv.
 
 <PARSED TEXT FOR PAGE: 1 / 3>
 Supplementary Diagnostics for MICoRe-KG
@@ -81,3 +81,4 @@ small support set after the encoder is frozen; (6) use a higher-dimensional grap
 deletion/addition corruption; and (7) add Sachs real-data validation. No architecture change should
 be made after the final test set is opened.
 3
+

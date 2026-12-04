@@ -1,0 +1,14 @@
+{
+  "V3_N11_worlds": 12,
+  "V3_AP": 0.624,
+  "weak_LR_AP": 0.6188,
+  "joint_AP": 0.507,
+  "independent_AP": 0.505,
+  "paired_CI": [
+    -0.0049,
+    0.0157
+  ],
+  "source": "MICoRe_FUSE_V3_Reviewed_Combined_Manuscript.pdf, 2026-11-06",
+  "not_same_simulator": true,
+  "exact_V3_reproduction": "BLOCKED: original frozen source not embedded"
+}

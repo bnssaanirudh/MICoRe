@@ -1,0 +1,14 @@
+{
+  "version": "ba98bd589866",
+  "mode": "PAPER",
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "threadpoolctl": "3.7.0",
+    "pillow": "11.3.0",
+    "requests": "2.32.4"
+  }
+}

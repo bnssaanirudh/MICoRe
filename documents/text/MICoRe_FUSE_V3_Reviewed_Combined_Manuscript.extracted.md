@@ -1,6 +1,6 @@
 # Text extraction: MICoRe_FUSE_V3_Reviewed_Combined_Manuscript.pdf
 
-Source ID: libfile_f0024e66191081918d7949f72438a999. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary upload remains pending.
+Source ID: libfile_f0024e66191081918d7949f72438a999. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary availability is recorded in index/MISSING_SOURCE_BYTES.csv.
 
 <PARSED TEXT FOR PAGE: 1 / 50>
   MICoRe-FUSE: Auditing Graph-Guided Multisource
@@ -2417,3 +2417,4 @@ accompanying CSV.
 
 
                                                     14
+
