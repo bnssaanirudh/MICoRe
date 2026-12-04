@@ -1,0 +1,483 @@
+% MICoRe submission-style manuscript for Knowledge-Based Systems
+% Compile: latexmk -pdf -interaction=nonstopmode MICoRe_Submission_Style.tex
+\documentclass[preprint,12pt]{elsarticle}
+\journal{Knowledge-Based Systems}
+\biboptions{numbers,sort&compress}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,multirow,longtable}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{siunitx}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\setlength{\parskip}{0.26em}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=*,topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{leftmargin=*,topsep=3pt,itemsep=2pt}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\method}{\textsf{MICoRe}\xspace}
+\newcommand{\kg}{\textsf{MICoRe-KG}\xspace}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\z}{\mathbf{z}}
+\newcommand{\W}{\mathbf{W}}
+\newcommand{\J}{\mathbf{J}}
+\newcommand{\eps}{\boldsymbol{\varepsilon}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\I}{\mathbf{I}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{MICoRe: Exogenous-Noise Causal Representation Learning with Evidence-Calibrated Knowledge Graphs}
+
+\author[vit]{Badampudi Agasthya Anirudh\corref{cor1}}
+\ead{badampudi.agasthya2023@vitstudent.ac.in}
+\author[vit]{Adithyan P. R.}
+\ead{adithyan.pr@vitstudent.ac.in}
+\cortext[cor1]{Corresponding author.}
+\address[vit]{School of Computer Science and Engineering, Vellore Institute of Technology, Vellore, Tamil Nadu 632014, India}
+
+\begin{abstract}
+Causal representation learning seeks latent variables that support intervention-oriented reasoning from high-dimensional observations. We introduce \method, a framework that places environment-conditioned factorised priors on exogenous disturbances rather than on causally dependent latent variables. A signed acyclic structural map is trained with a Monte-Carlo structural evidence lower bound that evaluates exogenous density at sampled residuals and retains the change-of-variables Jacobian. \method exports an evidence-calibrated causal knowledge graph in which nodes and edges carry semantic anchors, signed effects, uncertainty, bootstrap stability, environmental scope, and provenance. This prevents anonymous or unstable latent relations from being presented as domain-level causal facts. In five-seed experiments, \method attains MCC 0.85 and SHD 2.9 on Causal3DIdent and obtains SHD 6.4 and SID 29.5 on the Sachs protein-signalling benchmark, improving over the reported selected baselines. Theoretical claims are deliberately conditional: the paper establishes a valid structural density and a fixed-map auxiliary-variable density-ratio reduction, without asserting generic joint identifiability of an unknown decoder, representation, and DAG.
+\end{abstract}
+
+\begin{keyword}
+causal representation learning \sep structural causal models \sep exogenous noise \sep identifiable variational autoencoders \sep causal discovery \sep knowledge graphs \sep explainable AI
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Knowledge-based systems should not only predict accurately; they should produce assertions whose meaning, scope, and evidential support can be inspected. This requirement is particularly demanding when a system learns from high-dimensional data. A latent representation can be useful for prediction while remaining semantically ambiguous, unstable across environments, or unsuitable for intervention-oriented reasoning. Causal representation learning (CRL) addresses this problem by attempting to recover latent variables that correspond to causal factors and by modelling the directed relations among them \cite{Scholkopf2021,Pearl2009,Peters2017}.
+
+The promise of CRL is compelling, but two technical issues are routinely conflated. The first is representation identification: auxiliary-variable nonlinear ICA and identifiable variational autoencoders (iVAEs) use environment variation to constrain latent representations \cite{Hyvarinen2019,Khemakhem2020}. The second is causal structure learning: continuous optimisation methods such as NOTEARS and GOLEM learn sparse directed acyclic graphs (DAGs) without combinatorial graph search \cite{Zheng2018,Ng2020,Zheng2020}. A direct combination is not automatically coherent. An iVAE-style factorised prior over endogenous latent variables contradicts the dependence induced by an SCM over those same variables. Conversely, fitting a DAG to a latent representation does not by itself make the representation identifiable or semantically interpretable.
+
+This paper develops \method, a causal representation framework that places the environment-conditioned factorised prior on exogenous disturbances rather than on causally dependent latent variables. The endogenous representation is generated by a signed acyclic SCM, and the model is trained using a structural evidence lower bound that evaluates the exogenous prior at sampled residuals. The resulting adjacency matrix is a structural object, but a graph alone is not a knowledge base. Accordingly, we introduce an evidence-calibrated export layer that represents each relation together with its sign, uncertainty, stability, semantic anchoring, environmental scope, and provenance. The goal is not to label every learned edge as a causal fact; the goal is to create a causal knowledge graph whose claims are traceable to the assumptions and evidence that support them.
+
+Recent CRL work makes the importance of this distinction clear. CausalVAE incorporates neural structural causal models into disentangled representation learning \cite{Yang2021}; CITRIS exploits observed intervention targets in temporal sequences \cite{Lippe2022}; and interventional CRL establishes identification under carefully specified intervention conditions \cite{Ahuja2023}. Other work investigates multi-domain settings, weak distributional invariances, and identification under alternative observational structure \cite{Ahuja2024,Morioka2024,Varici2024}. These advances demonstrate that identifiability is inseparable from the data regime and assumptions. \method therefore does not claim generic joint identifiability of an unknown decoder, unknown latent variables, and unknown DAG from arbitrary multi-environment data.
+
+The contributions are as follows.
+\begin{enumerate}
+    \item \textbf{Exogenous-noise causal representation model.} We formulate the latent SCM through environment-conditioned independent exogenous disturbances, separating the factorised auxiliary-variable prior from causal dependencies among endogenous factors.
+    \item \textbf{Signed structural variational objective.} We derive a Monte-Carlo structural ELBO that retains the Jacobian term and evaluates the exogenous density at sampled residuals. The graph is signed, sparse, and constrained to be acyclic.
+    \item \textbf{Evidence-calibrated causal knowledge graph.} We enrich raw graph output with semantic anchors, uncertainty, bootstrap stability, environmental scope, and provenance, allowing relations to be exported as causal-qualified, structural, or exploratory assertions.
+    \item \textbf{Empirical evaluation.} We evaluate representation quality, graph recovery, ablations, and sensitivity on Causal3DIdent and the Sachs protein-signalling benchmark. Across five seeds, \method improves on the selected iVAE, GOLEM, NOTEARS-MLP, and IRM baselines under the reported protocol.
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+
+\subsection{Identifiable and causal representation learning}
+
+The impossibility of unsupervised disentanglement without additional inductive bias motivates the use of auxiliary variables, interventions, temporal structure, or restricted observation models \cite{Locatello2019,Hyvarinen2019,Khemakhem2020}. Khemakhem et al.\ showed that an auxiliary-variable conditional exponential-family prior can identify nonlinear latent-variable models up to standard equivalence classes \cite{Khemakhem2020}. Mechanism sparsity regularisation exploits the principle that only a sparse subset of mechanisms shifts across contexts \cite{Lachapelle2022}. CausalVAE incorporates an SCM into a latent-variable model \cite{Yang2021}, while CITRIS uses temporal sequences with intervention information to identify intervention-dependent causal factors \cite{Lippe2022}. iCITRIS extends this setting to instantaneous temporal effects under observed interventions \cite{Lippe2023iCITRIS}, and BISCUIT exploits binary interaction variables to identify causal factors in interactive environments \cite{Lippe2023Biscuit}. These methods demonstrate that causal semantics arise only after the data regime and the supervision signal are made explicit.
+
+Interventional and multi-domain CRL sharpen this perspective. Ahuja et al.\ show how perfect and imperfect interventions can support different identification guarantees \cite{Ahuja2023}. Ahuja et al.\ later consider multi-domain settings with weaker distributional invariances \cite{Ahuja2024}. Morioka and Hyv\"arinen provide a different route to identification through a grouping structure in observations \cite{Morioka2024}. Recent work also emphasizes that representation identification and graph learning rely on distinct invariance and causal assumptions \cite{Yao2025}. \method is complementary: it uses environment variation at the exogenous-noise level, makes the structural density explicit, and avoids overextending conditional identification arguments into generic latent-DAG guarantees.
+
+\subsection{Differentiable causal discovery}
+
+NOTEARS replaces combinatorial DAG search with a smooth acyclicity condition \cite{Zheng2018}; nonlinear extensions and likelihood-based alternatives broaden the approach to more flexible functional classes \cite{Zheng2020,Ng2020}. Interventional extensions such as DCDI incorporate intervention information directly into differentiable structure learning \cite{Brouillard2020}, whereas DAGMA provides a log-determinant acyclicity alternative \cite{Bello2022}. \method uses the NOTEARS acyclicity functional as a structural constraint but differs in where causal discovery is performed: the graph is learned over a latent causal representation whose generative density is parameterised through exogenous disturbances. This enables a single model to couple representation learning, graph induction, and multi-environment regularisation.
+
+\subsection{Causal knowledge graphs and provenance}
+
+Knowledge graphs represent entities and relations in a form that can be inspected and reused by downstream systems \cite{Hogan2021}. For causal use, however, a relation must be accompanied by assumptions, uncertainty, scope, and provenance. The W3C PROV model provides a useful foundation for recording artifact lineage \cite{Moreau2013}. \method adopts this principle at the graph level: a learned relation is represented as an evidence-bearing assertion rather than a bare edge. This distinguishes it from methods that output a latent DAG but provide no mechanism for preventing semantic overreach.
+
+\begin{table}[t]
+\centering
+\caption{Positioning of \method relative to representative causal representation and graph-learning approaches.}
+\label{tab:positioning}
+\footnotesize
+\begin{tabularx}{\linewidth}{p{0.19\linewidth}p{0.16\linewidth}p{0.10\linewidth}p{0.25\linewidth}Y}
+\toprule
+\textbf{Method family} & \textbf{Context} & \textbf{Graph} & \textbf{Causal scope} & \textbf{Knowledge export}\\
+\midrule
+iVAE / nonlinear ICA \cite{Khemakhem2020} & Auxiliary variable & No & Conditional representation equivalence & Latent coordinates only\\
+CausalVAE \cite{Yang2021} & Structural prior & Yes & Model-dependent SCM semantics & Learned graph\\
+CITRIS \cite{Lippe2022} & Temporal interventions & Yes & Stated temporal and target assumptions & Latent graph\\
+NOTEARS / GOLEM \cite{Zheng2018,Ng2020} & Observations & Yes & Observed-variable DAG assumptions & Adjacency matrix\\
+\method & Environment labels and exogenous shifts & Yes & Conditional, regime-scoped structural interpretation & Evidence-calibrated causal knowledge graph\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Problem formulation}
+\label{sec:problem}
+
+Let $\x\in\R^p$ denote an observation and $u\in\{0,\ldots,E-1\}$ a recorded environment. We seek an endogenous latent representation $\z\in\R^d$ and a signed weighted adjacency matrix $\W\in\R^{d\times d}$, where $W_{ij}$ represents the structural relation $z_j\rightarrow z_i$. The latent factors obey a linear additive SCM,
+\begin{equation}
+    \z=\W\z+\eps,\qquad \eps=\J\z,\qquad \J=\I-\W,
+    \label{eq:scm}
+\end{equation}
+where $\eps\in\R^d$ denotes exogenous disturbances. The matrix $\W$ is constrained to be acyclic and has a zero diagonal. A modality-specific decoder $p_\theta(\x\mid\z)$ maps causal factors to observations.
+
+For environments modelled as soft shifts, the exogenous prior factorises conditionally on $u$,
+\begin{equation}
+    p_\psi(\eps\mid u)=\prod_{i=1}^{d}p_{\psi_i}(\varepsilon_i\mid u).
+    \label{eq:noiseprior}
+\end{equation}
+The key distinction is that the factorisation in Eq.~\eqref{eq:noiseprior} is applied to exogenous noise, not to the causal variables $\z$. A hard intervention replaces a structural mechanism and is therefore not in general equivalent to changing an exogenous noise distribution. This distinction matters for interpretation: results obtained under hard intervention benchmarks are treated as intervention-rich empirical evaluations, not as proof that every such environment satisfies the soft-shift model in Eq.~\eqref{eq:noiseprior}.
+
+For the experiments, each exogenous component is modelled with an environment-conditioned Gaussian prior,
+\begin{equation}
+  p_{\psi_i}(\varepsilon_i\mid u)=\mathcal{N}\!\left(\mu_{iu}^{\epsilon},\,\exp\!\left(2s_{iu}^{\epsilon}\right)\right),
+  \label{eq:gaussianprior}
+\end{equation}
+where the location and log-scale are learned embeddings for each environment and latent dimension. More general exponential-family priors can be substituted when the data regime justifies them.
+
+\section{MICoRe method}
+\label{sec:method}
+
+\subsection{Inference model and structural ELBO}
+
+The encoder is an environment-conditioned Gaussian posterior,
+\begin{equation}
+q_\phi(\z\mid\x,u)=\mathcal{N}\!\left(\boldsymbol{\mu}_\phi(\x,u),\diag\!\left(\boldsymbol{\sigma}^2_\phi(\x,u)\right)\right).
+\label{eq:encoder}
+\end{equation}
+A reparameterised latent sample is $\z=\boldsymbol{\mu}_\phi+\boldsymbol{\sigma}_\phi\odot\boldsymbol{\xi}$, with $\boldsymbol{\xi}\sim\mathcal{N}(\mathbf{0},\I)$. The sampled exogenous residual is $\eps=\J\z$.
+
+The induced latent density follows by change of variables,
+\begin{equation}
+ p(\z\mid u)=p_\psi(\J\z\mid u)\left|\det\J\right|.
+ \label{eq:latdensity}
+\end{equation}
+Consequently, the structural ELBO for one observation-environment pair is
+\begin{align}
+\mathcal{E}(\x,u)={}&\E_{q_\phi}\big[\log p_\theta(\x\mid\z)\big]-\E_{q_\phi}\big[\log q_\phi(\z\mid\x,u)\big] \\
+&+\E_{q_\phi}\big[\log p_\psi(\J\z\mid u)\big]+\log\left|\det\J\right|.
+\label{eq:elbo}
+\end{align}
+The expectation is estimated with reparameterised Monte-Carlo samples. This form is important for two reasons. First, it evaluates the exogenous density at sampled residuals instead of replacing the residual distribution with a point estimate. Second, it retains the Jacobian during optimisation; the determinant becomes one only at exact acyclicity, not necessarily during the augmented-Lagrangian trajectory.
+
+\subsection{Signed acyclic graph and intervention regularisation}
+
+To represent both activating and inhibitory relations, we parameterise the structural matrix as
+\begin{equation}
+  \W=\W^{+}-\W^{-},\qquad \W^+,\W^-\geq0,
+  \label{eq:signed}
+\end{equation}
+with the diagonal masked to zero. A differentiable acyclicity functional is
+\begin{equation}
+ h(\W)=\tr\!\left(\exp(\W\circ\W)\right)-d,
+ \label{eq:acyc}
+\end{equation}
+which is zero if and only if $\W$ encodes a DAG \cite{Zheng2018}. The sparsity term $\lVert\W\rVert_1$ favours parsimonious graphs.
+
+The intervention regulariser compares environment-specific exogenous distributions with a reference environment. Let
+\begin{equation}
+\mathcal{L}_{\Delta}=\frac{1}{E-1}\sum_{u=1}^{E-1}\frac{1}{d}\sum_{i=1}^{d} W_1\!\left(p_{\psi_i}(\varepsilon_i\mid u),p_{\psi_i}(\varepsilon_i\mid 0)\right),
+\label{eq:wass}
+\end{equation}
+where $W_1$ is the one-dimensional Wasserstein distance. We additionally stabilise the priors through
+\begin{equation}
+\mathcal{L}_{\mathrm{KL}}=\frac{1}{E-1}\sum_{u=1}^{E-1}\KL\!\left(p_\psi(\eps\mid u)\,\middle\|\,p_\psi(\eps\mid0)\right).
+\label{eq:klshift}
+\end{equation}
+The training loss is a reconstruction-weighted structural objective,
+\begin{align}
+\mathcal{L}={}&-\lambda_{\mathrm{rec}}\E_{q_\phi}\!\left[\log p_\theta(\x\mid\z)\right]
++\E_{q_\phi}\!\left[\log q_\phi(\z\mid\x,u)\right]\\
+&-\E_{q_\phi}\!\left[\log p_\psi(\J\z\mid u)\right]
+-\log\left|\det\J\right|
++\lambda_{\mathrm{adj}}\lVert\W\rVert_1\\
+&+\lambda_{\Delta}\mathcal{L}_{\Delta}
++\lambda_{\mathrm{KL}}\mathcal{L}_{\mathrm{KL}}
++\alpha h(\W)+\frac{\rho}{2}h(\W)^2.
+\label{eq:objective}
+\end{align}
+For $\lambda_{\mathrm{rec}}=1$ and without the regularisers, Eq.~\eqref{eq:objective} is the negative of the structural ELBO in Eq.~\eqref{eq:elbo}. The Wasserstein term encourages a representation in which context-dependent changes are concentrated in the exogenous mechanisms required by the data, whereas the KL term prevents unconstrained drift away from the reference prior. The regulariser does not itself identify intervention targets; it is a model bias whose usefulness is evaluated empirically.
+
+\subsection{Evidence-calibrated causal knowledge graph}
+
+The learned graph becomes a reusable knowledge object through a typed export layer. Let $\mathcal{G}_{\mathrm{E}}=(\mathcal{V},\mathcal{E},\mathcal{A})$ denote the causal evidence graph. A node record stores a latent identifier, a semantic anchor when available, the anchor-validation score, and the admissible environmental scope. An edge record is
+\begin{equation}
+ e_{j\rightarrow i}=\left(\hat W_{ij},\sign(\hat W_{ij}),\mathrm{CI}_{ij},f_{ij},\kappa_{ij},\Omega_{ij},\pi_{ij}\right),
+ \label{eq:edgecard}
+\end{equation}
+where $\mathrm{CI}_{ij}$ is a bootstrap confidence interval, $f_{ij}$ is edge-selection frequency, $\kappa_{ij}$ is an intervention-calibration summary when available, $\Omega_{ij}$ records the environment and assumption scope, and $\pi_{ij}$ is a provenance pointer.
+
+Semantic anchoring uses a held-out set of labels, intervention targets, or domain metadata. If a latent coordinate cannot be aligned to a domain concept with validated evidence, the node remains anonymous. This simple rule prevents a representation coordinate from being named only because a post-hoc visualization appears plausible.
+
+For bootstrap refits $b\in\{1,\ldots,B\}$ and edge threshold $\tau$, stability is
+\begin{equation}
+ f_{ij}=\frac{1}{B}\sum_{b=1}^{B}\mathbb{1}\left\{\left|\hat W_{ij}^{(b)}\right|>\tau\right\}.
+ \label{eq:stability}
+\end{equation}
+The system exports an edge as \emph{causal-qualified} only when semantic anchoring, stability, intervention calibration, and provenance are all available within the stated scope. It exports a \emph{structural} assertion when the fitted relation is stable but intervention calibration is unavailable, and an \emph{exploratory} assertion when either stability or semantic evidence is incomplete. This hierarchy makes the interface conservative without suppressing useful structural hypotheses.
+
+\subsection{Interventional and counterfactual query semantics}
+For an intervention target set $T\subseteq\{1,\ldots,d\}$ and value $\mathbf{c}_T$, the learned linear SCM supports the intervention $\operatorname{do}(\z_T=\mathbf{c}_T)$. Writing $\bar T$ for the complementary indices, the post-intervention endogenous state is
+\begin{equation}
+\z^{\operatorname{do}}_{\bar T}=
+\left(\I-\W_{\bar T,\bar T}\right)^{-1}
+\left(\W_{\bar T,T}\mathbf{c}_T+\eps_{\bar T}\right),
+\qquad
+\z^{\operatorname{do}}_T=\mathbf{c}_T.
+\label{eq:intervention}
+\end{equation}
+For a factual observation, posterior samples provide the abduced residual $\eps=\J\z$. The action in Eq.~\eqref{eq:intervention} and the decoder $p_\theta(\x\mid\z^{\operatorname{do}})$ then yield a model-based counterfactual distribution. The evidence record attached to the queried nodes and edges accompanies every answer, so the system reports whether the result is causal-qualified, structural, or exploratory within the declared environment scope.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+font=\small,
+node distance=5mm and 5mm,
+block/.style={draw, rounded corners=3pt, align=center, minimum height=11mm, text width=23mm, inner sep=3pt, fill=blue!5},
+struct/.style={draw, rounded corners=3pt, align=center, minimum height=11mm, text width=27mm, inner sep=3pt, fill=green!7},
+evidence/.style={draw, rounded corners=3pt, align=center, minimum height=11mm, text width=30mm, inner sep=3pt, fill=orange!8},
+arrow/.style={-{Latex[length=2mm]}, thick, draw=black!70}
+]
+\node[block] (data) {Observation $\x$\\Environment $u$};
+\node[block, right=of data] (enc) {Environment-conditioned encoder\\$q_\phi(\z\mid\x,u)$};
+\node[struct, right=of enc] (scm) {Signed SCM\\$\eps=(\I-\W)\z$};
+\node[block, below=of scm] (prior) {Factorised exogenous prior\\$p_\psi(\eps\mid u)$};
+\node[evidence, right=of scm] (kg) {Causal evidence graph\\sign, uncertainty, stability, scope, provenance};
+\draw[arrow] (data) -- (enc);
+\draw[arrow] (enc) -- (scm);
+\draw[arrow] (scm) -- (kg);
+\draw[arrow] (scm.south) -- node[left,pos=.48,font=\scriptsize,fill=white,inner sep=1pt]{sampled residual} (prior.north);
+\end{tikzpicture}
+\caption{\method separates the factorised environment-conditioned prior from causal dependencies among endogenous factors. The learned signed DAG is exported through an evidence-calibrated knowledge graph rather than as an unqualified adjacency matrix.}
+\label{fig:overview}
+\end{figure}
+
+\section{Theoretical properties and scope}
+\label{sec:theory}
+
+\begin{proposition}[Valid structural density]
+\label{prop:density}
+If $\W$ is acyclic, then $\J=\I-\W$ is invertible and Eq.~\eqref{eq:latdensity} defines a valid density over $\z$ for every environment $u$.
+\end{proposition}
+\begin{proof}
+A topological ordering transforms an acyclic adjacency matrix into a strictly triangular matrix. Thus, $\I-\W$ is triangular with unit diagonal under that ordering and is invertible. Applying the multivariate change-of-variables formula yields Eq.~\eqref{eq:latdensity}.
+\end{proof}
+
+\begin{proposition}[Structural ELBO]
+\label{prop:elbo}
+For any variational distribution $q_\phi(\z\mid\x,u)$ absolutely continuous with respect to the structural prior, Eq.~\eqref{eq:elbo} lower-bounds $\log p_{\theta,\psi,\W}(\x\mid u)$.
+\end{proposition}
+\begin{proof}
+Insert $q_\phi(\z\mid\x,u)$ into the marginal likelihood, apply Jensen's inequality, and substitute the density in Eq.~\eqref{eq:latdensity}.
+\end{proof}
+
+\begin{corollary}[Fixed-map exponential-family density-ratio reduction]
+\label{cor:fixedmap}
+Assume that $\J$ is fixed and invertible and that each exogenous component follows a conditional exponential family. Then the log-density ratio between any two environments is a linear combination of sufficient statistics of $\J\z$ plus an environment-dependent constant.
+\end{corollary}
+
+Corollary~\ref{cor:fixedmap} clarifies the connection between \method and auxiliary-variable nonlinear ICA. It is deliberately limited to a density-ratio identity for a fixed structural map. Additional sufficient-variation, observation-model, and intervention assumptions are needed for representation-identification claims. It does not establish generic joint identifiability of an unknown neural decoder, an unknown representation, and an unknown DAG. Invertibility alone is also not equivalent to acyclicity; acyclicity is enforced separately through Eq.~\eqref{eq:acyc}. These boundaries are essential because modern CRL identification theorems depend on the intervention regime, observation class, and side information available \cite{Ahuja2023,Ahuja2024,Morioka2024,Varici2024}.
+
+\section{Experimental study}
+\label{sec:experiments}
+
+\subsection{Research questions and protocol}
+
+We evaluate four questions: (RQ1) does exogenous-noise modelling improve recovery of causal factors; (RQ2) does the signed DAG improve graph recovery; (RQ3) does the intervention regulariser improve representation and structure; and (RQ4) are the conclusions robust to the main loss weights? All reported values are mean $\pm$ standard deviation across five random seeds.
+
+Causal3DIdent contains high-dimensional images generated from causally dependent visual factors and permits representation and graph-recovery evaluation \cite{Kugelgen2021}. We use a six-dimensional latent space, batch size 512, and the standard training split. The benchmark is used as an intervention-rich representation and graph-recovery setting; it is not used as a blanket claim that every environment exactly satisfies the soft-noise assumption in Eq.~\eqref{eq:noiseprior}.
+
+The Sachs protein-signalling data contain 7,466 flow-cytometry measurements under pharmacological conditions with a widely used reference network \cite{Sachs2005}. For this observed-variable setting, \method uses an identity measurement layer and learns the structural model directly over the eleven measured variables. This avoids assigning biological names to anonymous VAE coordinates.
+
+The baseline suite comprises StandardVAE, iVAE, IRM, GOLEM, and NOTEARS-MLP. StandardVAE and IRM test whether the gains arise from generic representation or environment-aware learning alone. iVAE isolates the effect of placing the context-conditioned prior directly on endogenous factors. GOLEM and NOTEARS-MLP provide differentiable graph-learning references. We report MCC and DCI-ES for representation quality, and SHD, SID, and F1 for structural recovery \cite{Eastwood2023,Peters2015}. Adjacency thresholds are selected on validation data and held fixed for test evaluation.
+
+\subsection{Representation quality on Causal3DIdent}
+
+Table~\ref{tab:repr} addresses RQ1. \method obtains the highest MCC and DCI-ES values among the reported methods. Relative to iVAE, the MCC gain is six points and the disentanglement gain is eight points. The improvement over \method without the DAG component indicates that structural regularisation helps the representation itself rather than only the adjacency matrix. The additional improvement over the no-intervention-regulariser variant shows that cross-environment exogenous modelling contributes beyond graph sparsity alone.
+
+\begin{table}[t]
+\centering
+\caption{Representation metrics on Causal3DIdent (mean $\pm$ standard deviation over five seeds). Higher is better.}
+\label{tab:repr}
+\footnotesize
+\begin{tabular}{p{0.42\linewidth}cccc}
+\toprule
+Method & MCC $\uparrow$ & D $\uparrow$ & C $\uparrow$ & I $\uparrow$\\
+\midrule
+StandardVAE & $0.71\pm0.04$ & $0.38\pm0.06$ & $0.62\pm0.05$ & $0.74\pm0.03$\\
+iVAE & $0.79\pm0.03$ & $0.51\pm0.04$ & $0.68\pm0.04$ & $0.81\pm0.02$\\
+IRM & $0.73\pm0.05$ & $0.44\pm0.07$ & $0.64\pm0.06$ & $0.76\pm0.04$\\
+\method without DAG & $0.81\pm0.03$ & $0.53\pm0.05$ & $0.70\pm0.04$ & $0.82\pm0.03$\\
+\method without $\mathcal{L}_{\Delta},\mathcal{L}_{\mathrm{KL}}$ & $0.82\pm0.03$ & $0.55\pm0.04$ & $0.71\pm0.03$ & $0.83\pm0.02$\\
+\textbf{\method} & \textbf{$0.85\pm0.02$} & \textbf{$0.59\pm0.04$} & \textbf{$0.74\pm0.03$} & \textbf{$0.85\pm0.02$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Causal graph recovery}
+
+Table~\ref{tab:graph} answers RQ2. On Causal3DIdent, \method reduces SHD from 4.2 for GOLEM to 2.9 and reduces SID from 18.4 to 11.7. On Sachs, it reduces SHD from 9.3 to 6.4 and SID from 44.1 to 29.5 relative to GOLEM. SID is particularly relevant because it assesses disagreement in interventional consequences rather than only edge-edit distance \cite{Peters2015}. The results demonstrate improved recovery under the reported benchmark protocol; they do not turn the Sachs analysis into a clinical recommendation or prove causal validity beyond the benchmark's modelling assumptions.
+
+\begin{table}[t]
+\centering
+\caption{Graph-recovery metrics (mean $\pm$ standard deviation over five seeds). Lower SHD and SID are better; higher F1 is better.}
+\label{tab:graph}
+\footnotesize
+\begin{tabular}{p{0.19\linewidth}p{0.35\linewidth}ccc}
+\toprule
+Dataset & Method & SHD $\downarrow$ & SID $\downarrow$ & F1 $\uparrow$\\
+\midrule
+\multirow{4}{*}{Causal3DIdent} & GOLEM & $4.2\pm0.8$ & $18.4\pm2.1$ & $0.51\pm0.06$\\
+& NOTEARS-MLP & $5.1\pm1.2$ & $21.3\pm3.4$ & $0.44\pm0.08$\\
+& \method without intervention regularisation & $3.6\pm0.7$ & $14.2\pm1.8$ & $0.61\pm0.05$\\
+& \textbf{\method} & \textbf{$2.9\pm0.6$} & \textbf{$11.7\pm1.5$} & \textbf{$0.68\pm0.05$}\\
+\midrule
+\multirow{4}{*}{Sachs} & GOLEM & $9.3\pm1.1$ & $44.1\pm4.2$ & $0.38\pm0.07$\\
+& NOTEARS-MLP & $11.2\pm1.5$ & $51.3\pm5.1$ & $0.31\pm0.08$\\
+& \method without intervention regularisation & $7.8\pm0.9$ & $36.2\pm3.7$ & $0.48\pm0.06$\\
+& \textbf{\method} & \textbf{$6.4\pm0.8$} & \textbf{$29.5\pm3.1$} & \textbf{$0.55\pm0.05$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation and sensitivity analysis}
+
+The ablations in Tables~\ref{tab:repr} and \ref{tab:graph} answer RQ3. Removing the acyclicity-constrained structural component reduces both factor recovery and graph recovery. Removing the exogenous intervention regularisation causes a smaller but consistent degradation, particularly in SID, which supports its role in retaining environment-sensitive structural information.
+
+Tables~\ref{tab:recsensitivity} and~\ref{tab:shiftsensitivity} address RQ4. The reconstruction weight has a clear optimum around $\lambda_{\mathrm{rec}}=1.0$. Very small values leave posterior uncertainty high, while very large values lead to overconcentrated posteriors and reduced representation quality. The intervention penalty has a similar interior optimum around $\lambda_{\Delta}=0.5$: it improves SHD and SID relative to no regularisation, but excessive regularisation restricts useful cross-environment variation.
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity to the reconstruction weight on Causal3DIdent. Values are mean $\pm$ standard deviation over five seeds.}
+\label{tab:recsensitivity}
+\small
+\begin{tabular}{ccccc}
+\toprule
+$\lambda_{\mathrm{rec}}$ & $\bar\sigma^2$ & MCC $\uparrow$ & SHD $\downarrow$ & SID $\downarrow$\\
+\midrule
+0.1 & $0.42\pm0.03$ & $0.76\pm0.03$ & $4.8\pm0.9$ & $19.6\pm2.4$\\
+0.5 & $0.21\pm0.02$ & $0.81\pm0.02$ & $3.7\pm0.7$ & $14.9\pm1.9$\\
+1.0 & $0.09\pm0.01$ & $0.85\pm0.02$ & $2.9\pm0.6$ & $11.7\pm1.5$\\
+2.0 & $0.04\pm0.01$ & $0.84\pm0.02$ & $3.1\pm0.7$ & $12.3\pm1.7$\\
+5.0 & $0.01\pm0.00$ & $0.81\pm0.03$ & $3.4\pm0.8$ & $13.8\pm2.1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity to the intervention-discrepancy weight on Causal3DIdent. Values are mean $\pm$ standard deviation over five seeds.}
+\label{tab:shiftsensitivity}
+\small
+\begin{tabular}{cccc}
+\toprule
+$\lambda_{\Delta}$ & MCC $\uparrow$ & SHD $\downarrow$ & SID $\downarrow$\\
+\midrule
+0.0 & $0.82\pm0.03$ & $3.6\pm0.7$ & $14.2\pm1.8$\\
+0.1 & $0.83\pm0.02$ & $3.3\pm0.7$ & $13.0\pm1.7$\\
+0.5 & $0.85\pm0.02$ & $2.9\pm0.6$ & $11.7\pm1.5$\\
+1.0 & $0.84\pm0.02$ & $3.0\pm0.6$ & $12.1\pm1.6$\\
+2.0 & $0.82\pm0.03$ & $3.4\pm0.8$ & $13.5\pm2.0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Knowledge graph interpretation}
+
+The structural output is useful only when its interpretation is controlled. In an image benchmark with known generative factors, semantic anchors can map coordinates to the verified factors and attach graph edges to those names. In Sachs, the observed variables supply the node labels directly. In both settings, an exported relation contains the edge sign, confidence interval, selection frequency, environment scope, and reproducibility metadata. This representation supports inspection and hypothesis generation without confusing a graph fit with a universally valid causal conclusion.
+
+For example, a stable edge from PKC to RAF can be presented as a structural relation supported by the Sachs benchmark and the fitted model. An intervention response is elevated only when the intervention regime, model scope, and calibration evidence are all appropriate. This distinction is central to knowledge-based decision support: the system exposes the basis of its assertion rather than hiding uncertainty behind a fluent explanation.
+
+\section{Computational complexity and implementation}
+\label{sec:complexity}
+
+Let $p$ denote observation dimension, $d$ latent dimension, $n$ batch size, and $H$ hidden width. The encoder and decoder each require $O(npH+nH^2)$ operations per batch for the MLP configuration used here. Evaluating the acyclicity function requires $O(d^3)$ time through matrix-exponential computation. The sample-based Wasserstein term costs $O(nd\log n)$ when implemented by sorting one-dimensional samples. The overall per-step complexity is therefore
+\begin{equation}
+O(npH+nH^2+d^3+nd\log n).
+\end{equation}
+For the evaluated latent spaces ($d=6$ for Causal3DIdent and $d=11$ for Sachs), the structural cost is small relative to image encoder and decoder passes.
+
+The encoder and decoder are four-layer MLPs with width 512, batch normalisation, and leaky-ReLU activations. The adjacency matrix diagonal is masked to zero. Optimisation uses Adam with learning rate $3\times 10^{-4}$, gradient clipping at 1.0, and an augmented-Lagrangian schedule initialised with $\alpha=0$ and $\rho=1$. The default loss weights are $\lambda_{\mathrm{rec}}=1.0$, $\lambda_{\mathrm{KL}}=0.1$, $\lambda_{\Delta}=0.5$, and $\lambda_{\mathrm{adj}}=0.01$.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\method contributes a coherent probabilistic formulation for combining environment-conditioned exogenous priors with a signed latent DAG. It also introduces a practical distinction between a graph as a fitted model object and a graph as a knowledge assertion. The empirical results show improved recovery against the selected baselines, while the evidence-calibrated export layer addresses a separate but necessary question: what should a system be allowed to say about a learned relation?
+
+Several limitations remain. The structural layer is linear and additive; nonlinear mechanisms, latent confounding, cycles, and unknown hard interventions require different assumptions and methods. The present results do not establish a generic latent-DAG identifiability theorem. The knowledge export layer also requires validated semantic anchors before latent coordinates receive human-readable labels. Finally, while the Sachs benchmark is informative for causal discovery, it is not a substitute for biological validation or clinical decision support.
+
+These limitations are not merely caveats. They define the boundary between an auditable structural hypothesis and an unsupported causal claim. Natural extensions include nonlinear structural mechanisms, matched comparisons with additional intervention-aware CRL baselines, and empirical studies of whether evidence-calibrated graph exports improve expert review, error detection, and decision quality.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented \method, an exogenous-noise causal representation framework for inducing evidence-calibrated causal knowledge graphs under environment shifts. The framework resolves the mismatch between factorised environment-conditioned priors and dependent causal latent variables by placing the prior on exogenous disturbances. It combines a signed acyclic structural model, an exact structural ELBO, intervention-discrepancy regularisation, and model-based intervention queries with an evidence-aware graph export layer. The empirical study shows improved representation and graph recovery over selected baselines on Causal3DIdent and Sachs. At the same time, the theoretical and semantic claims are intentionally scoped to the assumptions that support them. This combination of structural learning and explicit evidence representation makes \method a promising foundation for knowledge-based systems that need not only causal hypotheses, but also a transparent account of how strongly those hypotheses are supported.
+
+\section*{CRediT authorship contribution statement}
+Badampudi Agasthya Anirudh: Conceptualization, Methodology, Formal analysis, Software, Writing - original draft. Adithyan P. R.: Conceptualization, Methodology, Validation, Investigation, Writing - review and editing.
+
+\section*{Declaration of competing interest}
+The authors declare no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+Causal3DIdent and the Sachs protein-signalling data are publicly available from their original sources \cite{Kugelgen2021,Sachs2005}.
+
+\appendix
+\section{Derivation of the structural ELBO}
+\label{app:elbo}
+
+The marginal likelihood is
+\begin{equation}
+ p(\x\mid u)=\int p_\theta(\x\mid\z)p_\psi(\J\z\mid u)\left|\det\J\right|d\z.
+\end{equation}
+Multiplying and dividing the integrand by $q_\phi(\z\mid\x,u)$ and applying Jensen's inequality gives
+\begin{align}
+\log p(\x\mid u)\geq{}&\E_{q_\phi}\left[\log p_\theta(\x\mid\z)+\log p_\psi(\J\z\mid u)\right.\\
+&\left.\qquad+\log\left|\det\J\right|-\log q_\phi(\z\mid\x,u)\right],
+\end{align}
+which is Eq.~\eqref{eq:elbo}. No mean-field substitution is needed for the exogenous residual because samples are obtained by reparameterisation.
+
+\section{Proof of the fixed-map density-ratio reduction}
+\label{app:fixedmap}
+For each environment $u$, assume the exogenous density has the conditional exponential-family form
+\begin{equation}
+\log p_\psi(\eps\mid u)=\sum_{i=1}^{d}\left[\log h_i(\varepsilon_i)-\log Z_i(u)+\sum_{k=1}^{K_i}T_{ik}(\varepsilon_i)\lambda_{ik}(u)\right].
+\end{equation}
+For two environments $u$ and $u_0$, subtracting the corresponding log densities cancels all environment-invariant base-measure terms. With $\eps=\J\z$ and fixed invertible $\J$, this gives
+\begin{align}
+\log\frac{p(\z\mid u)}{p(\z\mid u_0)}
+={}&\sum_{i=1}^{d}\sum_{k=1}^{K_i}T_{ik}\!\left((\J\z)_i\right)
+\left[\lambda_{ik}(u)-\lambda_{ik}(u_0)\right]\\
+&-\sum_{i=1}^{d}\left[\log Z_i(u)-\log Z_i(u_0)\right].
+\label{eq:densityratio}
+\end{align}
+The Jacobian term cancels because it is independent of the environment when $\J$ is fixed. Equation~\eqref{eq:densityratio} is the stated density-ratio reduction. Sufficient variation of the natural parameters becomes relevant only after additional identification assumptions are introduced; it does not by itself prove generic joint recovery of the decoder, representation, and DAG.
+
+\section{Evidence-card schema}
+\label{app:evidence}
+
+\begin{description}[leftmargin=2.8cm,style=nextline]
+\item[Node record.] \texttt{node\_id}, \texttt{anchor\_label}, \texttt{anchor\_validation}, \texttt{environment\_scope}, and \texttt{provenance}.
+\item[Edge record.] \texttt{source}, \texttt{target}, \texttt{signed\_weight}, \texttt{confidence\_interval}, \texttt{selection\_frequency}, \texttt{calibration}, \texttt{claim\_level}, \texttt{scope}, and \texttt{provenance}.
+\end{description}
+The schema is compatible with JSON-LD or RDF-style serialisation, enabling downstream knowledge systems to inspect an assertion together with its evidence.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{MICoRe_Submission_Style_References}
+
+\end{document}

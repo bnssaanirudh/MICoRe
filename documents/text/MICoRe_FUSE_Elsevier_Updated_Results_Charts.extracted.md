@@ -1,6 +1,6 @@
 # Text extraction: MICoRe_FUSE_Elsevier_Updated_Results_Charts.pdf
 
-Source ID: libfile_17f18f3a6e9881919413e62124319c2e. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary upload remains pending.
+Source ID: libfile_17f18f3a6e9881919413e62124319c2e. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary availability is recorded in index/MISSING_SOURCE_BYTES.csv.
 
 <PARSED TEXT FOR PAGE: 1 / 19>
 MICoRe-FUSE: Uncertainty-Aware Multisource Causal
@@ -858,3 +858,4 @@ References
 
 
                                     19
+

@@ -1,6 +1,6 @@
 # Text extraction: MICoRe_FUSE_10_Page_Proposal.pdf
 
-Source ID: libfile_b59f372a0ce88191a9d7f8e95ac16db3. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary upload remains pending.
+Source ID: libfile_b59f372a0ce88191a9d7f8e95ac16db3. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary availability is recorded in index/MISSING_SOURCE_BYTES.csv.
 
 <PARSED TEXT FOR PAGE: 1 / 10>
 MICoRe-FUSE                                                   Research dossier | Proposal and progress
@@ -534,3 +534,4 @@ References                                                   Project evidence so
 
 
 VIT Vellore | 2 December 2026                                                                          10 / 10
+

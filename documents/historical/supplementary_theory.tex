@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\title{Supplementary Theory and Experimental Protocol for MICoRe-KG}
+\author{Author metadata to be inserted}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Affine residual-support invariance}
+
+Let $Z_i=f_i(Z_{\mathrm{Pa}(i)})+\epsilon_i$. Consider an equivalent coordinate
+$\hat Z_i=a_iZ_{\pi(i)}+b_i$, $a_i\neq0$. Define the transformed parent
+coordinates consistently and let
+\[
+\hat f_i(\hat Z_{\widehat{\mathrm{Pa}}(i)})
+=
+a_i f_{\pi(i)}(Z_{\mathrm{Pa}(\pi(i))})+b_i.
+\]
+Then
+\[
+\hat\epsilon_i
+=
+\hat Z_i-\hat f_i
+=
+a_i\epsilon_{\pi(i)}.
+\]
+If $\epsilon_{\pi(i)}=\epsilon_{\pi(i)}^0+S_{\pi(i)}R_{\pi(i)}$, then
+\[
+\hat\epsilon_i
+=
+a_i\epsilon_{\pi(i)}^0+S_{\pi(i)}a_iR_{\pi(i)}.
+\]
+Thus the support indicator is invariant up to permutation while the numerical
+effect magnitude scales by $a_i$.
+
+\section{Anchor matching}
+
+Let $D\in\mathbb{R}^{d\times d}$ be the anchor residual-shift matrix and
+$\pi^\star$ the true anchor/mechanism permutation. Suppose
+\[
+D_{u,\pi^\star(u)}\ge D_{u,j}+\Delta
+\quad \forall j\neq\pi^\star(u),\quad \Delta>0.
+\]
+For any alternative permutation $\pi\neq\pi^\star$, there is at least one row
+where $\pi(u)\neq\pi^\star(u)$. Summing row-wise inequalities over all changed
+rows shows
+\[
+\sum_u D_{u,\pi^\star(u)}
+>
+\sum_u D_{u,\pi(u)}.
+\]
+Therefore $\pi^\star$ is the unique maximum-weight assignment.
+
+\section{CIR anchored mixture}
+
+For each mechanism, the control component is fixed to the empirical control
+residual distribution. This anchoring removes the ordinary two-component label
+ambiguity. The intervention component is fit with environment-specific mixture
+weight, mean shift and additional variance. Standard finite-mixture regularity
+conditions are still required for statistical consistency; the present work
+does not claim a new general mixture-identifiability theorem.
+
+\section{Exact counterfactual de-intervention}
+
+Suppose the additive DAG mechanisms are correct and the intervention effect
+estimate equals the true additive effect:
+\[
+\widehat R_{ni}=S_{ni}R_{ni}.
+\]
+Then the corrected residual is exactly $\epsilon^0_{ni}$. For root nodes this
+immediately reconstructs the no-intervention value. If all parents of node $i$
+have already been reconstructed to their no-intervention values, the unchanged
+structural equation and corrected residual give
+\[
+Z^{\mathrm{cf}}_{ni}
+=
+f_i(Z^0_{n,\mathrm{Pa}(i)})+\epsilon^0_{ni}
+=
+Z^0_{ni}.
+\]
+Induction over a topological order proves exact latent counterfactual recovery.
+
+\section{Robust CIR}
+
+The Student-$t$ residual likelihood is a robustness extension rather than a new
+identifiability theorem. Its intended role is to reduce sensitivity to residual
+outliers and heavy tails while preserving the anchored-control semantics of
+CIR. The final manuscript should report both ranking and localization metrics
+because the quick stress test exhibits a small AUPRC/IRA trade-off.
+
+\section{Few-shot environment adaptation}
+
+After representation identification, adapting to a new intervention environment
+requires only environment-specific residual-mixture parameters. Standard
+finite-mixture regularity conditions govern statistical consistency as the
+number of support samples grows; MICoRe-KG does not claim a new general
+few-shot consistency theorem.
+
+\section{Required final robustness studies}
+
+Before journal submission, the frozen implementation should be run at the
+publication-scale configuration over at least ten seeds, with sweeps over:
+sample size, compliance, intervention strength, anchor count, multi-target
+density, and controlled corruption of the supplied graph. All hyperparameters
+should be selected on validation seeds and frozen before the reported test
+seeds are evaluated.
+
+\end{document}

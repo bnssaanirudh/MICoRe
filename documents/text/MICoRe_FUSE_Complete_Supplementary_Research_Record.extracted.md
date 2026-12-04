@@ -1,6 +1,6 @@
 # Text extraction: MICoRe_FUSE_Complete_Supplementary_Research_Record.pdf
 
-Source ID: libfile_1745e9abca408191872c757a4e56918c. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary upload remains pending.
+Source ID: libfile_1745e9abca408191872c757a4e56918c. Complete returned PDF text extraction. This is not the original PDF byte stream; figures, layout and mathematical formatting may differ. Historical claims retain their original version context. Original binary availability is recorded in index/MISSING_SOURCE_BYTES.csv.
 
 <PARSED TEXT FOR PAGE: 1 / 10>
  MICoRe-FUSE: Supplementary Research Record, Reproducibility
@@ -489,3 +489,4 @@ outside the anonymous manuscript.
 
 
                                               10
+

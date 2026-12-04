@@ -1,0 +1,506 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath,amssymb,booktabs,multirow,graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\journal{Knowledge-Based Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Knowledge-Guided Causal Residual Alignment for Intervention-Localizable Representations under Heterogeneous Perturbations}
+
+\author[inst1]{Author One}
+\author[inst1]{Author Two}
+\address[inst1]{Institution, Department, City, Country}
+\ead{corresponding.author@example.edu}
+
+\begin{abstract}
+Causal representation learning seeks latent variables that preserve causal semantics rather than only predictive or reconstructive information. This requirement becomes particularly important under heterogeneous perturbations, where only a subset of samples responds and intervention effects may vary in magnitude. We introduce MICoRe-KG, a knowledge-guided representation-learning framework that uses a supplied causal graph to define mechanism-specific residuals, a small mechanism-diverse anchor panel to resolve latent mechanism correspondence, and an anchored Causal Intervention Residual (CIR) mixture to score sample-specific intervention support. We further introduce Intervention-Residual Alignment (IRA) as a localization metric. In a ten-seed nonlinear synthetic benchmark with 1600 samples per environment, MICoRe-KG attains MCC $0.811\pm0.074$, support AUPRC $0.559\pm0.210$, non-anchor-regime AUPRC $0.547\pm0.192$, and IRA $0.602\pm0.213$. Under the same graph and residual evaluator, the corresponding AUPRC values are $0.380\pm0.096$ for ControlAE, $0.405\pm0.106$ for VAE, $0.191\pm0.006$ for iVAE, and $0.375\pm0.096$ for a residual-surprise baseline. MICoRe-KG exceeds all four learned baselines on the primary AUPRC endpoint after Holm correction ($p\leq0.019$), while an oracle-$Z$ CIR upper bound reaches $0.990\pm0.004$, indicating that representation quality remains the dominant bottleneck. Calibration is improved relative to most learned baselines but remains imperfect (ECE $0.259\pm0.112$). Additional diagnostics expose substantial seed variance, non-monotonic sample-size scaling, and sensitivity to the supplied graph, which we report explicitly rather than interpreting as robustness. An oracle-aligned counterfactual diagnostic reduces paired no-intervention latent RMSE from $0.458$ to $0.194$ (55.7\% mean reduction), but is treated as exploratory because evaluation-only latent alignment precedes residual inference. The resulting study positions MICoRe-KG as a transparent knowledge-guided framework whose strongest current evidence is improved intervention localizability, while clearly separating validated claims from the inductive and real-data experiments still required for a final deployment claim.
+\end{abstract}
+
+\begin{keyword}
+causal representation learning \sep prior knowledge \sep heterogeneous interventions \sep causal residuals \sep intervention localization \sep knowledge-guided learning
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+High-dimensional observations are routinely compressed into latent representations, but a statistically useful latent space need not preserve the mechanism-level semantics required for intervention reasoning. This distinction matters in scientific and engineered systems: a representation may reconstruct observations accurately or correlate with true factors while spreading the effect of one physical perturbation across several latent coordinates. Such a representation is difficult to use for diagnosis, mechanism attribution, counterfactual analysis, or decision support.
+
+Interventional causal representation learning (CRL) addresses this problem by exploiting distribution changes across environments. Recent theory has established identifiability and achievability results under diverse interventions, unknown intervention targets, multi-node interventions, and general transformations \cite{ahuja2023,squires2023,varici2024general,varici2024multi,varici2025score,ng2025}. These advances clarify when causal factors can, in principle, be recovered. A complementary practical question remains less developed: how should a representation be evaluated and trained when the scientific objective is not merely factor recovery, but \emph{sample-specific intervention localization} under partial compliance and variable response strength?
+
+A second practical consideration is that many domains already possess causal structure. Biological signalling maps, engineered process diagrams, fault trees, and expert causal models can encode higher-quality structural knowledge than can be estimated from a modest high-dimensional dataset. Knowledge-Based Systems has recently published both knowledge-guided causal discovery and causal-representation approaches that explicitly combine prior structure with learning \cite{hasan2026,you2026,causalnest2026}. This motivates a knowledge-first formulation: use trusted structure to define the semantics of mechanism residuals, and learn a representation in which perturbation evidence localizes to those residuals.
+
+We propose \textbf{MICoRe-KG}. The method assumes a supplied directed acyclic graph over latent mechanisms. A small set of anchor environments is used to identify the correspondence between learned coordinates and graph-defined residual mechanisms; each anchor has one dominant but hidden mechanism, and the anchor mechanisms are distinct. After this alignment step, an anchored residual mixture estimates sample-specific intervention support and effect strength. Importantly, the present paper does \emph{not} claim stable end-to-end graph discovery, and unknown intervention targets alone are not presented as the novelty.
+
+The revised study is deliberately organized around a hierarchy of claims. The confirmatory evidence is the ten-seed comparison of intervention localizability against matched learned baselines under a common supplied graph and evaluator. Additional few-shot, graph-perturbation, heavy-tail, and counterfactual experiments are reported as diagnostics because the current benchmark is transductive over non-anchor observations and uses evaluation-only affine alignment before residual scoring. This separation is intended to prevent diagnostic experiments from being overstated as deployment guarantees.
+
+The main contributions are:
+\begin{enumerate}[leftmargin=*]
+\item A knowledge-guided CRL formulation in which a supplied causal graph defines mechanism-specific residual semantics, avoiding an unstable learned-graph claim.
+\item An anchor-based residual-alignment procedure that resolves latent mechanism correspondence without revealing anchor target identities.
+\item An anchored Causal Intervention Residual mixture for sample-specific heterogeneous response support and strength, together with Intervention-Residual Alignment (IRA) for mechanism-level evaluation.
+\item A ten-seed matched benchmark with VAE, iVAE, ControlAE, residual-surprise, and oracle-$Z$ CIR comparators; the primary AUPRC comparison includes paired Wilcoxon tests, Holm correction, and effect sizes.
+\item Calibration, seed-stability, compliance, intervention-strength, sample-size, multi-target, heavy-tail, graph-knowledge, and anchor-confidence diagnostics that expose where the current method is reliable and where it is not.
+\item A counterfactual residual-removal operator with an idealized exact-recovery proposition and an explicitly exploratory oracle-aligned diagnostic.
+\end{enumerate}
+
+\section{Related work}
+
+\subsection{Interventional causal representation learning}
+
+Ahuja et al. \cite{ahuja2023} established identifiability from intervention-dependent support structure. Squires et al. \cite{squires2023} studied linear causal disentanglement under interventions. Varici et al. developed general identifiability and score-based achievability results \cite{varici2024general,varici2025score}, including unknown multi-node interventions \cite{varici2024multi}. Ng et al. \cite{ng2025} extended CRL to general environments under nonparametric mixing. These works primarily address recovery and identifiability of latent causal variables. MICoRe-KG instead focuses on the operational question of whether perturbation evidence localizes to graph-defined residual mechanisms under sample-level response heterogeneity.
+
+\subsection{Auxiliary information and known causal structure}
+
+Auxiliary-variable methods in nonlinear ICA and identifiable VAEs show how environment information can break latent symmetries \cite{hyvarinen2019,khemakhem2020}. Kim et al. \cite{kim2026} further study internal auxiliaries in CRL and use a known causal graph in auxiliary selection. MICoRe-KG differs by using the graph to define mechanism residual semantics and using environment variation to align those residuals rather than to relearn the graph.
+
+\subsection{Knowledge-guided causal systems}
+
+Recent KBS work demonstrates the growing importance of explicit knowledge in causal learning. Hasan and Gani \cite{hasan2026} combine hard and soft prior constraints for causal discovery. You et al. \cite{you2026} inject structural causal information into a graph-attention representation learner and evaluate interventions on synthetic and real-world data. Causal-Nest \cite{causalnest2026} emphasizes practical causal workflow validation and introduces explicit integrity metrics to detect unreliable learned structures. Together these studies support a broader view of knowledge-based causality: structural knowledge should not merely initialize a learner; it should be integrated into representation, inference, and validation. MICoRe-KG contributes at the representation/intervention-localization level.
+
+\section{Problem formulation}
+
+Let $Z=(Z_1,\ldots,Z_d)$ follow an additive acyclic structural model
+\begin{equation}
+Z_i=f_i(Z_{\mathrm{Pa}(i)})+\epsilon_i,
+\label{eq:scm}
+\end{equation}
+and let high-dimensional observations satisfy $X=g(Z)$ for an unknown nonlinear renderer $g$. In a control environment,
+\begin{equation}
+\epsilon_i\sim P_i^0.
+\end{equation}
+For sample $n$ in environment $u$, heterogeneous intervention response is represented by
+\begin{equation}
+\epsilon_{ni}=\epsilon^0_{ni}+S_{ni}R_{ni},
+\label{eq:hetero}
+\end{equation}
+where $S_{ni}\in\{0,1\}$ is sample-specific intervention support and $R_{ni}$ is the signed effect.
+
+The learner observes $(X_n,u_n)$ and a supplied graph $A$, but not $Z_n$, $S_n$, $R_n$, or anchor target identities. A subset $\mathcal U_a$ of environments forms an anchor panel. Each anchor has one dominant mechanism and dominant anchor mechanisms are distinct. This is an identification assumption on the anchor panel only; non-anchor regimes may revisit mechanisms or affect multiple mechanisms.
+
+\subsection{What is evaluated in the present benchmark}
+
+Synthetic CRL evaluations typically resolve latent permutation and componentwise affine ambiguity before scoring. Our present implementation performs this evaluation-only alignment before post-hoc mechanism fitting and CIR scoring. Consequently, the reported AUPRC/IRA values answer the following diagnostic question:
+
+\begin{quote}
+Does the learned representation contain intervention-localizable causal information up to the standard synthetic CRL equivalence?
+\end{quote}
+
+They do \emph{not} yet constitute an end-to-end target-free deployment evaluation. In addition, non-anchor observations participate in unsupervised representation updates in the current benchmark; therefore the term \emph{non-anchor regime} is used instead of \emph{unseen environment}. A leak-free inductive protocol is specified in Section~\ref{sec:finalvalidation} as the remaining confirmatory experiment.
+
+\section{MICoRe-KG}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+box/.style={draw,rounded corners,align=center,minimum width=3.0cm,minimum height=.9cm},
+arr/.style={-{Latex[length=2mm]},thick},
+node distance=8mm and 7mm
+]
+\node[box] (x) {High-dimensional $X$\\environment $u$};
+\node[box,right=of x] (enc) {Encoder\\$\hat Z=E_\phi(X)$};
+\node[box,right=of enc] (res) {Graph-defined\\residuals $\hat\epsilon$};
+\node[box,right=of res] (cir) {Anchored CIR\\$\gamma=P(S=1\mid\hat\epsilon,u)$};
+\node[box,below=of res] (anchor) {Anchor shift matrix\\maximum-weight matching};
+\draw[arr] (x)--(enc);
+\draw[arr] (enc)--(res);
+\draw[arr] (res)--(cir);
+\draw[arr] (anchor)--(res);
+\node[align=center,below=3mm of anchor] {supplied causal graph $A$ defines parent sets and residual semantics};
+\end{tikzpicture}}
+\caption{MICoRe-KG uses supplied causal knowledge to define mechanism residuals. Anchor environments align latent coordinates; CIR then produces sample-specific intervention evidence.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Knowledge-constrained representation}
+
+An encoder $E_\phi$ maps observations to $Z_\phi$, and a decoder $D_\psi$ reconstructs $X$. The supplied graph fixes the admissible parents of each mechanism predictor $\hat f_i$. Residuals are
+\begin{equation}
+\hat\epsilon_i=Z_{\phi,i}-\hat f_i(Z_{\phi,\mathrm{Pa}(i)}).
+\end{equation}
+Control samples are trained with reconstruction, residual-energy, residual-covariance, and latent-whitening regularization:
+\begin{equation}
+\mathcal L_0=\mathcal L_{\mathrm{rec}}+\lambda_f\mathbb E\|\hat\epsilon\|_2^2+\lambda_{\mathrm{ind}}\mathcal L_{\mathrm{cov}}+\lambda_w\mathcal L_{\mathrm{white}}.
+\end{equation}
+
+\subsection{Anchor residual matching}
+
+For anchor environment $u$ and residual mechanism $i$, we define
+\begin{equation}
+D_{ui}=\frac{|\mu_{ui}-\mu_{0i}|}{\sigma_{0i}+\eta}
++\alpha\left|\log\frac{\sigma^2_{ui}+\eta}{\sigma^2_{0i}+\eta}\right|.
+\label{eq:shift}
+\end{equation}
+A maximum-weight bipartite matching on $D$ assigns distinct anchors to residual mechanisms. The representation is then updated to increase matched shifts, suppress unmatched shifts, and encourage separation:
+\begin{equation}
+\mathcal L_{\mathrm{ARM}}=\mathcal L_0-\lambda_s\overline D_{\mathrm{selected}}+\lambda_n\overline D_{\mathrm{nonselected}}+\lambda_m\mathcal L_{\mathrm{margin}}.
+\end{equation}
+Matching and representation updates alternate.
+
+\subsection{Causal Intervention Residual mixture}
+
+After representation alignment, each environment-mechanism residual is modeled as
+\begin{equation}
+p(\epsilon_i\mid u)=(1-\pi_{ui})\mathcal N(\mu_i^0,v_i^0)
++\pi_{ui}\mathcal N(\mu_i^0+\delta_{ui},v_i^0+\tau_{ui}^2).
+\label{eq:cir}
+\end{equation}
+The control component is anchored to the control residual distribution. The posterior responsibility
+\begin{equation}
+\gamma_{ni}=P(S_{ni}=1\mid \epsilon_{ni},u_n)
+\end{equation}
+is used as the intervention score. The posterior mean effect is obtained from the Gaussian additive decomposition. We call the resulting model CIR.
+
+\subsection{Intervention-Residual Alignment}
+
+MCC evaluates latent correspondence but not mechanism localization. We therefore define
+\begin{equation}
+\mathrm{IRA}=\frac{1}{|\mathcal I|}\sum_{n\in\mathcal I}
+\mathbf 1\!\left[\arg\max_j\gamma_{nj}\in T_n\right],
+\end{equation}
+where $T_n$ is the true intervention-support set and $\mathcal I$ contains samples with at least one intervention. IRA is used only when synthetic intervention support is available.
+
+\subsection{Robust residual likelihood and counterfactual operator}
+
+An optional R-CIR variant replaces the Gaussian residual likelihood with Student-$t$ components and robust location/scale estimates when control residuals are heavy-tailed. As shown later, this provides only a small ranking benefit and worsens calibration in the current experiment, so it is treated as an optional robustness diagnostic rather than a core contribution.
+
+Given the posterior mean intervention effect $\widehat R_{ni}$, a residual-level de-intervention operator is
+\begin{equation}
+\epsilon^{\mathrm{cf}}_{ni}=\hat\epsilon_{ni}-\widehat R_{ni}.
+\end{equation}
+A counterfactual latent state is then reconstructed in topological order:
+\begin{equation}
+Z^{\mathrm{cf}}_{ni}=\hat f_i\!\left(Z^{\mathrm{cf}}_{n,\mathrm{Pa}(i)}\right)+\epsilon^{\mathrm{cf}}_{ni}.
+\label{eq:cf}
+\end{equation}
+
+\section{Theoretical properties}
+
+\paragraph{Proposition 1 (support invariance under affine CRL equivalence).}
+Assume $\hat Z_i=a_iZ_{\pi(i)}+b_i$ with $a_i\neq0$ and a consistently transformed structural mechanism. Then $\hat\epsilon_i=a_i\epsilon_{\pi(i)}$. Under Eq.~\eqref{eq:hetero}, intervention support is therefore preserved up to permutation, while numerical intervention strength is coordinate-scale dependent.
+
+\paragraph{Proposition 2 (unique anchor assignment under separation).}
+Let $d$ anchor environments have distinct true mechanisms and let $\pi(u)$ denote the correct mechanism for anchor $u$. If $D_{u,\pi(u)}\ge D_{u,j}+\Delta$ for every $j\neq\pi(u)$ and some $\Delta>0$, then the true anchor permutation is the unique maximum-weight bipartite assignment.
+
+\paragraph{Proposition 3 (ideal residual de-intervention).}
+Assume the additive acyclic SCM is correct and $\widehat R_{ni}=S_{ni}R_{ni}$ exactly. If the no-intervention counterfactual shares the same control exogenous noise, then the topological reconstruction in Eq.~\eqref{eq:cf} exactly recovers the paired no-intervention latent state.
+
+\paragraph{Scope of the propositions.}
+These results are intentionally conditional. They do not establish general nonlinear CRL identifiability, calibrated intervention probabilities, or robustness to misspecified causal graphs.
+
+\section{Experimental protocol}
+
+\subsection{Synthetic benchmark}
+
+The publication-scale configuration uses ten predetermined random seeds (11, 23, 37, 41, 53, 67, 79, 83, 97, and 101) and 1600 samples per environment. The main nonlinear benchmark has four latent mechanisms rendered into 16-dimensional observations. Each seed contains a control regime, four mechanism-diverse anchors, and four non-anchor regimes designed to include repeated targets, multi-target interventions, lower compliance, and weaker effects. The supplied graph is fixed for a seed and uses the convention $A[\mathrm{child},\mathrm{parent}]=1$.
+
+\subsection{Comparators}
+
+We compare against VAE \cite{kingma2014}, iVAE \cite{khemakhem2020}, ControlAE, and a residual-surprise baseline. To isolate representation quality, learned representations are evaluated with the same supplied graph and downstream mechanism/CIR machinery. Oracle-$Z$+CIR uses true latent states and serves as an upper bound on the residual-inference stage rather than a deployable baseline.
+
+\subsection{Metrics and statistical analysis}
+
+The primary endpoint is support AUPRC because intervention support is sparse. Secondary metrics include non-anchor AUPRC, MCC, IRA, intervention-strength correlation, environment-level target-set F1, Brier score, and 15-bin expected calibration error (ECE). For the primary AUPRC endpoint, MICoRe-KG is compared to each learned baseline with a paired one-sided Wilcoxon signed-rank test across the ten matched seeds. Holm correction controls the family-wise error rate across the four primary comparisons. We report mean $\pm$ standard deviation and approximate standardized effect size from the paired-analysis file.
+
+\subsection{Research questions}
+
+\begin{enumerate}[label=RQ\arabic*.,leftmargin=*]
+\item Does MICoRe-KG improve intervention localizability relative to matched learned baselines?
+\item How stable is the method across random seeds, and how does anchor confidence relate to performance?
+\item Are CIR scores calibrated, and how do compliance, effect strength, multiple targets, and sample size affect performance?
+\item What do heavy-tail and supplied-graph perturbations reveal about robustness and failure modes?
+\item Which additional results are confirmatory, exploratory, or still pending under a stricter inductive protocol?
+\end{enumerate}
+
+\section{Results}
+
+\subsection{RQ1: ten-seed matched comparison}
+
+Table~\ref{tab:main} reports the main results. MICoRe-KG has the strongest learned-representation AUPRC and IRA, while the oracle-$Z$ result shows that CIR is highly effective when causal coordinates are correct.
+
+\begin{table}[t]
+\centering
+\caption{Ten-seed matched synthetic comparison. Mean $\pm$ standard deviation. The current intervention metrics are computed after evaluation-only affine/permutation alignment of the learned representation.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+Method & MCC & AUPRC & Non-anchor AUPRC & IRA & Strength corr. & ECE\\
+\midrule
+MICoRe-KG & \textbf{0.811$\pm$0.074} & \textbf{0.559$\pm$0.210} & \textbf{0.547$\pm$0.192} & \textbf{0.602$\pm$0.213} & 0.717$\pm$0.161 & \textbf{0.259$\pm$0.112}\\
+ControlAE & 0.714$\pm$0.092 & 0.380$\pm$0.096 & 0.421$\pm$0.137 & 0.363$\pm$0.125 & \textbf{0.752$\pm$0.132} & 0.389$\pm$0.044\\
+VAE & 0.558$\pm$0.070 & 0.405$\pm$0.106 & 0.449$\pm$0.128 & 0.451$\pm$0.126 & 0.703$\pm$0.160 & 0.298$\pm$0.035\\
+iVAE & 0.460$\pm$0.055 & 0.191$\pm$0.006 & 0.199$\pm$0.012 & 0.249$\pm$0.061 & 0.644$\pm$0.183 & 0.719$\pm$0.004\\
+Residual surprise & 0.714$\pm$0.092 & 0.375$\pm$0.096 & 0.415$\pm$0.133 & 0.410$\pm$0.123 & -- & 0.441$\pm$0.009\\
+Oracle-$Z$+CIR & 1.000$\pm$0.000 & 0.990$\pm$0.004 & 0.986$\pm$0.006 & 0.994$\pm$0.002 & 0.971$\pm$0.035 & 0.023$\pm$0.012\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+For the primary AUPRC endpoint, MICoRe-KG improves over ControlAE by 0.178 (9/10 seed wins, approximate standardized effect $d=1.09$), over VAE by 0.153 (9/10 wins, $d=0.92$), over iVAE by 0.368 (10/10 wins, $d=2.48$), and over residual surprise by 0.183 (8/10 wins, $d=1.12$). The corresponding Holm-adjusted one-sided $p$-values are 0.0146, 0.0186, 0.0039, and 0.0146, respectively. Thus the strongest current evidence is \emph{relative intervention localizability under matched evaluation}, not uniformly high absolute accuracy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.82\linewidth]{figures/main_auprc_10seed.pdf}
+\caption{Ten-seed support AUPRC. Error bars show one standard deviation. Oracle-$Z$+CIR is an upper bound on the residual-inference stage.}
+\label{fig:main}
+\end{figure}
+
+The gap between MICoRe-KG and Oracle-$Z$+CIR is substantial ($0.559$ versus $0.990$ AUPRC), identifying representation quality as the dominant remaining bottleneck.
+
+\subsection{RQ2: seed stability and anchor diagnostics}
+
+MICoRe-KG AUPRC ranges from 0.233 to 0.926 across the ten publication seeds, yielding a wide 95\% $t$-interval for the mean of approximately $[0.408,0.709]$. Figure~\ref{fig:seed} makes this instability explicit. This variance is not hidden by reporting only the average.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.82\linewidth]{figures/seed_stability.pdf}
+\caption{Seed-wise MICoRe-KG AUPRC. Non-anchor regimes are shown separately.}
+\label{fig:seed}
+\end{figure}
+
+Anchor assignment accuracy averages 0.925; nine seeds recover all four anchor assignments and one seed recovers one of four. The minimum assignment margin has an exploratory Pearson correlation of approximately $r=0.65$ with AUPRC ($p\approx0.040$), whereas the mean margin and ADI are not significantly associated with AUPRC. With only ten seeds, this relation is treated as a diagnostic hypothesis rather than a confirmed predictor of failure.
+
+\subsection{RQ3: calibration and intervention-condition sensitivity}
+
+MICoRe-KG has lower mean ECE than ControlAE, VAE, iVAE, and residual surprise, but its ECE of $0.259\pm0.112$ remains too large to describe the scores as calibrated probabilities. We therefore use the terms \emph{CIR posterior scores} or \emph{model-based probabilities} and reserve a calibration claim for future held-out calibration experiments.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.82\linewidth]{figures/calibration_ece.pdf}
+\caption{Calibration diagnostic. Lower ECE is better. The oracle result demonstrates that CIR can be well calibrated when the causal coordinates are correct.}
+\label{fig:calibration}
+\end{figure}
+
+Across the compliance sweep, mean AUPRC ranges from 0.518 at nominal compliance 0.2 to 0.596 at compliance 1.0. Effect-strength scaling produces a relatively flat range from 0.545 to 0.598 AUPRC. An extra multi-target stress condition yields AUPRC $0.623\pm0.187$ and non-anchor AUPRC $0.683\pm0.148$. These results indicate that response heterogeneity is not the sole source of instability.
+
+The sample-size sweep exposes a more important failure mode. Mean AUPRC is $0.911$ at 200 samples/environment and $0.912$ at 500, but falls to $0.710$ at 1000 and $0.559$ at 1600. Because more data should not be interpreted as intrinsically harmful, we treat this curve as evidence of sample-size-dependent optimization/evaluation instability rather than as a scientific scaling law.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.72\linewidth]{figures/sample_size_diagnostic.pdf}
+\caption{Non-monotonic sample-size diagnostic. This is reported as a failure mode requiring a fixed train/validation/test rerun, not as a robustness result.}
+\label{fig:samplesize}
+\end{figure}
+
+\subsection{RQ4: heavy tails and supplied-graph perturbation}
+
+Under scaled Student-$t$ control noise with sparse outliers, Gaussian CIR obtains mean AUPRC 0.666 and adaptive R-CIR obtains 0.681. The paired difference is small and not significant in a two-sided Wilcoxon test ($p\approx0.131$). Moreover, Brier score worsens from 0.205 to 0.283 ($p\approx0.020$). R-CIR is therefore retained only as an optional ranking-robustness extension.
+
+The graph-perturbation experiment must also be interpreted cautiously. With $d=4$, only six lower-triangular edge positions are eligible. Consequently, requested corruption levels quantize to 0, 1, or 2 actual edge disagreements: 0\% and 5\% are identical, and 10\% and 20\% are identical. Mean AUPRC unexpectedly increases from 0.559 at zero disagreements to 0.628 with one disagreement and 0.688 with two. This result does \emph{not} establish robustness to graph corruption. It shows that, in the current low-dimensional design, the supplied graph acts as a strong inductive bias and the coarse perturbation protocol is insufficient to characterize graceful degradation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.72\linewidth]{figures/graph_disagreement_diagnostic.pdf}
+\caption{Coarse knowledge-perturbation diagnostic plotted against the actual number of edge disagreements. The non-monotonic trend motivates a higher-dimensional, replicated corruption experiment.}
+\label{fig:graphdiag}
+\end{figure}
+
+\subsection{Exploratory support-size and counterfactual diagnostics}
+
+When CIR mixture parameters are estimated from 8, 16, 32, 64, or 128 support samples per non-anchor regime, held-out AUPRC ranges only from 0.575 to 0.596 on average, with 32 samples giving the highest mean. Because the representation has already seen non-anchor observations during unsupervised training, this is a \emph{support-size sensitivity study}, not evidence of few-shot adaptation to a genuinely unseen environment.
+
+The counterfactual diagnostic is more promising but also evaluation-assisted. After synthetic affine alignment and post-hoc mechanism fitting, the RMSE from the learned latent state to its paired no-intervention latent is $0.458\pm0.103$. Residual effect removal reduces this to $0.194\pm0.022$, a $55.7\%\pm10.6\%$ mean reduction. Observation-space RMSE falls from $0.0533\pm0.0064$ to $0.0340\pm0.0036$, a $35.7\%\pm8.6\%$ reduction. These numbers motivate a leak-free counterfactual rerun but are not presented as an end-to-end deployment result.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.68\linewidth]{figures/counterfactual_diagnostic.pdf}
+\caption{Oracle-aligned counterfactual diagnostic. The result is encouraging but remains exploratory because ground-truth alignment is used before residual inference.}
+\label{fig:cf}
+\end{figure}
+
+\section{Claim audit and threats to validity}
+
+A central goal of the revision is to make the claim boundary explicit. Table~\ref{tab:claims} separates current evidence from exploratory and pending claims.
+
+\begin{table}[t]
+\centering
+\caption{Claim status after the publication-scale experiment audit.}
+\label{tab:claims}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{p{3.0cm}p{5.5cm}p{5.0cm}}
+\toprule
+Status & Claim & Evidence / restriction\\
+\midrule
+Supported now & MICoRe-KG improves intervention localizability over matched learned baselines & Ten matched seeds; Holm-adjusted $p\le0.019$ on primary AUPRC\\
+Supported now & CIR is effective when causal coordinates are correct & Oracle-$Z$ AUPRC $0.990\pm0.004$\\
+Supported now & Calibration remains imperfect & MICoRe ECE $0.259\pm0.112$ versus oracle $0.023\pm0.012$\\
+Supported now & Anchor matching is usually recovered & Mean assignment accuracy 0.925; one seed failure\\
+Exploratory & Counterfactual de-intervention & Large RMSE reduction, but after synthetic latent alignment\\
+Exploratory & Support-size adaptation & Non-anchor observations were seen during representation training\\
+Exploratory & Graph robustness & Low-dimensional corruption is quantized and non-monotonic\\
+Exploratory & R-CIR superiority & Small AUPRC gain, worse Brier score\\
+Pending & Inductive unseen-environment generalization & Requires train/validation/test separation and no transfer exposure\\
+Pending & Real-data validation & Sachs experiment not yet completed\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Evaluation-only latent alignment}
+
+The main synthetic intervention metrics are computed after resolving CRL equivalence with ground-truth $Z$. This is appropriate as a representation diagnostic but can inflate the operational simplicity of downstream residual inference. The final confirmatory rerun must infer residuals in learned coordinates and use ground truth only to permute predictions at the metric stage.
+
+\subsection{Transductive non-anchor observations}
+
+Non-anchor observations participate in unsupervised representation updates. The present paper therefore avoids the phrase \emph{unseen environment}. A truly inductive test requires hiding all non-anchor test observations until the representation is frozen.
+
+\subsection{Low-dimensional knowledge perturbation}
+
+The four-node graph makes percentage corruption too coarse. A higher-dimensional graph with independent corruption replicates, and separate edge-deletion and false-positive additions, is required before any robustness-to-misspecification claim.
+
+\subsection{Synthetic-only evidence}
+
+The ten-seed benchmark is useful for controlled support/strength ground truth, but it does not replace a real perturbation dataset. Real-data validation is the largest remaining external-validity requirement.
+
+\section{Final confirmatory validation protocol}
+\label{sec:finalvalidation}
+
+The algorithmic design is frozen. The remaining experiments should change the evaluation protocol, not the method. We pre-specify the following final validation:
+
+\begin{enumerate}[leftmargin=*]
+\item Generate one causal world per seed and sample independent $D_{\mathrm{train}}$, $D_{\mathrm{val}}$, and $D_{\mathrm{test}}$ from the same mechanisms and renderer.
+\item Train the representation only on control and anchor samples from $D_{\mathrm{train}}$. Non-anchor test observations must never enter encoder optimization.
+\item Fit graph-defined residual mechanisms in the learned coordinate system. Ground-truth $Z$ may be used only after predictions are complete, solely to resolve permutation/affine equivalence for synthetic scoring.
+\item For inductive non-anchor adaptation, fit CIR environment parameters on $k$ unlabeled support samples and evaluate on disjoint unseen samples.
+\item Repeat graph-misspecification experiments on at least $d=8$--10 latent mechanisms, with independent corruption replicates and separate deletion/addition/mixed corruption.
+\item Run the Sachs protein-signalling benchmark using a frozen published pathway graph and a manifest that distinguishes directly evaluable from ambiguous/unmeasured perturbations.
+\end{enumerate}
+
+No additional architecture variant should be introduced after observing these final test results.
+
+\section{Real-world validation protocol}
+
+The planned Sachs benchmark \cite{sachs2005} is well aligned with MICoRe-KG because it combines interventional single-cell measurements with a widely used signalling graph. The primary real-data analysis will treat the measured proteins as causal coordinates and evaluate residual-based intervention localization under the supplied pathway. A second, semi-synthetic representation analysis will pass measured protein states through a fixed nonlinear renderer before applying the representation learner. Intervention conditions whose chemical target is unmeasured or mechanistically ambiguous will be reported separately rather than forced into an incorrect measured-node label.
+
+\section{Discussion}
+
+\subsection{Why the KBS framing remains appropriate}
+
+MICoRe-KG treats the graph as structured knowledge that defines mechanism semantics throughout the pipeline. This differs from graph regularization alone: parent sets determine residual coordinates, anchors align learned coordinates to those semantics, and CIR converts residual changes into mechanism-level intervention evidence. The model therefore sits naturally at the intersection of knowledge engineering, representation learning, and intelligent causal reasoning, which is consistent with recent KBS work on knowledge-guided causal systems \cite{hasan2026,causalnest2026} and causal representations \cite{you2026}.
+
+\subsection{What the negative results add}
+
+The publication-scale run changes the interpretation of the project in a useful way. Earlier small-scale experiments suggested near-saturated intervention localization, but the ten-seed study exposes substantial instability. The oracle result shows that CIR itself is not the main bottleneck; the representation is. The sample-size and graph diagnostics further show that knowledge-guided representation learning can fail in non-obvious ways even when average metrics improve over standard baselines. Reporting these behaviors makes the framework more useful as a research contribution because it identifies conditions that a practical knowledge-based causal system must verify rather than assume.
+
+\subsection{Limitations}
+
+The supplied graph is assumed to be semantically meaningful. The current benchmark is synthetic, transductive over non-anchor observations, and evaluation-assisted by latent alignment. CIR probabilities are not yet well calibrated. Absolute AUPRC varies substantially across seeds. R-CIR does not deliver a statistically strong improvement and worsens Brier score. The counterfactual result remains oracle-aligned. The graph-misspecification experiment is too low-dimensional for percentage-based robustness claims. Finally, no claim is made that MICoRe-KG solves general nonlinear causal identifiability or stable causal graph discovery.
+
+\section{Conclusion}
+
+MICoRe-KG uses supplied causal structure to define residual mechanism semantics and anchor interventions to align a learned representation with those semantics. In a ten-seed matched benchmark it improves intervention-support AUPRC over VAE, iVAE, ControlAE, and residual surprise, with multiplicity-corrected significance on the primary endpoint. At the same time, the publication-scale audit reveals substantial seed variance, imperfect calibration, non-monotonic sample-size behavior, and a graph-perturbation design that cannot support a robustness claim. The revised paper therefore makes a narrower but more defensible contribution: knowledge-guided residual alignment improves intervention localizability under controlled evaluation, while the remaining inductive and real-data experiments are explicitly identified. This claim discipline, together with the final validation protocol, provides a stronger foundation for a KBS submission than retaining larger but weakly supported headline numbers.
+
+\section*{Data and code availability}
+
+The synthetic generator, publication notebook, raw ten-seed results, statistical analysis, robustness diagnostics, and figure-generation tables are included in the accompanying research package. A permanent public repository and archival identifier should be inserted before submission. The Sachs benchmark will use publicly available protein-signalling data with a frozen intervention manifest.
+
+\section*{Funding}
+
+\textbf{Author action required before submission:} replace this paragraph with the verified funding statement. If no specific funding supported the work, use Elsevier's no-specific-funding wording.
+
+\section*{CRediT authorship contribution statement}
+
+\textbf{Author action required before submission:} insert verified CRediT roles for all human authors.
+
+\section*{Declaration of competing interest}
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of AI-assisted technologies}
+
+During preparation of this work, the authors used OpenAI ChatGPT for code scaffolding, experimental organization, literature organization, and language/manuscript structuring. The authors reviewed and edited the resulting material, verified the reported analyses and references, and take full responsibility for the content of the manuscript. This statement should be edited before submission to reflect the authors' exact use.
+
+\begin{thebibliography}{99}
+
+\bibitem{kingma2014}
+D.P. Kingma, M. Welling,
+Auto-Encoding Variational Bayes,
+International Conference on Learning Representations, 2014.
+
+\bibitem{hyvarinen2019}
+A. Hyv\"arinen, H. Sasaki, R.E. Turner,
+Nonlinear ICA using auxiliary variables and generalized contrastive learning,
+Proceedings of AISTATS, 2019.
+
+\bibitem{khemakhem2020}
+I. Khemakhem, D. Kingma, R. Monti, A. Hyv\"arinen,
+Variational autoencoders and nonlinear ICA: A unifying framework,
+Proceedings of AISTATS, 2020, pp. 2207--2217.
+
+\bibitem{scholkopf2021}
+B. Sch\"olkopf, F. Locatello, S. Bauer, N.R. Ke, N. Kalchbrenner, A. Goyal, Y. Bengio,
+Toward causal representation learning,
+Proceedings of the IEEE 109 (5) (2021) 612--634.
+
+\bibitem{ahuja2023}
+K. Ahuja, D. Mahajan, Y. Wang, Y. Bengio,
+Interventional causal representation learning,
+Proceedings of ICML, PMLR 202 (2023) 372--407.
+
+\bibitem{squires2023}
+C. Squires, A. Seigal, S.S. Bhate, C. Uhler,
+Linear causal disentanglement via interventions,
+Proceedings of ICML, PMLR 202 (2023) 32540--32560.
+
+\bibitem{varici2024general}
+B. Varici, E. Acart\"urk, K. Shanmugam, A. Tajer,
+General identifiability and achievability for causal representation learning,
+Proceedings of AISTATS, PMLR 238 (2024) 2314--2322.
+
+\bibitem{varici2024multi}
+B. Varici, E. Acart\"urk, K. Shanmugam, A. Tajer,
+Linear causal representation learning from unknown multi-node interventions,
+Advances in Neural Information Processing Systems 37 (2024).
+
+\bibitem{varici2025score}
+B. Varici, E. Acart\"urk, K. Shanmugam, A. Kumar, A. Tajer,
+Score-based causal representation learning: Linear and general transformations,
+Journal of Machine Learning Research 26 (112) (2025) 1--90.
+
+\bibitem{ng2025}
+I. Ng, S. Xie, X. Dong, P. Spirtes, K. Zhang,
+Causal representation learning from general environments under nonparametric mixing,
+Proceedings of AISTATS, PMLR 258 (2025) 3700--3708.
+
+\bibitem{kim2026}
+K. Kim, H. Nam, I. Hwang, S. Lee,
+On causal representation learning with internal auxiliaries,
+Proceedings of UAI, PMLR 337 (2026) 3061--3082.
+
+\bibitem{you2026}
+D. You, J. Shen, Z. Li, C. Lu, Z. Chen, X. Wu,
+Causal representation learning via graph attention mechanism with aggregating causal information,
+Knowledge-Based Systems 334 (2026) 115150.
+doi:10.1016/j.knosys.2025.115150.
+
+\bibitem{hasan2026}
+U. Hasan, M.O. Gani,
+DKC: Data-driven and knowledge-guided causal discovery with application to healthcare data,
+Knowledge-Based Systems 337 (2026) 115384.
+doi:10.1016/j.knosys.2026.115384.
+
+\bibitem{causalnest2026}
+G.F.V. de Oliveira, F.A. Silva, M.H.S. Mendes,
+Causal-Nest: A framework for automated causal discovery and inference,
+Knowledge-Based Systems 343 (2026) 116005.
+doi:10.1016/j.knosys.2026.116005.
+
+\bibitem{sachs2005}
+K. Sachs, O. Perez, D. Pe'er, D.A. Lauffenburger, G.P. Nolan,
+Causal protein-signaling networks derived from multiparameter single-cell data,
+Science 308 (5721) (2005) 523--529.
+
+\end{thebibliography}
+
+\end{document}

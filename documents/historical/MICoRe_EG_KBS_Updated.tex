@@ -1,0 +1,494 @@
+\documentclass[5p,times,twocolumn]{elsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,multirow,tabularx,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+
+\definecolor{micoreblue}{RGB}{26,83,128}
+\definecolor{micoreteal}{RGB}{18,126,119}
+\definecolor{micoreamber}{RGB}{177,111,17}
+\definecolor{micorered}{RGB}{159,45,45}
+\hypersetup{colorlinks=true,linkcolor=micoreblue,citecolor=micoreblue,urlcolor=micoreteal}
+
+\journal{Knowledge-Based Systems}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbb{I}}
+\newcommand{\CEG}{\mathcal{G}_{\mathrm{CE}}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\risk}{\mathcal{R}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{MICoRe-EG: Risk-Controlled Causal Evidence Graphs under Multi-Environment Shifts}
+
+\author[vit]{Badampudi Agasthya Anirudh\corref{cor1}}
+\ead{badampudi.agasthya2023@vitstudent.ac.in}
+\author[vit]{Adithyan P. R.}
+\ead{adithyan.pr@vitstudent.ac.in}
+\cortext[cor1]{Corresponding author.}
+\affiliation[vit]{organization={School of Computer Science and Engineering, Vellore Institute of Technology},
+  addressline={Vellore},
+  city={Tamil Nadu},
+  postcode={632014},
+  country={India}}
+
+\begin{abstract}
+Learned latent graphs are often displayed as causal knowledge even when their variables are unnamed, their edges are unstable, or their intervention scope is unsupported. We introduce MICoRe-EG, a multi-environment causal representation framework that separates structural estimation from knowledge assertion. Environment-dependent distributions are assigned to independent exogenous disturbances, while a signed acyclic structural model generates dependent endogenous factors. The variational objective evaluates sampled structural residuals and retains the change-of-variables Jacobian during optimization. A Causal Evidence Graph then augments every candidate relation with semantic anchors, bootstrap stability, sign agreement, intervention error, assumption diagnostics, environmental scope, and provenance. A four-state policy classifies relations as causal-qualified, stable structural, exploratory, or abstained. To make abstention operational rather than rhetorical, we introduce split calibration over a finite family of evidence thresholds. Exact simultaneous binomial bounds select the highest-coverage policy whose conditional error among answered causal queries is below a user-specified tolerance, under exchangeable calibration queries and independently frozen scores. The theoretical claims are deliberately bounded: we identify exogenous sufficient statistics only under fixed injective measurement and structural maps, and do not claim generic recovery of a jointly learned latent directed acyclic graph. We specify an assumption-aware evaluation spanning controlled soft shifts, hard-intervention stress tests, observed-variable discovery, and human decision support. Empirical values are intentionally withheld until a frozen public experiment archive is available.
+\end{abstract}
+
+\begin{keyword}
+causal representation learning \sep causal knowledge graph \sep selective prediction \sep structural causal model \sep multi-environment learning \sep knowledge engineering \sep abstention
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Manuscript status}
+This is an advanced pre-results research manuscript prepared for the format and scope of \emph{Knowledge-Based Systems}. It contains no fabricated result, state-of-the-art claim, biological discovery, or acceptance claim. Section~\ref{sec:results-template} must be replaced by reproducible results from a frozen public archive before submission.
+
+\section{Introduction}
+
+Knowledge-based systems are expected to expose what is known, why it is asserted, and when it should not be used. This expectation is stronger than predictive accuracy. A learned relation can be statistically convenient while being semantically anonymous, unstable across random seeds, unidentified from the available regime, or invalid outside a narrow environment. When such a relation is rendered as a causal graph without these qualifications, the interface can communicate more certainty than the model and data justify.
+
+Causal representation learning (CRL) seeks high-level variables from complex observations and relations that can support intervention-oriented reasoning \cite{scholkopf2021crl}. Multi-environment data are attractive because changes in auxiliary conditions can constrain otherwise non-identifiable latent representations \cite{hyvarinen2019gcl,khemakhem2020ivae}. However, two difficulties remain. First, a factorized environment-conditioned prior placed directly on endogenous causal variables conflicts with the dependence induced by a structural causal model (SCM). Second, even a fitted directed acyclic graph (DAG) is not automatically a reusable knowledge artifact. Its nodes require semantics; its edges require stability, scope, uncertainty, provenance, and a statement of what intervention regime can support them.
+
+MICoRe-EG addresses both difficulties. At the representation level, it assigns environment-dependent distributions to independent exogenous disturbances and generates dependent endogenous factors through a signed acyclic structural map. At the knowledge level, it treats a learned edge as a candidate assertion that must pass pre-registered evidence gates. At the decision level, it calibrates the gate threshold on held-out causal queries and abstains when the requested risk cannot be supported.
+
+The paper makes five contributions:
+\begin{enumerate}
+  \item \textbf{Coherent exogenous-shift model.} Environment-specific distributions act on exogenous disturbances, while a signed invariant SCM generates endogenous dependence.
+  \item \textbf{Exact structural variational objective.} The objective evaluates the exogenous density at sampled residuals, retains the structural Jacobian during optimization, and separates graph sparsity from environment-shift sparsity.
+  \item \textbf{Causal Evidence Graph.} Every exported node and relation carries semantics, uncertainty, stability, intervention evidence, identification status, environmental scope, and provenance.
+  \item \textbf{Risk-controlled query policy.} A calibration split and simultaneous exact error bounds choose the highest-coverage gate that satisfies a target risk among answered causal queries.
+  \item \textbf{Assumption-aware evaluation.} Soft-shift validation, hard-intervention stress testing, observed-variable discovery, and human decision support are evaluated as distinct evidence tracks.
+\end{enumerate}
+
+The contribution is not a claim of generic latent-DAG identification. It is a disciplined bridge from a structural hypothesis to a qualified, auditable, and selectively answerable knowledge representation.
+
+\section{Related work and research gap}
+
+\subsection{Identifiable representations and causal variables}
+
+Nonlinear independent component analysis is generally non-identifiable without auxiliary structure. Generalized contrastive learning and identifiable variational autoencoders use auxiliary variables to induce identifiable sufficient-statistic structure under conditional exponential-family assumptions \cite{hyvarinen2019gcl,khemakhem2020ivae}. These results motivate environmental metadata, but they do not by themselves identify an arbitrary causal graph over a jointly learned latent space.
+
+CRL introduces causal semantics and intervention behavior into representation learning \cite{scholkopf2021crl}. CausalVAE maps exogenous factors through a neural causal layer \cite{yang2021causalvae}, so an exogenous-to-endogenous construction alone is not a sufficient novelty claim. Mechanism-sparsity regularization shows how sparse changes can constrain nonlinear representations \cite{lachapelle2022mechanism}. Temporal and intervention-aware methods such as CITRIS and iCITRIS obtain stronger constraints from intervened sequences or known targets \cite{lippe2022citris,lippe2023icitris}. General identification results further demonstrate that guarantees depend sharply on the number, type, and coupling of interventions \cite{varici2024general,varici2025score,vonkugelgen2023unknown}.
+
+MICoRe-EG therefore does not transfer guarantees between incompatible regimes. A soft exogenous-shift experiment validates the model in Eqs.~\eqref{eq:scm}--\eqref{eq:prior}; a hard-intervention dataset is reported as a robustness test unless the method and theorem are explicitly extended.
+
+\subsection{Continuous DAG learning}
+
+NOTEARS made acyclicity differentiable through a matrix-exponential constraint \cite{zheng2018notears}. Nonlinear and likelihood-based extensions broadened the optimization family \cite{zheng2020nonparametric,ng2020sparsity}. These methods are useful for generating structural hypotheses, but acyclicity alone cannot resolve Markov equivalence, latent reparameterization, hidden confounding, or intervention mismatch \cite{pearl2009causality,peters2017elements}. MICoRe-EG uses the same signed matrix in the structural equation, sparsity penalty, acyclicity function, evidence record, and evaluation. It prohibits parameterizations that erase coefficient signs or mask self-effects only after training.
+
+\subsection{Knowledge graphs, provenance, and selective prediction}
+
+Knowledge graphs make entities and relations explicit and queryable \cite{hogan2021kg}. Scientific assertions additionally require provenance, for which the W3C PROV model supplies a standard vocabulary of entities, activities, and agents \cite{moreau2013prov}. Explainable-AI research likewise emphasizes that a convenient visualization is not sufficient evidence \cite{arrieta2020xai}.
+
+Selective prediction adds a reject option that trades coverage for lower error \cite{geifman2017selective}. Risk-controlling prediction and conformal risk control calibrate predictive systems against user-specified losses under explicit sampling conditions \cite{bates2021risk,angelopoulos2024crc}. MICoRe-EG adapts this principle to causal knowledge export: abstention is attached to a complete evidence record and calibrated against held-out intervention-query errors. The research gap is therefore the absence of an auditable and risk-controlled bridge between a learned causal representation and a user-facing knowledge assertion.
+
+\section{Problem formulation and assumption ledger}
+
+Let $x\in\R^p$ be an observation, $u\in\{0,\ldots,E-1\}$ a recorded environment, $z\in\R^d$ endogenous latent factors, and $\epsilon\in\R^d$ exogenous disturbances. We assume the signed linear SCM
+\begin{equation}
+ z=W^\top z+\epsilon,\qquad Jz=\epsilon,\qquad J=I-W^\top,
+ \label{eq:scm}
+\end{equation}
+where $W_{ij}$ denotes the signed hypothesis $z_j\rightarrow z_i$, $\operatorname{diag}(W)=0$, and $W$ is constrained to be acyclic. The observation model is $p_\theta(x\mid z)$. Environments alter exogenous distributions but not the structural coefficients:
+\begin{equation}
+ p_\psi(\epsilon\mid u)=\prod_{i=1}^{d}p_{\psi i}(\epsilon_i\mid u).
+ \label{eq:prior}
+\end{equation}
+
+Equation~\eqref{eq:prior} is a soft-shift model. It does not describe a hard intervention that replaces a structural equation, such as $\operatorname{do}(z_j=c)$, and it does not allow $W$ to be resampled across environments.
+
+\begin{table*}[t]
+\centering
+\caption{Assumption ledger. Each user-facing claim must reference the applicable row.}
+\label{tab:assumptions}
+\begin{tabularx}{\textwidth}{p{0.20\textwidth}X X}
+\toprule
+Assumption & Supported use & Failure implication and diagnostic \\
+\midrule
+Signed acyclic $W$ & Invertible linear structural map and directed structural hypothesis & Self-effects or sign-erasing parameterization invalidate edge semantics; test diagonal masking, orientation, and $h(W)$ \\
+Invariant mechanisms & Environments alter $p(\epsilon\mid u)$ while $W$ remains fixed & Coefficient drift invalidates the core likelihood; compare environment-stratified mechanism fits \\
+Independent exogenous noise & Factorized exogenous likelihood without hidden common causes & Residual dependence indicates possible confounding; report HSIC or an equivalent held-out diagnostic \\
+Injective or identified measurement family & Transfers conditional-distribution information to the latent model class & A flexible decoder alone does not establish injectivity; use controlled data or explicit measurement assumptions \\
+Sufficient environment variation & Distinguishes changes in sufficient statistics & Low rank or poor conditioning weakens identification; report singular values and condition number \\
+Semantic anchors & Permits human-readable node names & Unanchored latent dimensions must remain anonymous \\
+Exchangeable calibration queries & Finite-sample risk statement for the frozen query population & Distribution shift invalidates calibration; detect scope mismatch and abstain \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Table~\ref{tab:assumptions} is not decorative documentation. Its diagnostics are inputs to the query policy, and a failed mandatory assumption produces either a weaker claim status or abstention.
+
+\section{Representation and structural learning}
+
+\subsection{Inference and sampled structural residuals}
+
+The encoder is
+\begin{equation}
+ q_\phi(z\mid x,u)=\mathcal{N}\!\left(\mu_\phi(x,u),\operatorname{diag}\sigma_\phi^2(x,u)\right).
+\end{equation}
+A reparameterized sample $z=\mu_\phi+\sigma_\phi\odot\xi$, $\xi\sim\mathcal{N}(0,I)$, gives $\epsilon=Jz$. Each exogenous component may use a minimal exponential family
+\begin{equation}
+ p_{\psi i}(\epsilon_i\mid u)=h_i(\epsilon_i)
+ \exp\!\left(\sum_{k=1}^{K}T_{ik}(\epsilon_i)\lambda_{ik}(u)-A_i(\lambda_i(u))\right).
+ \label{eq:expfam}
+\end{equation}
+The implemented family, sufficient statistics, and required environment variation must be identical in the code, theorem, and experiment report.
+
+\subsection{Exact structural evidence lower bound}
+
+Equation~\eqref{eq:scm} induces
+\begin{equation}
+ p(z\mid u,W)=p_\psi(Jz\mid u)|\det J|.
+\end{equation}
+The per-observation evidence lower bound (ELBO) is
+\begin{align}
+ \mathcal{E}(x,u)=\E_{q_\phi}\big[&\log p_\theta(x\mid z)+\log p_\psi(Jz\mid u)\nonumber\\
+ &+\log|\det J|-\log q_\phi(z\mid x,u)\big].
+ \label{eq:elbo}
+\end{align}
+The expectation is estimated using reparameterized samples. This formulation does not substitute the posterior mean for the distribution of $\epsilon$, treat the posterior variance of $z$ as exogenous variance, or add a quadratic term that forces the disturbance toward zero. During optimization, $\log|\det J|$ is retained and evaluated with a stable signed log determinant. Near-singular iterates are rejected or regularized and logged.
+
+\subsection{Acyclicity and sparse shifts}
+
+The differentiable acyclicity function is
+\begin{equation}
+ h(W)=\operatorname{tr}\!\left[\exp(W\circ W)\right]-d.
+ \label{eq:notears}
+\end{equation}
+Let $\lambda_i(u)$ collect the natural parameters in Eq.~\eqref{eq:expfam}. The training objective is
+\begin{align}
+ \mathcal{L}={}&-\E_{(x,u)}\mathcal{E}(x,u)+\lambda_W\|W\|_1\nonumber\\
+ &+\lambda_\Delta\sum_{u=1}^{E-1}\sum_{i=1}^{d}\|\lambda_i(u)-\lambda_i(0)\|_2
+ +\alpha h(W)+\frac{\rho}{2}h(W)^2.
+ \label{eq:objective}
+\end{align}
+The group penalty encourages sparse environment-to-noise shifts; it does not prove that real environments obey sparse mechanism change. The diagonal mask is applied inside every forward pass, and the same signed $W$ is used in Eqs.~\eqref{eq:scm}, \eqref{eq:notears}, and \eqref{eq:objective}.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm and 11mm,
+  box/.style={draw,rounded corners,minimum height=10mm,text width=31mm,align=center,fill=blue!4},
+  evidence/.style={draw,rounded corners,minimum height=10mm,text width=34mm,align=center,fill=teal!7},
+  gate/.style={draw,diamond,aspect=2.0,text width=25mm,align=center,fill=orange!9},
+  resultbox/.style={draw,rounded corners,minimum height=9mm,text width=24mm,align=center},
+  arr/.style={-{Latex[length=2.2mm]},thick}
+]
+\node[box] (data) {Multi-environment observations $(x,u)$};
+\node[box,right=of data] (enc) {Variational encoder $q_\phi(z\mid x,u)$};
+\node[box,right=of enc] (scm) {Signed SCM $\epsilon=(I-W^\top)z$};
+\node[evidence,right=of scm] (record) {Evidence record: anchors, stability, sign, calibration, scope, provenance};
+\node[gate,below=12mm of record] (policy) {Calibrated query gate};
+\node[resultbox,below=7mm of policy,xshift=-18mm,fill=green!8] (answer) {Qualified answer with uncertainty};
+\node[resultbox,below=7mm of policy,xshift=18mm,fill=red!7] (abstain) {Abstain with reason and required evidence};
+\draw[arr] (data)--(enc);
+\draw[arr] (enc)--(scm);
+\draw[arr] (scm)--(record);
+\draw[arr] (record)--(policy);
+\draw[arr] (policy)--(answer);
+\draw[arr] (policy)--(abstain);
+\end{tikzpicture}
+\caption{MICoRe-EG separates representation learning, structural estimation, evidence qualification, and user-facing query decisions. A fitted edge is not automatically exported as causal knowledge.}
+\label{fig:architecture}
+\end{figure*}
+
+\section{Causal Evidence Graph}
+
+\begin{definition}[Causal Evidence Graph]
+Given a frozen model and evaluation release, the Causal Evidence Graph is $\CEG=(V,A,R,P,S)$, where $V$ contains factor or observed-variable nodes, $A$ contains qualified relation assertions, $R$ contains evidence records, $P$ contains provenance, and $S$ contains environmental scopes.
+\end{definition}
+
+For candidate edge $j\rightarrow i$, define
+\begin{equation}
+ a_{ij}=\left(i,j,\widehat w_{ij},\widehat s_{ij},\widehat a_{ij},q_i,q_j,v_{ij},\kappa_{ij},\sigma_{ij},\pi_{ij}\right),
+ \label{eq:edge-record}
+\end{equation}
+where $\widehat s_{ij}$ is selection stability, $\widehat a_{ij}$ sign agreement, $q_i,q_j$ anchor quality, $v_{ij}$ intervention-calibration evidence, $\kappa_{ij}$ identification status, $\sigma_{ij}$ scope, and $\pi_{ij}$ provenance.
+
+\subsection{Semantic anchoring}
+
+Let $r_1,\ldots,r_m$ be independently defined reference attributes and $M_{ik}$ an association score computed on a held-out anchor set. Hungarian matching selects a one-to-one assignment $\Pi$, with $q_i=M_{i,\Pi(i)}$. An observed-variable identity establishes a node label but does not validate an edge. An unanchored latent coordinate is exported only under an anonymous identifier.
+
+\subsection{Stability and sign agreement}
+
+For $B$ independently seeded or bootstrap refits and a validation-selected edge threshold $\tau$,
+\begin{equation}
+ \widehat s_{ij}=\frac{1}{B}\sum_{b=1}^{B}\ind\{|\widehat w_{ij}^{(b)}|>\tau\},
+\end{equation}
+and
+\begin{equation}
+ \widehat a_{ij}=\frac{\sum_b \ind\{|\widehat w_{ij}^{(b)}|>\tau\}\ind\{\operatorname{sign}(\widehat w_{ij}^{(b)})=\widetilde r_{ij}\}}
+ {\max\{1,\sum_b\ind\{|\widehat w_{ij}^{(b)}|>\tau\}\}},
+\end{equation}
+where $\widetilde r_{ij}$ is the majority sign among selected refits. Bootstrap data, seed refits, and hyperparameter repeats are reported separately because they quantify different sources of variability. Stability selection is evidence of repeatability, not proof of causality \cite{meinshausen2010stability}.
+
+\subsection{Assumption diagnostics and provenance}
+
+The evidence graph records the minimum singular value and condition number of environment natural-parameter differences, held-out exogenous dependence, mechanism-invariance diagnostics, $h(W)$, conditioning of $J$, anchor source, data fingerprint, software version, configuration hash, seed, calibration split, and intervention scope. Provenance is serialized using entities for data and models, activities for training and calibration, and agents for responsible authors or software components \cite{moreau2013prov}.
+
+\subsection{Four-state claim semantics}
+
+\begin{table}[t]
+\centering
+\caption{Permitted semantics for an evidence-graph relation.}
+\label{tab:statuses}
+\begin{tabularx}{\columnwidth}{p{0.22\columnwidth}X}
+\toprule
+Status & Permitted interpretation \\
+\midrule
+Causal-qualified & Intervention regime, calibration, anchors, stability, scope, and identification conditions pass \\
+Stable structural & A signed structural relation is repeatable, but causal orientation or intervention semantics remain conditional \\
+Exploratory & A candidate relation exists but one or more non-critical gates fail; it may guide data collection only \\
+Abstained & A mandatory semantic, calibration, scope, or assumption requirement is absent \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every answer includes the status and underlying evidence record. The system never silently converts a stable structural relation into a causal-qualified statement.
+
+\section{Risk-controlled causal query answering}
+
+\subsection{Query loss and gate family}
+
+Let $Q$ be a frozen causal query including source, target, intervention, environment, and requested outcome. A query evaluator supplies a bounded error label $Y_Q\in\{0,1\}$ on calibration data, where one denotes that the issued causal answer exceeds a pre-registered interventional error tolerance. The evaluation must use ground-truth interventions in controlled data or independently accepted domain criteria in observed systems.
+
+Let $g(Q)\in[0,1]$ be a frozen evidence score derived only from training and validation information. A conservative implementation uses
+\begin{equation}
+ g(Q)=\min\{q_i,q_j,\widehat s_{ij},\widehat a_{ij},c_{ij},m_{\mathrm{scope}},m_{\mathrm{id}}\},
+ \label{eq:score}
+\end{equation}
+where $c_{ij}$ is a normalized intervention-calibration score and the final two terms encode scope and identification compatibility. For candidate thresholds $\Lambda=\{\lambda_1,\ldots,\lambda_K\}$, policy $A_k(Q)=\ind\{g(Q)\geq\lambda_k\}$ answers accepted queries and abstains otherwise.
+
+\subsection{Exact split calibration}
+
+For threshold $k$, let $n_k=\sum_{q\in\calD_{\mathrm{cal}}}A_k(q)$ and $e_k=\sum_{q\in\calD_{\mathrm{cal}}}A_k(q)Y_q$. Define the simultaneous one-sided Clopper--Pearson upper bound
+\begin{equation}
+ U_k=\operatorname{Beta}^{-1}\!\left(1-\frac{\delta}{K};e_k+1,n_k-e_k\right),
+ \label{eq:cp}
+\end{equation}
+with $U_k=1$ when $n_k=0$. Given target selective risk $\alpha$ and minimum accepted count $n_{\min}$, choose
+\begin{equation}
+ \widehat k=\arg\max_{k:\,U_k\leq\alpha,\ n_k\geq n_{\min}}\frac{n_k}{|\calD_{\mathrm{cal}}|}.
+ \label{eq:select}
+\end{equation}
+If the feasible set is empty, the system abstains on the calibrated query family. This rule favors coverage only after satisfying risk and sample-size constraints. The interval in Eq.~\eqref{eq:cp} is the exact one-sided binomial construction of Clopper and Pearson \cite{clopper1934fiducial}.
+
+\begin{proposition}[Finite-sample answered-query risk control]
+Assume that: (i) the model, evidence score, candidate thresholds, error tolerance, and query population are frozen before observing calibration labels; (ii) calibration queries are independent draws exchangeable with deployment queries within the declared scope; and (iii) $Y_Q$ is a valid Bernoulli indicator of an erroneous issued answer. Then, with probability at least $1-\delta$ over the calibration sample, every threshold satisfying Eq.~\eqref{eq:select}, including the selected $\widehat k$, has conditional error probability among answered in-scope queries no greater than $\alpha$.
+\label{prop:risk}
+\end{proposition}
+
+\begin{proof}
+For a fixed threshold $k$, accepted calibration errors are Bernoulli draws from the conditional error distribution induced by the frozen acceptance rule. The one-sided Clopper--Pearson interval covers this probability with confidence at least $1-\delta/K$. A union bound provides simultaneous coverage for all $K$ candidate thresholds with probability at least $1-\delta$. On this event, $U_k\leq\alpha$ implies true conditional answered-query risk at most $\alpha$. Because the bounds hold simultaneously, selecting the highest-coverage feasible threshold does not invalidate the statement.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:risk} is a calibration result, not a causal-identification theorem. It fails under query shift, adaptive reuse of calibration labels, invalid error labels, or changes to the model after calibration. These events must produce an out-of-scope warning or recalibration.
+\end{remark}
+
+The protocol is related to selective prediction and risk-control methods \cite{geifman2017selective,bates2021risk,angelopoulos2024crc}, but exposes its causal scope and calibration population directly in the evidence graph.
+
+\section{Formal scope of structural claims}
+
+\begin{proposition}[Jacobian at exact acyclicity]
+If $W$ encodes a weighted DAG, then $\det(I-W^\top)=1$.
+\end{proposition}
+\begin{proof}
+A DAG admits a topological permutation $P$ such that $PW^\top P^\top$ is strictly triangular. Hence $P(I-W^\top)P^\top$ is triangular with unit diagonal. Its determinant is one, and determinant is invariant under permutation similarity.
+\end{proof}
+
+This proposition explains why the log-Jacobian is zero at exact feasibility. It does not justify removing the term while the optimizer traverses non-feasible matrices.
+
+\begin{proposition}[Conditional identification of exogenous sufficient statistics]
+Assume that: (i) the measurement family is fixed and injective within the model class; (ii) $J=I-W^\top$ is fixed and invertible; (iii) components of $p_\psi(\epsilon\mid u)$ form a conditionally factorized minimal exponential family; and (iv) environment-dependent natural-parameter differences satisfy the required full-row-rank condition. Equality of conditional observed distributions across environments then identifies the stacked exogenous sufficient-statistic vector up to the affine ambiguity of auxiliary-variable nonlinear ICA.
+\label{prop:id}
+\end{proposition}
+\begin{proof}[Proof sketch]
+Fixed injectivity transfers equality of conditional observation distributions to the corresponding latent model class. The fixed invertible map gives $\epsilon=Jz$ with an environment-independent Jacobian. Subtracting log density at a reference environment removes invariant terms. Full-rank natural-parameter variation then identifies the sufficient-statistic vector up to the standard affine equivalence class \cite{hyvarinen2019gcl,khemakhem2020ivae}.
+\end{proof}
+
+Proposition~\ref{prop:id} does not identify a jointly learned $W$, arbitrary latent edge orientations, semantic names, or counterfactual validity. Stronger claims require data and assumptions aligned with intervention-based CRL theory \cite{varici2024general,varici2025score,vonkugelgen2023unknown}.
+
+\section{Implementation and verification contract}
+
+The research implementation must satisfy the following invariants before any benchmark run is accepted:
+\begin{enumerate}
+  \item $W$ is signed, has a masked diagonal in the forward computation, and uses one documented source-to-target convention.
+  \item The synthetic generator samples $W$ once per dataset and changes only pre-declared exogenous distributions across theory-matched environments.
+  \item The structural objective uses sampled $z$, transformed residuals $Jz$, and a numerically checked $\log|\det J|$.
+  \item Dataset loaders preserve official intervention labels and publish checksums, versions, and splits. A vector mock-up is never labeled as an official image benchmark.
+  \item Training, validation, calibration, and test environments are disjoint where the claim requires environmental generalization.
+  \item Graph thresholds, anchor mappings, and risk gates are selected without test labels.
+  \item Every public table is generated from archived per-seed files by a versioned script.
+\end{enumerate}
+
+Unit tests cover diagonal leakage, adjacency orientation, sign recovery, exact-DAG Jacobian, matrix singularity handling, invariant mechanisms, hard-versus-soft intervention semantics, evidence serialization, and calibration edge cases. Continuous integration runs the tests and a deterministic small-SCM experiment.
+
+\section{Assumption-aware evaluation programme}
+
+\subsection{Experimental tracks}
+
+\begin{table*}[t]
+\centering
+\caption{Experimental tracks and the conclusions that each track may support.}
+\label{tab:tracks}
+\begin{tabularx}{\textwidth}{p{0.17\textwidth}X X}
+\toprule
+Track & Design & Permitted conclusion \\
+\midrule
+Controlled soft shifts & Seeded signed SCM with fixed mechanisms, independent exogenous disturbances, sparse environment-dependent natural-parameter shifts, and rank diagnostics & Tests the central generative model and the bounded identification setting \\
+Hard-intervention stress test & Official intervention benchmark, with original and temporal variants reported separately \cite{zimmermann2021causal3d} & Tests robustness under equation-replacing interventions; does not validate the soft-shift theorem \\
+Observed-variable discovery & Sachs or another benchmark whose variables already have measurement semantics and intervention-condition metadata \cite{sachs2005protein} & Tests graph recovery and evidence export without claiming anonymous latent semantics \\
+Physical or real-world sanity check & A documented physical system or high-fidelity benchmark with known controls and measurement limitations & Tests sensitivity to noise, imperfect interventions, and model misspecification \\
+Human decision support & Counterbalanced comparison of a raw DAG dashboard and MICoRe-EG evidence cards & Tests appropriate reliance, unsupported-claim detection, decision accuracy, and review time \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The controlled generator varies environment count, shift density, graph density, sample size, noise family, measurement nonlinearity, and signal strength. Assumption-violation conditions add latent confounding, coefficient drift, correlated disturbances, dense shifts, label noise, and latent-dimension mismatch. The system should abstain more frequently as its assumptions fail; high coverage under severe violations is a warning, not a success.
+
+\subsection{Baselines and comparison fairness}
+
+Representation baselines include VAE, iVAE, CausalVAE, and a mechanism-sparsity method \cite{khemakhem2020ivae,yang2021causalvae,lachapelle2022mechanism}. CITRIS or iCITRIS is included only when temporal interventions and target information match its input regime \cite{lippe2022citris,lippe2023icitris}. Observed-variable comparisons include NOTEARS and documented likelihood-based or interventional DAG learners. The latest compatible score-based CRL implementation should be included when its intervention assumptions are met \cite{varici2025score}.
+
+All neural baselines use matched data access, encoder family, parameter budget, optimization budget, model-selection budget, and seed policy where feasible. Comparisons explicitly state whether a method observes intervention targets, temporal sequences, paired samples, true latent dimension, or semantic labels.
+
+\subsection{Metrics}
+
+Four evidence families are reported:
+\begin{enumerate}
+  \item \textbf{Representation:} held-out mean correlation coefficient under a frozen matching protocol, DCI-style measures, reconstruction likelihood, and latent uncertainty calibration \cite{eastwood2018dci}.
+  \item \textbf{Structure:} structural Hamming distance, structural intervention distance, AUROC, AUPRC, validation-threshold precision/recall, and signed-edge accuracy \cite{peters2015sid}.
+  \item \textbf{Intervention:} held-out environment likelihood, intervention-distribution distance, average treatment-effect error where defined, and counterfactual error where ground truth exists.
+  \item \textbf{Knowledge and decision support:} anchor accuracy, stability, sign agreement, risk-coverage curve, erroneous-claim rate, abstention reasons, scope violations, provenance completeness, appropriate-reliance score, and review time.
+\end{enumerate}
+
+Metrics are never substituted for one another. In particular, downstream prediction accuracy is not reported as evidence of correct causal estimation.
+
+\subsection{Statistical protocol}
+
+Use at least ten independent seeds where feasible. Publish all per-seed values, failed runs, confidence intervals, effect sizes, runtime, and peak memory. Primary hypotheses and metrics are pre-specified. Pairwise comparisons use seed- or dataset-matched tests with Holm correction. Threshold-free graph metrics are mandatory under edge imbalance. Calibration reports $\alpha$, $\delta$, $K$, $n_{\min}$, accepted-query count, observed errors, upper risk bound, and deployment scope.
+
+\subsection{Human evaluation}
+
+The interface study compares: (A) a conventional latent-DAG dashboard; and (B) the same graph augmented with evidence status, scope, uncertainty, provenance, and abstention. Participants answer intervention and evidence-quality questions under a counterbalanced design. Primary outcomes are erroneous causal reliance and detection of unsupported claims. Secondary outcomes are decision accuracy, confidence calibration, review time, and perceived usefulness. Expertise level, task order, and prior causal-training experience are recorded. The study must receive the necessary ethics approval before data collection.
+
+\section{Results and evidence report template}
+\label{sec:results-template}
+
+\textbf{No numerical result is inserted in this draft because the current public implementation does not yet satisfy the verification contract.} The final section must be generated from a frozen archive and should answer the following gates.
+
+\begin{table*}[t]
+\centering
+\caption{Mandatory result groups. Empty cells are deliberate and must not be replaced by estimated or illustrative numbers.}
+\label{tab:results}
+\begin{tabularx}{\textwidth}{p{0.18\textwidth}X X}
+\toprule
+Evidence group & Required report & Acceptance gate \\
+\midrule
+Soft-shift validity & Rank diagnostics, held-out MCC/DCI, signed graph metrics, shift-target recovery, calibration, failures, runtime & Improvement over matched baselines with uncertainty; mechanisms verified invariant \\
+Hard-intervention robustness & Official split, intervention prediction, graph and representation metrics, qualitative error audit & Reported separately from theory-matched evidence \\
+Observed variables & Condition-aware Sachs graph, stability, sign, SID/SHD, reference-network agreement & No arbitrary row chunks used as environments \\
+Assumption violations & Confounding, drift, dense shifts, environment scarcity, anchor noise, dimension mismatch & Risk rises or coverage falls; failures are characterized \\
+Selective queries & Risk-coverage, $U_{\widehat k}$, accepted count, errors, scope-shift results & Target risk satisfied on untouched test queries; recalibration policy documented \\
+Human utility & Erroneous reliance, unsupported-claim detection, decision accuracy, time & Pre-registered analysis and uncertainty intervals \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The final narrative must report negative findings and abstention behavior. If the risk target is infeasible, the correct result is that the system abstains, not that the threshold is relaxed after viewing test errors.
+
+\section{Reproducibility and knowledge governance}
+
+The archival release must contain a locked environment, dataset download scripts, checksums, exact splits, seed list, hyperparameter search space, selected configurations, raw outputs, checkpoints where licensing permits, evidence-graph files, and figure scripts. Each public result receives a manifest linking it to a commit hash and data fingerprint. The interface must retrieve the evidence record together with each answer.
+
+Model cards document intended use, prohibited use, assumptions, intervention semantics, known failure modes, and recalibration triggers. Evidence-graph records are immutable for a frozen release; a changed model or dataset creates a new version rather than silently overwriting prior evidence.
+
+\section{Limitations and responsible use}
+
+MICoRe-EG assumes an additive linear acyclic structural layer, independent exogenous disturbances, no unmeasured confounding, and invariant coefficients under soft shifts. Nonlinear mechanisms, cycles, selection bias, measurement drift, structural changes, or unobserved common causes can invalidate causal interpretation. Semantic anchors can also be wrong, and bootstrap stability can reproduce a systematic modeling error.
+
+The finite-sample risk statement applies only to the frozen, exchangeable, in-scope query population and its valid error definition. It does not guarantee safety under arbitrary deployment shift, repeated adaptive calibration, or unavailable ground truth. Abstention reduces unsupported answers but cannot create causal identification. The system is not a substitute for experimental design, domain expertise, or independent validation, and must not be used for treatment, regulatory, or other high-stakes decisions without appropriate governance.
+
+\section{Conclusion}
+
+MICoRe-EG reframes causal representation learning as a knowledge-engineering and selective-decision problem. Its structural layer places environmental variation at the exogenous level and learns a signed acyclic relation among endogenous factors with an exact sample-based variational objective. Its evidence layer records semantics, stability, intervention evidence, scope, assumptions, and provenance. Its query layer calibrates how much evidence is required before a causal answer is issued and abstains when no threshold supports the requested risk. The central contribution is therefore not another unqualified latent graph, but a reproducible boundary between a structural hypothesis and an actionable causal assertion. Completing the public implementation and the frozen evaluation in Section~\ref{sec:results-template} is necessary before this manuscript is submission-ready.
+
+\section*{CRediT authorship contribution statement}
+
+\textbf{Badampudi Agasthya Anirudh:} Conceptualization, Methodology, Formal analysis, Software, Investigation, Validation, Visualization, Writing -- original draft. \textbf{Adithyan P. R.:} Conceptualization, Methodology, Validation, Investigation, Writing -- review and editing, Supervision. These roles must be confirmed by both authors before submission.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. This statement must be updated if institutional computing, cloud credits, or other material support contributed to the final work.
+
+\section*{Declaration of competing interest}
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+
+Benchmark data will remain available through their original providers. Before submission, the exact code, configurations, processed split manifests, per-seed outputs, and figure scripts used in the paper will be deposited in a permanent public archive, subject to dataset licenses.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+During preparation of this pre-results technical revision, the authors used an AI-assisted language tool for organization and language drafting. The authors are responsible for independently verifying every mathematical statement, reference, experimental claim, and final wording. This declaration must be revised to accurately reflect the tools and use applicable to the submitted version and the journal policy in force at submission.
+
+\appendix
+
+\section{Derivation of the structural ELBO}
+
+The conditional joint density is
+\begin{equation}
+ p_{\theta,\psi,W}(x,z\mid u)=p_\theta(x\mid z)p_\psi(Jz\mid u)|\det J|.
+\end{equation}
+For any $q_\phi(z\mid x,u)$,
+\begin{align}
+ \log p(x\mid u)
+ &=\log\int
+ \frac{q_\phi(z\mid x,u)p_\theta(x\mid z)p_\psi(Jz\mid u)}
+ {q_\phi(z\mid x,u)}|\det J|\,dz\\
+ &\geq \E_{q_\phi}\big[\log p_\theta(x\mid z)+\log p_\psi(Jz\mid u)\nonumber\\
+ &\hspace{13mm}+\log|\det J|-\log q_\phi(z\mid x,u)\big],
+\end{align}
+by Jensen's inequality, yielding Eq.~\eqref{eq:elbo}.
+
+\section{Risk-calibration reporting checklist}
+
+Report: query-unit definition; calibration/test sampling process; error tolerance; evidence-score construction; threshold grid; $K$; $\alpha$; $\delta$; $n_{\min}$; accepted-query counts; errors; simultaneous upper bounds; coverage; risk-coverage plot; scope features; shift diagnostics; recalibration trigger; and all changes made after calibration. Any adaptive change requires a new untouched calibration set.
+
+\section{Pre-submission evidence gate}
+
+\begin{description}
+\item[Theory audit.] Independent causal-inference review of every proposition, proof, and condition.
+\item[Signed implementation.] Forward path, acyclicity, output graph, and metrics use the same signed zero-diagonal $W$.
+\item[Assumption-matched data.] Fixed mechanisms, sparse exogenous shifts, and rank diagnostics are verified.
+\item[Official benchmarks.] Dataset versions, licenses, intervention semantics, checksums, and splits are documented.
+\item[No leakage.] Training, validation, calibration, and test usage is audited automatically.
+\item[Baselines and ablations.] Implementations are assumption-matched and use equalized data and tuning budgets.
+\item[Statistics.] Per-seed outputs, failures, intervals, effect sizes, and corrected comparisons are released.
+\item[Risk control.] An untouched query test verifies the frozen calibrated threshold and scope.
+\item[Human usefulness.] Evidence cards are evaluated against a raw-DAG interface using a pre-registered protocol.
+\item[Reproducibility.] A permanent archive regenerates every table and figure.
+\end{description}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{MICoRe_EG_References}
+
+\end{document}
