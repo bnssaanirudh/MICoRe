@@ -1,0 +1,13 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, box/.style={draw,rounded corners,align=center,minimum height=1.2cm,minimum width=3.25cm}, arr/.style={-{Latex[length=2.5mm]},thick}, node distance=1.0cm]
+\node[box] (x) {High-dimensional\\observations $X$};
+\node[box,right=of x] (enc) {Learned\\representation $\hat Z$};
+\node[box,right=of enc] (res) {Graph-defined\\mechanism residuals};
+\node[box,right=of res] (cir) {CIR posterior\\intervention support};
+\node[box,below=1.0cm of res] (kg) {Supplied causal graph\\+ hidden-target anchors};
+\draw[arr] (x)--(enc); \draw[arr] (enc)--(res); \draw[arr] (res)--(cir); \draw[arr] (kg)--(res);
+\node[below=1.2cm of kg,align=center,text width=12cm] {\textbf{Validated signal:} improved intervention localizability under matched synthetic evaluation.\\\textbf{Open validation:} leak-free inductive transfer, higher-dimensional graph corruption, and real-data testing.};
+\end{tikzpicture}
+\end{document}

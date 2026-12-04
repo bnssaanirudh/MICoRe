@@ -1,15 +1,13 @@
 # Reproduction and evidence handling
 
-The current standalone entry points are in `notebooks/v4/`: `MICoRe_FUSE_V4_A_Synthetic_PAPER.ipynb` and `MICoRe_FUSE_V4_B_Physical_External_PAPER.ipynb`.
+Download and extract the full repository release archive before restoring saved arrays. It includes all recovered original ZIPs, documents, figures, source notebooks, code and experiment records. Run `python tools/restore_collection.py`; this recreates saved-array/table paths from their exact ZIP members and verifies SHA-256. It refuses to overwrite a different existing file. Repeating it accepts matching existing files.
 
-Original instructions specify Colab, CPU runtime, no GPU/API keys, Drive mounting, bounded subprocesses, atomic receipts, checksums, and resume. Inspect settings, workload, package installs, downloads and output directories; preserve existing evidence and use a fresh output root. SMOKE is not PAPER evidence.
+Run `python tools/verify_saved_results.py` with NumPy and scikit-learn to check saved metrics and source integrity. This recomputes 416 primary V4A method/world AP scores and nine physical AP scores; checks 290 prediction hashes, original ZIP CRCs and the source digest manifest. It does not rerun training or bootstrap intervals.
 
-The uploaded common module matches the common source embedded in the notebook. The physical module is decoded from the notebook's source literal without executing it.
+The latest standalone entry points are the V4A synthetic and V4B physical/external notebooks, also copied into their `experiments/v4a/` and `experiments/v4b/` working layouts. Their original instructions specify Colab CPU, no GPU/API keys, Drive mounting, bounded subprocesses, atomic receipts, checksums and resume. Inspect settings, package installations, downloads, workload and output roots. Use a fresh output directory and preserve the archived evidence. SMOKE is not PAPER evidence.
 
-The original V4B ZIP includes `physical/chamber_pilot/{result.json,predictions.npz,split_audit.json}`, paired features/receipts, inventories, logs, `evidence_gate.json`, and the blocked PRONTO gate.
+Historical notebooks include one-seed/quick/smoke, oracle, transductive and skipped-sweep settings. An executed filename or a success marker is not proof of a full confirmatory study. Follow original manifests, truth-access restrictions and split protocol.
 
-Notebook files were recovered through complete contiguous text reads, parsed as notebook JSON, and checked against recorded UTF-8 byte counts. A terminal LF omitted by the reader was restored where needed and recorded in `index/SOURCE_TEXT_RECOVERY.json`. This is documented text reconstruction, not an authenticated source-service digest comparison.
+V4A per-unit results/predictions are in `experiments/v4a/units/`; inspect `analysis.json`, `status.json`, `summary.csv` and `evidence_gate.json`. V4B includes `physical/chamber_pilot/`, paired-feature receipts, source inventories and blocked PRONTO/external gates. Row-disjoint temporal testing does not establish independent-run physical generalization.
 
-The files in `documents/text/` are complete PDF text extractions. Original PDFs, figures, layout and submission ZIPs remain pending; the extraction does not replace those originals.
-
-Local verification before disconnection checked 1,282 source digests, 47 ZIP CRCs, 85 notebooks, 290 prediction hashes, 416 V4A primary AP rows and nine V4B AP rows. All training and archived bootstrap intervals were not rerun. These preparation/verification counts do not imply remote upload completeness.
+The source inventory distinguishes recovered bytes, filename/size alias matches, and 17 missing originals. Manuscript text extractions preserve retrieved text, not original PDF layout, figures or binary bytes. Historical research claims retain their original scientific status.
