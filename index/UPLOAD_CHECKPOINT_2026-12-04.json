@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-04",
+  "status": "SOURCE_CONNECTION_LOST_DURING_UPLOAD",
+  "archive": {
+    "name": "MICoRe_Research_Records.zip",
+    "size_bytes": 549149035,
+    "sha256": "95526ddcf28a3e0adf865745d7de28a61b80b6bc8412ffc18dfc7b3193b273d3",
+    "local_relative_path": "work/micore-collection/release/MICoRe_Research_Records.zip",
+    "zip_crc": "PASS",
+    "restoration_paths_checked": 586,
+    "source_sha256_verified": 1282,
+    "notebooks_parsed": 85,
+    "original_archives": 47,
+    "saved_AP_scores_reproduced": 425
+  },
+  "git_update": {
+    "branch": "micore-fuse-complete-2026-12-04",
+    "completed_jobs": [
+      {
+        "job": 0,
+        "files": 31,
+        "commit": "7e5846ad3387c4e6e45fe4d30ab7730679b1668c",
+        "tree": "fa5785902d565c33a4ccf413be75ce54787a5bc5"
+      },
+      {
+        "job": 1,
+        "files": 22,
+        "commit": "cb48c1452fe5ba372ae10800e18f9fa12e1917a5",
+        "tree": "d5d0e639e9064d89a246ca261340f69a38397527"
+      }
+    ],
+    "total_jobs": 20,
+    "remaining_job_start_index": 2,
+    "job_manifest_relative_path": "work/micore-collection/git-jobs.json"
+  },
+  "release_draft": {
+    "id": 468777218,
+    "edit_url": "https://github.com/bnssaanirudh/MICoRe/releases/edit/untagged-5db35b014ef476518658",
+    "completed_assets_at_last_check": 0,
+    "published": false
+  },
+  "main_updated_in_this_resume": false,
+  "unrecovered_originals": 17
+}
