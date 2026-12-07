@@ -40,7 +40,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 ## Status
 
-Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis is done and the protocol is frozen; leakage tests and baselines are next. No V8 experiments have been run yet. Current status lives in [tasklist.md](tasklist.md).
+Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis, the frozen protocol, baselines and the disagreement audit are done (54 eligible Chambers pairs); the gate family and synthetic validation are next. No V8 experiments have been run yet. Current status lives in [tasklist.md](tasklist.md).
 
 ## Setup
 
@@ -55,4 +55,6 @@ uv pip install --python .venv/bin/python -e ".[structure,dev]"
 .venv/bin/python experiments/structure_chambers.py
 .venv/bin/python experiments/lock_splits.py      # must reproduce the SHA-256 recorded in D-024
 .venv/bin/python experiments/identity_probe.py
+.venv/bin/python experiments/phase3_chambers_audit.py
+.venv/bin/python experiments/phase3_liuice_audit.py
 ```

@@ -154,3 +154,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-07 | Protocol frozen (D-024, tag `protocol-v1`); D-022 and D-023 accepted; recording splits locked. Next: leakage tests (2.9), then baselines (phase 3) |
 | 2026-12-07 | Phase 2 complete: leakage guards and tests (2.9), recording-identity probe passed (D-025). Next: phase 3 baselines and the support audit |
 | 2026-12-07 | Audit before phase 3 (D-026): provenance and manifest checks in every script, LiU-ICE input whitelist, proposal and docs brought up to date |
+| 2026-12-07 | Phase 3 done: baselines and audit on both benchmarks; Chambers has 54 eligible pairs (gate B criterion met); LiU-ICE f1 gives no net gain. Gate decision awaits cross-check (D-027) |

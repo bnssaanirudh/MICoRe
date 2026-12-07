@@ -54,3 +54,14 @@ def liuice_folds(recordings, k=5, name="liuice_folds"):
         if all({liuice_class(r) for r in recordings if fold[r] != f} == set(classes) for f in range(k)):
             return fold
     raise RuntimeError("no valid fold assignment found")
+
+
+def pair_folds(strata, k=5, name="pair_folds"):
+    """Fold per unordered pair. strata maps pair -> stratum label; each stratum is shuffled and dealt round-robin."""
+    rng, fold, offset = stream(name), {}, 0
+    for s in sorted(set(strata.values())):
+        members = sorted(p for p, v in strata.items() if v == s)
+        for i in rng.permutation(len(members)):
+            fold[members[i]] = offset % k
+            offset += 1
+    return fold

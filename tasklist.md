@@ -43,10 +43,10 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 3.1 | Windowing and features (causal 5 s windows, 1 s stride; per-run balancing) | 3 | [ ] | |
-| 3.2 | Incumbent f0 and fused f1 (logistic regression, histogram gradient boosting) with matched budgets | 3 | [ ] | |
-| 3.3 | Audit disagreements: actual eligible pairs, recordings per pair, correction and flip counts | 4 | [ ] | |
-| 3.4 | **Go/no-go A (data integrity) and B (enough correction opportunities)** | 4 | [ ] | decisions.md entry |
+| 3.1 | Windowing and features (causal 5 s windows, 1 s stride; per-run balancing) | 3 | [x] | `src/micore_fuse/data/liuice.py`, `data/chambers.py`; window tests |
+| 3.2 | Incumbent f0 and fused f1 (logistic regression, histogram gradient boosting) with matched budgets | 3 | [x] | `src/micore_fuse/baselines.py`; `experiments/phase3_*_audit.py`; D-027 |
+| 3.3 | Audit disagreements: actual eligible pairs, recordings per pair, correction and flip counts | 4 | [x] | `results/phase3/chambers_audit.json` (54 eligible pairs, folds committed), `liuice_audit.json` |
+| 3.4 | **Go/no-go A (data integrity) and B (enough correction opportunities)** | 4 | [~] | D-027: criteria for A and B met; awaiting the other member's cross-check before marking passed |
 
 ## Phase 4: Analytical and synthetic validation (week 5)
 

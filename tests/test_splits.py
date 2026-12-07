@@ -1,4 +1,4 @@
-from micore_fuse.splits import chambers_split, liuice_class, liuice_folds, stream
+from micore_fuse.splits import chambers_split, liuice_class, liuice_folds, pair_folds, stream
 
 
 def test_chambers_strongest_is_test_and_single_strength_dropped():
@@ -24,3 +24,12 @@ def test_liuice_folds_deterministic_and_every_class_in_every_training_set():
 def test_stream_names_are_independent_and_repeatable():
     assert stream("a").random() == stream("a").random()
     assert stream("a").random() != stream("b").random()
+
+
+def test_pair_folds_balanced_within_strata_and_repeatable():
+    strata = {(f"a{i}", "b"): ("x" if i < 10 else "y") for i in range(20)}
+    f = pair_folds(strata)
+    assert f == pair_folds(strata)
+    for s in "xy":
+        counts = [sum(v == k for p, v in f.items() if strata[p] == s) for k in range(5)]
+        assert max(counts) - min(counts) <= 1
