@@ -141,4 +141,4 @@ D-022 and D-023 were accepted on 2026-12-07. Recording splits are locked in `res
 
 ## Amendments
 
-None yet.
+1. 2026-12-07 (D-025): the recording-identity probe draws its seed from the named stream `identity_probe`, added to the list in section 10. No other change.

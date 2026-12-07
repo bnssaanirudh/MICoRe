@@ -37,7 +37,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 2.6 | Chambers graph-reachability signatures for the 20 targets; confirm edges against the paper's appendix | 2 | [x] | `results/structure/chambers_signatures.json`; D-021 (13 pairs gained, 9 never) |
 | 2.7 | Write `docs/protocol.md`: endpoints, independent units, nested splits, held-out pairs, comparator family and selection rule, MDE, seeds, multiplicity | 2 | [x] | `docs/protocol.md` draft; judgement calls in D-023; awaiting review before freeze |
 | 2.8 | **Freeze the protocol**: commit it and record the hash in decisions.md; lock the held-out recordings and pairs | 2 | [x] | D-024; tag `protocol-v1`; `results/protocol/splits.json` |
-| 2.9 | Leakage tests: no held-out recording or pair reaches training, scaling, descriptor fitting or threshold selection | 2 | [ ] | `tests/` passing |
+| 2.9 | Leakage tests: no held-out recording or pair reaches training, scaling, descriptor fitting or threshold selection | 2 | [x] | `src/micore_fuse/leakage.py`, `tests/test_leakage.py` (18 tests pass); identity probe passed, D-025 |
 
 ## Phase 3: Baselines and disagreement audit (weeks 3–4)
 
