@@ -37,7 +37,7 @@ Week n starts on Monday 7 Dec 2026 + 7(n−1) days.
 |---|---|---|---|---|
 | 0. Repository and planning | 1 | 7–13 Dec | Organised repo; tracking files | done |
 | 1. Proposal V8.2 | 1 | 7–13 Dec | Verified, fixed proposal | done |
-| 2. Data, structure, protocol | 1–2 | 7–20 Dec | Data manifests; isolability matrices; **frozen protocol**; held-out data locked | Protocol commit hash logged |
+| 2. Data, structure, protocol | 1–2 | 7–20 Dec | Data manifests; isolability matrices; **frozen protocol**; held-out recordings locked | done (D-024, tag `protocol-v1`) |
 | 3. Baselines and disagreement audit | 3–4 | 21 Dec–3 Jan | f0 and f1 on both benchmarks; disagreement-pair support | **A** data integrity, **B** opportunity |
 | 4. Analytical and synthetic validation | 5 | 4–10 Jan | Gaussian KL and Bayes-error identities; shrinkage-risk curve | Theory matches simulation |
 | 5. Gates on development data | 6–7 | 11–24 Jan | Full gate family and both placebos; comparator chosen by the frozen rule | Development report |
@@ -56,7 +56,7 @@ Weeks 3–4 fall over the holidays, so lighter progress there is expected. Phase
 3. **Licences.** Record the terms of use for both datasets in decisions.md before using them.
 4. **Structure.**
    - FDT structural isolability for S and S∪G on the organisers' `engine_model.py`. Freeze one primary sensor contrast and one control contrast.
-   - Reachability signatures for the 20 Chambers targets, checked against the paper's graph.
+   - Reachability signatures for the 20 Chambers targets, from the authors' published ground-truth graph.
 5. **Protocol.** `docs/protocol.md` fixes everything that must not change after seeing results:
    - endpoints and the β values;
    - independent units and outer recording folds;
@@ -70,9 +70,9 @@ Weeks 3–4 fall over the holidays, so lighter progress there is expected. Phase
 6. **Leakage tests.** These must pass before any model is fitted: no held-out recording or pair (either direction) may reach training, scaling, descriptor fitting or threshold selection.
 
 ### Phase 3: baselines and disagreement audit
-- Causal 5 s windows with a 1 s stride, past-only features, scalers fitted on training data only, and per-run balancing.
+- Chambers: raw sensor rows, scaler fitted on the reference recording, 5 contiguous time blocks for cross-fitting. LiU-ICE: causal 5 s windows with a 1 s stride, past-only features, scalers fitted on training data only, and per-run balancing. Details in `docs/protocol.md`.
 - f0 and f1 are logistic regression and histogram gradient boosting, with matched budgets.
-- Report disagreement counts, corrections and flips per pair, and the number of recordings per pair.
+- Report disagreement counts, corrections and flips per pair, and the number of recordings per pair. Commit the eligible and held-out pair lists before any test recording is opened.
 - Gate B fails if too few pairs reach m_min. In that case, analyse why and narrow the study rather than lower the threshold.
 
 ### Phase 4: analytical and synthetic validation
@@ -153,3 +153,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-07 | Fixed task owners dropped: tasks run in order, whoever is next takes them. Protocol draft written (task 2.7); freeze (2.8) awaits review of D-022 and D-023 |
 | 2026-12-07 | Protocol frozen (D-024, tag `protocol-v1`); D-022 and D-023 accepted; recording splits locked. Next: leakage tests (2.9), then baselines (phase 3) |
 | 2026-12-07 | Phase 2 complete: leakage guards and tests (2.9), recording-identity probe passed (D-025). Next: phase 3 baselines and the support audit |
+| 2026-12-07 | Audit before phase 3 (D-026): provenance and manifest checks in every script, LiU-ICE input whitelist, proposal and docs brought up to date |

@@ -142,3 +142,4 @@ D-022 and D-023 were accepted on 2026-12-07. Recording splits are locked in `res
 ## Amendments
 
 1. 2026-12-07 (D-025): the recording-identity probe draws its seed from the named stream `identity_probe`, added to the list in section 10. No other change.
+2. 2026-12-07 (D-026): clarifications that match the locked splits exactly. LiU-ICE recordings within a class are put in file-name order before the seeded shuffle, and classes are taken in alphabetical order (f_iml, f_pic, f_pim, f_waf, nominal). `results/protocol/splits.json` carries no provenance block, because its SHA-256 is recorded in D-024; every other result file does. Input whitelists for both benchmarks are in `micore_fuse.leakage`. No change to any split, threshold or endpoint.

@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from micore_fuse.leakage import check_inputs, drop_pairs, label_window, standardiser, train_only
+from micore_fuse.leakage import LIUICE_INPUTS, check_inputs, drop_pairs, label_window, standardiser, train_only
 from micore_fuse.splits import ORDER
 
 SPLITS = json.loads((Path(__file__).resolve().parents[1] / "results/protocol/splits.json").read_text())
@@ -35,6 +35,10 @@ def test_forbidden_inputs_rejected():
     for bad in ("timestamp", "counter", "config", "intervention", "red", "pol_1", "v_board", "target"):
         with pytest.raises(ValueError, match="forbidden"):
             check_inputs(["ir_1", bad])
+    assert check_inputs(["engine_speed"], LIUICE_INPUTS) == ["engine_speed"]
+    for bad in ("time", "ir_1"):
+        with pytest.raises(ValueError, match="forbidden"):
+            check_inputs([bad], LIUICE_INPUTS)
 
 
 def test_fit_refuses_test_recordings_and_scaler_ignores_nothing_else():

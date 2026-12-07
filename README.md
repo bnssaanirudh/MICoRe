@@ -49,4 +49,10 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[structure,dev]"
 .venv/bin/python experiments/fetch_data.py   # downloads into data/raw/, checks sizes and MD5
 .venv/bin/python -m pytest
+
+# phase 2 results (each script checks the raw data against data/manifests/ first)
+.venv/bin/python experiments/structure_liuice.py
+.venv/bin/python experiments/structure_chambers.py
+.venv/bin/python experiments/lock_splits.py      # must reproduce the SHA-256 recorded in D-024
+.venv/bin/python experiments/identity_probe.py
 ```

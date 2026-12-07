@@ -8,9 +8,11 @@ import itertools
 import json
 from pathlib import Path
 
+from micore_fuse.provenance import provenance
 from micore_fuse.structure import isolability_matrix, isolable_pairs
 
 ROOT = Path(__file__).resolve().parents[1]
+PROV = provenance("liuice_model")  # verifies the model files before they are executed
 spec = importlib.util.spec_from_file_location("engine_model", ROOT / "data/raw/liuice_model/engine_model.py")
 engine_model = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(engine_model)
@@ -37,6 +39,7 @@ out = {
     "candidates": list(CANDIDATES),
     "pairs": [list(p) for p in all_pairs],
     "subsets": rows,
+    "provenance": PROV,
 }
 dest = ROOT / "results/structure/liuice_isolability.json"
 dest.parent.mkdir(parents=True, exist_ok=True)

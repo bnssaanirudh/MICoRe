@@ -3,12 +3,18 @@ import numpy as np
 
 S = ["ir_1", "ir_2", "ir_3", "vis_1", "vis_2", "vis_3"]
 G = ["angle_1", "angle_2", "current"]
-ALLOWED_INPUTS = frozenset(S + G)  # Chambers; everything else (timestamp, counter, config, flag, intervention, actuators, targets) is forbidden
+# Everything outside these whitelists (timestamp, counter, config, flag, intervention, actuator settings,
+# targets, file or run ids, magnitudes, onset times, time) is forbidden as a model input.
+CHAMBERS_INPUTS = frozenset(S + G)
+LIUICE_INPUTS = frozenset([  # CSV names, mapping in D-020
+    "Intercooler_pressure", "intercooler_temperature", "intake_manifold_pressure", "air_mass_flow", "engine_speed",
+    "throttle_position", "wastegate_position", "injected_fuel_mass", "ambient_pressure", "ambient_temperature",
+])
 
 
-def check_inputs(columns):
-    """Raise if any model input is outside the sensor whitelist."""
-    bad = sorted(set(columns) - ALLOWED_INPUTS)
+def check_inputs(columns, allowed=CHAMBERS_INPUTS):
+    """Raise if any model input is outside the benchmark's sensor whitelist."""
+    bad = sorted(set(columns) - allowed)
     if bad:
         raise ValueError(f"forbidden model inputs: {bad}")
     return list(columns)

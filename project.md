@@ -10,7 +10,7 @@ Decide, for each disagreement between an incumbent fault classifier and a sensor
 - **RQ2 (explanatory):** Do structural isolability and incremental statistical distinguishability explain where confusion between competing faults drops, after accounting for baseline separation and training evidence?
 - **RQ3 (methodological, primary):** Does hierarchical physics-informed transfer improve the utility of diagnostic updates for rare and unseen disagreement pairs, compared with equally regularised non-physical alternatives?
 
-The hypotheses (H1–H5), endpoints and comparators are defined in the proposal. Before any tuning they will be frozen in `docs/protocol.md`.
+The hypotheses (H1–H5), endpoints and comparators are defined in the proposal. They are frozen in [docs/protocol.md](docs/protocol.md) (git tag `protocol-v1`, D-024).
 
 ## Scope
 
@@ -32,7 +32,7 @@ Out of scope:
 | Benchmark | Role | Incumbent sensors S | Added group G | Source |
 |---|---|---|---|---|
 | Causal Chambers `lt_interventions_standard_v1` | Primary methodological | ir_1..3, vis_1..3 | angle_1, angle_2, current | Gamella et al., Nat. Mach. Intell. 2025; MD5 `476664d024f88e8b7640998bb5e9ee33` |
-| LiU-ICE 2027 training data | Industrial validation | Must keep ypic, ypim, ywaf | Thermal/context or control signals (frozen in the protocol) | Linköping University diagnostic competition page; 41 CSV recordings |
+| LiU-ICE 2027 training data | Industrial validation (exploratory) | ypic, ypim, ywaf, yomega, yxpos, umf, uwg (D-022) | yTic (D-022) | Linköping University diagnostic competition page; 41 CSV recordings |
 | Synthetic Gaussian and structured worlds | Analytical checks and risk certificates | Generated | Generated | This project |
 
 ## Deliverables

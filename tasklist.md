@@ -13,7 +13,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 0.1 | Move all pre-V8 material into `history/` with history preserved | 1 | [x] | restructure commit |
 | 0.2 | New README, project.md, AGENTS.md, tasklist.md, decisions.md | 1 | [x] | restructure commit |
 | 0.3 | Confirm `history/tools/verify_v4b_results.py` still reproduces the nine V4B AP scores | 1 | [x] | script exits 0 after the move |
-| 0.4 | Confirm with the faculty guide: TARP review dates, report format, and each student's school affiliation | 1–2 | [ ] | guide's reply noted here |
+| 0.4 | Confirm with the faculty guide: TARP review dates, report format, and each student's school affiliation | 1–2 | [ ] | pending: needs the guide's reply |
 
 ## Phase 1: Proposal V8.2 (week 1)
 
@@ -23,7 +23,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 1.2 | Merge V8.1 improvements into the LaTeX source (G1+, G2S, nested holdout, learning curves, placebo, support audit, H5, diagram) | 1 | [x] | `proposal/MICoRe_FUSE_Proposal_V8_2.tex` |
 | 1.3 | Fixes: placebo for statistical descriptors; pre-specified comparator rule; formal Proposition/Lemma; measurable H5; direct verified facts; SafeProcess section | 1 | [x] | V8.2 §1.2 change table |
 | 1.4 | Layout: no orphaned headings, no broken filenames, no overfull boxes; render every page | 1 | [x] | 24 pages, 0 overfull boxes |
-| 1.5 | Review V8.2 and approve or request changes | 1–2 | [ ] | |
+| 1.5 | Review V8.2 and approve or request changes | 1–2 | [ ] | pending: a human read of the rebuilt PDF (updated 7 Dec by the audit, D-026) |
 
 ## Phase 2: Data, structure and protocol freeze (weeks 1–2)
 
@@ -33,9 +33,9 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 2.2 | Download Chambers `lt_interventions_standard_v1` (check MD5 `476664d0…`) and record SHA-256 per file | 1 | [x] | `data/manifests/chambers_lt_interventions_standard_v1.json` (MD5 matched; 59 CSVs) |
 | 2.3 | Download LiU-ICE `trainingdata_2027.zip` (61,341,355 bytes) and record SHA-256 for all 41 CSVs + fault-time file | 1 | [x] | `data/manifests/liuice_trainingdata_2027.json` (size matched; 42 files); model files in `liuice_model.json` |
 | 2.4 | Check the licence and terms of use for both datasets | 1 | [x] | D-019; column mapping D-020 |
-| 2.5 | FDT structural isolability matrices for S and S∪G on `engine_model.py` | 2 | [x] | `results/structure/liuice_isolability.json` (all 128 sets); contrasts proposed in D-022 (needs B's review) |
-| 2.6 | Chambers graph-reachability signatures for the 20 targets; confirm edges against the paper's appendix | 2 | [x] | `results/structure/chambers_signatures.json`; D-021 (13 pairs gained, 9 never) |
-| 2.7 | Write `docs/protocol.md`: endpoints, independent units, nested splits, held-out pairs, comparator family and selection rule, MDE, seeds, multiplicity | 2 | [x] | `docs/protocol.md` draft; judgement calls in D-023; awaiting review before freeze |
+| 2.5 | FDT structural isolability matrices for S and S∪G on `engine_model.py` | 2 | [x] | `results/structure/liuice_isolability.json` (all 128 sets); contrast frozen in D-022 |
+| 2.6 | Chambers graph-reachability signatures for the 20 targets; confirm edges against the paper's appendix | 2 | [x] | `results/structure/chambers_signatures.json` from the authors' published graph; D-021 (13 pairs gained, 9 never) |
+| 2.7 | Write `docs/protocol.md`: endpoints, independent units, nested splits, held-out pairs, comparator family and selection rule, MDE, seeds, multiplicity | 2 | [x] | `docs/protocol.md`; judgement calls in D-023 |
 | 2.8 | **Freeze the protocol**: commit it and record the hash in decisions.md; lock the held-out recordings and pairs | 2 | [x] | D-024; tag `protocol-v1`; `results/protocol/splits.json` |
 | 2.9 | Leakage tests: no held-out recording or pair reaches training, scaling, descriptor fitting or threshold selection | 2 | [x] | `src/micore_fuse/leakage.py`, `tests/test_leakage.py` (18 tests pass); identity probe passed, D-025 |
 

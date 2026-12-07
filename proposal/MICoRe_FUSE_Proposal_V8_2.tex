@@ -489,7 +489,7 @@ Formal low-risk certificates are therefore demonstrated on synthetic worlds; phy
 \item \emph{Actuators} (process-fault analogue). \fn{red}, \fn{green}, \fn{blue} reach all six light sensors and \fn{current}; \fn{pol_1}, \fn{pol_2} reach \fn{angle_j} and sensor 3; \fn{l_j1}, \fn{l_j2} reach sensor $j$.
 \item \emph{Sensor parameters} (sensor-fault analogue). \fn{osr_c}, \fn{v_c} reach only \fn{current}; \fn{osr_angle_j}, \fn{v_angle_j} only \fn{angle_j}; \fn{diode_ir_j}, \fn{t_ir_j} only \fn{ir_j}; \fn{diode_vis_j}, \fn{t_vis_j} only \fn{vis_j}.
 \end{itemize}
-The edge list is confirmed against the published graph figure before contrasts are frozen.
+The edge list matches the authors' published ground-truth graph for the standard configuration (57 edges, \fn{adjacency_lt_standard.csv} in the \fn{causalchamber} package, MIT licence). Over the 20 classes, 168 of 190 pairs are isolable on $S$ and 181 on $S\cup G$: 13 pairs gain isolability and 9 never become isolable.
 
 \textbf{Classes.} Closed-set classification over the 20 targets observed at two or more strengths: \fn{red}, \fn{green}, \fn{blue} and \fn{pol_1}, \fn{pol_2} (mid, strong); \fn{diode_ir_1..3} (mid, strong); \fn{t_ir_1..3}, \fn{t_vis_1..3} (weak, mid, strong); \fn{osr_angle_1}, \fn{osr_angle_2}, \fn{osr_c} (weak, mid, strong); \fn{v_angle_1}, \fn{v_angle_2}, \fn{v_c} (mid, strong). The \fn{l_*} and \fn{diode_vis_*} targets have a single strength and are excluded. This gives at most 190 unordered pairs; actual eligible pairs are set by the support audit. The reference experiment is used only for training-set feature standardisation.
 
@@ -522,7 +522,7 @@ Total & 5 classes & 41 & plus a fault-onset file for FTP-75\\
 \end{center}
 This matches the 3 nominal and 38 faulty datasets stated by the organisers and the DXC'26 shared data \cite{rogowski2026}; the ``eight datasets'' on the same page describe the older DXC'25 release. The leak fault appears only in WLTP, so leave-cycle-out tests cover four classes. No data licence is stated; confirm terms with the organisers before redistributing data.
 
-\textbf{Sensor contrast.} $S$ must contain \fn{ypic}, \fn{ypim} and \fn{ywaf}, otherwise a sensor fault on an excluded sensor is unobservable by construction. Candidate $G$ groups are drawn from \{\fn{yTic}, \fn{yxpos}, \fn{yomega}, \fn{ypamb}, \fn{yTamb}\} and the actuator commands. Using the FDT model, compute $I_{ij}(S)$ for every candidate subset and choose \emph{before} seeing held-out performance: one primary contrast with at least one pair whose isolability changes, and one control contrast with no change. If no admissible subset changes isolability, report that structural descriptors are constant on LiU-ICE and rely on $\widehat{\Delta D}$ only.
+\textbf{Sensor contrast.} $S$ must contain \fn{ypic}, \fn{ypim} and \fn{ywaf}, otherwise a sensor fault on an excluded sensor is unobservable by construction. Candidate $G$ groups are drawn from \{\fn{yTic}, \fn{yxpos}, \fn{yomega}, \fn{ypamb}, \fn{yTamb}\} and the actuator commands. Using the FDT model, compute $I_{ij}(S)$ for every candidate subset and choose \emph{before} seeing held-out performance: one primary contrast with at least one pair whose isolability changes, and one control contrast with no change. If no admissible subset changes isolability, report that structural descriptors are constant on LiU-ICE and rely on $\widehat{\Delta D}$ only. \textbf{Frozen choice (7 December 2026).} With \fn{ypic}, \fn{ypim}, \fn{ywaf} alone the model has structural redundancy 0. The incumbent adds the signals every engine controller has (\fn{yomega}, \fn{yxpos}, \fn{umf}, \fn{uwg}): redundancy 1, all four faults detectable, no pair isolable. The added group $G=\{$\fn{yTic}$\}$ makes all six fault pairs isolable; the control adds \fn{ypamb} and \fn{yTamb} with no change. $\Delta I$ is therefore identical for every LiU-ICE pair, so pair transfer there rests on $\widehat{\Delta D}$.
 
 \textbf{Splits.} Group by complete recording. Primary: grouped cross-validation over recordings with every evaluable class in training. Shift studies (H5), reported separately: leave-magnitude-out (train on $0.90/0.95/1.05/1.10$, test on $0.85/1.15$) and leave-cycle-out (WLTP $\to$ FTP-75). The DX'26 solution's change from shared-data to hidden-data scores (FAR 0.68\% to 7.86\%) shows why shift must be separated from i.i.d.\ evaluation \cite{rogowski2026}. Pre-onset segments of faulty recordings are not independent nominal recordings.
 
@@ -589,7 +589,7 @@ Three components: (1) sensor-group classifiers; (2) fault-pair descriptors and r
 \section{Work plan, team and publication}
 
 \subsection{Dated plan}
-Week 1 starts on 7 December 2026. The live task list with owners and status is kept in \fn{tasklist.md} and every decision in \fn{decisions.md} at the repository root.
+Week 1 starts on 7 December 2026. The live task list with status is kept in \fn{tasklist.md} and every decision in \fn{decisions.md} at the repository root.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{14mm}p{27mm}X@{}}
@@ -609,15 +609,8 @@ Week 1 starts on 7 December 2026. The live task list with owners and status is k
 \end{center}
 The schedule is a planning target, not a guarantee of acceptance or publication. TARP review dates are confirmed with the faculty guide.
 
-\subsection{Division of responsibilities}
-\begin{tabularx}{\linewidth}{@{}lX@{}}
-\toprule
-\textbf{Member} & \textbf{Lead responsibilities}\\\midrule
-Badampudi Agasthya Anirudh (23MID0054) & Data acquisition and manifests; FDT and Chambers structural analysis; physical baselines; V4A recovery; competition harness\\
-Akshat Agrawal (23MIC0079) & Mathematical specification; descriptors; hierarchical and matched gates; synthetic benchmark; calibration; learning curves\\
-Both & Protocol freeze; independent cross-checks of each other's results; competition entry; workbench; TARP report; manuscript\\
-\bottomrule
-\end{tabularx}
+\subsection{Working arrangement}
+Tasks are taken in the order of \fn{tasklist.md} by whichever member is next; there are no fixed leads. Each member independently cross-checks the other's results before a decision gate is marked passed.
 
 \subsection{Publication strategy}
 \textbf{Primary venue: Control Engineering Practice}, an IFAC applications journal that published the LiU-ICE six-solutions article and related engine-diagnosis work \cite{jung2025six,jung2018cep,lundgren2022}. Alternatives: ISA Transactions or Journal of Process Control if the findings are engineering-oriented; Engineering Applications of Artificial Intelligence if the learning method is the stronger contribution. The competition description is two pages and not an archival paper; the journal version must follow the journal's prior-publication policy. Before submitting, check current indexing, fees and open-access options, and ask the faculty guide whether TARP requires a submitted manuscript. No acceptance, quartile or timeline is promised. A patent is not a current priority.

@@ -12,12 +12,13 @@ from pathlib import Path
 
 import pandas as pd
 
+from micore_fuse.leakage import G, S
+from micore_fuse.provenance import provenance
+
 ROOT = Path(__file__).resolve().parents[1]
+PROV = provenance("chambers_ground_truth", "chambers_lt_interventions_standard_v1")
 adj = pd.read_csv(ROOT / "data/raw/chambers_ground_truth/adjacency_lt_standard.csv", index_col=0)
 assert list(adj.index) == list(adj.columns)
-
-S = ["ir_1", "ir_2", "ir_3", "vis_1", "vis_2", "vis_3"]
-G = ["angle_1", "angle_2", "current"]
 
 # Targets = intervened variables observed at two or more strengths in the dataset.
 names = [p.stem.removeprefix("uniform_") for p in (ROOT / "data/raw/chambers_lt_interventions_standard_v1").rglob("uniform_*.csv")]
@@ -65,7 +66,7 @@ summary = {
     "never": sum(not p["I_SG"] for p in pairs),
 }
 out = {"graph": "adjacency_lt_standard.csv (see data/manifests/chambers_ground_truth.json)",
-       "S": S, "G": G, "signatures": sig, "summary": summary, "pairs": pairs}
+       "S": S, "G": G, "signatures": sig, "summary": summary, "pairs": pairs, "provenance": PROV}
 dest = ROOT / "results/structure/chambers_signatures.json"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(json.dumps(out, indent=1) + "\n")

@@ -15,9 +15,11 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 
 from micore_fuse.leakage import G, S
+from micore_fuse.provenance import provenance
 from micore_fuse.splits import chambers_split, stream
 
 ROOT = Path(__file__).resolve().parents[1]
+PROV = provenance("chambers_lt_interventions_standard_v1")
 RAW = next((ROOT / "data/raw/chambers_lt_interventions_standard_v1").rglob("uniform_reference.csv")).parent
 NONPHYS, PHYS, THRESH = ["v_board", "v_reg"], S + G, 0.60
 seed = int(stream("identity_probe").integers(2**31))
@@ -51,6 +53,7 @@ res["summary"] = {
     "same_target_nonphysical_mean": float(np.mean(np_acc)),
     "targets_flagged": [r["target"] for r in res["same_target"] if r["nonphysical"] > THRESH],
 }
+res["provenance"] = PROV
 dest = ROOT / "results/protocol/identity_probe.json"
 dest.write_text(json.dumps(res, indent=1) + "\n")
 print(json.dumps(res["summary"], indent=1), res["reference_halves"])

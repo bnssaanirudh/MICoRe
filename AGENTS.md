@@ -15,11 +15,13 @@ These rules apply to everyone who changes this repository: both team members and
 ## Research integrity
 
 - `history/` is read-only. Never edit, regenerate or overwrite anything in it.
-- Freeze `docs/protocol.md` (endpoints, splits, comparators, selection rules, seeds) and record its commit hash in `decisions.md` before tuning anything.
+- Freeze `docs/protocol.md` (endpoints, splits, comparators, selection rules, seeds) and record its hash in `decisions.md` before tuning anything (done: tag `protocol-v1`, D-024). Later changes need a new decision and a dated amendment at the bottom of the protocol.
 - Do not load, inspect or tune on held-out recordings or held-out disagreement pairs before the primary comparison. Leakage tests in `tests/` must pass.
 - Every number quoted in the proposal, report or paper must trace back to a file in `results/` or a cited primary source.
 - Keep negative results. If a gate fails, narrow the claim; do not change the endpoint.
 - Raw data goes in `data/raw/`, which is git-ignored. Record the source URL, size and SHA-256 of every file in `data/manifests/`.
+- Every experiment script calls `micore_fuse.provenance.provenance(...)`, which verifies the raw files against their manifests and records the commit, protocol hash and manifest hashes in its result file.
+- Every fit goes through the guards in `micore_fuse.leakage` (input whitelist, train-only rows, held-out pair removal).
 
 ## Code
 
