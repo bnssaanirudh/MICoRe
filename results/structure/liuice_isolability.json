@@ -5152,5 +5152,13 @@
     ]
    ]
   }
- ]
+ ],
+ "provenance": {
+  "git_commit": "ce29fe1d42e6c5d81a0cd4579d92f78e03d6d466",
+  "git_dirty": false,
+  "protocol_sha256": "c7fe3ccea3400205220f66b299396f49195387f84ad43330500e7ce39cbfc01f",
+  "manifests": {
+   "liuice_model": "84fe50a45663058ca73e54c38a65bdf1f5ab5f451742d00b4b61b3494321a424"
+  }
+ }
 }
