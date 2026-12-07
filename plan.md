@@ -151,3 +151,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-07 | Phase 2 steps 1–3 done: environment, data manifests for Chambers and LiU-ICE, licences (D-019), column mapping (D-020) |
 | 2026-12-07 | Structure done: Chambers signatures (D-021); LiU-ICE isolability for all sensor sets, contrasts proposed (D-022). Competition entry stays mandatory (D-005) |
 | 2026-12-07 | Fixed task owners dropped: tasks run in order, whoever is next takes them. Protocol draft written (task 2.7); freeze (2.8) awaits review of D-022 and D-023 |
+| 2026-12-07 | Protocol frozen (D-024, tag `protocol-v1`); D-022 and D-023 accepted; recording splits locked. Next: leakage tests (2.9), then baselines (phase 3) |

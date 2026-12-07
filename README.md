@@ -28,7 +28,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 | [decisions.md](decisions.md) | Log of every project decision with its reason |
 | [AGENTS.md](AGENTS.md) | Working rules for contributors and coding assistants |
 | [proposal/](proposal/) | Current proposal V8.2 (LaTeX + PDF) and earlier versions in `previous/` |
-| [docs/protocol.md](docs/protocol.md) | Study protocol (draft until frozen in task 2.8) |
+| [docs/protocol.md](docs/protocol.md) | Study protocol (frozen, tag `protocol-v1`) |
 | `src/micore_fuse/` | Library code: data manifests (done); structural analysis, models, gates, evaluation (planned) |
 | `experiments/` | Run scripts: `fetch_data.py` downloads and verifies all datasets |
 | `tests/` | Unit tests (`pytest`); leakage tests planned |
@@ -40,7 +40,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 ## Status
 
-Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structural analysis and the protocol freeze are next. No V8 experiments have been run yet. Current status lives in [tasklist.md](tasklist.md).
+Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis is done and the protocol is frozen; leakage tests and baselines are next. No V8 experiments have been run yet. Current status lives in [tasklist.md](tasklist.md).
 
 ## Setup
 

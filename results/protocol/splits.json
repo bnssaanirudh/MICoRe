@@ -1,0 +1,227 @@
+{
+ "master_seed": 20261207,
+ "chambers": {
+  "development": [
+   "blue_mid",
+   "diode_ir_1_mid",
+   "diode_ir_2_mid",
+   "diode_ir_3_mid",
+   "green_mid",
+   "osr_angle_1_mid",
+   "osr_angle_1_weak",
+   "osr_angle_2_mid",
+   "osr_angle_2_weak",
+   "osr_c_mid",
+   "osr_c_weak",
+   "pol_1_mid",
+   "pol_2_mid",
+   "red_mid",
+   "t_ir_1_mid",
+   "t_ir_1_weak",
+   "t_ir_2_mid",
+   "t_ir_2_weak",
+   "t_ir_3_mid",
+   "t_ir_3_weak",
+   "t_vis_1_mid",
+   "t_vis_1_weak",
+   "t_vis_2_mid",
+   "t_vis_2_weak",
+   "t_vis_3_mid",
+   "t_vis_3_weak",
+   "v_angle_1_mid",
+   "v_angle_2_mid",
+   "v_c_mid"
+  ],
+  "test": [
+   "blue_strong",
+   "diode_ir_1_strong",
+   "diode_ir_2_strong",
+   "diode_ir_3_strong",
+   "green_strong",
+   "osr_angle_1_strong",
+   "osr_angle_2_strong",
+   "osr_c_strong",
+   "pol_1_strong",
+   "pol_2_strong",
+   "red_strong",
+   "t_ir_1_strong",
+   "t_ir_2_strong",
+   "t_ir_3_strong",
+   "t_vis_1_strong",
+   "t_vis_2_strong",
+   "t_vis_3_strong",
+   "v_angle_1_strong",
+   "v_angle_2_strong",
+   "v_c_strong"
+  ]
+ },
+ "liuice": {
+  "recordings": {
+   "ftp75city2_NF": {
+    "class": "nominal",
+    "fold": 4
+   },
+   "ftp75city2_f_pic_085": {
+    "class": "f_pic",
+    "fold": 2
+   },
+   "ftp75city2_f_pic_090": {
+    "class": "f_pic",
+    "fold": 2
+   },
+   "ftp75city2_f_pic_095": {
+    "class": "f_pic",
+    "fold": 1
+   },
+   "ftp75city2_f_pic_105": {
+    "class": "f_pic",
+    "fold": 0
+   },
+   "ftp75city2_f_pic_110": {
+    "class": "f_pic",
+    "fold": 3
+   },
+   "ftp75city2_f_pic_115": {
+    "class": "f_pic",
+    "fold": 2
+   },
+   "ftp75city2_f_pim_085": {
+    "class": "f_pim",
+    "fold": 0
+   },
+   "ftp75city2_f_pim_090": {
+    "class": "f_pim",
+    "fold": 2
+   },
+   "ftp75city2_f_pim_095": {
+    "class": "f_pim",
+    "fold": 3
+   },
+   "ftp75city2_f_pim_105": {
+    "class": "f_pim",
+    "fold": 4
+   },
+   "ftp75city2_f_pim_110": {
+    "class": "f_pim",
+    "fold": 1
+   },
+   "ftp75city2_f_pim_115": {
+    "class": "f_pim",
+    "fold": 2
+   },
+   "ftp75city2_f_waf_085": {
+    "class": "f_waf",
+    "fold": 2
+   },
+   "ftp75city2_f_waf_090": {
+    "class": "f_waf",
+    "fold": 0
+   },
+   "ftp75city2_f_waf_095": {
+    "class": "f_waf",
+    "fold": 1
+   },
+   "ftp75city2_f_waf_105": {
+    "class": "f_waf",
+    "fold": 4
+   },
+   "ftp75city2_f_waf_110": {
+    "class": "f_waf",
+    "fold": 1
+   },
+   "ftp75city2_f_waf_115": {
+    "class": "f_waf",
+    "fold": 0
+   },
+   "wltp_NF": {
+    "class": "nominal",
+    "fold": 3
+   },
+   "wltp_NF_2": {
+    "class": "nominal",
+    "fold": 0
+   },
+   "wltp_f_iml_4mm": {
+    "class": "f_iml",
+    "fold": 1
+   },
+   "wltp_f_iml_6mm": {
+    "class": "f_iml",
+    "fold": 0
+   },
+   "wltp_f_pic_085": {
+    "class": "f_pic",
+    "fold": 4
+   },
+   "wltp_f_pic_090": {
+    "class": "f_pic",
+    "fold": 1
+   },
+   "wltp_f_pic_095": {
+    "class": "f_pic",
+    "fold": 4
+   },
+   "wltp_f_pic_105": {
+    "class": "f_pic",
+    "fold": 3
+   },
+   "wltp_f_pic_110": {
+    "class": "f_pic",
+    "fold": 3
+   },
+   "wltp_f_pic_115": {
+    "class": "f_pic",
+    "fold": 0
+   },
+   "wltp_f_pim_085": {
+    "class": "f_pim",
+    "fold": 4
+   },
+   "wltp_f_pim_090": {
+    "class": "f_pim",
+    "fold": 0
+   },
+   "wltp_f_pim_095": {
+    "class": "f_pim",
+    "fold": 0
+   },
+   "wltp_f_pim_105": {
+    "class": "f_pim",
+    "fold": 3
+   },
+   "wltp_f_pim_110": {
+    "class": "f_pim",
+    "fold": 4
+   },
+   "wltp_f_pim_115": {
+    "class": "f_pim",
+    "fold": 1
+   },
+   "wltp_f_waf_085": {
+    "class": "f_waf",
+    "fold": 3
+   },
+   "wltp_f_waf_090": {
+    "class": "f_waf",
+    "fold": 2
+   },
+   "wltp_f_waf_095": {
+    "class": "f_waf",
+    "fold": 3
+   },
+   "wltp_f_waf_105": {
+    "class": "f_waf",
+    "fold": 1
+   },
+   "wltp_f_waf_110": {
+    "class": "f_waf",
+    "fold": 2
+   },
+   "wltp_f_waf_115": {
+    "class": "f_waf",
+    "fold": 4
+   }
+  }
+ },
+ "pairs": "Held-out pairs follow from the support audit on development data (protocol section 4); that list is committed before any test recording is opened."
+}

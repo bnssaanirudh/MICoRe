@@ -36,7 +36,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 2.5 | FDT structural isolability matrices for S and S∪G on `engine_model.py` | 2 | [x] | `results/structure/liuice_isolability.json` (all 128 sets); contrasts proposed in D-022 (needs B's review) |
 | 2.6 | Chambers graph-reachability signatures for the 20 targets; confirm edges against the paper's appendix | 2 | [x] | `results/structure/chambers_signatures.json`; D-021 (13 pairs gained, 9 never) |
 | 2.7 | Write `docs/protocol.md`: endpoints, independent units, nested splits, held-out pairs, comparator family and selection rule, MDE, seeds, multiplicity | 2 | [x] | `docs/protocol.md` draft; judgement calls in D-023; awaiting review before freeze |
-| 2.8 | **Freeze the protocol**: commit it and record the hash in decisions.md; lock the held-out recordings and pairs | 2 | [ ] | next: both members review the draft, accept D-022 and D-023, then commit the frozen file and record its hash |
+| 2.8 | **Freeze the protocol**: commit it and record the hash in decisions.md; lock the held-out recordings and pairs | 2 | [x] | D-024; tag `protocol-v1`; `results/protocol/splits.json` |
 | 2.9 | Leakage tests: no held-out recording or pair reaches training, scaling, descriptor fitting or threshold selection | 2 | [ ] | `tests/` passing |
 
 ## Phase 3: Baselines and disagreement audit (weeks 3–4)
