@@ -1,0 +1,166 @@
+{
+ "windows": 55448,
+ "recordings": 41,
+ "classes": [
+  "f_iml",
+  "f_pic",
+  "f_pim",
+  "f_waf",
+  "nominal"
+ ],
+ "window_counts_by_class": {
+  "f_iml": 3323,
+  "f_pic": 14365,
+  "f_pim": 14438,
+  "f_waf": 14374,
+  "nominal": 8948
+ },
+ "families": {
+  "logreg": {
+   "f0": "C=10",
+   "f1": "C=10",
+   "f0_macro_f1": 0.26788638756254224,
+   "f1_macro_f1": 0.3092530853734845,
+   "disagreement_rate": 0.3181539460395325
+  },
+  "hgb": {
+   "f0": "depth=5",
+   "f1": "depth=5",
+   "f0_macro_f1": 0.5844270259838347,
+   "f1_macro_f1": 0.5731601115111996,
+   "disagreement_rate": 0.2791444236040975
+  }
+ },
+ "primary_family": "hgb",
+ "events": 15478,
+ "pairs": [
+  {
+   "pair": [
+    "f_iml",
+    "f_pic"
+   ],
+   "events": 207,
+   "recordings": 7,
+   "corrections": 77,
+   "flips": 128,
+   "neutral": 2,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_iml",
+    "f_pim"
+   ],
+   "events": 812,
+   "recordings": 18,
+   "corrections": 339,
+   "flips": 140,
+   "neutral": 333,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_iml",
+    "f_waf"
+   ],
+   "events": 869,
+   "recordings": 22,
+   "corrections": 471,
+   "flips": 68,
+   "neutral": 330,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_iml",
+    "nominal"
+   ],
+   "events": 190,
+   "recordings": 10,
+   "corrections": 69,
+   "flips": 104,
+   "neutral": 17,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_pic",
+    "f_pim"
+   ],
+   "events": 130,
+   "recordings": 14,
+   "corrections": 13,
+   "flips": 114,
+   "neutral": 3,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_pic",
+    "f_waf"
+   ],
+   "events": 262,
+   "recordings": 17,
+   "corrections": 53,
+   "flips": 28,
+   "neutral": 181,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_pic",
+    "nominal"
+   ],
+   "events": 128,
+   "recordings": 9,
+   "corrections": 54,
+   "flips": 22,
+   "neutral": 52,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_pim",
+    "f_waf"
+   ],
+   "events": 6139,
+   "recordings": 37,
+   "corrections": 2529,
+   "flips": 2460,
+   "neutral": 1150,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_pim",
+    "nominal"
+   ],
+   "events": 3150,
+   "recordings": 40,
+   "corrections": 861,
+   "flips": 1614,
+   "neutral": 675,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_waf",
+    "nominal"
+   ],
+   "events": 3591,
+   "recordings": 37,
+   "corrections": 709,
+   "flips": 1251,
+   "neutral": 1631,
+   "eligible": true
+  }
+ ],
+ "provenance": {
+  "git_commit": "eeb7feb670c001e2ad940743af3e23cb9e676b35",
+  "git_dirty": false,
+  "protocol_sha256": "c7fe3ccea3400205220f66b299396f49195387f84ad43330500e7ce39cbfc01f",
+  "manifests": {
+   "liuice_trainingdata_2027": "017551992e694605d71a8c5daa71d6cf7d84bab17197b51169267c3da4e01eaa"
+  }
+ }
+}
