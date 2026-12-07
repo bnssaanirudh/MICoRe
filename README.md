@@ -1,36 +1,42 @@
 # MICoRe-FUSE
 
-**Graph-Guided Multisource Residual Fusion for Causal Intervention Localization under Graph and Measurement Uncertainty**
+**When Should an Added Sensor Change the Diagnosis? Physics-Guided Safe Sensor Fusion for Reliable Industrial Fault Isolation**
 
-Updated 3 December 2026. Maintainer: Badampudi Agasthya Anirudh, VIT Vellore, SCOPE.
+TARP (Technical Answers for Real World Problems) research project, VIT Vellore.
 
-MICoRe-FUSE studies whether graph-guided residuals from multiple measurement sources can identify the mechanism that changed, distinguish downstream effects, and expose failures under graph errors and distribution shift.
+| Team member | Registration |
+|---|---|
+| Badampudi Agasthya Anirudh | 23MID0054 |
+| Akshat Agrawal | 23MIC0079 |
 
-## Records in this update
+## What this project studies
 
-- 24 recovered original notebooks, including the latest standalone V4A synthetic and V4B physical/external notebooks.
-- V4 common and physical source modules under [code/v4](code/v4).
-- Complete [V4B results ZIP](archives/MICoRe_FUSE_V4B_Results.zip), including predictions, paired features, logs, inventories, and gates.
-- Complete text extractions of 12 manuscripts, supplements, and proposals under [documents/text](documents/text). Original PDF binaries remain pending.
-- Research history and audits under [records](records).
-- [Latest evidence](docs/LATEST_EVIDENCE.md), [research history](docs/RESEARCH_HISTORY.md), [roadmap](ROADMAP.md), [reproduction](docs/REPRODUCIBILITY.md), and [TARP integration](docs/TARP_INTEGRATION.md).
-- Previous repository tree under [legacy/pre-fuse-2026-06-09](legacy/pre-fuse-2026-06-09), with Git history preserved.
+An industrial diagnoser running on its existing sensors (the *incumbent*) can be upgraded with an added sensor group (the *fused* model). Whenever the two disagree, accepting the fused diagnosis can either fix an error (a correction) or break a diagnosis that was correct (a negative flip). MICoRe-FUSE learns a gate that decides, for each disagreement, whether to accept the update. The central question is whether physical knowledge improves this decision for rare or unseen fault pairs. That knowledge comes from structural fault isolability and incremental distinguishability, and is shared through hierarchical partial pooling.
 
-**The full collection upload is incomplete.** Local recovery prepared 1,282 unique source files, including 85 notebooks and 47 archives. The source computer became unavailable during the large transfer. This update contains records recovered without that computer and the transferred V4B ZIP. See [publication status](index/PUBLICATION_STATUS.json) and [pending uploads](index/PENDING_UPLOADS.md).
+- **Primary benchmark:** Causal Chambers light tunnel, `lt_interventions_standard_v1` (real physical testbed, 20 intervention targets).
+- **Industrial validation:** LiU-ICE engine air-path benchmark (2027 training data, 41 recordings).
+- **External blind test:** IFAC SafeProcess 2027 diagnostic competition, LiU-ICE track (submission due 29 April 2027).
+- **Target journal:** Control Engineering Practice.
 
-## Latest results
+## Where things are
 
-| Study | Endpoint/scope | Result | Interpretation |
-|---|---|---|---|
-| FUSE prototype | Binary any-intervention detection | Joint AUPRC 0.9290; independent 0.9283 | Material covariance benefit not established |
-| V3 N11 | Mechanism localization; 12 worlds | FUSE 0.6240 vs weak logistic 0.6188; delta 0.0052, 95% interval −0.0049 to 0.0157 | Superiority inconclusive |
-| V4A | Synthetic localization; 32 primary worlds | V4_sparse 0.931843; matched filter 0.920946; diagonal sparse 0.864746 | Positive synthetic comparison under a different protocol |
-| V4B | Physical assigned-condition ranking; within-experiment split | Full covariance 0.465933 vs early-fusion logistic 0.653190; 1,440 test rows | Negative transfer; independent-run validation false |
+| Path | Contents |
+|---|---|
+| [project.md](project.md) | Scope, research questions, benchmarks, deliverables, constraints, roles |
+| [tasklist.md](tasklist.md) | Every task with owner, target week and status. **Start here to see progress.** |
+| [decisions.md](decisions.md) | Log of every project decision with its reason |
+| [AGENTS.md](AGENTS.md) | Working rules for contributors and coding assistants |
+| [proposal/](proposal/) | Current proposal (LaTeX + PDF) and earlier versions |
+| `docs/` | Protocol and method notes for the current study (created as work starts) |
+| `src/micore_fuse/` | Library code: data loaders, structural analysis, models, gates, evaluation (planned) |
+| `experiments/` | Configurations and run scripts (planned) |
+| `tests/` | Unit and leakage tests (planned) |
+| `competition/` | SafeProcess 2027 `DiagnosisSystem` entry and Docker setup (planned) |
+| `workbench/` | Interactive diagnostic workbench demo (planned) |
+| `data/` | `manifests/` tracked (sources, sizes, hashes); `raw/` is git-ignored |
+| `results/` | Frozen outputs of completed studies |
+| [history/](history/) | Read-only record of all pre-V8 work (KG, V3, V4A, V4B, manuscripts, audits) |
 
-V4A reports 290/290 units complete, but its gate sets `paper_claims_allowed=false`. V4B reports 0/12 external worlds verified, PRONTO blocked, and `journal_ready=false`.
+## Status
 
-Before interruption, local checks reproduced 416 V4A primary AP scores and nine physical-pilot AP scores; checked 290 prediction hashes; parsed 85 notebooks; verified 47 ZIP CRCs and 1,282 source SHA-256 values. Training and bootstrap intervals were not rerun.
-
-## Research objective
-
-Isolate the incremental value of dependence-aware fusion under matched supervision, explain physical failure cases, and validate transfer using independent experimental runs. Information Fusion is a previously considered target, conditional on evidence and novelty; no readiness or acceptance is implied. Historical versions retain their original authorship/claim context.
+Repository reorganised and project plan agreed; proposal V8.2 in preparation. No V8 experiments have been run yet. Current status lives in [tasklist.md](tasklist.md).

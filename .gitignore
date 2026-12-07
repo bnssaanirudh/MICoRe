@@ -5,3 +5,20 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# OS and local tooling
+.DS_Store
+.code-review-graph/
+drafts/
+
+# Data (manifests are tracked; raw files are not)
+data/raw/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
