@@ -1,0 +1,25 @@
+[project]
+name = "micore-fuse"
+version = "0.1.0"
+description = "Physics-guided selective sensor fusion for reliable industrial fault isolation"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+structure = ["faultdiagnosistoolbox==0.12.6"]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -491,12 +491,12 @@ Formal low-risk certificates are therefore demonstrated on synthetic worlds; phy
 \end{itemize}
 The edge list is confirmed against the published graph figure before contrasts are frozen.
 
-\textbf{Classes.} Closed-set classification over the 20 targets observed at two or more strengths: \fn{red}, \fn{green}, \fn{blue} and \fn{pol_1}, \fn{pol_2} (mid, strong); \fn{diode_ir_1..3} (mid, strong); \fn{t_ir_1..3}, \fn{t_vis_1..3} (weak, mid, strong); \fn{osr_1}, \fn{osr_2}, \fn{osr_c} (weak, mid, strong); \fn{v_angle_1}, \fn{v_angle_2}, \fn{v_c} (mid, strong). The \fn{l_*} and \fn{diode_vis_*} targets have a single strength and are excluded. This gives at most 190 unordered pairs; actual eligible pairs are set by the support audit. The reference experiment is used only for training-set feature standardisation.
+\textbf{Classes.} Closed-set classification over the 20 targets observed at two or more strengths: \fn{red}, \fn{green}, \fn{blue} and \fn{pol_1}, \fn{pol_2} (mid, strong); \fn{diode_ir_1..3} (mid, strong); \fn{t_ir_1..3}, \fn{t_vis_1..3} (weak, mid, strong); \fn{osr_angle_1}, \fn{osr_angle_2}, \fn{osr_c} (weak, mid, strong); \fn{v_angle_1}, \fn{v_angle_2}, \fn{v_c} (mid, strong). The \fn{l_*} and \fn{diode_vis_*} targets have a single strength and are excluded. This gives at most 190 unordered pairs; actual eligible pairs are set by the support audit. The reference experiment is used only for training-set feature standardisation.
 
 \textbf{Sensor contrast.} $S=\{$\fn{ir_1..3}, \fn{vis_1..3}$\}$, $G=\{$\fn{angle_1}, \fn{angle_2}, \fn{current}$\}$. The graph predicts:
 \begin{itemize}
-\item \emph{Isolability gained}: \fn{pol_1} vs \fn{pol_2} (both reach only sensor 3 within $S$); \fn{osr_1} vs \fn{osr_2}; current-sensor parameters vs angle-sensor parameters.
-\item \emph{Never structurally isolable (control pairs)}: \fn{diode_ir_j} vs \fn{t_ir_j}; \fn{osr_j} vs \fn{v_angle_j}; \fn{osr_c} vs \fn{v_c}.
+\item \emph{Isolability gained}: \fn{pol_1} vs \fn{pol_2} (both reach only sensor 3 within $S$); \fn{osr_angle_1} vs \fn{osr_angle_2}; current-sensor parameters vs angle-sensor parameters.
+\item \emph{Never structurally isolable (control pairs)}: \fn{diode_ir_j} vs \fn{t_ir_j}; \fn{osr_angle_j} vs \fn{v_angle_j}; \fn{osr_c} vs \fn{v_c}.
 \item \emph{Structurally identical but statistically distinct}: \fn{red}, \fn{green}, \fn{blue} share a signature but differ in spectral response, so the quantitative $\widehat{\Delta D}$ is needed alongside $\Delta I$.
 \end{itemize}
 

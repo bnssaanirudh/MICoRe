@@ -1,0 +1,31 @@
+{
+  "source": "https://vehsys.gitlab-pages.liu.se/diagnostic_competition/",
+  "citation": "Organisers' Fault Diagnosis Toolbox model of the LiU-ICE air path",
+  "retrieved": "2026-12-07",
+  "downloads": [
+    {
+      "url": "https://vehsys.gitlab-pages.liu.se/diagnostic_competition/competition/model/engine_model.py",
+      "bytes": 10853,
+      "md5": "2208c2c01ea4c8ab7ca86a3143e432df",
+      "sha256": "d5ca139feda282fb54561f946384cc5517057784d278d6c827860e06a25633ec"
+    },
+    {
+      "url": "https://vehsys.gitlab-pages.liu.se/diagnostic_competition/competition/model/main.py",
+      "bytes": 539,
+      "md5": "f6e00849a13ee5eeff92af14aff75888",
+      "sha256": "3c31361af47eeea621c38fac98c6b23c8f448f8be12d31622e7194cfd2e4ea56"
+    }
+  ],
+  "files": [
+    {
+      "path": "engine_model.py",
+      "bytes": 10853,
+      "sha256": "d5ca139feda282fb54561f946384cc5517057784d278d6c827860e06a25633ec"
+    },
+    {
+      "path": "main.py",
+      "bytes": 539,
+      "sha256": "3c31361af47eeea621c38fac98c6b23c8f448f8be12d31622e7194cfd2e4ea56"
+    }
+  ]
+}
