@@ -25,7 +25,8 @@ def provenance(*datasets, root=ROOT):
     git = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
     return {
         "git_commit": git("rev-parse", "HEAD"),
-        "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
+        # results/ is excluded: scripts write there, so it would mark every later run as dirty
+        "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!results")),
         "protocol_sha256": sha256_file(root / "docs" / "protocol.md"),
         "manifests": {d: verify_manifest(d, root) for d in datasets},
     }
