@@ -26,7 +26,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 | [tasklist.md](tasklist.md) | Every task with owner, target week and status. **Start here to see progress.** |
 | [decisions.md](decisions.md) | Log of every project decision with its reason |
 | [AGENTS.md](AGENTS.md) | Working rules for contributors and coding assistants |
-| [proposal/](proposal/) | Current proposal (LaTeX + PDF) and earlier versions |
+| [proposal/](proposal/) | Current proposal V8.2 (LaTeX + PDF) and earlier versions in `previous/` |
 | `docs/` | Protocol and method notes for the current study (created as work starts) |
 | `src/micore_fuse/` | Library code: data loaders, structural analysis, models, gates, evaluation (planned) |
 | `experiments/` | Configurations and run scripts (planned) |
@@ -39,4 +39,4 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 ## Status
 
-Repository reorganised and project plan agreed; proposal V8.2 in preparation. No V8 experiments have been run yet. Current status lives in [tasklist.md](tasklist.md).
+Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)); data acquisition and protocol freeze are next. No V8 experiments have been run yet. Current status lives in [tasklist.md](tasklist.md).

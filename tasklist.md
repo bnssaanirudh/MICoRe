@@ -19,10 +19,10 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 | # | Task | Owner | Week | Status | Evidence |
 |---|---|---|---|---|---|
-| 1.1 | Verify every reference and the new related work against Crossref, DataCite or arXiv | A | 1 | [ ] | |
-| 1.2 | Merge V8.1 improvements into the LaTeX source (G1+, G2S, nested holdout, learning curves, placebo, support audit, H5, diagram) | A | 1 | [ ] | |
-| 1.3 | Fixes: placebo for statistical descriptors; pre-specified comparator rule; formal Proposition/Lemma; measurable H5; direct verified facts; SafeProcess section | A | 1 | [ ] | |
-| 1.4 | Layout: no orphaned headings, no broken filenames, no overfull boxes; render every page | A | 1 | [ ] | |
+| 1.1 | Verify every reference and the new related work against Crossref, DataCite or arXiv | A | 1 | [x] | every DOI and arXiv ID checked 7 Dec 2026; IJC 2018 entry corrected to 93(3):629–639, 2020 |
+| 1.2 | Merge V8.1 improvements into the LaTeX source (G1+, G2S, nested holdout, learning curves, placebo, support audit, H5, diagram) | A | 1 | [x] | `proposal/MICoRe_FUSE_Proposal_V8_2.tex` |
+| 1.3 | Fixes: placebo for statistical descriptors; pre-specified comparator rule; formal Proposition/Lemma; measurable H5; direct verified facts; SafeProcess section | A | 1 | [x] | V8.2 §1.2 change table |
+| 1.4 | Layout: no orphaned headings, no broken filenames, no overfull boxes; render every page | A | 1 | [x] | 24 pages, 0 overfull boxes |
 | 1.5 | Review V8.2 and approve or request changes | B | 1–2 | [ ] | |
 
 ## Phase 2: Data, structure and protocol freeze (weeks 1–2)

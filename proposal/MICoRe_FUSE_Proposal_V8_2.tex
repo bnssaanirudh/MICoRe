@@ -1,0 +1,711 @@
+% MICoRe-FUSE research proposal V8.2 -- compile with xelatex (twice)
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{unicode-math}
+\setmainfont{Charter}[UprightFont=* Roman,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmathfont{STIX Two Math}
+\setsansfont{Helvetica Neue}
+\usepackage[a4paper,margin=2.3cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{1B3A52}
+\definecolor{tealc}{HTML}{127C82}
+\definecolor{softt}{HTML}{EAF4F4}
+\definecolor{softr}{HTML}{FBEFEA}
+\usepackage{booktabs,tabularx,array,multirow,colortbl,longtable}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\makeatletter
+% keep a heading together with the first lines that follow it (needspace-style)
+\newcommand{\keepspace}[1]{\par\vskip\z@\@plus#1\relax\penalty-100\vskip\z@\@plus-#1\relax}
+\makeatother
+\usepackage{titlesec}
+\titleformat{\section}{\keepspace{14\baselineskip}\Large\bfseries\color{navy}}{\color{tealc}\thesection}{0.7em}{}
+\titleformat{\subsection}{\keepspace{6\baselineskip}\large\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\keepspace{4\baselineskip}\normalsize\bfseries\color{tealc}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}MICoRe-FUSE \textbar{} V8.2}
+\fancyhead[R]{\small\color{navy}TARP research proposal}
+\fancyfoot[L]{\small VIT Vellore \textbar{} TARP}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=tealc,citecolor=tealc}
+\renewcommand{\UrlBreaks}{\do\/\do\_\do\-\do\.}
+\newcommand{\fn}[1]{{\small\path{#1}}}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+\newcommand{\cbox}[3]{\par\smallskip\noindent\fcolorbox{tealc}{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\textbf{\color{navy}#2}\par\smallskip #3\end{minipage}}\par\smallskip}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\1}{\mathbf{1}}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+% ------------------------------------------------------------------ cover
+\begin{titlepage}
+\thispagestyle{empty}
+{\color{tealc}\bfseries\small RESEARCH PROPOSAL \textbar{} V8.2}\par
+\vspace{2.2cm}
+{\color{tealc}\rule{\linewidth}{1.4pt}}\par\vspace{0.5cm}
+{\fontsize{40}{44}\selectfont\bfseries\color{navy} MICoRe-FUSE}\par
+\vspace{0.9cm}
+{\LARGE\color{navy} When Should an Added Sensor Change the Diagnosis?}\par\vspace{0.25cm}
+{\Large\color{navy} Physics-Guided Safe Sensor Fusion for Reliable Industrial Fault Isolation}\par
+\vspace{0.8cm}
+{\large Research proposal, evidence audit, frozen evaluation design and project plan}\par
+\vfill
+\begin{tabular}{@{}ll@{}}
+\textbf{Team members} & \textbf{Registration number}\\
+Badampudi Agasthya Anirudh & 23MID0054\\
+Akshat Agrawal & 23MIC0079\\[4pt]
+\end{tabular}\par
+\vspace{0.3cm}
+Vellore Institute of Technology, Vellore\\
+Course: TARP (Technical Answers for Real World Problems)\\
+School affiliation and faculty guide: to be confirmed with the course office
+\par\vspace{0.4cm}
+{\color{tealc}\rule{\linewidth}{0.6pt}}\par
+\small
+\textbf{Primary journal target:} Control Engineering Practice\\
+\textbf{Alternatives:} ISA Transactions; Journal of Process Control; Engineering Applications of Artificial Intelligence\\
+\textbf{External blind test:} IFAC SafeProcess 2027 diagnostic competition, LiU-ICE track (due 29 April 2027)\\
+\textbf{Date / evidence cutoff:} 7 December 2026\\
+\textbf{Status:} Design specification. No V8 experiment has been run; this document makes no new performance claim.
+\end{titlepage}
+
+\setcounter{tocdepth}{1}\tableofcontents
+\newpage
+
+% ------------------------------------------------------------------ 1
+\section{Executive summary}
+
+\textbf{Problem.} Industrial machines are diagnosed from a set of sensors. Adding another sensor group should, in principle, help a diagnoser tell faults apart. In practice, a classifier that uses the extra sensors can also \emph{overturn a diagnosis that was already correct}: a \emph{negative flip}. In a workshop this means the wrong part is replaced, the real fault stays, and trust in the monitoring system falls. Engines are a hard case: sensor faults propagate through feedback loops, labelled fault data are scarce, and the physical model is only partly known.
+
+\textbf{Question.} \emph{When should a diagnosis made with an added sensor group replace the diagnosis of the existing system, and can physical knowledge of which faults the added sensors can actually separate make that decision better?}
+
+\textbf{Approach.} An incumbent classifier $f_0$ uses a fixed sensor subset $S$; a candidate $f_1$ uses $S\cup G$. Whenever they disagree, an \emph{update gate} decides whether to accept $f_1$'s label. The proposed gate is a \textbf{hierarchical model whose fault-pair effects are shrunk towards a physics-predicted value}, computed from structural isolability (Fault Diagnosis Toolbox) and incremental statistical distinguishability (KL divergence). Physics enters where data are scarce: rare fault pairs and pairs never seen when the gate was trained.
+
+\textbf{Decisive test.} With an exact posterior, physics cannot improve the update rule, and fixed pair descriptors are absorbed by free pair effects (Section~\ref{sec:redundancy}). The test is therefore \emph{transfer}: on disagreement pairs held out of gate training, does the physics-prior gate beat equally regularised non-physical transfer, namely shared class effects (G1+) and purely statistical descriptors (G2S)? The comparator is selected by a rule fixed in advance; placebos shuffle each descriptor block separately.
+
+\textbf{Evidence.} Causal Chambers light-tunnel interventions are the primary methodological benchmark (20 intervention targets, documented graph). The LiU-ICE engine benchmark (2027 training release, 41 recordings) is the industrial validation, and the IFAC SafeProcess 2027 competition provides the only blind external test. A Gaussian simulator with known ground truth checks every theoretical prediction.
+
+\textbf{TARP deliverable.} A CPU-only Python diagnostic workbench that replays held-out physical recordings, shows incumbent, fused and gated decisions with their evidence, and reports corrections, negative flips and override rate; plus a competition entry for SafeProcess 2027.
+
+\cbox{softr}{What this proposal does not claim}{No result in this document is new evidence. Historical numbers are reported, not re-run, except the V4B prediction-to-metric check. Journal acceptance, a quartile, a competition placing or a review timeline cannot be promised. A patent is not pursued: the contribution is a statistical decision method built from published components, and parts of the work are already public.}
+
+\subsection{Abstract}
+Additional physical measurements can improve fault isolation, but a fused classifier can also overturn a previously correct diagnosis. We study \emph{selective diagnostic updates}: an incumbent classifier uses a fixed sensor subset, a candidate classifier adds a sensor group, and an update gate decides on each disagreement whether to accept the candidate label. With an exact posterior, no additional fault-pair feature can improve the optimal update rule, and pair-level descriptors are redundant with pair identity in a flexibly parameterised gate; physics can therefore help only through finite-sample estimation. We propose a hierarchical update gate whose fault-pair effects are shrunk towards values predicted from structural isolability and incremental KL distinguishability, and compare it with matched non-physical transfer through shared class effects and through statistical descriptors alone. Falsifiable predictions follow: gains concentrate on rare and unseen pairs, vanish with abundant per-pair data, disappear when each descriptor block is shuffled, and grow with the between-pair variation the descriptors explain. The predictions are tested on a Gaussian benchmark with known information content, on Causal Chambers light-tunnel interventions, and on the LiU-ICE engine benchmark, using nested recording-level and held-out-pair evaluation, learning curves over independent recordings, magnitude- and driving-cycle-shift tests, Learn-then-Test calibration where independent units permit it, and a blind external evaluation in the SafeProcess 2027 diagnostic competition.
+
+\textbf{Keywords:} fault isolation; sensor fusion; structural diagnosability; distinguishability; negative flips; selective prediction; hierarchical shrinkage; risk control.
+
+\subsection{Changes in this version}
+\begin{longtable}{@{}p{0.40\linewidth}p{0.56\linewidth}@{}}
+\toprule
+\textbf{Issue (V8.0 / V8.1)} & \textbf{Resolution in V8.2}\\\midrule\endhead
+A pair-identity comparator (G1) cannot transfer to unseen pairs, so beating it says little about physics. & Added G1+, which transfers through shared incumbent-class and candidate-class effects without physics, and G2S, which uses statistical descriptors only. All transfer gates are nested: G1+ $\subset$ G2S $\subset$ G3 (Section~\ref{sec:gate}).\\
+``Strongest of G1+ and G2S chosen on development data'' (V8.1) left the comparator choice open. & Selection rule fixed in advance: highest mean development utility over the inner folds, ties to G1+. G3$-$G1+ and G3$-$G2S always reported, Holm-corrected (Section~\ref{sec:endpoints}).\\
+Placebo shuffled only the structural block, leaving statistical descriptors without a placebo control. & Two placebos: G3$\pi_I$ (structural block permuted) and G3$\pi_D$ (statistical block permuted), each preserving training counts and reliability covariates.\\
+Leave-one-pair-out within one pool of recordings. & Nested design: outer split by independent recording, inner held-out pairs with both directions removed (Section~\ref{sec:nested}). Learning curves vary independent recordings, not rows.\\
+190 Chambers pairs treated as available units. & Disagreement-support audit: only pairs with prespecified minimum support from at least two recordings are evaluated; 190 is a theoretical maximum.\\
+Robustness hypothesis (V8.1 H5) had no measurable criterion. & H5 states a tolerance on utility loss under magnitude and cycle shift; labelled exploratory.\\
+Formal statements turned into prose (V8.1); ``V8 reports\ldots'' wording for checked facts. & Proposition~\ref{prop:opt}, Lemma~\ref{lem:redundancy} and Proposition~\ref{prop:shrink} stated formally. Dataset facts stated directly from primary sources.\\
+LiU-ICE file counts conflicting (25 / 41 / ``eight''). & Resolved by inventory of the 2027 training archive: 41 recordings (Section~\ref{sec:liuice}). ``Eight'' refers to the older DXC'25 release.\\
+No external blind evaluation. & SafeProcess 2027 competition entry with frozen code (Section~\ref{sec:competition}).\\
+References described as ``retained, not re-verified'' (V8.1). & All references checked against Crossref, DataCite or arXiv on 7 December 2026; seven verified related works added.\\
+Layout defects in V8.1 (orphaned headings, broken file names, merged hyphenated words). & Corrected in this build.\\
+\bottomrule
+\end{longtable}
+
+% ------------------------------------------------------------------ 2
+\section{Real-world problem and TARP framing}
+
+\subsection{Problem statement}
+Modern vehicles and process plants carry many sensors, and maintenance teams increasingly rely on data-driven diagnosers. When a new sensor group is installed or a richer model is deployed, its decisions sometimes disagree with the established system. Always trusting the new system maximises corrections but also maximises negative flips; never trusting it wastes the investment. Engineers need a principled, auditable rule for \emph{when to switch}, and evidence of how often switching does harm.
+
+The LiU-ICE engine air path is a realistic instance: a turbocharged petrol engine on a test bench with eight sensors, two actuators, multiplicative sensor faults and a physical intake-manifold leak \cite{jung2024liuice}. Fault data are scarce because injecting faults on real engines is costly and potentially destructive \cite{rogowski2026}.
+
+\subsection{Stakeholders and relevance}
+\begin{itemize}
+\item \textbf{Maintenance and test engineers}: fewer wrong part replacements; an explicit trade-off between corrections and negative flips.
+\item \textbf{Sensor and system designers}: evidence of which added sensors help which fault pairs.
+\item \textbf{Researchers}: a reproducible protocol for evaluating selective sensor fusion on independent recordings.
+\item \textbf{Sustainable Development Goal 9} (industry, innovation and infrastructure): more reliable condition monitoring with existing hardware.
+\end{itemize}
+The system is decision support. It does not control a machine, and its operational impact remains to be validated.
+
+\subsection{Objectives}
+\begin{enumerate}[label=O\arabic*.]
+\item Quantify how much a prespecified added sensor group helps \emph{and harms} fault isolation on independent physical recordings.
+\item Test whether incremental structural and statistical distinguishability explains pairwise gains.
+\item Design and evaluate a physics-guided hierarchical update gate, with the matched controls needed to attribute any gain to physics.
+\item Calibrate the negative-flip rate with Learn-then-Test where independent units permit, and report honestly where they do not.
+\item Deliver a reproducible CPU-only workbench, a SafeProcess 2027 competition entry and a journal manuscript.
+\end{enumerate}
+
+% ------------------------------------------------------------------ 3
+\section{Historical evidence and integrity audit}
+
+\subsection{Research evolution}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Version} & \textbf{Evidence and direction}\\\midrule
+KG / early FUSE & Knowledge-graph and binary intervention-detection prototypes; provenance limitations remain for older KG results.\\
+V3 & Mechanism localisation with weak anchors and paired residuals; matched logistic regression remained competitive.\\
+V4A & Synthetic sparse recovery and covariance experiments; oracle-information imbalance identified.\\
+V4B & Causal Chambers pilot (\fn{lt_crl_benchmark_v1}); simple early-fusion logistic regression wins.\\
+V5--V6.2 & Adaptive and diagnosability-aware fusion, narrowed to selective updates.\\
+V7.0 & Selective diagnostic updates with one matched physical-feature ablation (confounded; see Lemma~\ref{lem:redundancy}).\\
+V8.0 & Transfer-and-shrinkage reframing, corrected dataset facts, verified references, two-member team.\\
+V8.1 & Class-sharing and statistical comparators, nested recording/pair evaluation, support audit.\\
+V8.2 & This document: fixed comparator rule, two placebos, measurable robustness hypothesis, verified dataset inventories, external blind test, dated plan.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Evidence ledger}
+Historical V3 numbers come from the 2 December proposal and the November manuscript. The 4 December internal audit was AI-assisted; it is not independent peer review, and its findings motivate tests rather than count as replicated results.
+
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+\textbf{Endpoint} & \textbf{Comparator or condition} & \textbf{Reported AUPRC / AP}\\\midrule
+Early binary detection & Joint / independent fusion & 0.9290 / 0.9283\\
+V3 mechanism localisation & Learned fusion / weak logistic & 0.6240 / 0.6188\\
+V3 paired gain & 12 worlds, 95\% interval & 0.0052 [$-$0.0049, 0.0157]\\
+V4A synthetic & Sparse diagnostic / oracle & 0.931843 / 0.931843\\
+V4A heavy tails & Sparse / matched filter & 0.631 / 0.667\\
+V4B physical pilot & Full covariance / early-fusion LR & 0.465933 / 0.653190\\
+\bottomrule
+\end{tabularx}
+
+Different endpoints and populations are never pooled. The V3 interval includes zero. V4A's sparse method received the true graph and measurement matrix, so equality with the oracle holds by construction. The V4A figures are \textbf{reported}, not reproduced: the local archive is 206{,}684{,}160 bytes against a catalogued 342{,}171{,}009 bytes and fails ZIP parsing.
+
+\subsection{Verification of V4B (5 and 7 December 2026)}
+The recovered V4B archive is readable. The SHA-256 digest of \fn{physical/chamber_pilot/predictions.npz} matches \fn{result.json}, and all nine AP values are recomputed exactly from the saved predictions by \fn{history/tools/verify_v4b_results.py} in the project repository (re-run after the 7 December reorganisation). This verifies the prediction-to-metric step, \textbf{not} training or the validity of the split.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Saved method} & \textbf{Recomputed target AP}\\\midrule
+V4 template, full covariance & 0.465933\\
+V4 template, diagonal & 0.357317\\
+Sensor-only LR / HGB & 0.403898 / 0.398686\\
+Image-only LR / HGB & 0.634758 / 0.607064\\
+Early-fusion LR / HGB & 0.653190 / 0.629180\\
+Late-fusion LR & 0.609940\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The split audit records \fn{independent_run_validation: false}: each regime is one experiment, split 60/20/20 in time. The 1{,}440 test rows are not independent recordings, so a model can exploit recording identity. PRONTO (missing episode manifest) and DoWhy (environment failure) were blocked; neither counts as a completed benchmark.
+
+\subsection{Required historical repairs}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule
+\textbf{Audit finding} & \textbf{Correction}\\\midrule
+V3 residual views nearly duplicate ($|r|=0.93$--$0.99$); removing fusion features changed AUPRC by $-0.0001$ & Use complementary measurements; matched classifiers.\\
+Anchors for every target; fixed targets & Explicit known-target scope; randomised synthetic targets.\\
+Self-masking mechanism labelled MAR & Separate MCAR, observed-variable MAR and MNAR.\\
+Nuisance not shared across views; target count confounded with nuisance & Explicit common latent nuisance; independent factors.\\
+V4A true graph and measurement matrix given only to the proposed method & Equal model knowledge for all methods; oracle reported separately.\\
+Joint whitening under equicorrelated noise ($\rho=0.5$) read as fusion & Sweep $\rho$ and conditional mean separation independently.\\
+V4B within-recording evaluation & Independent-recording evaluation; recording-identity probe.\\
+Score non-robustness described as conformal failure & Diagnose the score; state calibration assumptions.\\
+Test seeds possibly spent & Audit seed manifests; new untouched confirmatory seeds.\\
+\bottomrule
+\end{tabularx}
+
+% ------------------------------------------------------------------ 4
+\section{Related work and research gap}\label{sec:related}
+
+Targeted searches (4--7 December 2026) covered quantitative diagnosability, sensor selection, compatible prediction updates and negative flips, deferral, risk control, certified fusion, zero-shot fault diagnosis and LiU-ICE solutions. This is not a systematic review.
+
+\begin{longtable}{@{}p{0.36\linewidth}p{0.60\linewidth}@{}}
+\toprule
+\textbf{Prior research} & \textbf{Established result and implication}\\\midrule\endhead
+Eriksson, Frisk \& Krysander 2013 \cite{eriksson2013} & KL-based distinguishability between fault modes; upper bounds on residual fault-to-noise ratio. Basis of our quantitative descriptor.\\
+Frisk, Krysander \& Åslund 2009 \cite{frisk2009}; Jung et al.\ 2018 (IJC) \cite{jung2018ijc} & Structural sensor placement for isolability; sensor selection under uncertainty. Sensor-subset analysis is established, not new.\\
+Frisk, Krysander \& Jung 2017 \cite{fdt2017} & Fault Diagnosis Toolbox: structural analysis, MSO sets, isolability for large models.\\
+Kościelny \& Bartyś 2025 \cite{koscielny2025} & Misdiagnosis in model-based fault diagnosis and its relation to fault distinguishability. Supports treating wrong isolation as a first-class cost.\\
+Yan et al.\ 2021 \cite{yan2021}; Träuble et al.\ 2021 \cite{trauble2021} & Negative flips in model updates; positive-congruent training; probabilistic update rule on unlabelled data. No sensor fusion, no physical side information.\\
+Lai et al.\ 2023 \cite{lai2023} & Learned gate combining old and new model outputs to reduce regressions in NLP upgrades. Closest gate design; it learns one global gate and does not transfer across class pairs or use physics.\\
+Ricci et al.\ 2025 \cite{ricci2025} & Margin-preserving training against negative flips when classes are added. Changes the new model; we keep both models fixed and gate between them.\\
+Jitkrittum et al.\ 2023 \cite{jitkrittum2023}; Madras et al.\ 2018 \cite{madras2018}; Mozannar \& Sontag 2020 \cite{mozannar2020} & Cascade deferral and learning to defer. Our gate is a post-hoc deferral rule between two models, not to a human.\\
+Angelopoulos et al.\ \cite{ltt}; Angelopoulos et al.\ 2024 \cite{crc2024}; Angelopoulos 2026 \cite{angelopoulos2026nonmono} & Learn-then-Test and conformal risk control, including non-monotone losses. We use, not claim, these tools.\\
+Barber et al.\ 2023 \cite{barber2023} & Coverage loss outside exchangeability; justifies recording-level units rather than windows.\\
+Feng \& Zhao 2021 \cite{feng2021}; Mu, Liu \& Chen 2025 \cite{mu2025}; Dai et al.\ 2026 \cite{dai2026} & Zero-sample fault diagnosis by transferring fault attributes, physically defined attributes or attribute co-occurrence. Precedent for side-information transfer across fault \emph{classes}; we transfer \emph{update decisions} across fault \emph{pairs}.\\
+Jung et al.\ 2018 (CEP) \cite{jung2018cep}; Lundgren \& Jung 2022 \cite{lundgren2022} & Hybrid model-based residuals plus data-driven classifiers on an engine; open-set classification with fault-diagnosis analysis. Combining structure and learning is not new.\\
+Coursey et al.\ 2025 \cite{coursey2025}; Rogowski \& Sztyber-Betley 2026 \cite{rogowski2026}; Jung et al.\ 2025 \cite{jung2025six} & LiU-ICE solutions combining MSO-based structure with neural residuals. DX'26 entry: on the shared development data FAR 0.68\% and FIA 98.97\%; on hidden test data FAR 7.86\%, TDR 92.26\%, TIR 79.62\%: evidence that shift matters. Applied competitors, not the same question.\\
+Gamella, Peters \& Bühlmann 2025 \cite{gamella2025} & Causal Chambers: real physical testbeds with documented graphs.\\
+Szabó et al.\ 2026 \cite{szabo2026} & ``When does score fusion help?'' with a PAC false-positive certificate for OOD detection; same-backbone fusion did not beat the best single detector. Nearest ``fusion with certificates'' work; different loss.\\
+Panău et al.\ 2026 \cite{panau2026} & Review of multimodal fusion for diagnosis and prognostics, pitfalls and reporting standards; these challenges alone are not novelty.\\
+\bottomrule
+\end{longtable}
+
+\cbox{softt}{Defensible research gap}{No work found combines (i) negative-flip-aware updates between a sensor-subset incumbent and a sensor-augmented classifier, (ii) transfer of update decisions across fault pairs through physical distinguishability descriptors, tested against matched non-physical transfer, and (iii) recording-level evaluation with Learn-then-Test calibration where valid. Each component exists separately; the contribution is the combination, the redundancy analysis that shows when physics \emph{cannot} help, and the controlled test of when it can. No ``first-ever'' claim is made.}
+
+\textbf{Novelty search before submission.} Run and log exact queries in Scopus, Web of Science, IEEE Xplore and Google Scholar, including ``negative flip fault diagnosis'', ``backward compatible update fault diagnosis'', ``selective sensor fusion diagnosability'', ``learning to defer fault isolation'' and ``zero-shot fault pair'', plus forward citations of \cite{trauble2021,eriksson2013,jung2025six,lai2023}. Record dates, inclusion criteria and the closest papers.
+
+% ------------------------------------------------------------------ 5
+\section{Research questions and hypotheses}
+
+\textbf{RQ1 (empirical).} How much does a prespecified added sensor group help and harm fault isolation on independent physical recordings (corrections, negative flips, net utility)?
+
+\textbf{RQ2 (explanatory).} Does incremental structural and statistical distinguishability explain which fault pairs gain from the added group, after adjusting for baseline separation and training data per pair?
+
+\textbf{RQ3 (method, primary).} Does a gate whose fault-pair effects are shrunk towards physics-predicted values achieve higher utility than equally regularised non-physical transfer on rare and held-out disagreement pairs?
+
+\begin{hypothesis}[Pair transfer]\label{h:transfer} On disagreement pairs held out of gate training, the physics-prior gate G3 has higher run-averaged utility than the prespecified comparator (Section~\ref{sec:endpoints}).\end{hypothesis}
+\begin{hypothesis}[Vanishing gain]\label{h:vanish} The advantage shrinks as the number of independent training recordings contributing to a pair grows (Proposition~\ref{prop:shrink}).\end{hypothesis}
+\begin{hypothesis}[Placebo]\label{h:placebo} Permuting either descriptor block across pairs, while keeping counts and reliability covariates attached, removes the part of the advantage attributable to that block.\end{hypothesis}
+\begin{hypothesis}[Explained variance]\label{h:r2} The advantage increases with the share of between-pair variation in update outcomes explained by the descriptors.\end{hypothesis}
+\begin{hypothesis}[Robustness, exploratory]\label{h:robust} Under LiU-ICE leave-magnitude-out ($\pm15\%$ sensor-fault magnitudes withheld) and WLTP$\to$FTP-75 cycle shift, the G3 minus comparator utility difference falls by no more than a tolerance $\delta$ relative to its in-distribution value. $\delta$ is fixed in the protocol before any held-out result is seen; the planning value is $\delta=0.02$.\end{hypothesis}
+
+Any failed hypothesis is reported. If H1 fails while the placebo contrasts hold, the conclusion is that physical descriptors carry no transferable update information on that benchmark.
+
+\textbf{Scope.} Closed-set, single-fault classification (with a nominal class where the benchmark defines one). ``Unseen'' means a disagreement \emph{pair} withheld from gate training, not an unseen fault. LiU-ICE and Causal Chambers results are never pooled. An ``override'' changes a label; it does not control a machine. Statistical risk is not industrial safety certification.
+
+% ------------------------------------------------------------------ 6
+\section{Mathematical specification}
+
+\subsection{Observations, predictions and utility}
+Let $Y\in\{0,\dots,K\}$ be the fault class (0 is nominal where present), $S$ the incumbent sensor subset, $G$ the added group, and $X=(X_S,X_G)$ a causal (past-only) feature window. Fit $f_0$ on $X_S$ and $f_1$ on $(X_S,X_G)$ with equal supervision and tuning budgets, and let
+\[
+i=\arg\max_k p_0(k\mid X_S),\qquad j=\arg\max_k p_1(k\mid X_S,X_G).
+\]
+For $i\neq j$, switching to $j$ is a \emph{correction} if $Y=j$, a \emph{negative flip} if $Y=i$, and neutral otherwise. Let $\pi(k\mid X)=P(Y=k\mid X_S,X_G)$ be the true posterior and define $c(X)=\pi(j\mid X)$ and $h(X)=\pi(i\mid X)$. For a negative-flip penalty $\beta\ge 0$, the utility of switching is
+\[
+U_\beta(X)=c(X)-\beta\,h(X).
+\]
+
+\subsection{What extra information can and cannot do}\label{sec:redundancy}
+\begin{proposition}[Optimal update rule]\label{prop:opt}
+Among all rules $A(X,i,j)\in\{0,1\}$, the expected utility $\mathbb{E}[A\,(\1\{Y=j\}-\beta\1\{Y=i\})]$ is maximised by $A^\star=\1\{i\ne j,\ \pi(j\mid X)-\beta\,\pi(i\mid X)>0\}$. A rule that may also use any feature $Z=g(X,i,j)$ cannot achieve higher expected utility.
+\end{proposition}
+\emph{Proof.} By the tower property the objective equals $\mathbb{E}[A\,U_\beta(X)]$, maximised pointwise by $A^\star$. Since $Z$ is a function of $(X,i,j)$, and $i,j$ are functions of $X$, conditioning on $(X,Z)$ equals conditioning on $X$. \hfill$\square$
+
+This is a standard decision-theoretic fact, not a contribution. It means \emph{physics cannot beat a perfect posterior}; any benefit must come from finite-sample estimation or from information not learned from the same data.
+
+\begin{lemma}[Redundancy of pair-level descriptors]\label{lem:redundancy}
+Let the gate's linear predictor contain unrestricted pair effects $b_{ij}$ (one-hot pair identity). Any pair-level descriptor $d_{ij}$ enters as $\gamma^\top d_{ij}$, which is absorbed by $b_{ij}$; the two parameterisations span the same function class. Moreover, under coherent probability models,
+\[
+E_{ji}(X)=\log\frac{p(X_G\mid X_S,Y=j)}{p(X_G\mid X_S,Y=i)}=\log\frac{\pi(j\mid X)}{\pi(i\mid X)}-\log\frac{\pi(j\mid X_S)}{\pi(i\mid X_S)},
+\]
+which is approximated by the posteriors of $f_1$ and $f_0$ already given to every gate.
+\end{lemma}
+\emph{Proof sketch.} The first claim holds because $\{b_{ij}\}$ is an arbitrary vector over pairs and $\gamma^\top d_{ij}$ is one such vector. The second follows from Bayes' rule applied to $\pi(\cdot\mid X_S,X_G)$ and $\pi(\cdot\mid X_S)$; the class priors cancel. \hfill$\square$
+
+Function-class equivalence does not imply equal finite-sample performance under regularisation, so V8 tests physics where it can matter: (a) \textbf{shrinkage} of rare pair effects, (b) \textbf{transfer} to held-out pairs, and (c) \textbf{model-based sample-level evidence} computed from physical residual generators rather than learned from the same data.
+
+\subsection{Structural and statistical descriptors}
+\textbf{Structural.} Let $I_{ij}(S)\in\{0,1\}$ indicate that fault $i$ is structurally isolable from fault $j$ with sensors $S$ (Fault Diagnosis Toolbox \cite{fdt2017}; direction convention recorded). Define $\Delta I_{ij}=I_{ij}(S\cup G)-I_{ij}(S)$. For Causal Chambers, use fault signatures from the documented graph: the set of measured outputs reachable from each intervention target; $I_{ij}(S)=1$ if the signatures restricted to $S$ differ. Graph signatures are a prior, not proof of empirical indistinguishability.
+
+\textbf{Statistical.} For class-conditional distributions $P_k$,
+\[
+D_{ji}(S)=\KL\{P_j(X_S)\,\|\,P_i(X_S)\},\qquad \Delta D_{ji}=D_{ji}(S\cup G)-D_{ji}(S).
+\]
+By the KL chain rule, $\Delta D_{ji}=\mathbb{E}_{X_S\sim P_j}\KL\{P_j(X_G\mid X_S)\,\|\,P_i(X_G\mid X_S)\}\ge 0$, so $\Delta D_{ji}$ is the expected information $G$ adds for separating $j$ from $i$ \cite{eriksson2013}. Estimate it from training-only, regularised class-conditional Gaussian models with a shared shrinkage covariance on a fixed low-dimensional feature map, using consistent marginalisation of one fitted joint model. Report a symmetric version $\bar D_{ij}=\tfrac12(D_{ij}+D_{ji})$ as a sensitivity analysis. Structural isolability and empirical KL are different kinds of information and are kept in separate blocks.
+
+\textbf{Descriptor blocks} for an ordered disagreement pair $(i\to j)$:
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Block} & \textbf{Contents}\\\midrule
+Structural $d^{I}_{ij}$ & $\Delta I_{ij}$, $I_{ij}(S)$, and (LiU-ICE) the number of MSO residuals sensitive to exactly one of $i,j$\\
+Statistical $d^{D}_{ij}$ & $\widehat{\Delta D}_{ji}$ and baseline separation $\widehat D_{ji}(S)$\\
+Support (never permuted) & $\log(1+n^{\text{train}}_{ij})$, number of contributing recordings, reliability flag\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Baseline separation is included because added information has little value when the pair is already well separated (Section~\ref{sec:synthetic}).
+
+\textbf{Model-based sample-level evidence} (LiU-ICE only). From the MSO sets of the FDT model, build residual generators $r_m(X)$ whose fault-sensitivity pattern is known structurally \cite{fdt2017,rogowski2026}. Normalise each residual with nominal training statistics and form $\rho_{ij}(X)=\sum_m (s_{mj}-s_{mi})\,\tilde r_m(X)^2$, where $s_{mk}\in\{0,1\}$ is the structural sensitivity of residual $m$ to fault $k$. Its information comes from model equations, not from the classifier's training data. Residual generation is used only if numerically feasible with the unidentified model parameters \cite{liuicepage}.
+
+\subsection{The hierarchical physics-prior gate and its comparators}\label{sec:gate}
+For each disagreement event $e$ with ordered pair $(i\to j)$, the outcome $o_e$ is a correction, a flip or neutral. A multinomial logistic gate (neutral as reference outcome) uses
+\begin{gather*}
+\eta_{o}(e)=\alpha_o+\theta_o^\top\phi(e)+b_{o,ij},\\
+b_{o,ij}=a_{o,i}+c_{o,j}+\gamma_{o,I}^\top d^{I}_{ij}+\gamma_{o,D}^\top d^{D}_{ij}+u_{o,ij},\qquad u_{o,ij}\sim\mathcal N(0,\tau_o^2),
+\end{gather*}
+where $a_{o,i}$ and $c_{o,j}$ are shared incumbent-class and candidate-class effects, and $\phi(e)$ contains clipped, cross-fitted posterior and reliability features shared by every gate: $p_0(i),p_0(j),p_1(i),p_1(j)$, both margins, the evidence gain $\log\frac{p_1(j)}{p_1(i)}-\log\frac{p_0(j)}{p_0(i)}$, the support block and a prespecified sensor-quality flag $r_G$. Class and pair effects are fitted by penalised likelihood (ridge penalties are Gaussian priors), with penalties selected by grouped inner cross-validation. All meta-features come from models fitted on other recordings. On a held-out pair $u_{o,ij}=0$ (its prior mean), while class effects and descriptor effects remain available.
+
+\textbf{Gate family.} All gates share $\phi$, model class, tuning grid and budget. Transfer gates are nested, so each contrast isolates one source of information.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Gate} & \textbf{Pair term $b_{o,ij}$}\\\midrule
+B0 / B1 & Never override / always fuse\\
+B2 / B3 & Confidence-margin gate / plug-in posterior utility $p_1(j)-\beta p_1(i)$\\
+G0 posterior-only & $0$\\
+G1 pair identity & $u$ (no transfer to held-out pairs)\\
+G1+ class sharing & $a_i+c_j+u$ (non-physical transfer)\\
+G2 structural & $a_i+c_j+\gamma_I^\top d^I+u$\\
+G2S statistical & $a_i+c_j+\gamma_D^\top d^D+u$\\
+\textbf{G3 physics prior (proposed)} & $a_i+c_j+\gamma_I^\top d^I+\gamma_D^\top d^D+u$\\
+G3$\pi_I$ / G3$\pi_D$ placebos & G3 with the structural / statistical block permuted across pairs (100 permutations each)\\
+G4 residual evidence & G3 with $\rho_{ij}(X)$ added to $\phi$ (LiU-ICE)\\
+G5 physics in classifier & $\rho$ features given to $f_1$ instead; gated with G1+\\
+Oracle & Retrospective label-aware upper bound; never deployable\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Permutations are drawn within strata of the support block, so counts and reliability covariates stay attached to their pairs and only descriptor information is destroyed.
+
+From the fitted outcome probabilities $\hat c$ and $\hat h$,
+\[
+\boxed{q_\beta(X)=\hat c(X)-\beta\,\hat h(X)},\qquad A_\lambda(X)=\1\{i\ne j,\ q_\beta(X)\ge\lambda\},\qquad \widehat Y_\lambda=\begin{cases}j & A_\lambda=1\\ i & A_\lambda=0.\end{cases}
+\]
+$\beta=2$ is the primary engineering trade-off; $\beta\in\{1,5\}$ are prespecified sensitivity analyses. These are planning choices, not established costs.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm and 6mm,>={Stealth[length=2mm]},
+  box/.style={draw=navy,rounded corners=2pt,fill=softt,align=center,font=\small,minimum height=7mm,inner sep=3pt}]
+\node[box,minimum width=36mm] (s) {Incumbent sensors $S$};
+\node[box,minimum width=36mm,right=24mm of s] (sg) {Sensors $S\cup G$};
+\node[box,below=of s] (f0) {Incumbent classifier $f_0$};
+\node[box,below=of sg] (f1) {Fused classifier $f_1$};
+\node[box,below=12mm of $(f0)!0.5!(f1)$,minimum width=70mm] (dis) {Disagreement $i\ne j$: shared posterior and reliability features $\phi$};
+\node[box,below=of dis,minimum width=70mm,fill=softr] (gate) {Hierarchical gate: class effects + structural / statistical pair descriptors};
+\node[box,below=of gate,minimum width=70mm] (q) {Utility estimate $q_\beta$ and frozen threshold $\lambda$};
+\node[box,below left=6mm and -10mm of q] (keep) {Keep incumbent $i$};
+\node[box,below right=6mm and -10mm of q] (acc) {Accept fused $j$};
+\draw[->,navy] (s)--(f0); \draw[->,navy] (sg)--(f1);
+\draw[->,navy] (f0)--(dis); \draw[->,navy] (f1)--(dis);
+\draw[->,navy] (dis)--(gate); \draw[->,navy] (gate)--(q);
+\draw[->,navy] (q)--(keep); \draw[->,navy] (q)--(acc);
+\end{tikzpicture}
+\captionof{figure}{Proposed decision pipeline. The architecture is a design, not an implemented performance claim.}
+\end{center}
+
+\subsection{Why shrinkage predicts when physics helps}
+\begin{proposition}[Gaussian shrinkage risk; standard result]\label{prop:shrink}
+Suppose pair effects satisfy $\mu_{ij}=\gamma^\top d_{ij}+u_{ij}$, $u_{ij}\sim\mathcal N(0,\tau_d^2)$, and each pair contributes $n_{ij}$ independent observations with noise variance $\sigma^2$. With $\gamma,\tau_d$ known, the posterior-mean estimator of $\mu_{ij}$ has Bayes risk
+\[
+R_d(n_{ij})=\frac{\sigma^2}{n_{ij}}\cdot\frac{\tau_d^2}{\tau_d^2+\sigma^2/n_{ij}}=\frac{\sigma^2\tau_d^2}{n_{ij}\tau_d^2+\sigma^2},\qquad R_d(0)=\tau_d^2 .
+\]
+Without descriptors the same holds with $\tau_0^2\ge\tau_d^2$, where $\tau_d^2=\tau_0^2(1-R_d^2)$ and $R_d^2$ is the share of between-pair variance explained by $d$.
+\end{proposition}
+This is the normal--normal hierarchical model \cite{gelman2007}. The estimation-risk gap $R_0(n)-R_d(n)$ is largest at $n=0$ (held-out pairs), decreases monotonically to 0 as $n\to\infty$, is zero when $R_d^2=0$ (placebo), and increases with $R_d^2$. These motivate Hypotheses~\ref{h:transfer}--\ref{h:r2}. Lower estimation error does not by itself imply higher diagnostic utility; logistic gates only approximate this model, correlated windows violate the independence assumption, and utility, learning-curve and placebo outcomes are therefore treated as empirical hypotheses checked directly in the synthetic study.
+
+\subsection{Analytical synthetic benchmark}\label{sec:synthetic}
+For Gaussian classes with shared positive-definite covariance $\Sigma$ and mean difference $\delta=(\delta_S,\delta_G)$,
+\[
+C=\Sigma_{GG}-\Sigma_{GS}\Sigma_{SS}^{-1}\Sigma_{SG},\qquad v=\delta_G-\Sigma_{GS}\Sigma_{SS}^{-1}\delta_S,\qquad \Delta D=\tfrac12 v^\top C^{-1}v .
+\]
+With equal priors and common covariance, the Bayes error between two classes is $\Phi(-\sqrt{D/2})$, where $D$ is their KL divergence. The value of added information therefore depends on baseline separation; high baseline separation saturates the gain.
+
+\textbf{Many-pair design.} Generate $K\in\{8,12,16\}$ classes ($28$--$120$ pairs) with $X_G=BX_S+\eta_Y+\epsilon$. Class offsets $\eta_k$ are drawn so that $\Delta D_{ij}$ varies widely across pairs, and $\delta_S$ controls baseline separation independently. Vary the number of independently generated training worlds, descriptor noise (true, estimated, perturbed $\Delta D$), correlation and sensor corruption, and include a null group ($\eta_j=\eta_i$). Evaluate the full gate family with the nested design of Section~\ref{sec:nested}. Ground truth is known exactly, so the predictions of Proposition~\ref{prop:shrink} are checked quantitatively. The older V3/V4 simulators are run only with equal model knowledge for all methods; oracle results are reported separately.
+
+% ------------------------------------------------------------------ 7
+\section{Evaluation design}
+
+\subsection{Nested recording and disagreement-pair transfer}\label{sec:nested}
+\begin{enumerate}
+\item Inventory and hash every recording; freeze the outer recording partition before any tuning.
+\item In each outer fold, fit $f_0$ and $f_1$ only on outer-training recordings.
+\item Produce out-of-fold gate inputs by grouped cross-fitting within the outer-training recordings; all preprocessing and descriptor estimation are fitted on the relevant training split only.
+\item Define the eligible unordered disagreement pairs from development data (support audit below). For a held-out pair, remove both $i\to j$ and $j\to i$ from gate training, tuning and threshold selection.
+\item Estimate descriptors from class-level training observations where the task permits; never from held-out recordings or labels.
+\item Select thresholds on development recordings and pairs; freeze before outer testing.
+\item Evaluate held-out pairs on outer test recordings; report actual support and mark comparisons without support as NA.
+\item Aggregate prespecified run-level outcomes; never treat overlapping folds, windows or pairs as independent replicates.
+\end{enumerate}
+$f_0$ and $f_1$ remain fixed across gate comparisons. The study evaluates transfer across \emph{combinations} of known classes; it does not demonstrate unseen-fault recognition.
+
+\textbf{Disagreement-support audit.} The 190 possible Causal Chambers pairs are an upper bound, not 190 independent observations. A pair is eligible only if it has at least $m_{\min}$ disagreement events from at least two recordings in development data; $m_{\min}$ is fixed in the protocol. Report counts of recordings, events and eligible pairs per benchmark.
+
+\textbf{Learning curves.} Vary the number of \emph{independent} training recordings (LiU-ICE) or independently generated worlds (synthetic); on Causal Chambers, where each target has at most three recordings, vary the number of training pairs that share a class with the held-out pair. Row subsampling within recordings is not an independent-sample intervention. Keep test data and comparator family fixed; report support and uncertainty for rare pairs.
+
+\textbf{Placebos.} G3$\pi_I$ and G3$\pi_D$ are refitted with the identical training procedure for each of 100 prespecified permutations. They are diagnostic controls; a formal randomisation p-value is reported only if exchangeability of pair labels under the null is justified.
+
+\subsection{Estimands}
+For a fixed policy $A$,
+\[
+H=P(A=1,\ i=Y,\ j\ne Y),\qquad C_+=P(A=1,\ i\ne Y,\ j=Y),\qquad O=P(A=1).
+\]
+Net accuracy gain is $C_+-H$ (it equals the paired accuracy difference between $\widehat Y$ and $f_0$); weighted utility is $C_+-\beta H$. Conditional harm $H/O$ is reported only if $O>0$, and the retained correction fraction $C_+(A)/C_+(\text{always fuse})$ only if its denominator is nonzero; undefined quantities are reported as NA. For physical time series with $T_r$ prespecified eligible windows in recording $r$,
+\[
+L_r(\lambda)=T_r^{-1}\sum_{t=1}^{T_r}A_{rt}(\lambda)\,\1\{i_{rt}=Y_{rt},\ j_{rt}\ne Y_{rt}\}.
+\]
+
+\subsection{Primary and secondary endpoints}\label{sec:endpoints}
+\textbf{Comparator selection rule (fixed in advance).} On the inner development folds of the nested design, compute the mean run-averaged weighted utility of G1+ and G2S on held-out pairs. The comparator $C^\star$ is the one with the higher value; a tie (difference below $10^{-3}$) goes to G1+. The rule, the folds and the seed are committed in the frozen protocol before any outer test recording is used.
+
+\textbf{Primary endpoint (RQ3).} Run-averaged weighted utility ($\beta=2$) of G3 minus $C^\star$ on eligible held-out disagreement pairs, at a development-selected common override rate, on Causal Chambers. The synthetic many-pair benchmark provides the matching controlled estimate; LiU-ICE pair transfer is exploratory because it has only 10 class pairs.
+
+\textbf{Key secondary endpoints.} (i) G3$-$G1+ and G3$-$G2S (both always reported). (ii) Placebo contrasts G3$-$G3$\pi_I$ and G3$-$G3$\pi_D$. (iii) Learning-curve contrast (Hypothesis~\ref{h:vanish}). (iv) In-distribution utility on held-out recordings. (v) G4 versus G5: where physics is better placed. (vi) H5 shift contrasts. (vii) Realised negative-flip rate, override rate, macro-F1, calibration error, latency, and native LiU-ICE metrics (FAR, TDR, FIA).
+
+Secondary contrasts use Holm correction within the named family; descriptive curves are not tested. Report achieved override and harm rates separately; thresholds are never adjusted on test labels. The primary benchmark is Causal Chambers; LiU-ICE pair transfer is exploratory because of its limited class count.
+
+\subsection{Statistical analysis}
+Report paired recording-level differences with every recording's score shown. Use grouped outer cross-validation with grouped inner tuning; never treat windows or folds as i.i.d.\ replicates. Intervals come from a recording-clustered bootstrap (stratified by class), or from crossed class effects or structured resampling for pair-level analyses where supported; small-cluster limitations are stated. For RQ2, fit a pair-level mixed model of confusion reduction on $\Delta I$, $\widehat{\Delta D}$, baseline $\widehat D(S)$ and training count, with crossed random effects for the two classes in the pair; naive correlation tests over pairs are invalid because pairs share classes. LiU-ICE RQ2 (10 pairs) is descriptive.
+
+% ------------------------------------------------------------------ 8
+\section{Statistical risk control and feasibility}
+
+\subsection{Two valid calibration modes}
+\begin{enumerate}
+\item \textbf{Binary run harm.} Indicator of any negative flip within a prespecified run horizon. For i.i.d.\ calibration runs and a frozen policy, test the unsafe null $H_{\text{run}}\ge\alpha$ with the exact binomial tail $p=P\{\mathrm{Binomial}(n,\alpha)\le k\}$.
+\item \textbf{Bounded run-averaged loss.} $L_r\in[0,1]$ is not Bernoulli. For independent runs use the Hoeffding p-value $p=\exp[-2n(\alpha-\bar L)^2]$ if $\bar L<\alpha$, else $p=1$, or a justified sharper bounded-loss test. Never use binomial counts of overlapping windows.
+\end{enumerate}
+Freeze a nested threshold grid on development data and test from conservative to permissive with fixed-sequence testing at level $\delta_{\text{LTT}}$, stopping at the first non-rejection (Learn-then-Test \cite{ltt}). Competing score families need separate multiplicity control or an independent calibration set. If no nontrivial threshold qualifies, keep the incumbent and report that no certificate was established. Unconditional harm is monotone in a nested gate threshold; conditional harm is not and is reported descriptively unless a valid non-monotone procedure is used \cite{angelopoulos2026nonmono}. Windows inside a recording are dependent and not exchangeable \cite{barber2023}; the unit for any certificate is the recording.
+
+\subsection{Sample size and power}\label{sec:power}
+For a binary policy with zero observed harms in $n$ independent units, the exact one-sided 95\% upper bound is $1-0.05^{1/n}$.
+\begin{center}\small
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+\textbf{Target bound} & \textbf{Min.\ zero-harm units} & \textbf{Units available} & \textbf{Best 95\% bound}\\\midrule
+10\% & 29 & LiU-ICE, all 41 (none left to fit) & 7.0\%\\
+5\% & 59 & LiU-ICE, 20 held-out recordings & 13.9\%\\
+2\% & 149 & Chambers, 20 strongest recordings & 13.9\%\\
+1\% & 299 & Synthetic worlds & unlimited\\
+\bottomrule
+\end{tabular}
+\end{center}
+Formal low-risk certificates are therefore demonstrated on synthetic worlds; physical results are empirical with recording-clustered uncertainty. Magnitude shift, driving-cycle shift, corruption and model misspecification are separate robustness evaluations; a certificate calibrated on one population does not transfer to a shifted one.
+
+\textbf{Pre-registered MDE rule.} From development folds only, estimate the standard deviation $s_d$ of per-recording paired utility differences. The minimum detectable effect at 5\% two-sided level and 80\% power is approximately $\mathrm{MDE}=2.80\,s_d/\sqrt{R}$ for $R$ independent recordings. \emph{Illustration only:} $s_d=0.05$ and $R=41$ give $\mathrm{MDE}\approx0.022$; with $R=20$ it is $\approx0.031$. This is a planning approximation, not an exact power calculation for crossed class and pair effects. If the MDE exceeds the planning target of 0.02, the claim is reported as an estimate with interval, not as superiority.
+
+% ------------------------------------------------------------------ 9
+\section{Physical benchmarks}
+
+\subsection{Primary: Causal Chambers light tunnel}\label{sec:chambers}
+\textbf{Dataset.} \fn{lt_interventions_standard_v1} \cite{gamella2025,ccrepo}, release v1.0 (14 April 2024); download 3{,}909{,}455 bytes, MD5 \fn{476664d024f88e8b7640998bb5e9ee33}. It contains the reference experiment \fn{uniform_reference} ($N=10^4$, all manipulable variables sampled independently) and 58 single-target intervention experiments ($N=1000$ each). Measured outputs: \fn{ir_1..3}, \fn{vis_1..3}, \fn{angle_1}, \fn{angle_2}, \fn{current}.
+
+\textbf{Two kinds of intervention} (from \fn{variables.csv} and the paper's appendix):
+\begin{itemize}
+\item \emph{Actuators} (process-fault analogue). \fn{red}, \fn{green}, \fn{blue} reach all six light sensors and \fn{current}; \fn{pol_1}, \fn{pol_2} reach \fn{angle_j} and sensor 3; \fn{l_j1}, \fn{l_j2} reach sensor $j$.
+\item \emph{Sensor parameters} (sensor-fault analogue). \fn{osr_c}, \fn{v_c} reach only \fn{current}; \fn{osr_angle_j}, \fn{v_angle_j} only \fn{angle_j}; \fn{diode_ir_j}, \fn{t_ir_j} only \fn{ir_j}; \fn{diode_vis_j}, \fn{t_vis_j} only \fn{vis_j}.
+\end{itemize}
+The edge list is confirmed against the published graph figure before contrasts are frozen.
+
+\textbf{Classes.} Closed-set classification over the 20 targets observed at two or more strengths: \fn{red}, \fn{green}, \fn{blue} and \fn{pol_1}, \fn{pol_2} (mid, strong); \fn{diode_ir_1..3} (mid, strong); \fn{t_ir_1..3}, \fn{t_vis_1..3} (weak, mid, strong); \fn{osr_1}, \fn{osr_2}, \fn{osr_c} (weak, mid, strong); \fn{v_angle_1}, \fn{v_angle_2}, \fn{v_c} (mid, strong). The \fn{l_*} and \fn{diode_vis_*} targets have a single strength and are excluded. This gives at most 190 unordered pairs; actual eligible pairs are set by the support audit. The reference experiment is used only for training-set feature standardisation.
+
+\textbf{Sensor contrast.} $S=\{$\fn{ir_1..3}, \fn{vis_1..3}$\}$, $G=\{$\fn{angle_1}, \fn{angle_2}, \fn{current}$\}$. The graph predicts:
+\begin{itemize}
+\item \emph{Isolability gained}: \fn{pol_1} vs \fn{pol_2} (both reach only sensor 3 within $S$); \fn{osr_1} vs \fn{osr_2}; current-sensor parameters vs angle-sensor parameters.
+\item \emph{Never structurally isolable (control pairs)}: \fn{diode_ir_j} vs \fn{t_ir_j}; \fn{osr_j} vs \fn{v_angle_j}; \fn{osr_c} vs \fn{v_c}.
+\item \emph{Structurally identical but statistically distinct}: \fn{red}, \fn{green}, \fn{blue} share a signature but differ in spectral response, so the quantitative $\widehat{\Delta D}$ is needed alongside $\Delta I$.
+\end{itemize}
+
+\textbf{Splits.} Each (target, strength) is one recording, so recording identity equals class within a strength. The outer split trains on weaker strengths and tests on the strongest held-out strength of each target (a magnitude shift, labelled as such, not i.i.d.). Exclude manipulated actuator values, intervention flags, configuration fields and target identifiers from inputs. \textbf{Recording-identity probe:} train a classifier to separate the two halves of the reference recording and two recordings of the same target; high accuracy on non-physical features signals drift that could masquerade as class signal. Camera data are not used.
+
+\subsection{Industrial validation: LiU-ICE engine benchmark}\label{sec:liuice}
+\textbf{Facts.} Turbocharged petrol-engine air path on a test bench \cite{jung2024liuice}. Data are CSV at 20 Hz with a \fn{time} column. Eight sensors (\fn{ypic}, \fn{yTic}, \fn{ypim}, \fn{ywaf}, \fn{yxpos}, \fn{yomega}, \fn{ypamb}, \fn{yTamb}) and two actuator commands (\fn{umf}, \fn{uwg}) \cite{liuicepage}. Faults: multiplicative sensor faults $y=(1+f)x$ on intercooler pressure ($f_{pic}$), intake-manifold pressure ($f_{pim}$) and air mass flow ($f_{waf}$), and an intake-manifold leak ($f_{iml}$), introduced about 120 s into each recording. The structural model has 94 equations, 90 unknowns, 10 known signals and 4 fault variables, and with all sensors every fault is structurally detectable and isolable \cite{jung2024liuice}. Numerical parameters are not uniquely identifiable from the available signals \cite{liuicepage}.
+
+\textbf{Inventory of the 2027 training release} (\fn{trainingdata_2027.zip}, 61{,}341{,}355 bytes, read 7 December 2026 \cite{liuicepage}):
+\begin{center}\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{Cycle} & \textbf{Class} & \textbf{Recordings} & \textbf{Magnitudes}\\\midrule
+WLTP & Nominal & 2 & --\\
+WLTP & $f_{pic}$, $f_{pim}$, $f_{waf}$ & 6 each & 0.85, 0.90, 0.95, 1.05, 1.10, 1.15\\
+WLTP & $f_{iml}$ & 2 & 4 mm, 6 mm\\
+FTP-75 (city 2) & Nominal & 1 & --\\
+FTP-75 (city 2) & $f_{pic}$, $f_{pim}$, $f_{waf}$ & 6 each & 0.85 to 1.15 as above\\
+\midrule
+Total & 5 classes & 41 & plus a fault-onset file for FTP-75\\
+\bottomrule
+\end{tabular}
+\end{center}
+This matches the 3 nominal and 38 faulty datasets stated by the organisers and the DXC'26 shared data \cite{rogowski2026}; the ``eight datasets'' on the same page describe the older DXC'25 release. The leak fault appears only in WLTP, so leave-cycle-out tests cover four classes. No data licence is stated; confirm terms with the organisers before redistributing data.
+
+\textbf{Sensor contrast.} $S$ must contain \fn{ypic}, \fn{ypim} and \fn{ywaf}, otherwise a sensor fault on an excluded sensor is unobservable by construction. Candidate $G$ groups are drawn from \{\fn{yTic}, \fn{yxpos}, \fn{yomega}, \fn{ypamb}, \fn{yTamb}\} and the actuator commands. Using the FDT model, compute $I_{ij}(S)$ for every candidate subset and choose \emph{before} seeing held-out performance: one primary contrast with at least one pair whose isolability changes, and one control contrast with no change. If no admissible subset changes isolability, report that structural descriptors are constant on LiU-ICE and rely on $\widehat{\Delta D}$ only.
+
+\textbf{Splits.} Group by complete recording. Primary: grouped cross-validation over recordings with every evaluable class in training. Shift studies (H5), reported separately: leave-magnitude-out (train on $0.90/0.95/1.05/1.10$, test on $0.85/1.15$) and leave-cycle-out (WLTP $\to$ FTP-75). The DX'26 solution's change from shared-data to hidden-data scores (FAR 0.68\% to 7.86\%) shows why shift must be separated from i.i.d.\ evaluation \cite{rogowski2026}. Pre-onset segments of faulty recordings are not independent nominal recordings.
+
+\textbf{Windows.} Causal 5 s windows, 1 s stride (changed only on development data); past-only features; training-only scalers; per-run balanced weights; documented warm-up. Fault labels come from the onset timeline and are used for evaluation only. File names, run identifiers, magnitudes and onset times are never inputs.
+
+\subsection{External blind evaluation: IFAC SafeProcess 2027 competition}\label{sec:competition}
+LiU-ICE is one of four benchmarks in the diagnostic competition of the 13th IFAC SafeProcess Symposium (Delft, 29 June--2 July 2027) \cite{liuicepage}. Entrants submit code, results and a technical description of at most two pages by \textbf{29 April 2027}; no paper is required. Solutions must be calibrated using only the provided training data and are scored on secret test data, which may include other driving cycles and fault magnitudes. The organisers' interface is a Python \fn{DiagnosisSystem} class with \fn{Initialization()} and \fn{Input(sample)} returning a detection flag and an isolation vector, run inside their Docker environment. Scores are the false-alarm rate (FAR), true-detection rate (TDR) and fault-isolation accuracy (FIA, mean probability given to the true fault when a fault is correctly detected), combined as $((1-\mathrm{FAR})+\mathrm{TDR}+\mathrm{FIA})/3$.
+
+\textbf{Mapping.} Detection uses the incumbent's nominal-versus-fault decision. Isolation reports the gated diagnosis as a probability vector over the four faults: the fused posterior when the gate accepts the update, the incumbent posterior otherwise. The entry is frozen code from the confirmatory study, tuned only on the 2027 training release with leave-recording-out validation. The competition result tests the complete system under unknown shift; it is not a test of RQ3, and its ranking is reported as is.
+
+\subsection{Reserve datasets}
+Only Causal Chambers and LiU-ICE are mandatory. Reserve candidates are recorded, not claimed as downloaded or validated: PRONTO (needs a verified episode manifest), UCI Hydraulic, InTaSet, physical HVAC, a three-tank system, SWaT and WADI (access request and terms), HAI. Each accepted dataset needs source, release, licence, checksum, class mapping, feature whitelist, independent-unit count, annotation provenance and a frozen split.
+
+% ------------------------------------------------------------------ 10
+\section{Studies and decision gates}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Study} & \textbf{Required output}\\\midrule
+E1 Evidence recovery & V4A recovery from branch and release; V4B already verified; spent seeds documented.\\
+E2 Controlled information & Gaussian identities; many-pair shrinkage study with the full gate family, learning curves and both placebos.\\
+E3 Structural contrast & FDT subset analysis (LiU-ICE) and graph signatures (Chambers); contrasts and control pairs frozen.\\
+E4 Physical opportunity & Held-out-recording $f_0$ vs $f_1$: corrections, negative flips, disagreement support per pair.\\
+E5 Pairwise explanation (RQ2) & Mixed model of confusion reduction on $\Delta I$, $\widehat{\Delta D}$, baseline separation.\\
+E6 Hierarchical transfer (RQ3) & Primary contrast G3$-C^\star$; G3$-$G1+, G3$-$G2S; placebos; learning curves; G4 vs G5.\\
+E7 Calibration and shift & Learn-then-Test on synthetic data; frozen physical evaluation; H5 shift studies.\\
+E8 External blind test & SafeProcess 2027 entry from the frozen E6/E7 system.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Go/no-go rules.}
+\begin{enumerate}[label=(\Alph*)]
+\item No leakage and viable labels (recording-identity probe passed; leakage tests pass).
+\item Measurable correction opportunities: enough eligible disagreement pairs with support.
+\item G3 beats the frozen comparator $C^\star$ and both placebos on held-out pairs.
+\item Calibrated risk claims only where the independent-unit assumptions hold.
+\item Replication on the second physical benchmark, or transparent limitations.
+\end{enumerate}
+If B fails, analyse the absence of opportunity. If C fails, drop the method claim and publish the benchmark analysis and the redundancy result. If E fails, report domain limitations. Confirmatory data are never used to rescue a hypothesis. A well-supported negative result may motivate a narrower paper but does not guarantee publication.
+
+% ------------------------------------------------------------------ 11
+\section{Implementation and TARP deliverable}
+Three components: (1) sensor-group classifiers; (2) fault-pair descriptors and residual evidence; (3) the hierarchical gate with a frozen threshold and optional calibration. Historical material stays read-only in the repository's \fn{history/} folder; new code lives in \fn{src/micore_fuse/}. CPU only: Python 3.12, NumPy/SciPy, pandas, scikit-learn, Fault Diagnosis Toolbox, pytest.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Module} & \textbf{Deliverable}\\\midrule
+\fn{data/} & Chambers and LiU-ICE loaders, manifests with SHA-256, group-split checks\\
+\fn{structure/} & FDT isolability, subset registry, graph signatures, MSO residuals\\
+\fn{models/} & Train-only preprocessing, $f_0,f_1$, grouped out-of-fold prediction cache\\
+\fn{gates/} & Descriptor blocks, gate family, placebos, utility, thresholds, LTT calibration, fallback\\
+\fn{evaluation/} & Nested recording/pair evaluation, learning curves, paired recording-level metrics, clustered bootstrap\\
+\fn{competition/} & SafeProcess \fn{DiagnosisSystem} wrapper and Docker check\\
+\fn{workbench/} & TARP replay interface (single Streamlit application)\\
+\fn{tests/} & Leakage, pair-holdout integrity, placebo, metric and calibration tests\\
+\bottomrule
+\end{tabularx}
+
+\textbf{TARP demonstration.} The user picks a held-out recording and a sensor group. The workbench replays causal windows, shows incumbent and candidate labels, the physical and statistical descriptors and the gate score, and the selected action with its calibration status. True labels are revealed only after predictions. It exports per-run corrections, negative flips, override rate and utility. It does not imply machine control or safety certification.
+
+\textbf{Acceptance tests.} Identical V4B AP recomputation; clear failure on corrupt archives; recording-group disjointness; no held-out pair (either direction) in gate training; each placebo changes only its own descriptor block; $C_+-H$ equals the paired accuracy difference; unconditional harm monotone in a nested threshold; LTT p-values, fixed-sequence stopping and no-certificate fallback unit-tested; Gaussian identities and shrinkage risk match within Monte Carlo tolerance; deterministic seeds on CPU.
+
+% ------------------------------------------------------------------ 12
+\section{Work plan, team and publication}
+
+\subsection{Dated plan}
+Week 1 starts on 7 December 2026. The live task list with owners and status is kept in \fn{tasklist.md} and every decision in \fn{decisions.md} at the repository root.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{14mm}p{27mm}X@{}}
+\toprule
+\textbf{Weeks} & \textbf{Dates} & \textbf{Work and exit evidence}\\\midrule
+1 & 7--13 Dec & Repository reorganised; V8.2; data download with manifests; environment\\
+2 & 14--20 Dec & FDT isolability, graph signatures; \textbf{protocol frozen} and held-out data locked\\
+3--4 & 21 Dec--3 Jan & $f_0,f_1$ baselines; disagreement-support audit; gates A--B\\
+5 & 4--10 Jan & Gaussian identities and shrinkage checks\\
+6--7 & 11--24 Jan & Gate family and both placebos on development data; comparator selected by rule\\
+8--10 & 25 Jan--14 Feb & Primary held-out comparison; learning curves; LTT on synthetic; H5 shift; gates C--D\\
+11--13 & 15 Feb--7 Mar & SafeProcess \fn{DiagnosisSystem} entry; Docker evaluation\\
+14--18 & 8 Mar--11 Apr & Workbench; reproducibility audit; TARP report and final review\\
+19--21 & 12 Apr--2 May & Competition submission by 29 April; manuscript; gate E\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The schedule is a planning target, not a guarantee of acceptance or publication. TARP review dates are confirmed with the faculty guide.
+
+\subsection{Division of responsibilities}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Member} & \textbf{Lead responsibilities}\\\midrule
+Badampudi Agasthya Anirudh (23MID0054) & Data acquisition and manifests; FDT and Chambers structural analysis; physical baselines; V4A recovery; competition harness\\
+Akshat Agrawal (23MIC0079) & Mathematical specification; descriptors; hierarchical and matched gates; synthetic benchmark; calibration; learning curves\\
+Both & Protocol freeze; independent cross-checks of each other's results; competition entry; workbench; TARP report; manuscript\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Publication strategy}
+\textbf{Primary venue: Control Engineering Practice}, an IFAC applications journal that published the LiU-ICE six-solutions article and related engine-diagnosis work \cite{jung2025six,jung2018cep,lundgren2022}. Alternatives: ISA Transactions or Journal of Process Control if the findings are engineering-oriented; Engineering Applications of Artificial Intelligence if the learning method is the stronger contribution. The competition description is two pages and not an archival paper; the journal version must follow the journal's prior-publication policy. Before submitting, check current indexing, fees and open-access options, and ask the faculty guide whether TARP requires a submitted manuscript. No acceptance, quartile or timeline is promised. A patent is not a current priority.
+
+\textbf{Manuscript outline.} Motivation and related work; decision formulation and redundancy result; hierarchical gate and shrinkage predictions; synthetic validation; physical results; matched ablations and placebos; external competition result; limitations. Main figures: structural isolability matrices; $\widehat{\Delta D}$ versus pairwise gain; held-out-pair utility with placebos; learning curves; risk--utility curves; paired per-recording outcomes.
+
+% ------------------------------------------------------------------ 13
+\section{Threats to validity}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Threat} & \textbf{Mitigation}\\\midrule
+Few independent recordings & MDE rule, recording-level inference, synthetic certificates; physical claims stay empirical\\
+Recording identity as class signal & Strength-shift outer split; identity probe; residual risk stated\\
+Pair dependence & Support audit; crossed class effects; pairs never counted as independent replicates\\
+Noisy or misspecified descriptors & Separate structural and statistical blocks; perturbed-descriptor synthetic study\\
+Edge-list uncertainty (Chambers) & Confirm against the published graph before freezing contrasts\\
+Closed-loop propagation (LiU-ICE) & FDT structure accounts for it only partly; stated as a limitation\\
+Competition shift & Competition result reported separately from local evaluation\\
+Researcher degrees of freedom & Frozen protocol, comparator rule, splits and thresholds; all negative results retained\\
+Unverified novelty & Logged systematic search and author verification before submission\\
+\bottomrule
+\end{tabularx}
+
+% ------------------------------------------------------------------ 14
+\section{Research integrity and AI-use disclosure}
+All historical results, failures, splits, configurations and test outcomes are retained. The 4 December audit and parts of this proposal (literature search, reference checking, drafting) used AI assistance; the authors are responsible for every claim, citation, licence, mathematical statement and reported number, and will verify each before submission. An AI-assisted review is never presented as external expert or peer review. Any manuscript declares AI use as the target journal's policy requires.
+
+% ------------------------------------------------------------------ 15
+\section{Historical archive inventory}\label{sec:archive}
+Recovered source packages are listed in the repository indices under \fn{history/index/}. This is a manifest of file names, \textbf{not} a claim that runs were reproduced.
+
+\textbf{V4A recovery path.} The local V4A archive is incomplete. Recovery sources: (i) per-unit results \fn{experiments/v4a/units/graph_*/result.json} on repository branch \fn{micore-fuse-complete-2026-12-04}; (ii) the GitHub release \emph{MICoRe recovered research originals} (tag \fn{micore-recovered-originals-2026-12-04}). These locations are checked and recovered bytes are hashed against the catalogue before any V4A number is reused.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+\textbf{Key recovered file} & \textbf{Local bytes}\\\midrule
+\fn{MICoRe_FUSE_V3_Executed_PAPER_Results_and_Code.zip} & 33{,}474{,}501\\
+\fn{MICoRe_FUSE_V4A_Results.zip} (incomplete) & 206{,}684{,}160\\
+\fn{MICoRe_FUSE_V4B_Results.zip} & 5{,}426{,}752\\
+\fn{MICoRe_FUSE_V4_ALL_PAPER_MODE_STANDALONE_CODES.zip} & 611{,}500\\
+\fn{MICoRe_Complete_Research_Records_and_Manuscript.zip} & 46{,}669{,}087\\
+\fn{MICoRe_FUSE_Complete_Elsevier_Overleaf_Source.zip} & 921{,}653\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ------------------------------------------------------------------ final
+\section{Final decision}
+Proceed with V8.2. The contribution is a testable hypothesis about \textbf{physics-informed hierarchical transfer for diagnostic updates under limited evidence}, not a universal fusion advantage or a safety guarantee. The next actions are dataset acquisition with manifests, frozen recording partitions and sensor contrasts, the frozen protocol with its comparator rule, strong baseline classifiers, and an audit of actual disagreement support, all before any held-out result is inspected. Every negative outcome is preserved. The proposal is complete as a design specification; implementation, confirmatory experiments, the competition entry, any risk certificate and the manuscript remain open.
+
+% ------------------------------------------------------------------ refs
+\begin{thebibliography}{99}\small
+\bibitem{eriksson2013} D.~Eriksson, E.~Frisk, M.~Krysander. A method for quantitative fault diagnosability analysis of stochastic linear descriptor models. \emph{Automatica}, 49(6):1591--1600, 2013.
+\bibitem{frisk2009} E.~Frisk, M.~Krysander, J.~Åslund. Sensor placement for fault isolation in linear differential-algebraic systems. \emph{Automatica}, 45(2):364--371, 2009. doi:10.1016/j.automatica.2008.08.013.
+\bibitem{jung2018ijc} D.~Jung, Y.~Dong, E.~Frisk, M.~Krysander, G.~Biswas. Sensor selection for fault diagnosis in uncertain systems. \emph{International Journal of Control}, 93(3):629--639, 2020. doi:10.1080/00207179.2018.1484171.
+\bibitem{fdt2017} E.~Frisk, M.~Krysander, D.~Jung. A toolbox for analysis and design of model based diagnosis systems for large scale models. \emph{IFAC-PapersOnLine}, 50(1):3287--3293, 2017. doi:10.1016/j.ifacol.2017.08.504.
+\bibitem{koscielny2025} J.~M.~Kościelny, M.~Bartyś. Investigating the problem of misdiagnosis in model-based fault diagnosis. \emph{International Journal of Applied Mathematics and Computer Science}, 35(2), 2025. doi:10.61822/amcs-2025-0017.
+\bibitem{yan2021} S.~Yan, Y.~Xiong, K.~Kundu, S.~Yang, S.~Deng, M.~Wang, W.~Xia, S.~Soatto. Positive-congruent training: towards regression-free model updates. \emph{Proc.\ IEEE/CVF CVPR}, pp.\ 14294--14303, 2021. doi:10.1109/CVPR46437.2021.01407.
+\bibitem{trauble2021} F.~Träuble, J.~von Kügelgen, M.~Kleindessner, F.~Locatello, B.~Schölkopf, P.~Gehler. Backward-compatible prediction updates: a probabilistic approach. \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2021. arXiv:2107.01057.
+\bibitem{lai2023} Y.~Lai, E.~Mansimov, Y.~Xie, Y.~Zhang. Improving prediction backward-compatibility in NLP model upgrade with gated fusion. \emph{Findings of the Association for Computational Linguistics: EACL 2023}, pp.\ 1010--1022, 2023. doi:10.18653/v1/2023.findings-eacl.74.
+\bibitem{ricci2025} S.~Ricci, N.~Biondi, F.~Pernici, A.~Del Bimbo. Mitigating negative flips via margin preserving training. arXiv:2511.08322, 2025 (accepted at AAAI 2026).
+\bibitem{jitkrittum2023} W.~Jitkrittum, N.~Gupta, A.~K.~Menon, H.~Narasimhan, A.~S.~Rawat, S.~Kumar. When does confidence-based cascade deferral suffice? \emph{NeurIPS}, 2023. arXiv:2307.02764.
+\bibitem{madras2018} D.~Madras, T.~Pitassi, R.~Zemel. Predict responsibly: improving fairness and accuracy by learning to defer. \emph{NeurIPS}, 2018.
+\bibitem{mozannar2020} H.~Mozannar, D.~Sontag. Consistent estimators for learning to defer to an expert. \emph{Proc.\ ICML}, PMLR 119:7076--7087, 2020.
+\bibitem{ltt} A.~N.~Angelopoulos, S.~Bates, E.~J.~Candès, M.~I.~Jordan, L.~Lei. Learn then test: calibrating predictive algorithms to achieve risk control. \emph{Annals of Applied Statistics}, 19(2):1641--1662, 2025. doi:10.1214/24-AOAS1998.
+\bibitem{crc2024} A.~N.~Angelopoulos, S.~Bates, A.~Fisch, L.~Lei, T.~Schuster. Conformal risk control. \emph{International Conference on Learning Representations (ICLR)}, 2024.
+\bibitem{angelopoulos2026nonmono} A.~N.~Angelopoulos. Conformal risk control for non-monotonic losses. arXiv:2602.20151, 2026.
+\bibitem{barber2023} R.~F.~Barber, E.~J.~Candès, A.~Ramdas, R.~J.~Tibshirani. Conformal prediction beyond exchangeability. \emph{Annals of Statistics}, 51(2):816--845, 2023. doi:10.1214/23-AOS2276.
+\bibitem{feng2021} L.~Feng, C.~Zhao. Fault description based attribute transfer for zero-sample industrial fault diagnosis. \emph{IEEE Transactions on Industrial Informatics}, 17(3):1852--1862, 2021. doi:10.1109/TII.2020.2988208.
+\bibitem{mu2025} G.~Mu, C.~Liu, J.~Chen. Integrating physical knowledge for generative-based zero-shot learning models in process fault diagnosis. \emph{Reliability Engineering \& System Safety}, 258:110852, 2025. doi:10.1016/j.ress.2025.110852.
+\bibitem{dai2026} W.~Dai, B.~Zhao, Y.~Lin, Q.~Zheng, Y.~Li. Zero-shot fault diagnosis in manufacturing processes via attribute co-occurrence relationships. \emph{IEEE Transactions on Reliability}, 75:977--990, 2026. doi:10.1109/TR.2026.3664207.
+\bibitem{jung2018cep} D.~Jung, K.~Y.~Ng, E.~Frisk, M.~Krysander. Combining model-based diagnosis and data-driven anomaly classifiers for fault isolation. \emph{Control Engineering Practice}, 80:146--156, 2018. doi:10.1016/j.conengprac.2018.08.013.
+\bibitem{lundgren2022} A.~Lundgren, D.~Jung. Data-driven fault diagnosis analysis and open-set classification of time-series data. \emph{Control Engineering Practice}, 121:105006, 2022. doi:10.1016/j.conengprac.2021.105006.
+\bibitem{coursey2025} A.~Coursey, A.~Diaz-Gonzalez, M.~Quinones-Grueiro, G.~Biswas. Data-driven fault detection and isolation enhanced with system structural relationships. \emph{DX 2025}, OASIcs, 2025. doi:10.4230/OASIcs.DX.2025.15.
+\bibitem{rogowski2026} A.~Rogowski, A.~Sztyber-Betley. Physics-informed ML diagnostic engine: DXC'26 LiU-ICE track solution. \emph{DX 2026}, OASIcs 148, 15:1--15:20, 2026. doi:10.4230/OASIcs.DX.2026.15.
+\bibitem{jung2025six} D.~Jung, E.~Frisk, M.~Krysander, A.~Sztyber-Betley, et al.\ (26 authors). A fault diagnosis benchmark of technical systems with incomplete data: six solutions. \emph{Control Engineering Practice}, 164:106427, 2025. doi:10.1016/j.conengprac.2025.106427.
+\bibitem{jung2024liuice} D.~Jung, E.~Frisk, M.~Krysander. The LiU-ICE benchmark: an industrial fault diagnosis case study. arXiv:2408.13269, 2024.
+\bibitem{liuicepage} Linköping University, Vehicular Systems. LiU-ICE industrial fault diagnosis benchmark, IFAC SafeProcess 2027 competition page and training data. \url{https://vehsys.gitlab-pages.liu.se/diagnostic_competition/} (accessed 7 December 2026); IFAC SafeProcess 2027 competitions page, \url{https://conferences.ifac-control.org/safeprocess2027/} (accessed 7 December 2026).
+\bibitem{gamella2025} J.~L.~Gamella, J.~Peters, P.~Bühlmann. Causal chambers as a real-world physical testbed for AI methodology. \emph{Nature Machine Intelligence}, 7(1):107--118, 2025. doi:10.1038/s42256-024-00964-x.
+\bibitem{ccrepo} Causal Chambers dataset and code repository, dataset \fn{lt_interventions_standard_v1}. \url{https://github.com/juangamella/causal-chamber} (accessed 7 December 2026).
+\bibitem{szabo2026} L.~Szabó, Z.~Weltsch, A.~Ádámné-Major. When does score fusion help? Conformally certified out-of-distribution detection for camera and LiDAR sensors. \emph{Sensors}, 26(15):4706, 2026. doi:10.3390/s26154706.
+\bibitem{panau2026} C.~F.~Panău, C.~A.~Maican, N.~R.~Vrăjitoru, D.~M.~Pătrașcu-Panău, V.~M.~Rădulescu. From signals to remaining useful life: multimodal sensor fusion for fault diagnosis and prognostics: methods, pitfalls, and reporting standards. \emph{Sensors}, 26(12):3661, 2026. doi:10.3390/s26123661.
+\bibitem{gelman2007} A.~Gelman, J.~Hill. \emph{Data Analysis Using Regression and Multilevel/Hierarchical Models}. Cambridge University Press, 2007.
+\end{thebibliography}
+
+\textbf{Verification of references.} Every DOI above was resolved against Crossref or DataCite, and every arXiv identifier against arXiv, on 7 December 2026; the authors re-check bibliographic details before submission.
+
+{\sloppy\textbf{Historical sources.} \fn{MICoRe_FUSE_10_Page_Proposal.pdf} (2 December 2026); \fn{MICoRe_FUSE_V4B_Results.zip}; the 4 December AI-assisted internal technical audit; MICoRe-FUSE V7.0 (5 December 2026), V8.0 (5 December 2026) and V8.1 proposals.\par}
+
+\end{document}
