@@ -33,6 +33,13 @@ DATASETS = {
         "source": "https://vehsys.gitlab-pages.liu.se/diagnostic_competition/",
         "citation": "Organisers' Fault Diagnosis Toolbox model of the LiU-ICE air path",
     },
+    "chambers_ground_truth": {
+        "files": [
+            "https://raw.githubusercontent.com/juangamella/causal-chamber-package/main/causalchamber/ground_truth/adjacencies/adjacency_lt_standard.csv"
+        ],
+        "source": "https://github.com/juangamella/causal-chamber-package (MIT); graph of Fig. 3a in the paper",
+        "citation": "Gamella, Peters, Buhlmann. Nature Machine Intelligence 7(1):107-118, 2025. doi:10.1038/s42256-024-00964-x",
+    },
 }
 
 

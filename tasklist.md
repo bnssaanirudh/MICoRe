@@ -33,8 +33,8 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 2.2 | Download Chambers `lt_interventions_standard_v1` (check MD5 `476664d0…`) and record SHA-256 per file | B | 1 | [x] | `data/manifests/chambers_lt_interventions_standard_v1.json` (MD5 matched; 59 CSVs) |
 | 2.3 | Download LiU-ICE `trainingdata_2027.zip` (61,341,355 bytes) and record SHA-256 for all 41 CSVs + fault-time file | B | 1 | [x] | `data/manifests/liuice_trainingdata_2027.json` (size matched; 42 files); model files in `liuice_model.json` |
 | 2.4 | Check the licence and terms of use for both datasets | B | 1 | [x] | D-019; column mapping D-020 |
-| 2.5 | FDT structural isolability matrices for S and S∪G on `engine_model.py` | B | 2 | [~] | FDT Lint on `engine_model.py`: 94 equations, 90 unknowns, 10 known, 4 faults, 0 errors; isolability matrices next |
-| 2.6 | Chambers graph-reachability signatures for the 20 targets; confirm edges against the paper's appendix | B | 2 | [ ] | `results/structure/` |
+| 2.5 | FDT structural isolability matrices for S and S∪G on `engine_model.py` | B | 2 | [x] | `results/structure/liuice_isolability.json` (all 128 sets); contrasts proposed in D-022 (needs B's review) |
+| 2.6 | Chambers graph-reachability signatures for the 20 targets; confirm edges against the paper's appendix | B | 2 | [x] | `results/structure/chambers_signatures.json`; D-021 (13 pairs gained, 9 never) |
 | 2.7 | Write `docs/protocol.md`: endpoints, independent units, nested splits, held-out pairs, comparator family and selection rule, MDE, seeds, multiplicity | Both | 2 | [ ] | |
 | 2.8 | **Freeze the protocol**: commit it and record the hash in decisions.md; lock the held-out recordings and pairs | Both | 2 | [ ] | decisions.md entry |
 | 2.9 | Leakage tests: no held-out recording or pair reaches training, scaling, descriptor fitting or threshold selection | A | 2 | [ ] | `tests/` passing |

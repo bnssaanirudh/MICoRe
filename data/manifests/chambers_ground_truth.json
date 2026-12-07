@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/juangamella/causal-chamber-package (MIT); graph of Fig. 3a in the paper",
+  "citation": "Gamella, Peters, Buhlmann. Nature Machine Intelligence 7(1):107-118, 2025. doi:10.1038/s42256-024-00964-x",
+  "retrieved": "2026-12-07",
+  "downloads": [
+    {
+      "url": "https://raw.githubusercontent.com/juangamella/causal-chamber-package/main/causalchamber/ground_truth/adjacencies/adjacency_lt_standard.csv",
+      "bytes": 3453,
+      "md5": "6243d5ba40c9b6f18be7555086f3958a",
+      "sha256": "753c1376140cbab550b395c05b84dca152e7118a2b9a2587616dd12292bcee22"
+    }
+  ],
+  "files": [
+    {
+      "path": "adjacency_lt_standard.csv",
+      "bytes": 3453,
+      "sha256": "753c1376140cbab550b395c05b84dca152e7118a2b9a2587616dd12292bcee22"
+    }
+  ]
+}

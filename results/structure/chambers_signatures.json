@@ -1,0 +1,1933 @@
+{
+ "graph": "adjacency_lt_standard.csv (see data/manifests/chambers_ground_truth.json)",
+ "S": [
+  "ir_1",
+  "ir_2",
+  "ir_3",
+  "vis_1",
+  "vis_2",
+  "vis_3"
+ ],
+ "G": [
+  "angle_1",
+  "angle_2",
+  "current"
+ ],
+ "signatures": {
+  "blue": {
+   "S": [
+    "ir_1",
+    "ir_2",
+    "ir_3",
+    "vis_1",
+    "vis_2",
+    "vis_3"
+   ],
+   "SG": [
+    "current",
+    "ir_1",
+    "ir_2",
+    "ir_3",
+    "vis_1",
+    "vis_2",
+    "vis_3"
+   ]
+  },
+  "diode_ir_1": {
+   "S": [
+    "ir_1"
+   ],
+   "SG": [
+    "ir_1"
+   ]
+  },
+  "diode_ir_2": {
+   "S": [
+    "ir_2"
+   ],
+   "SG": [
+    "ir_2"
+   ]
+  },
+  "diode_ir_3": {
+   "S": [
+    "ir_3"
+   ],
+   "SG": [
+    "ir_3"
+   ]
+  },
+  "green": {
+   "S": [
+    "ir_1",
+    "ir_2",
+    "ir_3",
+    "vis_1",
+    "vis_2",
+    "vis_3"
+   ],
+   "SG": [
+    "current",
+    "ir_1",
+    "ir_2",
+    "ir_3",
+    "vis_1",
+    "vis_2",
+    "vis_3"
+   ]
+  },
+  "osr_angle_1": {
+   "S": [],
+   "SG": [
+    "angle_1"
+   ]
+  },
+  "osr_angle_2": {
+   "S": [],
+   "SG": [
+    "angle_2"
+   ]
+  },
+  "osr_c": {
+   "S": [],
+   "SG": [
+    "current"
+   ]
+  },
+  "pol_1": {
+   "S": [
+    "ir_3",
+    "vis_3"
+   ],
+   "SG": [
+    "angle_1",
+    "ir_3",
+    "vis_3"
+   ]
+  },
+  "pol_2": {
+   "S": [
+    "ir_3",
+    "vis_3"
+   ],
+   "SG": [
+    "angle_2",
+    "ir_3",
+    "vis_3"
+   ]
+  },
+  "red": {
+   "S": [
+    "ir_1",
+    "ir_2",
+    "ir_3",
+    "vis_1",
+    "vis_2",
+    "vis_3"
+   ],
+   "SG": [
+    "current",
+    "ir_1",
+    "ir_2",
+    "ir_3",
+    "vis_1",
+    "vis_2",
+    "vis_3"
+   ]
+  },
+  "t_ir_1": {
+   "S": [
+    "ir_1"
+   ],
+   "SG": [
+    "ir_1"
+   ]
+  },
+  "t_ir_2": {
+   "S": [
+    "ir_2"
+   ],
+   "SG": [
+    "ir_2"
+   ]
+  },
+  "t_ir_3": {
+   "S": [
+    "ir_3"
+   ],
+   "SG": [
+    "ir_3"
+   ]
+  },
+  "t_vis_1": {
+   "S": [
+    "vis_1"
+   ],
+   "SG": [
+    "vis_1"
+   ]
+  },
+  "t_vis_2": {
+   "S": [
+    "vis_2"
+   ],
+   "SG": [
+    "vis_2"
+   ]
+  },
+  "t_vis_3": {
+   "S": [
+    "vis_3"
+   ],
+   "SG": [
+    "vis_3"
+   ]
+  },
+  "v_angle_1": {
+   "S": [],
+   "SG": [
+    "angle_1"
+   ]
+  },
+  "v_angle_2": {
+   "S": [],
+   "SG": [
+    "angle_2"
+   ]
+  },
+  "v_c": {
+   "S": [],
+   "SG": [
+    "current"
+   ]
+  }
+ },
+ "summary": {
+  "undetectable_on_S": [
+   "osr_angle_1",
+   "osr_angle_2",
+   "osr_c",
+   "v_angle_1",
+   "v_angle_2",
+   "v_c"
+  ],
+  "pairs": 190,
+  "isolable_S": 168,
+  "isolable_SG": 181,
+  "gained": 13,
+  "lost": 0,
+  "never": 9
+ },
+ "pairs": [
+  {
+   "pair": [
+    "blue",
+    "diode_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "diode_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "diode_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "green"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "osr_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "osr_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "osr_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "pol_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "pol_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "red"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "blue",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "diode_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "diode_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "green"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "osr_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "osr_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "osr_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "pol_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "pol_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "red"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "t_ir_1"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "diode_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "green"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "osr_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "osr_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "osr_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "pol_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "pol_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "red"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "t_ir_2"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "green"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "osr_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "osr_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "osr_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "pol_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "pol_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "red"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "t_ir_3"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "osr_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "osr_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "osr_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "pol_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "pol_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "red"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "green",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "osr_angle_2"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "osr_c"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "pol_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "pol_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "red"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "v_angle_1"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "v_angle_2"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "v_c"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "osr_c"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "pol_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "pol_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "red"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "v_angle_1"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "v_angle_2"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "v_c"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_c",
+    "pol_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "pol_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "red"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "osr_c",
+    "v_angle_1"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_c",
+    "v_angle_2"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "osr_c",
+    "v_c"
+   ],
+   "I_S": false,
+   "I_SG": false,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "pol_2"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "pol_1",
+    "red"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_1",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "red"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "pol_2",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "t_ir_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "red",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_1",
+    "t_ir_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_1",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_1",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_1",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_1",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_1",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_1",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_1",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_2",
+    "t_ir_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_2",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_2",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_2",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_2",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_2",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_2",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_3",
+    "t_vis_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_3",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_3",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_3",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_3",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_ir_3",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_1",
+    "t_vis_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_1",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_1",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_1",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_1",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_2",
+    "t_vis_3"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_2",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_2",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_2",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_3",
+    "v_angle_1"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_3",
+    "v_angle_2"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "t_vis_3",
+    "v_c"
+   ],
+   "I_S": true,
+   "I_SG": true,
+   "gained": false
+  },
+  {
+   "pair": [
+    "v_angle_1",
+    "v_angle_2"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "v_angle_1",
+    "v_c"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  },
+  {
+   "pair": [
+    "v_angle_2",
+    "v_c"
+   ],
+   "I_S": false,
+   "I_SG": true,
+   "gained": true
+  }
+ ]
+}

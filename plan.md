@@ -155,3 +155,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 |---|---|
 | 2026-12-07 | Plan created from proposal V8.2; phases 0–1 complete; phase 2 started |
 | 2026-12-07 | Phase 2 steps 1–3 done: environment, data manifests for Chambers and LiU-ICE, licences (D-019), column mapping (D-020) |
+| 2026-12-07 | Structure done: Chambers signatures (D-021); LiU-ICE isolability for all sensor sets, contrasts proposed (D-022). Competition entry stays mandatory (D-005) |
