@@ -54,10 +54,6 @@ Out of scope:
 - Protocol, splits and the comparator-selection rule are frozen and committed before any model is tuned. Held-out recordings and pairs are not opened until the primary comparison.
 - Negative results are kept and reported.
 
-## Team roles
+## Team
 
-| Member | Lead areas |
-|---|---|
-| Badampudi Agasthya Anirudh (23MID0054) | Data acquisition and manifests; FDT and Chambers structural analysis; physical baselines; V4A recovery |
-| Akshat Agrawal (23MIC0079) | Mathematical specification; descriptors; hierarchical and matched gates; synthetic benchmark; calibration; learning curves |
-| Both | Protocol freeze; cross-checking each other's results; competition entry; workbench; TARP report; manuscript |
+Akshat Agrawal (23MIC0079) and Badampudi Agasthya Anirudh (23MID0054). No fixed roles: tasks are done in the order of `tasklist.md`, and each member reviews the other's results before a gate is marked passed.

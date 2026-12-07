@@ -24,11 +24,11 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 |---|---|
 | [plan.md](plan.md) | Full project plan: phases, dates, gates, risks, division of work |
 | [project.md](project.md) | Scope, research questions, benchmarks, deliverables, constraints, roles |
-| [tasklist.md](tasklist.md) | Every task with owner, target week and status. **Start here to see progress.** |
+| [tasklist.md](tasklist.md) | Every task with target week and status. **Start here to see progress.** |
 | [decisions.md](decisions.md) | Log of every project decision with its reason |
 | [AGENTS.md](AGENTS.md) | Working rules for contributors and coding assistants |
 | [proposal/](proposal/) | Current proposal V8.2 (LaTeX + PDF) and earlier versions in `previous/` |
-| `docs/` | Protocol and method notes for the current study (created as work starts) |
+| [docs/protocol.md](docs/protocol.md) | Study protocol (draft until frozen in task 2.8) |
 | `src/micore_fuse/` | Library code: data manifests (done); structural analysis, models, gates, evaluation (planned) |
 | `experiments/` | Run scripts: `fetch_data.py` downloads and verifies all datasets |
 | `tests/` | Unit tests (`pytest`); leakage tests planned |

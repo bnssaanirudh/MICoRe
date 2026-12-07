@@ -1,0 +1,146 @@
+# Study protocol (draft for freeze)
+
+**Status: DRAFT.** Becomes binding when task 2.8 commits it and records its hash in [decisions.md](../decisions.md). After that, any change needs a new decision entry and a dated amendment at the bottom of this file. Development data may inform only the items marked *dev-selected*; held-out data inform nothing.
+
+Method and notation: [proposal V8.2](../proposal/MICoRe_FUSE_Proposal_V8_2.pdf). Rationale for each choice: [decisions.md](../decisions.md).
+
+## 0. Fixed numbers
+
+| Item | Value |
+|---|---|
+| Primary benchmark | Causal Chambers `lt_interventions_standard_v1` |
+| Exploratory benchmark | LiU-ICE 2027 training release, 41 recordings |
+| Utility | U = C₊ − βH, β = 2 primary; β = 1 and 5 sensitivity |
+| Support threshold | m_min = 20 disagreement events from at least 2 recordings (development data) |
+| Held-out evaluation floor | a held-out pair is scored only with at least 10 test events from at least 2 recordings, otherwise NA |
+| Pair folds | 5 |
+| Tie margin for comparator | 10⁻³ |
+| Shift tolerance δ (H5) | 0.02 |
+| Planning MDE target | 0.02 |
+| Bootstrap | 10,000 recording-clustered resamples, 95% percentile interval |
+| Placebo permutations | 100 per block |
+| Master seed | 20261207 |
+| Learn-then-Test | α ∈ {0.10, 0.05, 0.02}, δ_LTT = 0.10, synthetic data only |
+
+If fewer than 30 unordered pairs are eligible on Causal Chambers, gate B fails. The response is to analyse why and narrow the study, not to lower m_min.
+
+## 1. Units, inputs and exclusions
+
+- **Independent unit:** one complete recording (one CSV). Rows or windows inside a recording are never independent replicates.
+- **Never an input:** file name, recording or run id, target id, intervention flag, configuration fields, manipulated actuator values (Chambers), fault magnitude, onset time, timestamp.
+- **Labels** are used for training and evaluation only, never as features.
+- **Raw data** stay in `data/raw/` and are never edited. Every run reads files listed in `data/manifests/` and checks their SHA-256 first.
+
+## 2. Causal Chambers design
+
+**Data.** 20 targets observed at two or more strengths (49 recordings of 1,000 rows). `uniform_reference` (10,000 rows) is used only to fit the feature scaler. The 9 `l_*` and `diode_vis_*` single-strength targets and the camera are not used.
+
+**Sensor sets.** S = {ir_1, ir_2, ir_3, vis_1, vis_2, vis_3}. G = {angle_1, angle_2, current}. Features are the raw measured values (no windows: rows are independent draws given the intervention), standardised with the reference recording.
+
+**Classes.** The 20 targets (strengths merged). There is no nominal class.
+
+**Outer split (one fixed split).** Development = weaker strengths: for 2-strength targets, `mid`; for 3-strength targets, `weak` and `mid` (29 recordings). Test = the strongest strength of each target (20 recordings). This is a magnitude shift and is reported as one.
+
+**Cross-fitting inside development.** Rows of each development recording are cut into 5 contiguous time blocks (by timestamp). Out-of-fold predictions of f₀ and f₁ for a block come from models trained on the other 4 blocks of all development recordings. Reason: most classes have a single development recording, so recording-level folds would delete the class. The residual risk (shared recording drift) is measured by the recording-identity probe (gate A, section 9) and stated as a limitation.
+
+**Classifiers.** f₀ on S, f₁ on S∪G. Two model families with matched budgets:
+- multinomial logistic regression, L2 penalty C ∈ {0.01, 0.1, 1, 10};
+- histogram gradient boosting, max_depth ∈ {3, 5}, learning rate 0.1, 200 iterations.
+
+*Dev-selected:* the family with the higher mean development macro-F1 of f₁ over the 5 time blocks is the primary family, and f₀ uses the same family. The other family is a secondary analysis. Hyperparameters are chosen by the same blocked cross-validation.
+
+**Descriptors** (training recordings only, per proposal section 6.3):
+- Structural: ΔI_ij and I_ij(S) from `results/structure/chambers_signatures.json` (D-021).
+- Statistical: ΔD̂_ji and D̂_ji(S) from class-conditional Gaussians with a shared Ledoit–Wolf covariance, fitted on the standardised raw values of development rows.
+- Support: log(1+n_ij), number of contributing recordings, reliability flag r_G = 1 when all of G's values lie inside the development 0.5–99.5 percentile range.
+
+## 3. LiU-ICE design (exploratory)
+
+**Sensor sets (D-022, to be accepted at freeze).** Incumbent S₀ = {y_p_ic, y_p_im, y_W_af, y_omega_e, y_alpha_th, y_u_wg, y_wfc}. Added group G = {y_T_ic}. Control contrast: adding {y_T_amb, y_p_amb} on top of S₀ ∪ G changes no isolability. CSV names follow D-020.
+
+**Classes.** 5: nominal, f_pic, f_pim, f_waf, f_iml. FTP-75 has no f_iml.
+
+**Labels from onset.** Onset times come from `ftp75city2_fault_time.txt`. For WLTP no file exists and the organisers state about 120 s; the pic_085 recording confirms the step between 120 and 125 s. Rule for WLTP: windows ending at or before 120 s are pre-onset (nominal); windows starting at or after 135 s are fault; windows between are dropped. For FTP-75 the same rule applies with the file's onset instead of 120 s and 135 s replaced by onset + 15 s. Pre-onset windows of faulty recordings belong to their own recording and never count as separate nominal recordings.
+
+**Windows.** Causal 5 s windows (100 samples at 20 Hz), stride 1 s, no padding, first window ends at 5 s. Per signal: mean, standard deviation, least-squares slope, last value. Scalers are fitted on training windows only. Per-recording balanced sample weights. Window settings may change only on development data.
+
+**Primary split.** 5 grouped folds over recordings. Within each class, recordings are ordered by (cycle, magnitude), shuffled with the `liuice_folds` seed stream, and dealt to folds round-robin starting at fold 0 and continuing the offset across classes. Every training set must contain every class; if not, the draw is repeated with the next seed in the stream.
+
+**Shift studies (H5, reported separately).**
+- Leave-magnitude-out: train on 0.90, 0.95, 1.05, 1.10 (both cycles) plus all nominal and leak recordings; test on 0.85 and 1.15 and their pre-onset windows.
+- Leave-cycle-out: train on WLTP, test on FTP-75.
+
+**Classifiers and gates** as in section 2, with the same families and rules. Pair-level transfer has only 10 class pairs and is descriptive. The pair-level mixed model for RQ2 is not fitted on LiU-ICE.
+
+## 4. Disagreement events, support audit and pair folds
+
+- **Event:** a row (Chambers) or window (LiU-ICE) where i = argmax p₀ differs from j = argmax p₁. Outcome: correction if j = Y and i ≠ Y; flip if i = Y and j ≠ Y; neutral otherwise.
+- **Support audit** (development out-of-fold predictions only). Pair {i, j} is eligible if events of either direction number at least m_min and come from at least 2 recordings. Report counts of recordings, events and eligible pairs per benchmark.
+- **Pair folds.** Eligible unordered pairs are split into 5 folds by the `pair_folds` seed stream, stratified by structural status (gained, never isolable, otherwise). In a fold, both directions of every held-out pair are removed from gate training, penalty tuning, threshold selection and descriptor regression.
+- **Gate scoring.** Each event is scored by the gate trained with the pair's fold held out. Results are pooled across the 5 pair folds.
+
+## 5. Gate fitting
+
+- **Family:** B0, B1, B2, B3, G0, G1, G1+, G2, G2S, G3, G3πI, G3πD, G4, G5 and the Oracle, exactly as in proposal section 6.4. G4 and G5 apply to LiU-ICE only.
+- **Shared features φ:** the proposal's list, clipped to [0.001, 0.999] on the probability scale, built from cross-fitted posteriors.
+- **Tuning:** ridge penalties on three groups (class effects, descriptor effects, pair effects), each from {0.01, 0.1, 1, 10, 100}. Every gate gets the same budget of 25 random draws from the grid (stream `gate_tuning`), scored by multinomial log-loss on inner held-out pair folds of the development events.
+- **Common override rate (dev-selected).** r\* is the override rate of gate B3 at its development-optimal threshold on the inner held-out pair folds. Every gate's threshold λ is then set so that its development override rate equals r\*. Test labels are never used to set a threshold.
+- **Comparator rule (D-008).** C\* is the better of G1+ and G2S by mean development utility (β = 2) over the inner held-out pair folds. A difference below 10⁻³ goes to G1+. Recorded in `results/` before any test recording is opened.
+
+## 6. Estimands and analysis
+
+**Per-recording utility.** For test recording r with T_r eligible rows or windows,
+U_r(gate) = T_r⁻¹ Σ_t A_rt (1{j=Y, i≠Y} − β·1{i=Y, j≠Y}),
+restricted to events whose pair is held out and meets the evaluation floor. Run-averaged utility is the mean of U_r over test recordings.
+
+**Primary endpoint (RQ3, H1).** Mean over the 20 Chambers test recordings of U_r(G3) − U_r(C\*), β = 2. Supported if the 95% bootstrap interval excludes 0 and the MDE is at most 0.02. If the MDE exceeds 0.02 the result is reported as an estimate with its interval, not as superiority.
+
+**Secondary endpoints.** G3 − G1+ and G3 − G2S, Holm-corrected as one family. G3 − G3πI and G3 − G3πD, Holm-corrected as one family. Learning-curve contrast (H2). In-distribution utility on held-out recordings. G4 versus G5. H5 shift contrasts. Negative-flip rate, override rate, macro-F1, calibration error, latency and the native LiU-ICE metrics (FAR, TDR, FIA).
+
+**Learning curves.**
+- Chambers: vary the number of training pairs that share a class with the held-out pair, using 0, 1, 2 and all available.
+- LiU-ICE: vary the number of training recordings per class (1, 2, 4, 8, all) in grouped folds.
+- Synthetic: vary the number of independent worlds.
+
+**Intervals.** Recording-clustered bootstrap, stratified by class where a class has several recordings. The pair-level mixed model for RQ2 has crossed random effects for the two classes of each pair; correlation tests across pairs are not used.
+
+**MDE.** From development folds only, s_d is the standard deviation of per-recording utility differences G3 − C\*. MDE = 2.80 · s_d / √R with R = 20.
+
+**H5.** For each shift study, δ̂ = (in-distribution G3 − C\* utility) − (shifted G3 − C\* utility). Pass if δ̂ ≤ δ = 0.02. Exploratory.
+
+## 7. Placebos
+
+G3πI permutes the structural block across pairs; G3πD permutes the statistical block. Permutations are drawn within strata of the support block (quartiles of n_ij, crossed with r_G), 100 per block (stream `placebo`). Each permutation refits the gate with the identical procedure. A randomisation p-value is reported only if pair-label exchangeability under the null is argued in the results.
+
+## 8. Synthetic study and risk certificates
+
+- Gaussian classes with shared covariance, K ∈ {8, 12, 16}, X_G = B·X_S + η_Y + ε, null group η_j = η_i included.
+- Independent worlds for training n_W ∈ {5, 10, 20, 40}; descriptor noise ∈ {none, 0.5σ, 1σ}; 200 replications per cell. Analytical ΔD and Bayes error Φ(−√(D/2)) are checked against Monte Carlo before any gate is evaluated.
+- Learn-then-Test: fixed-sequence testing on a nested threshold grid fixed on development worlds. Binary run harm uses the exact binomial tail; bounded run-averaged loss uses the Hoeffding p-value. 300 calibration runs per setting. Physical data get no formal certificate (D-010).
+
+## 9. Gates and the leakage tests that must pass before any model is fitted
+
+**Gate A (no leakage, labels viable).**
+1. No test recording appears in training, scaling, descriptor fitting, penalty tuning or threshold selection of f₀, f₁ or any gate.
+2. A held-out pair, in both directions, is absent from gate training, tuning, thresholds and the descriptor regression.
+3. Scalers and Ledoit–Wolf covariances use training rows only (checked by refitting on a shuffled test set and comparing hashes of the fitted artefacts).
+4. Pre-onset windows are not counted as separate nominal recordings.
+5. **Recording-identity probe.** On Chambers, train a classifier on non-physical features to separate (a) the two halves of `uniform_reference` and (b) two recordings of the same target. Probe accuracy above 0.60 is flagged as drift; the result and its consequence are written to decisions.md.
+
+**Gates B to E** as in `plan.md` section 6.
+
+## 10. Reproducibility
+
+- All randomness comes from `numpy.random.SeedSequence(20261207)` with spawn keys derived from stream names: `liuice_folds`, `pair_folds`, `gate_tuning`, `placebo`, `bootstrap`, `synthetic`.
+- CPU only. Python 3.12 with the versions in `requirements-lock.txt`. A result file records the git commit, the protocol hash and the manifest hashes it used.
+- Everything under `results/` is generated by scripts in `experiments/`; nothing is edited by hand.
+
+## 11. Open points to settle before freeze
+
+1. Accept D-022 (LiU-ICE S₀ and G) and the choices recorded in D-023 (m_min, contiguous-block cross-fitting, common-override-rate rule, WLTP onset rule).
+2. The other member reviews this file end to end. Sections 2, 4 and 5 carry the most judgement.
+3. After the freeze, the first run executes only the support audit on development data (task 3.x). Its result may trigger gate B but may not change this protocol.
+
+## Amendments
+
+None yet.

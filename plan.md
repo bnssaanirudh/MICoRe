@@ -20,14 +20,14 @@ We test one main claim: physical knowledge improves that decision for rare and h
 
 ## 2. Deliverables and hard dates
 
-| Deliverable | Due | Owner |
-|---|---|---|
-| Proposal V8.2 | 7 Dec 2026 (done) | A |
-| Frozen protocol `docs/protocol.md` | 20 Dec 2026 | Both |
-| SafeProcess 2027 entry: code, results, ≤2-page description | **29 Apr 2027** (external deadline) | Both |
-| Diagnostic workbench demo | 22 Mar 2027 | Both |
-| TARP report and final review | around April 2027 (confirm with guide) | Both |
-| Journal manuscript, Control Engineering Practice | May 2027, only if gate E passes | Both |
+| Deliverable | Due |
+|---|---|
+| Proposal V8.2 | 7 Dec 2026 (done) |
+| Frozen protocol `docs/protocol.md` | 20 Dec 2026 |
+| SafeProcess 2027 entry: code, results, ≤2-page description | **29 Apr 2027** (external deadline) |
+| Diagnostic workbench demo | 22 Mar 2027 |
+| TARP report and final review | around April 2027 (confirm with guide) |
+| Journal manuscript, Control Engineering Practice | May 2027, only if gate E passes |
 
 ## 3. Phases and timeline
 
@@ -110,13 +110,7 @@ Weeks 3–4 fall over the holidays, so lighter progress there is expected. Phase
 
 ## 5. Division of work
 
-| Member | Leads |
-|---|---|
-| **A**: Akshat Agrawal (23MIC0079) | Environment and package; mathematical specification; descriptors; gate family; synthetic benchmark; calibration; learning curves |
-| **B**: Badampudi Agasthya Anirudh (23MID0054) | Dataset checks and licences; FDT and Chambers structure; physical baselines; V4A recovery; competition harness |
-| **Both** | Protocol freeze; cross-checking each other's results; competition entry; workbench; TARP report; manuscript |
-
-Each member reviews the other's results before a gate is marked passed.
+No fixed owners. Tasks run in the order of [tasklist.md](tasklist.md); whoever stops leaves the next task for the other. Each member reviews the other's results before a gate is marked passed.
 
 ## 6. Decision gates
 
@@ -156,3 +150,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-07 | Plan created from proposal V8.2; phases 0–1 complete; phase 2 started |
 | 2026-12-07 | Phase 2 steps 1–3 done: environment, data manifests for Chambers and LiU-ICE, licences (D-019), column mapping (D-020) |
 | 2026-12-07 | Structure done: Chambers signatures (D-021); LiU-ICE isolability for all sensor sets, contrasts proposed (D-022). Competition entry stays mandatory (D-005) |
+| 2026-12-07 | Fixed task owners dropped: tasks run in order, whoever is next takes them. Protocol draft written (task 2.7); freeze (2.8) awaits review of D-022 and D-023 |
