@@ -9,9 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from micore_fuse.baselines import FAMILIES, block_f1, select
-from micore_fuse.data.chambers import G, S, check_inputs, load, scaler_from_reference, standardise, time_blocks
-from micore_fuse.leakage import train_only
+from micore_fuse.pipeline import chambers_oof
 from micore_fuse.provenance import provenance
 from micore_fuse.splits import pair_folds
 
@@ -19,23 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PROV = provenance("chambers_lt_interventions_standard_v1", "chambers_ground_truth")
 M_MIN, MIN_RECORDINGS, GATE_B_MIN_PAIRS = 20, 2, 30  # protocol section 0
 
-splits = json.loads((ROOT / "results/protocol/splits.json").read_text())["chambers"]
-dev, test = splits["development"], splits["test"]
-df = train_only(load(dev), test)  # raises if a test recording slipped in
-df = standardise(df, scaler_from_reference(test))
-blocks, y = time_blocks(df, 5), df["target"].to_numpy()
-X0, X1 = df[check_inputs(S)].to_numpy(), df[check_inputs(S + G)].to_numpy()
-
-fam_out, oof = {}, {}
-for fam in FAMILIES:
-    l0, c0, P0, _ = select(fam, X0, y, blocks)
-    l1, c1, P1, _ = select(fam, X1, y, blocks)
-    assert (c0 == c1).all()
-    p0, p1 = c0[P0.argmax(1)], c1[P1.argmax(1)]
-    fam_out[fam] = {"f0": l0, "f1": l1, "f0_macro_f1": block_f1(y, p0, blocks), "f1_macro_f1": block_f1(y, p1, blocks),
-                    "disagreement_rate": float((p0 != p1).mean())}
-    oof[fam] = (p0, p1)
-primary = max(fam_out, key=lambda f: fam_out[f]["f1_macro_f1"])  # protocol: higher mean dev macro-F1 of f1
+o = chambers_oof()
+df, y, blocks, dev = o["df"], o["y"], o["split"], o["dev"]
+fam_out = {f: {k: v for k, v in r.items() if k in ("f0", "f1", "f0_macro_f1", "f1_macro_f1", "disagreement_rate")}
+           for f, r in o["families"].items()}
+oof = {f: (r["p0"], r["p1"]) for f, r in o["families"].items()}
+primary = o["primary"]  # protocol: higher mean dev macro-F1 of f1
 
 def audit(p0, p1):
     pairs = defaultdict(lambda: {"events": 0, "recordings": set(), "corrections": 0, "flips": 0, "neutral": 0})

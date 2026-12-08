@@ -8,36 +8,20 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 
-from micore_fuse.baselines import FAMILIES_SCALED, block_f1, select
-from micore_fuse.data.liuice import G, S0, feature_names, recording_windows
-from micore_fuse.leakage import LIUICE_INPUTS, check_inputs
+from micore_fuse.pipeline import liuice_oof
 from micore_fuse.provenance import provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 PROV = provenance("liuice_trainingdata_2027")
 M_MIN, MIN_RECORDINGS = 20, 2
 
-rec = json.loads((ROOT / "results/protocol/splits.json").read_text())["liuice"]["recordings"]
-df = pd.concat([recording_windows(r) for r in sorted(rec)], ignore_index=True)
-fold = df["recording"].map({r: v["fold"] for r, v in rec.items()}).to_numpy()
-y = df["class"].to_numpy()
-cols0, cols1 = feature_names(S0), feature_names(S0 + G)
-check_inputs(S0 + G, LIUICE_INPUTS)
-n_win = df.groupby("recording")["recording"].transform("size").to_numpy()
-w = (1 / n_win) / (1 / n_win).mean()  # every recording carries equal total weight
-
-fam_out, oof = {}, {}
-for fam in FAMILIES_SCALED:
-    l0, c0, P0, _ = select(fam, df[cols0].to_numpy(), y, fold, w, FAMILIES_SCALED)
-    l1, c1, P1, _ = select(fam, df[cols1].to_numpy(), y, fold, w, FAMILIES_SCALED)
-    p0, p1 = c0[P0.argmax(1)], c1[P1.argmax(1)]
-    fam_out[fam] = {"f0": l0, "f1": l1, "f0_macro_f1": block_f1(y, p0, fold), "f1_macro_f1": block_f1(y, p1, fold),
-                    "disagreement_rate": float((p0 != p1).mean())}
-    oof[fam] = (p0, p1)
-primary = max(fam_out, key=lambda f: fam_out[f]["f1_macro_f1"])
-p0, p1 = oof[primary]
+o = liuice_oof()
+rec, df, y = o["rec"], o["df"], o["y"]
+fam_out = {f: {k: v for k, v in r.items() if k in ("f0", "f1", "f0_macro_f1", "f1_macro_f1", "disagreement_rate")}
+           for f, r in o["families"].items()}
+primary = o["primary"]
+p0, p1 = o["families"][primary]["p0"], o["families"][primary]["p1"]
 
 pairs = defaultdict(lambda: {"events": 0, "recordings": set(), "corrections": 0, "flips": 0, "neutral": 0})
 for k in np.flatnonzero(p0 != p1):
