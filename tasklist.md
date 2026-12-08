@@ -52,9 +52,9 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 4.1 | Gaussian incremental-KL identity and Bayes-error formula checked by Monte Carlo | 5 | [ ] | |
-| 4.2 | Shrinkage-risk curve R(n) versus simulation | 5 | [ ] | |
-| 4.3 | Synthetic worlds (8/12/16 classes; varying separation, noise and descriptor accuracy) | 5 | [ ] | |
+| 4.1 | Gaussian incremental-KL identity and Bayes-error formula checked by Monte Carlo | 5 | [x] | `results/phase4/synthetic.json` (360 checks, max \|z\| 4.01 under the 4.19 Bonferroni limit; D-028) |
+| 4.2 | Shrinkage-risk curve R(n) versus simulation | 5 | [x] | `results/phase4/synthetic.json` (32 cells, max \|z\| 2.71; gap shrinks with n, is 0 without a descriptor, grows with R²) |
+| 4.3 | Synthetic worlds (8/12/16 classes; varying separation, noise and descriptor accuracy) | 5 | [x] | `src/micore_fuse/synthetic.py`, 9 cells × 200 worlds in `results/phase4/synthetic.json` |
 
 ## Phase 5: Gates on development data (weeks 6–7)
 

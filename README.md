@@ -57,4 +57,6 @@ uv pip install --python .venv/bin/python -e ".[structure,dev]"
 .venv/bin/python experiments/identity_probe.py
 .venv/bin/python experiments/phase3_chambers_audit.py
 .venv/bin/python experiments/phase3_liuice_audit.py
+# phase 4 (synthetic only, no data needed)
+.venv/bin/python experiments/phase4_synthetic.py
 ```
