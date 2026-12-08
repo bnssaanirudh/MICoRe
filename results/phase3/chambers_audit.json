@@ -2,47 +2,47 @@
  "protocol": "docs/protocol.md (tag protocol-v1)",
  "per_target_recall": {
   "f0": {
-   "blue": 0.812,
-   "diode_ir_1": 0.49,
-   "diode_ir_2": 0.509,
-   "diode_ir_3": 0.481,
-   "green": 0.469,
-   "osr_angle_1": 0.2545,
-   "osr_angle_2": 0.2005,
-   "osr_c": 0.2765,
-   "pol_1": 0.344,
-   "pol_2": 0.208,
-   "red": 0.795,
-   "t_ir_1": 0.776,
-   "t_ir_2": 0.7745,
-   "t_ir_3": 0.7715,
-   "t_vis_1": 0.9785,
-   "t_vis_2": 0.9795,
-   "t_vis_3": 0.9645,
-   "v_angle_1": 0.016,
-   "v_angle_2": 0.017,
-   "v_c": 0.02
+   "blue": 0.799,
+   "diode_ir_1": 0.485,
+   "diode_ir_2": 0.493,
+   "diode_ir_3": 0.477,
+   "green": 0.459,
+   "osr_angle_1": 0.2405,
+   "osr_angle_2": 0.223,
+   "osr_c": 0.261,
+   "pol_1": 0.334,
+   "pol_2": 0.227,
+   "red": 0.774,
+   "t_ir_1": 0.7765,
+   "t_ir_2": 0.7725,
+   "t_ir_3": 0.776,
+   "t_vis_1": 0.984,
+   "t_vis_2": 0.9755,
+   "t_vis_3": 0.964,
+   "v_angle_1": 0.03,
+   "v_angle_2": 0.031,
+   "v_c": 0.038
   },
   "f1": {
-   "blue": 0.83,
-   "diode_ir_1": 0.478,
-   "diode_ir_2": 0.477,
-   "diode_ir_3": 0.474,
-   "green": 0.515,
-   "osr_angle_1": 0.4355,
-   "osr_angle_2": 0.416,
-   "osr_c": 0.5605,
+   "blue": 0.814,
+   "diode_ir_1": 0.491,
+   "diode_ir_2": 0.488,
+   "diode_ir_3": 0.459,
+   "green": 0.519,
+   "osr_angle_1": 0.436,
+   "osr_angle_2": 0.4445,
+   "osr_c": 0.583,
    "pol_1": 0.992,
    "pol_2": 0.993,
-   "red": 0.811,
-   "t_ir_1": 0.796,
-   "t_ir_2": 0.776,
-   "t_ir_3": 0.798,
-   "t_vis_1": 0.984,
-   "t_vis_2": 0.9795,
-   "t_vis_3": 0.977,
+   "red": 0.792,
+   "t_ir_1": 0.7935,
+   "t_ir_2": 0.779,
+   "t_ir_3": 0.797,
+   "t_vis_1": 0.9845,
+   "t_vis_2": 0.974,
+   "t_vis_3": 0.9675,
    "v_angle_1": 1.0,
-   "v_angle_2": 1.0,
+   "v_angle_2": 0.998,
    "v_c": 1.0
   }
  },
@@ -60,22 +60,22 @@
   },
   "hgb": {
    "f0": "depth=5",
-   "f1": "depth=3",
-   "f0_macro_f1": 0.4965942481210086,
-   "f1_macro_f1": 0.7647209681353402,
-   "disagreement_rate": 0.3617586206896552
+   "f1": "depth=5",
+   "f0_macro_f1": 0.501716429348758,
+   "f1_macro_f1": 0.7674473041540691,
+   "disagreement_rate": 0.36258620689655174
   }
  },
  "primary_family": "hgb",
- "events": 10491,
+ "events": 10515,
  "rows": 29000,
- "candidate_pairs_with_events": 164,
- "eligible_pairs": 54,
+ "candidate_pairs_with_events": 152,
+ "eligible_pairs": 52,
  "gate_B_min_pairs": 30,
  "gate_B_passed": true,
  "eligible_by_structure": {
   "gained": 13,
-  "other": 33,
+  "other": 31,
   "never": 8
  },
  "pairs": [
@@ -98,10 +98,10 @@
     "blue",
     "diode_ir_2"
    ],
-   "events": 7,
-   "recordings": 4,
-   "corrections": 1,
-   "flips": 3,
+   "events": 4,
+   "recordings": 3,
+   "corrections": 0,
+   "flips": 1,
    "neutral": 3,
    "eligible": false,
    "structure": "other",
@@ -112,11 +112,11 @@
     "blue",
     "diode_ir_3"
    ],
-   "events": 3,
-   "recordings": 3,
+   "events": 1,
+   "recordings": 1,
    "corrections": 0,
-   "flips": 2,
-   "neutral": 1,
+   "flips": 1,
+   "neutral": 0,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -126,11 +126,11 @@
     "blue",
     "green"
    ],
-   "events": 74,
+   "events": 73,
    "recordings": 7,
-   "corrections": 35,
-   "flips": 30,
-   "neutral": 9,
+   "corrections": 33,
+   "flips": 28,
+   "neutral": 12,
    "eligible": true,
    "structure": "never",
    "fold": 1
@@ -140,39 +140,39 @@
     "blue",
     "osr_angle_1"
    ],
-   "events": 31,
-   "recordings": 9,
+   "events": 27,
+   "recordings": 7,
    "corrections": 10,
-   "flips": 5,
-   "neutral": 16,
+   "flips": 8,
+   "neutral": 9,
    "eligible": true,
    "structure": "other",
-   "fold": 3
+   "fold": 0
   },
   {
    "pair": [
     "blue",
     "osr_angle_2"
    ],
-   "events": 18,
-   "recordings": 7,
-   "corrections": 6,
-   "flips": 4,
+   "events": 28,
+   "recordings": 6,
+   "corrections": 13,
+   "flips": 7,
    "neutral": 8,
-   "eligible": false,
+   "eligible": true,
    "structure": "other",
-   "fold": null
+   "fold": 4
   },
   {
    "pair": [
     "blue",
     "osr_c"
    ],
-   "events": 33,
-   "recordings": 9,
-   "corrections": 20,
+   "events": 28,
+   "recordings": 8,
+   "corrections": 16,
    "flips": 4,
-   "neutral": 9,
+   "neutral": 8,
    "eligible": true,
    "structure": "other",
    "fold": 1
@@ -182,11 +182,11 @@
     "blue",
     "pol_1"
    ],
-   "events": 9,
-   "recordings": 2,
-   "corrections": 8,
+   "events": 4,
+   "recordings": 1,
+   "corrections": 4,
    "flips": 0,
-   "neutral": 1,
+   "neutral": 0,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -196,11 +196,11 @@
     "blue",
     "pol_2"
    ],
-   "events": 7,
-   "recordings": 4,
-   "corrections": 5,
+   "events": 5,
+   "recordings": 2,
+   "corrections": 4,
    "flips": 0,
-   "neutral": 2,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -222,13 +222,13 @@
   {
    "pair": [
     "blue",
-    "t_ir_2"
+    "t_ir_3"
    ],
-   "events": 1,
+   "events": 2,
    "recordings": 1,
-   "corrections": 0,
-   "flips": 0,
-   "neutral": 1,
+   "corrections": 1,
+   "flips": 1,
+   "neutral": 0,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -238,11 +238,11 @@
     "blue",
     "v_angle_1"
    ],
-   "events": 15,
-   "recordings": 1,
+   "events": 16,
+   "recordings": 3,
    "corrections": 15,
    "flips": 0,
-   "neutral": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -252,11 +252,11 @@
     "blue",
     "v_angle_2"
    ],
-   "events": 14,
-   "recordings": 2,
-   "corrections": 14,
+   "events": 12,
+   "recordings": 3,
+   "corrections": 10,
    "flips": 0,
-   "neutral": 0,
+   "neutral": 2,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -266,25 +266,11 @@
     "blue",
     "v_c"
    ],
-   "events": 22,
-   "recordings": 4,
-   "corrections": 19,
+   "events": 17,
+   "recordings": 3,
+   "corrections": 15,
    "flips": 1,
-   "neutral": 2,
-   "eligible": true,
-   "structure": "other",
-   "fold": 3
-  },
-  {
-   "pair": [
-    "diode_ir_1",
-    "diode_ir_2"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 0,
-   "flips": 1,
-   "neutral": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -297,8 +283,8 @@
    "events": 1,
    "recordings": 1,
    "corrections": 0,
-   "flips": 1,
-   "neutral": 0,
+   "flips": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -308,11 +294,11 @@
     "diode_ir_1",
     "osr_angle_1"
    ],
-   "events": 11,
-   "recordings": 6,
-   "corrections": 2,
-   "flips": 5,
-   "neutral": 4,
+   "events": 9,
+   "recordings": 7,
+   "corrections": 1,
+   "flips": 2,
+   "neutral": 6,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -322,11 +308,11 @@
     "diode_ir_1",
     "osr_angle_2"
    ],
-   "events": 16,
-   "recordings": 6,
+   "events": 9,
+   "recordings": 4,
    "corrections": 2,
-   "flips": 3,
-   "neutral": 11,
+   "flips": 2,
+   "neutral": 5,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -336,10 +322,10 @@
     "diode_ir_1",
     "osr_c"
    ],
-   "events": 13,
+   "events": 15,
    "recordings": 7,
-   "corrections": 6,
-   "flips": 0,
+   "corrections": 7,
+   "flips": 1,
    "neutral": 7,
    "eligible": false,
    "structure": "other",
@@ -350,23 +336,9 @@
     "diode_ir_1",
     "pol_1"
    ],
-   "events": 2,
+   "events": 1,
    "recordings": 1,
    "corrections": 0,
-   "flips": 0,
-   "neutral": 2,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_1",
-    "pol_2"
-   ],
-   "events": 3,
-   "recordings": 2,
-   "corrections": 2,
    "flips": 0,
    "neutral": 1,
    "eligible": false,
@@ -376,12 +348,26 @@
   {
    "pair": [
     "diode_ir_1",
+    "pol_2"
+   ],
+   "events": 4,
+   "recordings": 3,
+   "corrections": 2,
+   "flips": 0,
+   "neutral": 2,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_1",
     "t_ir_1"
    ],
-   "events": 429,
-   "recordings": 8,
-   "corrections": 223,
-   "flips": 201,
+   "events": 433,
+   "recordings": 6,
+   "corrections": 233,
+   "flips": 195,
    "neutral": 5,
    "eligible": true,
    "structure": "never",
@@ -390,188 +376,6 @@
   {
    "pair": [
     "diode_ir_1",
-    "t_ir_2"
-   ],
-   "events": 2,
-   "recordings": 2,
-   "corrections": 0,
-   "flips": 1,
-   "neutral": 1,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_1",
-    "t_vis_1"
-   ],
-   "events": 4,
-   "recordings": 2,
-   "corrections": 0,
-   "flips": 0,
-   "neutral": 4,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_1",
-    "t_vis_3"
-   ],
-   "events": 5,
-   "recordings": 3,
-   "corrections": 1,
-   "flips": 1,
-   "neutral": 3,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_1",
-    "v_angle_1"
-   ],
-   "events": 10,
-   "recordings": 4,
-   "corrections": 8,
-   "flips": 0,
-   "neutral": 2,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_1",
-    "v_angle_2"
-   ],
-   "events": 5,
-   "recordings": 2,
-   "corrections": 5,
-   "flips": 0,
-   "neutral": 0,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_1",
-    "v_c"
-   ],
-   "events": 8,
-   "recordings": 2,
-   "corrections": 7,
-   "flips": 0,
-   "neutral": 1,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_2",
-    "diode_ir_3"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 0,
-   "flips": 0,
-   "neutral": 1,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_2",
-    "osr_angle_1"
-   ],
-   "events": 12,
-   "recordings": 7,
-   "corrections": 1,
-   "flips": 3,
-   "neutral": 8,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_2",
-    "osr_angle_2"
-   ],
-   "events": 5,
-   "recordings": 3,
-   "corrections": 1,
-   "flips": 1,
-   "neutral": 3,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_2",
-    "osr_c"
-   ],
-   "events": 8,
-   "recordings": 6,
-   "corrections": 4,
-   "flips": 0,
-   "neutral": 4,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_2",
-    "pol_1"
-   ],
-   "events": 2,
-   "recordings": 2,
-   "corrections": 1,
-   "flips": 1,
-   "neutral": 0,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_2",
-    "pol_2"
-   ],
-   "events": 4,
-   "recordings": 2,
-   "corrections": 1,
-   "flips": 0,
-   "neutral": 3,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_2",
-    "t_ir_2"
-   ],
-   "events": 475,
-   "recordings": 8,
-   "corrections": 223,
-   "flips": 245,
-   "neutral": 7,
-   "eligible": true,
-   "structure": "never",
-   "fold": 4
-  },
-  {
-   "pair": [
-    "diode_ir_2",
     "t_ir_3"
    ],
    "events": 1,
@@ -585,12 +389,40 @@
   },
   {
    "pair": [
-    "diode_ir_2",
-    "t_vis_1"
+    "diode_ir_1",
+    "t_vis_2"
    ],
-   "events": 1,
-   "recordings": 1,
+   "events": 2,
+   "recordings": 2,
    "corrections": 1,
+   "flips": 0,
+   "neutral": 1,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "t_vis_3"
+   ],
+   "events": 3,
+   "recordings": 2,
+   "corrections": 1,
+   "flips": 1,
+   "neutral": 1,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "v_angle_1"
+   ],
+   "events": 2,
+   "recordings": 1,
+   "corrections": 2,
    "flips": 0,
    "neutral": 0,
    "eligible": false,
@@ -599,12 +431,26 @@
   },
   {
    "pair": [
-    "diode_ir_2",
-    "t_vis_2"
+    "diode_ir_1",
+    "v_angle_2"
    ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 0,
+   "events": 8,
+   "recordings": 5,
+   "corrections": 4,
+   "flips": 0,
+   "neutral": 4,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_1",
+    "v_c"
+   ],
+   "events": 5,
+   "recordings": 2,
+   "corrections": 4,
    "flips": 0,
    "neutral": 1,
    "eligible": false,
@@ -614,11 +460,95 @@
   {
    "pair": [
     "diode_ir_2",
-    "t_vis_3"
+    "osr_angle_1"
+   ],
+   "events": 3,
+   "recordings": 3,
+   "corrections": 2,
+   "flips": 0,
+   "neutral": 1,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "osr_angle_2"
+   ],
+   "events": 7,
+   "recordings": 7,
+   "corrections": 1,
+   "flips": 1,
+   "neutral": 5,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "osr_c"
+   ],
+   "events": 8,
+   "recordings": 4,
+   "corrections": 5,
+   "flips": 0,
+   "neutral": 3,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "pol_1"
+   ],
+   "events": 2,
+   "recordings": 1,
+   "corrections": 1,
+   "flips": 1,
+   "neutral": 0,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "pol_2"
    ],
    "events": 5,
-   "recordings": 3,
+   "recordings": 2,
    "corrections": 1,
+   "flips": 0,
+   "neutral": 4,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "t_ir_2"
+   ],
+   "events": 427,
+   "recordings": 5,
+   "corrections": 211,
+   "flips": 213,
+   "neutral": 3,
+   "eligible": true,
+   "structure": "never",
+   "fold": 4
+  },
+  {
+   "pair": [
+    "diode_ir_2",
+    "t_vis_3"
+   ],
+   "events": 7,
+   "recordings": 4,
+   "corrections": 3,
    "flips": 2,
    "neutral": 2,
    "eligible": false,
@@ -630,11 +560,11 @@
     "diode_ir_2",
     "v_angle_1"
    ],
-   "events": 7,
-   "recordings": 2,
-   "corrections": 6,
+   "events": 5,
+   "recordings": 4,
+   "corrections": 3,
    "flips": 0,
-   "neutral": 1,
+   "neutral": 2,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -643,20 +573,6 @@
    "pair": [
     "diode_ir_2",
     "v_angle_2"
-   ],
-   "events": 7,
-   "recordings": 4,
-   "corrections": 4,
-   "flips": 0,
-   "neutral": 3,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_2",
-    "v_c"
    ],
    "events": 4,
    "recordings": 2,
@@ -669,14 +585,42 @@
   },
   {
    "pair": [
+    "diode_ir_2",
+    "v_c"
+   ],
+   "events": 5,
+   "recordings": 3,
+   "corrections": 3,
+   "flips": 0,
+   "neutral": 2,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "diode_ir_3",
+    "green"
+   ],
+   "events": 1,
+   "recordings": 1,
+   "corrections": 0,
+   "flips": 0,
+   "neutral": 1,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
     "diode_ir_3",
     "osr_angle_1"
    ],
-   "events": 9,
+   "events": 8,
    "recordings": 5,
    "corrections": 2,
    "flips": 2,
-   "neutral": 5,
+   "neutral": 4,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -686,10 +630,10 @@
     "diode_ir_3",
     "osr_angle_2"
    ],
-   "events": 9,
-   "recordings": 7,
+   "events": 12,
+   "recordings": 6,
    "corrections": 1,
-   "flips": 2,
+   "flips": 5,
    "neutral": 6,
    "eligible": false,
    "structure": "other",
@@ -700,11 +644,11 @@
     "diode_ir_3",
     "osr_c"
    ],
-   "events": 15,
-   "recordings": 9,
-   "corrections": 4,
+   "events": 6,
+   "recordings": 5,
+   "corrections": 2,
    "flips": 1,
-   "neutral": 10,
+   "neutral": 3,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -714,39 +658,11 @@
     "diode_ir_3",
     "pol_1"
    ],
-   "events": 20,
-   "recordings": 7,
-   "corrections": 8,
-   "flips": 0,
-   "neutral": 12,
-   "eligible": true,
-   "structure": "other",
-   "fold": 1
-  },
-  {
-   "pair": [
-    "diode_ir_3",
-    "pol_2"
-   ],
-   "events": 21,
+   "events": 12,
    "recordings": 6,
-   "corrections": 6,
+   "corrections": 5,
    "flips": 0,
-   "neutral": 15,
-   "eligible": true,
-   "structure": "other",
-   "fold": 1
-  },
-  {
-   "pair": [
-    "diode_ir_3",
-    "t_ir_1"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 0,
-   "flips": 1,
-   "neutral": 0,
+   "neutral": 7,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -754,13 +670,13 @@
   {
    "pair": [
     "diode_ir_3",
-    "t_ir_2"
+    "pol_2"
    ],
-   "events": 2,
-   "recordings": 2,
-   "corrections": 0,
-   "flips": 0,
-   "neutral": 2,
+   "events": 14,
+   "recordings": 8,
+   "corrections": 4,
+   "flips": 1,
+   "neutral": 9,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -770,11 +686,11 @@
     "diode_ir_3",
     "t_ir_3"
    ],
-   "events": 467,
-   "recordings": 7,
-   "corrections": 243,
-   "flips": 218,
-   "neutral": 6,
+   "events": 476,
+   "recordings": 5,
+   "corrections": 244,
+   "flips": 230,
+   "neutral": 2,
    "eligible": true,
    "structure": "never",
    "fold": 3
@@ -782,69 +698,13 @@
   {
    "pair": [
     "diode_ir_3",
-    "t_vis_1"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 1,
-   "flips": 0,
-   "neutral": 0,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_3",
     "t_vis_2"
    ],
-   "events": 2,
-   "recordings": 2,
+   "events": 1,
+   "recordings": 1,
    "corrections": 0,
    "flips": 1,
-   "neutral": 1,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_3",
-    "t_vis_3"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 0,
-   "flips": 0,
-   "neutral": 1,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_3",
-    "v_angle_1"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 1,
-   "flips": 0,
    "neutral": 0,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "diode_ir_3",
-    "v_angle_2"
-   ],
-   "events": 2,
-   "recordings": 2,
-   "corrections": 1,
-   "flips": 0,
-   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -854,9 +714,9 @@
     "diode_ir_3",
     "v_c"
    ],
-   "events": 6,
+   "events": 2,
    "recordings": 1,
-   "corrections": 6,
+   "corrections": 2,
    "flips": 0,
    "neutral": 0,
    "eligible": false,
@@ -868,25 +728,25 @@
     "green",
     "osr_angle_1"
    ],
-   "events": 185,
-   "recordings": 11,
-   "corrections": 61,
-   "flips": 36,
-   "neutral": 88,
+   "events": 163,
+   "recordings": 10,
+   "corrections": 54,
+   "flips": 41,
+   "neutral": 68,
    "eligible": true,
    "structure": "other",
-   "fold": 3
+   "fold": 4
   },
   {
    "pair": [
     "green",
     "osr_angle_2"
    ],
-   "events": 143,
-   "recordings": 9,
-   "corrections": 59,
-   "flips": 24,
-   "neutral": 60,
+   "events": 173,
+   "recordings": 11,
+   "corrections": 64,
+   "flips": 36,
+   "neutral": 73,
    "eligible": true,
    "structure": "other",
    "fold": 3
@@ -896,23 +756,23 @@
     "green",
     "osr_c"
    ],
-   "events": 112,
+   "events": 122,
    "recordings": 10,
-   "corrections": 58,
-   "flips": 14,
-   "neutral": 40,
+   "corrections": 73,
+   "flips": 13,
+   "neutral": 36,
    "eligible": true,
    "structure": "other",
-   "fold": 2
+   "fold": 1
   },
   {
    "pair": [
     "green",
     "pol_1"
    ],
-   "events": 15,
+   "events": 17,
    "recordings": 4,
-   "corrections": 13,
+   "corrections": 15,
    "flips": 0,
    "neutral": 2,
    "eligible": false,
@@ -924,25 +784,25 @@
     "green",
     "pol_2"
    ],
-   "events": 30,
-   "recordings": 5,
-   "corrections": 27,
+   "events": 36,
+   "recordings": 6,
+   "corrections": 31,
    "flips": 0,
-   "neutral": 3,
+   "neutral": 5,
    "eligible": true,
    "structure": "other",
-   "fold": 2
+   "fold": 1
   },
   {
    "pair": [
     "green",
     "red"
    ],
-   "events": 110,
-   "recordings": 8,
-   "corrections": 50,
-   "flips": 41,
-   "neutral": 19,
+   "events": 87,
+   "recordings": 9,
+   "corrections": 46,
+   "flips": 27,
+   "neutral": 14,
    "eligible": true,
    "structure": "never",
    "fold": 0
@@ -950,69 +810,55 @@
   {
    "pair": [
     "green",
-    "t_ir_2"
-   ],
-   "events": 2,
-   "recordings": 1,
-   "corrections": 0,
-   "flips": 0,
-   "neutral": 2,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "green",
     "v_angle_1"
    ],
-   "events": 84,
-   "recordings": 4,
-   "corrections": 82,
+   "events": 85,
+   "recordings": 7,
+   "corrections": 78,
    "flips": 0,
-   "neutral": 2,
+   "neutral": 7,
    "eligible": true,
    "structure": "other",
-   "fold": 3
+   "fold": 0
   },
   {
    "pair": [
     "green",
     "v_angle_2"
    ],
-   "events": 79,
+   "events": 75,
    "recordings": 10,
-   "corrections": 70,
+   "corrections": 64,
    "flips": 0,
-   "neutral": 9,
+   "neutral": 11,
    "eligible": true,
    "structure": "other",
-   "fold": 2
+   "fold": 0
   },
   {
    "pair": [
     "green",
     "v_c"
    ],
-   "events": 88,
+   "events": 70,
    "recordings": 9,
-   "corrections": 77,
+   "corrections": 57,
    "flips": 0,
-   "neutral": 11,
+   "neutral": 13,
    "eligible": true,
    "structure": "other",
-   "fold": 4
+   "fold": 1
   },
   {
    "pair": [
     "osr_angle_1",
     "osr_angle_2"
    ],
-   "events": 821,
-   "recordings": 16,
-   "corrections": 321,
-   "flips": 274,
-   "neutral": 226,
+   "events": 748,
+   "recordings": 17,
+   "corrections": 319,
+   "flips": 227,
+   "neutral": 202,
    "eligible": true,
    "structure": "gained",
    "fold": 1
@@ -1022,11 +868,11 @@
     "osr_angle_1",
     "osr_c"
    ],
-   "events": 1001,
-   "recordings": 14,
-   "corrections": 586,
-   "flips": 98,
-   "neutral": 317,
+   "events": 943,
+   "recordings": 16,
+   "corrections": 509,
+   "flips": 126,
+   "neutral": 308,
    "eligible": true,
    "structure": "gained",
    "fold": 3
@@ -1036,11 +882,25 @@
     "osr_angle_1",
     "pol_1"
    ],
-   "events": 143,
+   "events": 133,
    "recordings": 10,
-   "corrections": 107,
-   "flips": 2,
-   "neutral": 34,
+   "corrections": 103,
+   "flips": 0,
+   "neutral": 30,
+   "eligible": true,
+   "structure": "other",
+   "fold": 0
+  },
+  {
+   "pair": [
+    "osr_angle_1",
+    "pol_2"
+   ],
+   "events": 144,
+   "recordings": 10,
+   "corrections": 111,
+   "flips": 0,
+   "neutral": 33,
    "eligible": true,
    "structure": "other",
    "fold": 2
@@ -1048,30 +908,16 @@
   {
    "pair": [
     "osr_angle_1",
-    "pol_2"
-   ],
-   "events": 136,
-   "recordings": 8,
-   "corrections": 119,
-   "flips": 0,
-   "neutral": 17,
-   "eligible": true,
-   "structure": "other",
-   "fold": 4
-  },
-  {
-   "pair": [
-    "osr_angle_1",
     "red"
    ],
    "events": 32,
-   "recordings": 8,
-   "corrections": 14,
-   "flips": 6,
-   "neutral": 12,
+   "recordings": 7,
+   "corrections": 13,
+   "flips": 10,
+   "neutral": 9,
    "eligible": true,
    "structure": "other",
-   "fold": 3
+   "fold": 0
   },
   {
    "pair": [
@@ -1080,9 +926,9 @@
    ],
    "events": 4,
    "recordings": 3,
-   "corrections": 1,
-   "flips": 2,
-   "neutral": 1,
+   "corrections": 0,
+   "flips": 0,
+   "neutral": 4,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1092,11 +938,11 @@
     "osr_angle_1",
     "t_ir_2"
    ],
-   "events": 6,
-   "recordings": 5,
+   "events": 4,
+   "recordings": 4,
    "corrections": 1,
    "flips": 1,
-   "neutral": 4,
+   "neutral": 2,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1107,10 +953,10 @@
     "t_ir_3"
    ],
    "events": 8,
-   "recordings": 4,
-   "corrections": 1,
-   "flips": 0,
-   "neutral": 7,
+   "recordings": 6,
+   "corrections": 0,
+   "flips": 2,
+   "neutral": 6,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1120,11 +966,11 @@
     "osr_angle_1",
     "t_vis_1"
    ],
-   "events": 14,
-   "recordings": 4,
-   "corrections": 7,
+   "events": 7,
+   "recordings": 2,
+   "corrections": 2,
    "flips": 4,
-   "neutral": 3,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1134,10 +980,10 @@
     "osr_angle_1",
     "t_vis_2"
    ],
-   "events": 5,
-   "recordings": 5,
+   "events": 8,
+   "recordings": 4,
    "corrections": 2,
-   "flips": 1,
+   "flips": 4,
    "neutral": 2,
    "eligible": false,
    "structure": "other",
@@ -1148,11 +994,11 @@
     "osr_angle_1",
     "t_vis_3"
    ],
-   "events": 17,
-   "recordings": 10,
-   "corrections": 7,
-   "flips": 3,
-   "neutral": 7,
+   "events": 16,
+   "recordings": 8,
+   "corrections": 4,
+   "flips": 7,
+   "neutral": 5,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1162,11 +1008,11 @@
     "osr_angle_1",
     "v_angle_1"
    ],
-   "events": 297,
-   "recordings": 10,
-   "corrections": 268,
+   "events": 323,
+   "recordings": 11,
+   "corrections": 270,
    "flips": 0,
-   "neutral": 29,
+   "neutral": 53,
    "eligible": true,
    "structure": "never",
    "fold": 3
@@ -1176,11 +1022,11 @@
     "osr_angle_1",
     "v_angle_2"
    ],
-   "events": 288,
-   "recordings": 12,
-   "corrections": 261,
+   "events": 303,
+   "recordings": 15,
+   "corrections": 257,
    "flips": 0,
-   "neutral": 27,
+   "neutral": 46,
    "eligible": true,
    "structure": "gained",
    "fold": 4
@@ -1190,11 +1036,11 @@
     "osr_angle_1",
     "v_c"
    ],
-   "events": 301,
-   "recordings": 10,
-   "corrections": 273,
+   "events": 328,
+   "recordings": 12,
+   "corrections": 284,
    "flips": 0,
-   "neutral": 28,
+   "neutral": 44,
    "eligible": true,
    "structure": "gained",
    "fold": 2
@@ -1204,11 +1050,11 @@
     "osr_angle_2",
     "osr_c"
    ],
-   "events": 941,
-   "recordings": 18,
-   "corrections": 528,
-   "flips": 121,
-   "neutral": 292,
+   "events": 965,
+   "recordings": 14,
+   "corrections": 577,
+   "flips": 107,
+   "neutral": 281,
    "eligible": true,
    "structure": "gained",
    "fold": 1
@@ -1218,39 +1064,25 @@
     "osr_angle_2",
     "pol_1"
    ],
-   "events": 149,
+   "events": 158,
    "recordings": 10,
-   "corrections": 113,
+   "corrections": 120,
    "flips": 1,
-   "neutral": 35,
+   "neutral": 37,
    "eligible": true,
    "structure": "other",
-   "fold": 0
+   "fold": 2
   },
   {
    "pair": [
     "osr_angle_2",
     "pol_2"
    ],
-   "events": 181,
-   "recordings": 12,
-   "corrections": 144,
+   "events": 178,
+   "recordings": 13,
+   "corrections": 138,
    "flips": 0,
-   "neutral": 37,
-   "eligible": true,
-   "structure": "other",
-   "fold": 4
-  },
-  {
-   "pair": [
-    "osr_angle_2",
-    "red"
-   ],
-   "events": 34,
-   "recordings": 9,
-   "corrections": 11,
-   "flips": 10,
-   "neutral": 13,
+   "neutral": 40,
    "eligible": true,
    "structure": "other",
    "fold": 1
@@ -1258,35 +1090,21 @@
   {
    "pair": [
     "osr_angle_2",
+    "red"
+   ],
+   "events": 37,
+   "recordings": 7,
+   "corrections": 10,
+   "flips": 11,
+   "neutral": 16,
+   "eligible": true,
+   "structure": "other",
+   "fold": 3
+  },
+  {
+   "pair": [
+    "osr_angle_2",
     "t_ir_1"
-   ],
-   "events": 6,
-   "recordings": 3,
-   "corrections": 1,
-   "flips": 2,
-   "neutral": 3,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "osr_angle_2",
-    "t_ir_2"
-   ],
-   "events": 7,
-   "recordings": 5,
-   "corrections": 2,
-   "flips": 2,
-   "neutral": 3,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "osr_angle_2",
-    "t_ir_3"
    ],
    "events": 3,
    "recordings": 3,
@@ -1300,13 +1118,41 @@
   {
    "pair": [
     "osr_angle_2",
+    "t_ir_2"
+   ],
+   "events": 2,
+   "recordings": 2,
+   "corrections": 1,
+   "flips": 0,
+   "neutral": 1,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "osr_angle_2",
+    "t_ir_3"
+   ],
+   "events": 8,
+   "recordings": 5,
+   "corrections": 1,
+   "flips": 0,
+   "neutral": 7,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "osr_angle_2",
     "t_vis_1"
    ],
-   "events": 9,
-   "recordings": 6,
-   "corrections": 5,
-   "flips": 0,
-   "neutral": 4,
+   "events": 6,
+   "recordings": 4,
+   "corrections": 1,
+   "flips": 2,
+   "neutral": 3,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1316,11 +1162,11 @@
     "osr_angle_2",
     "t_vis_2"
    ],
-   "events": 8,
-   "recordings": 3,
-   "corrections": 4,
-   "flips": 2,
-   "neutral": 2,
+   "events": 14,
+   "recordings": 7,
+   "corrections": 3,
+   "flips": 7,
+   "neutral": 4,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1330,11 +1176,11 @@
     "osr_angle_2",
     "t_vis_3"
    ],
-   "events": 15,
-   "recordings": 6,
-   "corrections": 1,
-   "flips": 7,
-   "neutral": 7,
+   "events": 17,
+   "recordings": 7,
+   "corrections": 0,
+   "flips": 9,
+   "neutral": 8,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1344,11 +1190,11 @@
     "osr_angle_2",
     "v_angle_1"
    ],
-   "events": 292,
+   "events": 322,
    "recordings": 10,
-   "corrections": 270,
+   "corrections": 286,
    "flips": 0,
-   "neutral": 22,
+   "neutral": 36,
    "eligible": true,
    "structure": "gained",
    "fold": 1
@@ -1358,11 +1204,11 @@
     "osr_angle_2",
     "v_angle_2"
    ],
-   "events": 257,
-   "recordings": 11,
-   "corrections": 239,
+   "events": 317,
+   "recordings": 10,
+   "corrections": 279,
    "flips": 0,
-   "neutral": 18,
+   "neutral": 38,
    "eligible": true,
    "structure": "never",
    "fold": 2
@@ -1372,11 +1218,11 @@
     "osr_angle_2",
     "v_c"
    ],
-   "events": 252,
-   "recordings": 11,
-   "corrections": 225,
+   "events": 304,
+   "recordings": 13,
+   "corrections": 248,
    "flips": 0,
-   "neutral": 27,
+   "neutral": 56,
    "eligible": true,
    "structure": "gained",
    "fold": 4
@@ -1386,10 +1232,38 @@
     "osr_c",
     "pol_1"
    ],
-   "events": 134,
-   "recordings": 6,
-   "corrections": 124,
+   "events": 125,
+   "recordings": 8,
+   "corrections": 110,
    "flips": 1,
+   "neutral": 14,
+   "eligible": true,
+   "structure": "other",
+   "fold": 4
+  },
+  {
+   "pair": [
+    "osr_c",
+    "pol_2"
+   ],
+   "events": 183,
+   "recordings": 8,
+   "corrections": 167,
+   "flips": 0,
+   "neutral": 16,
+   "eligible": true,
+   "structure": "other",
+   "fold": 1
+  },
+  {
+   "pair": [
+    "osr_c",
+    "red"
+   ],
+   "events": 27,
+   "recordings": 7,
+   "corrections": 16,
+   "flips": 2,
    "neutral": 9,
    "eligible": true,
    "structure": "other",
@@ -1398,41 +1272,13 @@
   {
    "pair": [
     "osr_c",
-    "pol_2"
-   ],
-   "events": 176,
-   "recordings": 9,
-   "corrections": 159,
-   "flips": 0,
-   "neutral": 17,
-   "eligible": true,
-   "structure": "other",
-   "fold": 4
-  },
-  {
-   "pair": [
-    "osr_c",
-    "red"
-   ],
-   "events": 17,
-   "recordings": 6,
-   "corrections": 11,
-   "flips": 2,
-   "neutral": 4,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "osr_c",
     "t_ir_1"
    ],
-   "events": 8,
-   "recordings": 4,
-   "corrections": 5,
+   "events": 3,
+   "recordings": 2,
+   "corrections": 1,
    "flips": 0,
-   "neutral": 3,
+   "neutral": 2,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1442,11 +1288,25 @@
     "osr_c",
     "t_ir_2"
    ],
-   "events": 8,
-   "recordings": 7,
-   "corrections": 2,
-   "flips": 1,
+   "events": 6,
+   "recordings": 5,
+   "corrections": 1,
+   "flips": 0,
    "neutral": 5,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "osr_c",
+    "t_ir_3"
+   ],
+   "events": 8,
+   "recordings": 5,
+   "corrections": 3,
+   "flips": 2,
+   "neutral": 3,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1456,10 +1316,10 @@
     "osr_c",
     "t_vis_1"
    ],
-   "events": 13,
-   "recordings": 4,
-   "corrections": 10,
-   "flips": 1,
+   "events": 9,
+   "recordings": 5,
+   "corrections": 5,
+   "flips": 2,
    "neutral": 2,
    "eligible": false,
    "structure": "other",
@@ -1470,11 +1330,11 @@
     "osr_c",
     "t_vis_2"
    ],
-   "events": 11,
-   "recordings": 4,
-   "corrections": 9,
-   "flips": 1,
-   "neutral": 1,
+   "events": 9,
+   "recordings": 5,
+   "corrections": 5,
+   "flips": 2,
+   "neutral": 2,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1484,11 +1344,11 @@
     "osr_c",
     "t_vis_3"
    ],
-   "events": 13,
-   "recordings": 6,
-   "corrections": 6,
-   "flips": 3,
-   "neutral": 4,
+   "events": 12,
+   "recordings": 5,
+   "corrections": 4,
+   "flips": 2,
+   "neutral": 6,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1498,11 +1358,11 @@
     "osr_c",
     "v_angle_1"
    ],
-   "events": 269,
-   "recordings": 6,
-   "corrections": 263,
+   "events": 285,
+   "recordings": 7,
+   "corrections": 280,
    "flips": 0,
-   "neutral": 6,
+   "neutral": 5,
    "eligible": true,
    "structure": "gained",
    "fold": 0
@@ -1512,11 +1372,11 @@
     "osr_c",
     "v_angle_2"
    ],
-   "events": 303,
-   "recordings": 6,
-   "corrections": 298,
+   "events": 315,
+   "recordings": 9,
+   "corrections": 307,
    "flips": 0,
-   "neutral": 5,
+   "neutral": 8,
    "eligible": true,
    "structure": "gained",
    "fold": 2
@@ -1526,11 +1386,11 @@
     "osr_c",
     "v_c"
    ],
-   "events": 287,
-   "recordings": 6,
-   "corrections": 283,
+   "events": 303,
+   "recordings": 8,
+   "corrections": 291,
    "flips": 0,
-   "neutral": 4,
+   "neutral": 12,
    "eligible": true,
    "structure": "never",
    "fold": 4
@@ -1540,11 +1400,11 @@
     "pol_1",
     "pol_2"
    ],
-   "events": 621,
-   "recordings": 3,
-   "corrections": 620,
+   "events": 625,
+   "recordings": 4,
+   "corrections": 623,
    "flips": 0,
-   "neutral": 1,
+   "neutral": 2,
    "eligible": true,
    "structure": "gained",
    "fold": 3
@@ -1554,10 +1414,24 @@
     "pol_1",
     "red"
    ],
-   "events": 7,
-   "recordings": 2,
-   "corrections": 7,
+   "events": 2,
+   "recordings": 1,
+   "corrections": 2,
    "flips": 0,
+   "neutral": 0,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "pol_1",
+    "t_ir_1"
+   ],
+   "events": 5,
+   "recordings": 2,
+   "corrections": 4,
+   "flips": 1,
    "neutral": 0,
    "eligible": false,
    "structure": "other",
@@ -1568,9 +1442,9 @@
     "pol_1",
     "t_ir_2"
    ],
-   "events": 3,
-   "recordings": 3,
-   "corrections": 1,
+   "events": 2,
+   "recordings": 2,
+   "corrections": 0,
    "flips": 0,
    "neutral": 2,
    "eligible": false,
@@ -1582,14 +1456,14 @@
     "pol_1",
     "t_ir_3"
    ],
-   "events": 36,
-   "recordings": 8,
-   "corrections": 29,
+   "events": 25,
+   "recordings": 9,
+   "corrections": 18,
    "flips": 0,
    "neutral": 7,
    "eligible": true,
    "structure": "other",
-   "fold": 0
+   "fold": 2
   },
   {
    "pair": [
@@ -1610,9 +1484,9 @@
     "pol_1",
     "t_vis_2"
    ],
-   "events": 2,
+   "events": 3,
    "recordings": 2,
-   "corrections": 1,
+   "corrections": 2,
    "flips": 1,
    "neutral": 0,
    "eligible": false,
@@ -1624,11 +1498,11 @@
     "pol_1",
     "t_vis_3"
    ],
-   "events": 36,
-   "recordings": 6,
-   "corrections": 28,
+   "events": 25,
+   "recordings": 10,
+   "corrections": 13,
    "flips": 0,
-   "neutral": 8,
+   "neutral": 12,
    "eligible": true,
    "structure": "other",
    "fold": 1
@@ -1652,51 +1526,37 @@
     "pol_1",
     "v_angle_2"
    ],
-   "events": 32,
+   "events": 43,
    "recordings": 3,
-   "corrections": 28,
+   "corrections": 41,
    "flips": 0,
-   "neutral": 4,
+   "neutral": 2,
    "eligible": true,
    "structure": "other",
-   "fold": 3
+   "fold": 0
   },
   {
    "pair": [
     "pol_1",
     "v_c"
    ],
-   "events": 36,
+   "events": 46,
    "recordings": 2,
-   "corrections": 36,
+   "corrections": 46,
    "flips": 0,
    "neutral": 0,
    "eligible": true,
    "structure": "other",
-   "fold": 2
+   "fold": 3
   },
   {
    "pair": [
     "pol_2",
     "red"
    ],
-   "events": 11,
-   "recordings": 4,
+   "events": 9,
+   "recordings": 2,
    "corrections": 9,
-   "flips": 0,
-   "neutral": 2,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "pol_2",
-    "t_ir_1"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 1,
    "flips": 0,
    "neutral": 0,
    "eligible": false,
@@ -1708,9 +1568,9 @@
     "pol_2",
     "t_ir_2"
    ],
-   "events": 5,
-   "recordings": 2,
-   "corrections": 3,
+   "events": 2,
+   "recordings": 1,
+   "corrections": 0,
    "flips": 2,
    "neutral": 0,
    "eligible": false,
@@ -1722,23 +1582,23 @@
     "pol_2",
     "t_ir_3"
    ],
-   "events": 34,
-   "recordings": 9,
-   "corrections": 17,
+   "events": 21,
+   "recordings": 8,
+   "corrections": 12,
    "flips": 0,
-   "neutral": 17,
+   "neutral": 9,
    "eligible": true,
    "structure": "other",
-   "fold": 0
+   "fold": 4
   },
   {
    "pair": [
     "pol_2",
     "t_vis_1"
    ],
-   "events": 4,
-   "recordings": 2,
-   "corrections": 4,
+   "events": 3,
+   "recordings": 1,
+   "corrections": 3,
    "flips": 0,
    "neutral": 0,
    "eligible": false,
@@ -1750,11 +1610,11 @@
     "pol_2",
     "t_vis_2"
    ],
-   "events": 4,
-   "recordings": 2,
+   "events": 5,
+   "recordings": 5,
    "corrections": 3,
    "flips": 0,
-   "neutral": 1,
+   "neutral": 2,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1764,11 +1624,11 @@
     "pol_2",
     "t_vis_3"
    ],
-   "events": 45,
-   "recordings": 11,
-   "corrections": 31,
+   "events": 20,
+   "recordings": 6,
+   "corrections": 15,
    "flips": 0,
-   "neutral": 14,
+   "neutral": 5,
    "eligible": true,
    "structure": "other",
    "fold": 2
@@ -1780,22 +1640,36 @@
    ],
    "events": 54,
    "recordings": 3,
-   "corrections": 50,
+   "corrections": 51,
    "flips": 0,
-   "neutral": 4,
+   "neutral": 3,
    "eligible": true,
    "structure": "other",
-   "fold": 0
+   "fold": 2
   },
   {
    "pair": [
     "pol_2",
     "v_angle_2"
    ],
-   "events": 38,
+   "events": 42,
    "recordings": 2,
-   "corrections": 37,
-   "flips": 1,
+   "corrections": 39,
+   "flips": 3,
+   "neutral": 0,
+   "eligible": true,
+   "structure": "other",
+   "fold": 3
+  },
+  {
+   "pair": [
+    "pol_2",
+    "v_c"
+   ],
+   "events": 47,
+   "recordings": 2,
+   "corrections": 47,
+   "flips": 0,
    "neutral": 0,
    "eligible": true,
    "structure": "other",
@@ -1803,36 +1677,8 @@
   },
   {
    "pair": [
-    "pol_2",
-    "v_c"
-   ],
-   "events": 43,
-   "recordings": 2,
-   "corrections": 43,
-   "flips": 0,
-   "neutral": 0,
-   "eligible": true,
-   "structure": "other",
-   "fold": 1
-  },
-  {
-   "pair": [
     "red",
-    "t_vis_1"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 0,
-   "flips": 1,
-   "neutral": 0,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "red",
-    "t_vis_2"
+    "t_vis_3"
    ],
    "events": 1,
    "recordings": 1,
@@ -1846,13 +1692,27 @@
   {
    "pair": [
     "red",
-    "t_vis_3"
+    "v_angle_1"
    ],
-   "events": 2,
-   "recordings": 2,
-   "corrections": 0,
+   "events": 23,
+   "recordings": 3,
+   "corrections": 22,
    "flips": 0,
-   "neutral": 2,
+   "neutral": 1,
+   "eligible": true,
+   "structure": "other",
+   "fold": 3
+  },
+  {
+   "pair": [
+    "red",
+    "v_angle_2"
+   ],
+   "events": 13,
+   "recordings": 3,
+   "corrections": 12,
+   "flips": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1860,55 +1720,27 @@
   {
    "pair": [
     "red",
-    "v_angle_1"
+    "v_c"
    ],
-   "events": 28,
-   "recordings": 6,
-   "corrections": 24,
-   "flips": 0,
-   "neutral": 4,
-   "eligible": true,
-   "structure": "other",
-   "fold": 0
-  },
-  {
-   "pair": [
-    "red",
-    "v_angle_2"
-   ],
-   "events": 25,
-   "recordings": 5,
-   "corrections": 22,
+   "events": 24,
+   "recordings": 3,
+   "corrections": 21,
    "flips": 0,
    "neutral": 3,
    "eligible": true,
    "structure": "other",
-   "fold": 1
-  },
-  {
-   "pair": [
-    "red",
-    "v_c"
-   ],
-   "events": 22,
-   "recordings": 3,
-   "corrections": 21,
-   "flips": 0,
-   "neutral": 1,
-   "eligible": true,
-   "structure": "other",
-   "fold": 0
+   "fold": 3
   },
   {
    "pair": [
     "t_ir_1",
     "t_vis_1"
    ],
-   "events": 1,
-   "recordings": 1,
+   "events": 2,
+   "recordings": 2,
    "corrections": 0,
    "flips": 0,
-   "neutral": 1,
+   "neutral": 2,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1932,10 +1764,10 @@
     "t_ir_1",
     "t_vis_3"
    ],
-   "events": 4,
-   "recordings": 3,
-   "corrections": 2,
-   "flips": 0,
+   "events": 3,
+   "recordings": 2,
+   "corrections": 0,
+   "flips": 1,
    "neutral": 2,
    "eligible": false,
    "structure": "other",
@@ -1948,9 +1780,9 @@
    ],
    "events": 2,
    "recordings": 2,
-   "corrections": 2,
+   "corrections": 1,
    "flips": 0,
-   "neutral": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -1975,10 +1807,10 @@
     "v_c"
    ],
    "events": 3,
-   "recordings": 2,
-   "corrections": 3,
+   "recordings": 3,
+   "corrections": 2,
    "flips": 0,
-   "neutral": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2004,8 +1836,8 @@
    ],
    "events": 2,
    "recordings": 2,
-   "corrections": 0,
-   "flips": 1,
+   "corrections": 1,
+   "flips": 0,
    "neutral": 1,
    "eligible": false,
    "structure": "other",
@@ -2016,10 +1848,10 @@
     "t_ir_2",
     "t_vis_2"
    ],
-   "events": 2,
-   "recordings": 2,
+   "events": 1,
+   "recordings": 1,
    "corrections": 0,
-   "flips": 1,
+   "flips": 0,
    "neutral": 1,
    "eligible": false,
    "structure": "other",
@@ -2030,11 +1862,11 @@
     "t_ir_2",
     "t_vis_3"
    ],
-   "events": 4,
-   "recordings": 2,
+   "events": 3,
+   "recordings": 3,
    "corrections": 1,
-   "flips": 0,
-   "neutral": 3,
+   "flips": 1,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2044,11 +1876,11 @@
     "t_ir_2",
     "v_angle_1"
    ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 1,
+   "events": 4,
+   "recordings": 3,
+   "corrections": 3,
    "flips": 0,
-   "neutral": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2058,9 +1890,9 @@
     "t_ir_2",
     "v_angle_2"
    ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 1,
+   "events": 3,
+   "recordings": 2,
+   "corrections": 3,
    "flips": 0,
    "neutral": 0,
    "eligible": false,
@@ -2072,9 +1904,9 @@
     "t_ir_2",
     "v_c"
    ],
-   "events": 4,
-   "recordings": 1,
-   "corrections": 4,
+   "events": 2,
+   "recordings": 2,
+   "corrections": 2,
    "flips": 0,
    "neutral": 0,
    "eligible": false,
@@ -2086,11 +1918,11 @@
     "t_ir_3",
     "t_vis_1"
    ],
-   "events": 3,
-   "recordings": 3,
-   "corrections": 2,
-   "flips": 0,
-   "neutral": 1,
+   "events": 2,
+   "recordings": 2,
+   "corrections": 1,
+   "flips": 1,
+   "neutral": 0,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2100,11 +1932,11 @@
     "t_ir_3",
     "t_vis_2"
    ],
-   "events": 5,
-   "recordings": 3,
-   "corrections": 3,
-   "flips": 2,
-   "neutral": 0,
+   "events": 2,
+   "recordings": 2,
+   "corrections": 1,
+   "flips": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2114,10 +1946,10 @@
     "t_ir_3",
     "t_vis_3"
    ],
-   "events": 3,
-   "recordings": 2,
-   "corrections": 2,
-   "flips": 1,
+   "events": 1,
+   "recordings": 1,
+   "corrections": 1,
+   "flips": 0,
    "neutral": 0,
    "eligible": false,
    "structure": "other",
@@ -2128,11 +1960,11 @@
     "t_ir_3",
     "v_angle_1"
    ],
-   "events": 3,
-   "recordings": 1,
-   "corrections": 3,
+   "events": 2,
+   "recordings": 2,
+   "corrections": 1,
    "flips": 0,
-   "neutral": 0,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2142,11 +1974,11 @@
     "t_ir_3",
     "v_angle_2"
    ],
-   "events": 9,
-   "recordings": 5,
-   "corrections": 5,
+   "events": 5,
+   "recordings": 4,
+   "corrections": 2,
    "flips": 0,
-   "neutral": 4,
+   "neutral": 3,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2156,9 +1988,9 @@
     "t_ir_3",
     "v_c"
    ],
-   "events": 3,
-   "recordings": 2,
-   "corrections": 3,
+   "events": 1,
+   "recordings": 1,
+   "corrections": 1,
    "flips": 0,
    "neutral": 0,
    "eligible": false,
@@ -2173,20 +2005,6 @@
    "events": 1,
    "recordings": 1,
    "corrections": 0,
-   "flips": 1,
-   "neutral": 0,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "t_vis_1",
-    "t_vis_3"
-   ],
-   "events": 1,
-   "recordings": 1,
-   "corrections": 0,
    "flips": 0,
    "neutral": 1,
    "eligible": false,
@@ -2196,48 +2014,6 @@
   {
    "pair": [
     "t_vis_1",
-    "v_angle_1"
-   ],
-   "events": 4,
-   "recordings": 2,
-   "corrections": 4,
-   "flips": 0,
-   "neutral": 0,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "t_vis_1",
-    "v_angle_2"
-   ],
-   "events": 5,
-   "recordings": 2,
-   "corrections": 4,
-   "flips": 0,
-   "neutral": 1,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "t_vis_1",
-    "v_c"
-   ],
-   "events": 5,
-   "recordings": 1,
-   "corrections": 5,
-   "flips": 0,
-   "neutral": 0,
-   "eligible": false,
-   "structure": "other",
-   "fold": null
-  },
-  {
-   "pair": [
-    "t_vis_2",
     "t_vis_3"
    ],
    "events": 3,
@@ -2251,12 +2027,68 @@
   },
   {
    "pair": [
+    "t_vis_1",
+    "v_angle_1"
+   ],
+   "events": 6,
+   "recordings": 2,
+   "corrections": 6,
+   "flips": 0,
+   "neutral": 0,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "t_vis_1",
+    "v_angle_2"
+   ],
+   "events": 2,
+   "recordings": 2,
+   "corrections": 1,
+   "flips": 0,
+   "neutral": 1,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "t_vis_1",
+    "v_c"
+   ],
+   "events": 4,
+   "recordings": 1,
+   "corrections": 4,
+   "flips": 0,
+   "neutral": 0,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
+    "t_vis_2",
+    "t_vis_3"
+   ],
+   "events": 3,
+   "recordings": 2,
+   "corrections": 1,
+   "flips": 1,
+   "neutral": 1,
+   "eligible": false,
+   "structure": "other",
+   "fold": null
+  },
+  {
+   "pair": [
     "t_vis_2",
     "v_angle_1"
    ],
-   "events": 8,
+   "events": 5,
    "recordings": 2,
-   "corrections": 7,
+   "corrections": 4,
    "flips": 0,
    "neutral": 1,
    "eligible": false,
@@ -2268,11 +2100,11 @@
     "t_vis_2",
     "v_angle_2"
    ],
-   "events": 11,
-   "recordings": 5,
-   "corrections": 9,
+   "events": 5,
+   "recordings": 2,
+   "corrections": 4,
    "flips": 0,
-   "neutral": 2,
+   "neutral": 1,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2282,11 +2114,11 @@
     "t_vis_2",
     "v_c"
    ],
-   "events": 2,
-   "recordings": 1,
-   "corrections": 2,
+   "events": 6,
+   "recordings": 4,
+   "corrections": 4,
    "flips": 0,
-   "neutral": 0,
+   "neutral": 2,
    "eligible": false,
    "structure": "other",
    "fold": null
@@ -2296,9 +2128,9 @@
     "t_vis_3",
     "v_angle_1"
    ],
-   "events": 7,
+   "events": 2,
    "recordings": 2,
-   "corrections": 6,
+   "corrections": 1,
    "flips": 0,
    "neutral": 1,
    "eligible": false,
@@ -2310,9 +2142,9 @@
     "t_vis_3",
     "v_angle_2"
    ],
-   "events": 15,
+   "events": 11,
    "recordings": 6,
-   "corrections": 12,
+   "corrections": 8,
    "flips": 0,
    "neutral": 3,
    "eligible": false,
@@ -2324,9 +2156,9 @@
     "t_vis_3",
     "v_c"
    ],
-   "events": 9,
+   "events": 6,
    "recordings": 2,
-   "corrections": 8,
+   "corrections": 5,
    "flips": 0,
    "neutral": 1,
    "eligible": false,
@@ -2338,9 +2170,9 @@
     "v_angle_1",
     "v_angle_2"
    ],
-   "events": 34,
+   "events": 52,
    "recordings": 2,
-   "corrections": 34,
+   "corrections": 52,
    "flips": 0,
    "neutral": 0,
    "eligible": true,
@@ -2352,9 +2184,9 @@
     "v_angle_1",
     "v_c"
    ],
-   "events": 27,
+   "events": 66,
    "recordings": 2,
-   "corrections": 27,
+   "corrections": 66,
    "flips": 0,
    "neutral": 0,
    "eligible": true,
@@ -2366,9 +2198,9 @@
     "v_angle_2",
     "v_c"
    ],
-   "events": 30,
+   "events": 65,
    "recordings": 2,
-   "corrections": 30,
+   "corrections": 65,
    "flips": 0,
    "neutral": 0,
    "eligible": true,
@@ -2377,9 +2209,9 @@
   }
  ],
  "provenance": {
-  "git_commit": "eeb7feb670c001e2ad940743af3e23cb9e676b35",
+  "git_commit": "c45522653ec4c0d522616eb590176056068d7c79",
   "git_dirty": false,
-  "protocol_sha256": "c7fe3ccea3400205220f66b299396f49195387f84ad43330500e7ce39cbfc01f",
+  "protocol_sha256": "ad70dac224988b94efcbfce10ec3866294c80fa5c97c0a6ec16561c6e2cb5241",
   "manifests": {
    "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab",
    "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa"

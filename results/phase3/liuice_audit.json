@@ -26,84 +26,84 @@
   "hgb": {
    "f0": "depth=5",
    "f1": "depth=5",
-   "f0_macro_f1": 0.5844270259838347,
-   "f1_macro_f1": 0.5731601115111996,
-   "disagreement_rate": 0.2791444236040975
+   "f0_macro_f1": 0.5893046788328917,
+   "f1_macro_f1": 0.5747692682856724,
+   "disagreement_rate": 0.27364377434713605
   }
  },
  "primary_family": "hgb",
- "events": 15478,
+ "events": 15173,
  "pairs": [
   {
    "pair": [
     "f_iml",
     "f_pic"
    ],
-   "events": 207,
+   "events": 249,
    "recordings": 7,
-   "corrections": 77,
-   "flips": 128,
-   "neutral": 2,
-   "eligible": true
-  },
-  {
-   "pair": [
-    "f_iml",
-    "f_pim"
-   ],
-   "events": 812,
-   "recordings": 18,
-   "corrections": 339,
-   "flips": 140,
-   "neutral": 333,
-   "eligible": true
-  },
-  {
-   "pair": [
-    "f_iml",
-    "f_waf"
-   ],
-   "events": 869,
-   "recordings": 22,
-   "corrections": 471,
-   "flips": 68,
-   "neutral": 330,
-   "eligible": true
-  },
-  {
-   "pair": [
-    "f_iml",
-    "nominal"
-   ],
-   "events": 190,
-   "recordings": 10,
-   "corrections": 69,
-   "flips": 104,
-   "neutral": 17,
-   "eligible": true
-  },
-  {
-   "pair": [
-    "f_pic",
-    "f_pim"
-   ],
-   "events": 130,
-   "recordings": 14,
-   "corrections": 13,
-   "flips": 114,
+   "corrections": 120,
+   "flips": 126,
    "neutral": 3,
    "eligible": true
   },
   {
    "pair": [
+    "f_iml",
+    "f_pim"
+   ],
+   "events": 847,
+   "recordings": 19,
+   "corrections": 339,
+   "flips": 173,
+   "neutral": 335,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_iml",
+    "f_waf"
+   ],
+   "events": 846,
+   "recordings": 19,
+   "corrections": 452,
+   "flips": 65,
+   "neutral": 329,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_iml",
+    "nominal"
+   ],
+   "events": 200,
+   "recordings": 11,
+   "corrections": 77,
+   "flips": 110,
+   "neutral": 13,
+   "eligible": true
+  },
+  {
+   "pair": [
+    "f_pic",
+    "f_pim"
+   ],
+   "events": 103,
+   "recordings": 11,
+   "corrections": 10,
+   "flips": 93,
+   "neutral": 0,
+   "eligible": true
+  },
+  {
+   "pair": [
     "f_pic",
     "f_waf"
    ],
-   "events": 262,
-   "recordings": 17,
-   "corrections": 53,
+   "events": 303,
+   "recordings": 15,
+   "corrections": 83,
    "flips": 28,
-   "neutral": 181,
+   "neutral": 192,
    "eligible": true
   },
   {
@@ -111,11 +111,11 @@
     "f_pic",
     "nominal"
    ],
-   "events": 128,
+   "events": 142,
    "recordings": 9,
-   "corrections": 54,
-   "flips": 22,
-   "neutral": 52,
+   "corrections": 44,
+   "flips": 51,
+   "neutral": 47,
    "eligible": true
   },
   {
@@ -123,11 +123,11 @@
     "f_pim",
     "f_waf"
    ],
-   "events": 6139,
+   "events": 6031,
    "recordings": 37,
-   "corrections": 2529,
-   "flips": 2460,
-   "neutral": 1150,
+   "corrections": 2397,
+   "flips": 2470,
+   "neutral": 1164,
    "eligible": true
   },
   {
@@ -135,11 +135,11 @@
     "f_pim",
     "nominal"
    ],
-   "events": 3150,
+   "events": 3080,
    "recordings": 40,
-   "corrections": 861,
-   "flips": 1614,
-   "neutral": 675,
+   "corrections": 832,
+   "flips": 1661,
+   "neutral": 587,
    "eligible": true
   },
   {
@@ -147,18 +147,18 @@
     "f_waf",
     "nominal"
    ],
-   "events": 3591,
-   "recordings": 37,
-   "corrections": 709,
-   "flips": 1251,
-   "neutral": 1631,
+   "events": 3372,
+   "recordings": 38,
+   "corrections": 686,
+   "flips": 1164,
+   "neutral": 1522,
    "eligible": true
   }
  ],
  "provenance": {
-  "git_commit": "eeb7feb670c001e2ad940743af3e23cb9e676b35",
+  "git_commit": "c45522653ec4c0d522616eb590176056068d7c79",
   "git_dirty": false,
-  "protocol_sha256": "c7fe3ccea3400205220f66b299396f49195387f84ad43330500e7ce39cbfc01f",
+  "protocol_sha256": "ad70dac224988b94efcbfce10ec3866294c80fa5c97c0a6ec16561c6e2cb5241",
   "manifests": {
    "liuice_trainingdata_2027": "017551992e694605d71a8c5daa71d6cf7d84bab17197b51169267c3da4e01eaa"
   }
