@@ -8,7 +8,9 @@ from micore_fuse.leakage import check_inputs
 
 FAMILIES = {
     "logreg": [(f"C={c}", lambda c=c: LogisticRegression(C=c, max_iter=2000)) for c in (0.01, 0.1, 1, 10)],
-    "hgb": [(f"depth={d}", lambda d=d: HistGradientBoostingClassifier(max_depth=d, learning_rate=0.1, max_iter=200, random_state=0)) for d in (3, 5)],
+    # protocol section 2 fixes 200 iterations; sklearn would otherwise early-stop on a random 10% split above 10,000 rows
+    "hgb": [(f"depth={d}", lambda d=d: HistGradientBoostingClassifier(max_depth=d, learning_rate=0.1, max_iter=200,
+                                                                       early_stopping=False, random_state=0)) for d in (3, 5)],
 }
 
 

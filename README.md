@@ -22,16 +22,16 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 | Path | Contents |
 |---|---|
-| [plan.md](plan.md) | Full project plan: phases, dates, gates, risks, division of work |
+| [plan.md](plan.md) | Full project plan: phases, dates, gates, risks, working arrangement |
 | [project.md](project.md) | Scope, research questions, benchmarks, deliverables, constraints, roles |
 | [tasklist.md](tasklist.md) | Every task with target week and status. **Start here to see progress.** |
 | [decisions.md](decisions.md) | Log of every project decision with its reason |
 | [AGENTS.md](AGENTS.md) | Working rules for contributors and coding assistants |
 | [proposal/](proposal/) | Current proposal V8.2 (LaTeX + PDF) and earlier versions in `previous/` |
 | [docs/protocol.md](docs/protocol.md) | Study protocol (frozen, tag `protocol-v1`) |
-| `src/micore_fuse/` | Library code: data manifests (done); structural analysis, models, gates, evaluation (planned) |
-| `experiments/` | Run scripts: `fetch_data.py` downloads and verifies all datasets |
-| `tests/` | Unit tests (`pytest`); leakage tests planned |
+| `src/micore_fuse/` | Library code: data loading and manifests, structural analysis, splits, leakage guards, provenance, baselines, synthetic worlds; gates and evaluation next |
+| `experiments/` | Run scripts, one per result file in `results/` (see Setup); `fetch_data.py` downloads and verifies all datasets |
+| `tests/` | Unit tests (`pytest`), including the leakage tests |
 | `competition/` | SafeProcess 2027 `DiagnosisSystem` entry and Docker setup (planned) |
 | `workbench/` | Interactive diagnostic workbench demo (planned) |
 | `data/` | `manifests/` tracked (sources, sizes, hashes); `raw/` is git-ignored |
@@ -40,7 +40,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 ## Status
 
-Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis, the frozen protocol, baselines and the disagreement audit are done (54 eligible Chambers pairs); the gate family and synthetic validation are next. No V8 experiments have been run yet. Current status lives in [tasklist.md](tasklist.md).
+Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis, the frozen protocol, baselines, the disagreement audit (phase 3) and the analytical and synthetic validation (phase 4) are done. Next is phase 5, the gate family on development data. No test recording has been opened. Current status lives in [tasklist.md](tasklist.md).
 
 ## Setup
 

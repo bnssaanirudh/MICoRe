@@ -51,3 +51,12 @@ def test_scaled_logreg_scales_on_training_fold_only():
     before = m.predict_proba(X[:5])
     m.predict_proba(X + 100)  # predicting must not refit the scaler
     assert np.allclose(m.mu, X.mean(0)) and np.allclose(before, m.predict_proba(X[:5]))
+
+
+def test_hgb_runs_the_protocol_iterations_on_large_data():
+    import numpy as np
+    from micore_fuse.baselines import FAMILIES
+    rng = np.random.default_rng(0)
+    X, y = rng.standard_normal((12_000, 2)), rng.integers(0, 2, 12_000)  # above sklearn's 10,000-row early-stopping switch
+    for _, make in FAMILIES["hgb"]:
+        assert make().fit(X, y).n_iter_ == 200

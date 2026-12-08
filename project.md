@@ -32,7 +32,7 @@ Out of scope:
 | Benchmark | Role | Incumbent sensors S | Added group G | Source |
 |---|---|---|---|---|
 | Causal Chambers `lt_interventions_standard_v1` | Primary methodological | ir_1..3, vis_1..3 | angle_1, angle_2, current | Gamella et al., Nat. Mach. Intell. 2025; MD5 `476664d024f88e8b7640998bb5e9ee33` |
-| LiU-ICE 2027 training data | Industrial validation (exploratory) | ypic, ypim, ywaf, yomega, yxpos, umf, uwg (D-022) | yTic (D-022) | Linköping University diagnostic competition page; 41 CSV recordings |
+| LiU-ICE 2027 training data | Industrial validation (exploratory) | y_p_ic, y_p_im, y_W_af, y_omega_e, y_alpha_th, y_u_wg, y_wfc (D-022; CSV names in D-020) | y_T_ic (D-022) | Linköping University diagnostic competition page; 41 CSV recordings |
 | Synthetic Gaussian and structured worlds | Analytical checks and risk certificates | Generated | Generated | This project |
 
 ## Deliverables
