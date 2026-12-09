@@ -61,5 +61,5 @@ uv pip install --python .venv/bin/python -e ".[structure,dev]"
 .venv/bin/python experiments/phase4_synthetic.py
 # phase 5 (development data, full penalty grid and both placebo blocks)
 .venv/bin/python experiments/phase5_development.py --bench chambers
-.venv/bin/python experiments/phase5_development.py --bench liuice
+.venv/bin/python experiments/phase5_development.py --bench liuice --out results/phase5/development_liuice_d031.json
 ```

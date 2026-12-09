@@ -60,11 +60,11 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 5.1 | Shared features and gates B0–B3, G0, G1, G1+ | 6 | [x] | `src/micore_fuse/gates.py`, `experiments/phase5_development.py`; cutoff and pair-isolation tests (D-031) |
+| 5.1 | Shared features and gates B0–B3, G0, G1, G1+ | 6 | [x] | `src/micore_fuse/gates.py`, `experiments/phase5_development.py`; cutoff and pair-isolation tests (D-031); 48 tests pass with the structural tests |
 | 5.2 | Descriptors: structural ΔI, statistical ΔD and baseline D; MSO residual evidence for LiU-ICE | 6 | [~] | Structural/statistical blocks implemented; LiU-ICE MSO residual feasibility pending |
 | 5.3 | Gates G2, G2S, G3, G4, G5 | 7 | [~] | G2, G2S, G3 implemented; G4/G5 depend on MSO residuals |
 | 5.4 | G3πI and G3πD placebos, 25 permutations per block on the full grid | 7 | [~] | Direction-preserving, support-stratified shuffle implemented and tested; full refits pending (D-030–D-031) |
-| 5.5 | Development report; apply the frozen comparator-selection rule | 7 | [~] | Chambers 25-draw sensitivity and original LiU-ICE full-grid result retained; corrected development runs and Chambers comparator freeze pending |
+| 5.5 | Development report; apply the frozen comparator-selection rule | 7 | [~] | Chambers 25-draw sensitivity and original LiU-ICE full-grid result retained; corrected CPU grid diagnostics started; both placebo blocks and Chambers comparator freeze pending |
 
 ## Phase 6: Primary comparison (weeks 8–10)
 

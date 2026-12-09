@@ -151,7 +151,11 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2 | Correct the Phase 5 development runner and verify the gate, threshold and placebo behavior | Regression tests for ties, pair separation and direction-preserving placebos |
 | 3 | Run the full-grid development gates on Chambers and exploratory LiU-ICE | Saved run-averaged utility, corrections and negative flips, score cutoffs, achieved override rates and recording-level contrasts |
 | 4 | Complete both placebo blocks and freeze the development-selected Chambers comparator | 25 refits per block, D-008 tie rule, saved penalties and cutoffs, and MDE check |
-| 5 | Prepare the independent Chambers comparison | Team cross-check of data and opportunity gates; open the locked recordings only for the prespecified Phase 6 comparison |
+| 5 | Prepare the independent Chambers comparison | Team cross-check of data and opportunity gates; exclude both directions of the outer pair fold from all gate tuning and cutoff fitting; apply the development cutoffs to the locked recordings |
+
+**Session checkpoint.** Both physical archives, their extracted file manifests and the Chambers ground-truth graph verified. The Phase 5 implementation and regression tests are on this branch. The full test suite passed 48 tests under Python 3.12.13, with the pinned numerical packages. The corrected full-grid development diagnostics for both benchmarks started with placebos disabled so gate output and cutoffs can be checked before running the 25-per-block refits.
+
+**Existing evidence.** In the initial [Chambers sensitivity](results/phase5/development_chambers_budget25.json), the full-grid G3 utility was 0.17952 versus 0.18128 for G1+. The original [LiU-ICE full-grid run](results/phase5/development_liuice.json) gave G3 0.00132 versus G2S 0.00421, with a paired difference of −0.00290 [−0.00830, 0.00197]. These outputs predate D-031. For LiU-ICE, three class pairs account for 5,295 of 5,941 harmful revisions in the [disagreement audit](results/phase3/liuice_audit.json), so report pair-level opportunity alongside overall utility.
 
 Use the committed V8.2 study and its amendments for this session. The V9 concept adds conditional-sensor evidence and auditable asymmetric decisions. Consider those as follow-on hypotheses after the V8.2 development comparison, with separate evaluation for new hypotheses. For LiU-ICE, check MSO feasibility separately before claiming G4/G5; the primary Phase 5 gate experiment uses the existing structural and statistical descriptors.
 
