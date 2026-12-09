@@ -61,12 +61,12 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
 | 5.1 | Shared features and gates B0–B3, G0, G1, G1+ | 6 | [x] | `results/phase5/development_{chambers,liuice}.json` (D-030, D-031) |
-| 5.2 | Descriptors: structural ΔI, statistical ΔD and baseline D; MSO residual evidence for LiU-ICE | 6 | [~] | ΔI and ΔD done (`src/micore_fuse/descriptors.py`); MSO residual evidence moved to 5.6 |
-| 5.3 | Gates G2, G2S, G3, G4, G5 | 7 | [~] | G2, G2S, G3 done on both benchmarks; G4 and G5 need the residual generators of 5.6 |
+| 5.2 | Descriptors: structural ΔI, statistical ΔD and baseline D (MSO residual evidence dropped, D-032) | 6 | [x] | ΔI and ΔD done (`src/micore_fuse/descriptors.py`); MSO residual evidence dropped (5.6) |
+| 5.3 | Gates G2, G2S, G3 (G4, G5 dropped, D-032) | 7 | [x] | G2, G2S, G3 done on both benchmarks; G4 and G5 dropped (5.7) |
 | 5.4 | Placebos: G3πI (structural block shuffled) and G3πD (statistical block shuffled), 25 permutations each (Amendment 4; the protocol's 100 stay as the 25-draw sensitivity run) | 7 | [x] | `results/phase5/development_chambers.json`, `development_liuice.json` |
 | 5.5 | Development report; apply the frozen comparator-selection rule | 7 | [x] | D-031: C* = G1+ on Chambers (G2S 0.1739 < G1+ 0.1813); G2S on LiU-ICE (exploratory) |
-| 5.6 | LiU-ICE MSO residual generators and residual evidence ρ_ij(X), feasibility check first (proposal: only if numerically feasible) | 7 | [ ] | |
-| 5.7 | Gates G4 and G5 on LiU-ICE development data (needs 5.6) | 7 | [ ] | |
+| 5.6 | LiU-ICE MSO residual generators and residual evidence ρ_ij(X), feasibility check first (proposal: only if numerically feasible) | 7 | [-] | Not feasible: model has no parameter values and 22 look-up functions without bodies (D-032, proposed) |
+| 5.7 | Gates G4 and G5 on LiU-ICE development data (needs 5.6) | 7 | [-] | Dropped with 5.6 (D-032, Protocol Amendment 5) |
 
 ## Phase 6: Primary comparison (weeks 8–10)
 
