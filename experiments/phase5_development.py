@@ -1,6 +1,7 @@
 """Phase 5 (tasks 5.1-5.5): gate family on DEVELOPMENT data, held-out pairs scored under the committed pair folds.
 
-Usage: phase5_development.py --bench chambers|liuice [--perms N]   (protocol: 100 permutations per placebo block)
+Usage: phase5_development.py --bench chambers|liuice [--perms N] [--budget full|draws]
+(Amendment 4: tune on all 125 penalty triples, 25 permutations per placebo block; the original 25-draw budget with 100 permutations is --budget draws --perms 100)
 Chambers: development recordings only, pair folds from results/phase3/chambers_audit.json. LiU-ICE: exploratory, 5 pair folds
 over its 10 class pairs. Output: results/phase5/development_<bench>.json (includes the comparator C* chosen by the frozen rule, D-008).
 Gates G4 and G5 need MSO residual generators and are not part of this run (see decisions.md D-030).
@@ -24,6 +25,8 @@ BETAS, PRIMARY_BETA, N_DRAWS, BOOT = (1.0, 2.0, 5.0), 2.0, 25, 10_000
 ap = argparse.ArgumentParser()
 ap.add_argument("--perms", type=int, default=100)
 ap.add_argument("--bench", required=True, choices=["chambers", "liuice"])
+ap.add_argument("--budget", choices=["full", "draws"], default="full",
+                help="full: all 125 penalty triples (protocol Amendment 4, primary); draws: the original 25 random draws (sensitivity)")
 ap.add_argument("--out", default=None)
 args = ap.parse_args()
 PROV = provenance("chambers_lt_interventions_standard_v1", "chambers_ground_truth", "liuice_trainingdata_2027")
@@ -101,7 +104,8 @@ def run(bench):
     K = len(classes)
     ef, tests, trains = folds_of(ev, pf)
     sel = np.concatenate(tests)
-    lams = g.draws(stream("gate_tuning"), N_DRAWS)
+    full = [(a, b, c) for a in g.GRID for b in g.GRID for c in g.GRID]
+    lams = full if args.budget == "full" else g.draws(stream("gate_tuning"), N_DRAWS)
     sub = {k: v[sel] if isinstance(v, np.ndarray) and len(v) == len(ev["i"]) else v for k, v in ev.items()}
     st_of = np.array([status[(min(a, b), max(a, b))] for a, b in zip(ev["i"][sel], ev["j"][sel])])
 
@@ -135,10 +139,9 @@ def run(bench):
         heldout_P[name] = Pm
         results[name] = evaluate({b: g.accept_top(g.score(Pm, b), rate[b]) for b in BETAS}, name,
                                  {"penalties_class_desc_pair": list(lam), "heldout_logloss": ll})
-    # sensitivity to the tuning budget: all 125 penalty triples instead of 25 random draws (not the protocol's primary analysis)
-    full = [(a, b, c) for a in g.GRID for b in g.GRID for c in g.GRID]
+    # sensitivity to the tuning budget, only when the primary budget is the 25 random draws (Amendment 4 made the full grid primary)
     grid = {}
-    for name, spec in g.SPEC.items():
+    for name, spec in (g.SPEC.items() if args.budget == "draws" else []):
         lam, Pm, ll = run_gate(ev, dI, dD, trains, tests, spec, full, jobs=-1)
         grid[name] = {"utility": float(g.run_utility(ev, sel, g.accept_top(g.score(Pm, PRIMARY_BETA), rate[PRIMARY_BETA]), PRIMARY_BETA, T).mean()),
                       "heldout_logloss": ll, "penalties_class_desc_pair": list(lam),
@@ -187,9 +190,9 @@ def run(bench):
     return out
 
 
-out = {"protocol": "docs/protocol.md (tag protocol-v1)", "perms": args.perms, "provenance": PROV}
+out = {"protocol": "docs/protocol.md (tag protocol-v1) + Amendment 4", "tuning_budget": args.budget, "perms": args.perms, "provenance": PROV}
 out[args.bench] = run(args.bench)
-dest = Path(args.out or ROOT / f"results/phase5/development_{args.bench}.json")
+dest = Path(args.out or ROOT / f"results/phase5/development_{args.bench}{'' if args.budget == 'full' else '_budget25'}.json")
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(json.dumps(out, indent=1) + "\n")
 for b in [k for k in ("chambers", "liuice") if k in out]:
@@ -200,7 +203,7 @@ for b in [k for k in ("chambers", "liuice") if k in out]:
     for n, v in r["contrasts_beta2"].items():
         print(f"  {n:8s} {v['mean']:+.4f} {v['ci95']}")
     print("  MDE", r["mde_planning"])
-    for n, v in r["full_grid_sensitivity"].items():
+    for n, v in r.get("full_grid_sensitivity", {}).items():
         print(f"  full-grid {n:5s} U2={v['utility']:+.4f} ll={v['heldout_logloss']:.4f} pen={v['penalties_class_desc_pair']}")
     for n, v in r.get("placebos", {}).items():
         print(" ", n, {k: (round(x, 4) if isinstance(x, float) else x) for k, x in v.items()})
