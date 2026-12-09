@@ -22,14 +22,11 @@ from micore_fuse.splits import pair_folds, stream
 
 ROOT = Path(__file__).resolve().parents[1]
 BETAS, PRIMARY_BETA, N_DRAWS, BOOT = (1.0, 2.0, 5.0), 2.0, 25, 10_000
-ap = argparse.ArgumentParser()
-ap.add_argument("--perms", type=int, default=100)
-ap.add_argument("--bench", required=True, choices=["chambers", "liuice"])
-ap.add_argument("--budget", choices=["full", "draws"], default="full",
-                help="full: all 125 penalty triples (protocol Amendment 4, primary); draws: the original 25 random draws (sensitivity)")
-ap.add_argument("--out", default=None)
-args = ap.parse_args()
-PROV = provenance("chambers_lt_interventions_standard_v1", "chambers_ground_truth", "liuice_trainingdata_2027")
+DEFAULT_PERMS = {"full": 25, "draws": 100}
+BENCHMARK_DATASETS = {
+    "chambers": ("chambers_lt_interventions_standard_v1", "chambers_ground_truth"),
+    "liuice": ("liuice_trainingdata_2027",),
+}
 
 
 def reliability(Gx, split):
@@ -72,8 +69,11 @@ def setup(bench):
     T = {r: int((rec == r).sum()) for r in range(len(recs))}
     ev = g.make_events(fam["P0"], fam["P1"], y, rec, split, np.ones(len(y)) if o["w"] is None else o["w"], reliability(XG, split))
     dD = statistical_tables(XS, np.hstack([XS, XG]), y, len(classes), split)
-    # recording-level stratum for the bootstrap: the class of the recording
-    rec_class = np.array([y[rec == r][0] for r in range(len(recs))])
+    if bench == "liuice":
+        # Fault recordings start with nominal windows. Use their locked recording labels.
+        rec_class = np.array([o["rec"][r]["class"] for r in recs])
+    else:
+        rec_class = np.array([y[rec == r][0] for r in range(len(recs))])
     return ev, dI, dD, pf, status, T, rec_class, list(classes), len(recs)
 
 
@@ -99,13 +99,12 @@ def boot_ci(diff, strat, rng, n=BOOT):
     return [float(np.percentile(out, 2.5)), float(np.percentile(out, 97.5))]
 
 
-def run(bench):
+def run(bench, budget, perms, jobs):
     ev, dI, dD, pf, status, T, rec_class, classes, n_rec = setup(bench)
-    K = len(classes)
-    ef, tests, trains = folds_of(ev, pf)
+    _, tests, trains = folds_of(ev, pf)
     sel = np.concatenate(tests)
     full = [(a, b, c) for a in g.GRID for b in g.GRID for c in g.GRID]
-    lams = full if args.budget == "full" else g.draws(stream("gate_tuning"), N_DRAWS)
+    lams = full if budget == "full" else g.draws(stream("gate_tuning"), N_DRAWS)
     sub = {k: v[sel] if isinstance(v, np.ndarray) and len(v) == len(ev["i"]) else v for k, v in ev.items()}
     st_of = np.array([status[(min(a, b), max(a, b))] for a, b in zip(ev["i"][sel], ev["j"][sel])])
 
@@ -124,28 +123,36 @@ def run(bench):
         out.update(extra or {})
         return out
 
-    P = lambda c: ev["phi"][sel][:, c]  # p0(i), p0(j), p1(i), p1(j), margin0, margin1
-    u = {b: g.utility(sub, b) for b in BETAS}
-    base = {"B3": {b: P(3) - b * P(2) for b in BETAS}, "B2": {b: P(5) for b in BETAS}}
-    rate = {b: g.best_rate(base["B3"][b], u[b]) for b in BETAS}  # common override rate r* per beta
+    P = sub["phi"]
+    base = {"B3": {b: P[:, 3] - b * P[:, 2] for b in BETAS}, "B2": {b: P[:, 5] for b in BETAS}}
+    rate = {b: g.best_rate(base["B3"][b], g.utility(sub, b) * sub["w"]) for b in BETAS}
+
+    def evaluate_scores(scores, name, extra=None):
+        thresholds = {b: g.fit_threshold(scores[b], rate[b]) for b in BETAS}
+        decisions = {b: g.apply_threshold(scores[b], thresholds[b]) for b in BETAS}
+        return evaluate(decisions, name, {
+            "thresholds": {f"{b:g}": thresholds[b] for b in BETAS},
+            **(extra or {}),
+        })
     results = {"B0": evaluate({b: np.zeros(len(sel), bool) for b in BETAS}, "B0"),
                "B1": evaluate({b: np.ones(len(sel), bool) for b in BETAS}, "B1"),
                "Oracle": evaluate({b: sub["o"] == 1 for b in BETAS}, "Oracle")}
     for name, sc in base.items():
-        results[name] = evaluate({b: g.accept_top(sc[b], rate[b]) for b in BETAS}, name)
-    heldout_P = {}
+        results[name] = evaluate_scores(sc, name)
     for name, spec in g.SPEC.items():
-        lam, Pm, ll = run_gate(ev, dI, dD, trains, tests, spec, lams)
-        heldout_P[name] = Pm
-        results[name] = evaluate({b: g.accept_top(g.score(Pm, b), rate[b]) for b in BETAS}, name,
-                                 {"penalties_class_desc_pair": list(lam), "heldout_logloss": ll})
+        lam, Pm, ll = run_gate(ev, dI, dD, trains, tests, spec, lams, jobs=jobs)
+        results[name] = evaluate_scores({b: g.score(Pm, b) for b in BETAS}, name,
+                                        {"penalties_class_desc_pair": list(lam), "heldout_logloss": ll})
     # sensitivity to the tuning budget, only when the primary budget is the 25 random draws (Amendment 4 made the full grid primary)
     grid = {}
-    for name, spec in (g.SPEC.items() if args.budget == "draws" else []):
-        lam, Pm, ll = run_gate(ev, dI, dD, trains, tests, spec, full, jobs=-1)
-        grid[name] = {"utility": float(g.run_utility(ev, sel, g.accept_top(g.score(Pm, PRIMARY_BETA), rate[PRIMARY_BETA]), PRIMARY_BETA, T).mean()),
-                      "heldout_logloss": ll, "penalties_class_desc_pair": list(lam),
-                      "per_recording_utility": g.run_utility(ev, sel, g.accept_top(g.score(Pm, PRIMARY_BETA), rate[PRIMARY_BETA]), PRIMARY_BETA, T).tolist()}
+    if budget == "draws":
+        for name, spec in g.SPEC.items():
+            lam, Pm, ll = run_gate(ev, dI, dD, trains, tests, spec, full, jobs=jobs)
+            sc = g.score(Pm, PRIMARY_BETA)
+            threshold = g.fit_threshold(sc, rate[PRIMARY_BETA])
+            U = g.run_utility(ev, sel, g.apply_threshold(sc, threshold), PRIMARY_BETA, T)
+            grid[name] = {"utility": float(U.mean()), "heldout_logloss": ll, "penalties_class_desc_pair": list(lam),
+                          "per_recording_utility": U.tolist(), "threshold": threshold}
     # comparator rule (D-008): better of G1+ and G2S by mean development utility at beta = 2; a difference below 1e-3 goes to G1+
     u1, u2 = (results[n]["beta=2"]["utility"] for n in ("G1+", "G2S"))
     comparator = "G2S" if u2 - u1 >= 1e-3 else "G1+"
@@ -160,29 +167,26 @@ def run(bench):
            "common_override_rate": {f"{b:g}": rate[b] for b in BETAS}, "comparator": comparator,
            "comparator_utilities_beta2": {"G1+": u1, "G2S": u2}, "gates": results, "full_grid_sensitivity": grid, "contrasts_beta2": contrasts,
            "mde_planning": {"s_d": float(d3.std(ddof=1)), "mde_R20": float(2.80 * d3.std(ddof=1) / np.sqrt(20))}}
-    # placebos: permute one descriptor block across ordered pairs inside strata of the support block, refit with the full procedure
-    if args.perms:
-        a, b = np.arange(K * K) // K, np.arange(K * K) % K  # ordered pair p = (a, b)
-        n_pair = np.bincount(ev["key"], minlength=K * K)[np.minimum(a, b) * K + np.maximum(a, b)]
-        pid = ev["i"] * K + ev["j"]
-        cnt = np.bincount(pid, minlength=K * K)
-        rg_pair = np.where(cnt > 0, np.bincount(pid, weights=ev["phi"][:, 7], minlength=K * K) / np.maximum(cnt, 1), 1.0) >= 0.5
-        strat = g.strata(n_pair, rg_pair)
+    # Move each observed pair's two directions together within its support stratum.
+    if perms:
         prng = stream("placebo")
-        jobs = [(blk, g.permute_within(strat, prng)) for blk in ("I", "D") for _ in range(args.perms)]
+        draws = [(block, g.placebo_donors(ev, prng)) for block in ("I", "D") for _ in range(perms)]
+        observed = np.unique(ev["key"])
 
         def one(blk, donor):
             lam, Pm, ll = run_gate(ev, dI, dD, trains, tests, g.SPEC["G3"], lams, donor if blk == "I" else None,
                                    donor if blk == "D" else None)
-            a = g.accept_top(g.score(Pm, PRIMARY_BETA), rate[PRIMARY_BETA])
-            return blk, float(g.run_utility(ev, sel, a, PRIMARY_BETA, T).mean()), ll
+            sc = g.score(Pm, PRIMARY_BETA)
+            a = g.apply_threshold(sc, g.fit_threshold(sc, rate[PRIMARY_BETA]))
+            return blk, float(g.run_utility(ev, sel, a, PRIMARY_BETA, T).mean()), ll, int((donor[observed] != observed).sum())
 
-        res = Parallel(n_jobs=-1)(delayed(one)(b, d) for b, d in jobs)
+        res = Parallel(n_jobs=jobs)(delayed(one)(b, d) for b, d in draws)
         u3, ll3 = results["G3"]["beta=2"]["utility"], results["G3"]["heldout_logloss"]
         out["placebos"] = {}
         for blk in ("I", "D"):
             uu = np.array([r[1] for r in res if r[0] == blk]); ll = np.array([r[2] for r in res if r[0] == blk])
-            out["placebos"][f"G3pi{blk}"] = {"permutations": len(uu), "utility_mean": float(uu.mean()), "utility_sd": float(uu.std()),
+            out["placebos"][f"G3pi{blk}"] = {"permutations": len(uu), "pairs_moved": [r[3] for r in res if r[0] == blk],
+                                             "utility_mean": float(uu.mean()), "utility_sd": float(uu.std()),
                                              "utility_q05_q95": [float(np.percentile(uu, 5)), float(np.percentile(uu, 95))],
                                              "G3_minus_mean": float(u3 - uu.mean()), "share_placebos_at_least_G3": float((uu >= u3).mean()),
                                              "logloss_mean": float(ll.mean()), "G3_logloss": ll3,
@@ -190,13 +194,44 @@ def run(bench):
     return out
 
 
-out = {"protocol": "docs/protocol.md (tag protocol-v1) + Amendment 4", "tuning_budget": args.budget, "perms": args.perms, "provenance": PROV}
-out[args.bench] = run(args.bench)
-dest = Path(args.out or ROOT / f"results/phase5/development_{args.bench}{'' if args.budget == 'full' else '_budget25'}.json")
-dest.parent.mkdir(parents=True, exist_ok=True)
-dest.write_text(json.dumps(out, indent=1) + "\n")
-for b in [k for k in ("chambers", "liuice") if k in out]:
-    r = out[b]
+
+def default_output(bench, budget, perms):
+    kind = "" if budget == "full" else "_budget25"
+    if perms != DEFAULT_PERMS[budget]:
+        kind += f"_perms{perms}"
+    return ROOT / f"results/phase5/development_{bench}{kind}.json"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--bench", required=True, choices=BENCHMARK_DATASETS)
+    ap.add_argument("--budget", choices=DEFAULT_PERMS, default="full",
+                    help="full: 125 penalty triples (primary); draws: 25 draws (sensitivity)")
+    ap.add_argument("--perms", type=int, help="Default: 25 for full, 100 for draws")
+    ap.add_argument("--jobs", type=int, default=1, help="CPU workers (-1 uses all available workers)")
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args(argv)
+    perms = DEFAULT_PERMS[args.budget] if args.perms is None else args.perms
+    if perms < 0 or args.jobs == 0:
+        ap.error("--perms must be nonnegative and --jobs must be nonzero")
+    dest = args.out or default_output(args.bench, args.budget, perms)
+    if dest.exists():
+        ap.error(f"{dest} already exists; use --out to save a new run")
+    out = {
+        "protocol": "docs/protocol.md (tag protocol-v1) + Amendments 4–5",
+        "tuning_budget": args.budget,
+        "perms": perms,
+        "provenance": provenance(*BENCHMARK_DATASETS[args.bench]),
+        args.bench: run(args.bench, args.budget, perms, args.jobs),
+    }
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("x", encoding="utf-8") as output:
+        json.dump(out, output, indent=1)
+        output.write("\n")
+    print_summary(out[args.bench], args.bench)
+
+
+def print_summary(r, b):
     print(f"== {b}: {r['events_scored']} events, {r['pairs_scored']} pairs, r*={r['common_override_rate']}, comparator={r['comparator']}")
     for n, v in r["gates"].items():
         print(f"{n:7s} U2={v['beta=2']['utility']:+.4f} rate={v['beta=2']['override_rate']:.2f}" + (f" ll={v['heldout_logloss']:.4f}" if "heldout_logloss" in v else ""))
@@ -207,3 +242,7 @@ for b in [k for k in ("chambers", "liuice") if k in out]:
         print(f"  full-grid {n:5s} U2={v['utility']:+.4f} ll={v['heldout_logloss']:.4f} pen={v['penalties_class_desc_pair']}")
     for n, v in r.get("placebos", {}).items():
         print(" ", n, {k: (round(x, 4) if isinstance(x, float) else x) for k, x in v.items()})
+
+
+if __name__ == "__main__":
+    main()

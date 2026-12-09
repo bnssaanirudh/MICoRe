@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from micore_fuse import gates as g
 from micore_fuse.descriptors import kl_tables, standardise_table, structural_table_liuice
@@ -95,3 +96,41 @@ def test_threshold_utility_and_strata():
     st = g.strata(np.arange(100), np.tile([0, 1], 50))
     donor = g.permute_within(st, np.random.default_rng(0))
     assert (st[donor] == st).all() and sorted(donor) == list(range(100))
+
+
+def test_scalar_threshold_does_not_split_tied_scores():
+    scores = np.array([0.9, 0.9, 0.1])
+    # The first correction cannot be accepted without the flip at the same score.
+    assert g.best_rate(scores, np.array([1.0, -2.0, 0.0])) == 0.0
+    assert g.fit_threshold(scores, 0.0) is None
+    assert not g.apply_threshold(scores, None).any()
+    assert g.apply_threshold(scores, g.fit_threshold(scores, 2 / 3)).tolist() == [True, True, False]
+    assert not g.apply_threshold(scores, g.fit_threshold(scores, 1 / 3)).any()
+    # Other recordings use this score cutoff even when their override rate changes.
+    assert g.apply_threshold(np.array([0.99, 0.85, 0.7]), g.fit_threshold(scores, 2 / 3)).tolist() == [True, False, False]
+
+
+def test_placebo_keeps_directions_together_and_uses_only_observed_pairs():
+    K = 5
+    i, j = np.array([(0, 1), (0, 2), (0, 3), (1, 0), (2, 0), (3, 0), (1, 2)]).T
+    ev = {"K": K, "i": i, "j": j, "key": np.minimum(i, j) * K + np.maximum(i, j),
+          "phi": np.column_stack([np.zeros((len(i), 7)), [1, 1, 1, 0, 0, 0, 0]])}
+    donor = g.placebo_donors(ev, np.random.default_rng(0)).reshape(K, K)
+    observed = {(0, 1), (0, 2), (0, 3)}
+    assert {(donor[a, b] // K, donor[a, b] % K) for a, b in observed} == observed
+    assert any(donor[a, b] != a * K + b for a, b in observed)
+    for a, b in observed:
+        x, y = divmod(donor[a, b], K)
+        assert donor[b, a] == y * K + x
+    assert donor[1, 2] == 1 * K + 2  # different support/reliability stratum
+    assert donor[2, 1] == 2 * K + 1
+    assert donor[0, 4] == 4  # unobserved
+    np.testing.assert_array_equal(np.diag(donor), np.arange(K) * (K + 1))
+
+
+def test_fold_blocks_rejects_opposite_directions_of_the_same_pair():
+    ev = toy_events()
+    dI = np.zeros((3, 3, 2))
+    dD = dI[None, ...]
+    with pytest.raises(ValueError, match="held-out disagreement pairs"):
+        g.fold_blocks(ev, np.array([0, 2]), np.array([1]), dI, dD)

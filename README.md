@@ -40,7 +40,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 ## Status
 
-Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis, the frozen protocol, baselines, the disagreement audit (phase 3) and the analytical and synthetic validation (phase 4) are done. Next is phase 5, the gate family on development data. No test recording has been opened. Current status lives in [tasklist.md](tasklist.md).
+Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis, the frozen protocol, baselines, the disagreement audit (phase 3) and the analytical and synthetic validation (phase 4) are done. Phase 5, the gate family on development data, is in progress. The first Chambers tuning-budget sensitivity is tracked under `results/phase5/`. No test recording has been opened. Current status lives in [tasklist.md](tasklist.md).
 
 ## Setup
 
@@ -59,4 +59,7 @@ uv pip install --python .venv/bin/python -e ".[structure,dev]"
 .venv/bin/python experiments/phase3_liuice_audit.py
 # phase 4 (synthetic only, no data needed)
 .venv/bin/python experiments/phase4_synthetic.py
+# phase 5 (development data, full penalty grid and both placebo blocks)
+.venv/bin/python experiments/phase5_development.py --bench chambers
+.venv/bin/python experiments/phase5_development.py --bench liuice
 ```

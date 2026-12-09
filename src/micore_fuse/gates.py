@@ -40,6 +40,8 @@ def fold_blocks(ev, train, test, dI, dD, donor_I=None, donor_D=None):
     pair among training events) is 0 for a pair absent from training. donor_* optionally permute a descriptor block across
     ordered pairs: pair p gets the descriptor of pair donor[p]."""
     K, key, R = ev["K"], ev["key"], ev["rec"].max() + 1
+    if np.intersect1d(key[train], key[test]).size:
+        raise ValueError("held-out disagreement pairs appear in gate training")
     cnt = np.bincount(key[train], minlength=K * K)
     nrec = np.bincount(np.unique(key[train].astype(np.int64) * R + ev["rec"][train]) // R, minlength=K * K)
     base = np.column_stack([ev["phi"], np.log1p(cnt[key]), nrec[key]])
@@ -116,10 +118,35 @@ def score(P, beta):
     return P[:, 1] - beta * P[:, 2]
 
 
-def best_rate(s, u):
-    """Override rate that maximises total utility when accepting events in decreasing score order (0 = never override)."""
-    c = np.r_[0.0, np.cumsum(u[np.argsort(-s, kind="stable")])]
-    return int(c.argmax()) / len(s)
+def _score_boundaries(scores):
+    """Scores in decreasing order and the attainable prefix sizes, including no overrides."""
+    if not len(scores):
+        raise ValueError("cannot select a threshold without development scores")
+    order = np.argsort(-scores, kind="stable")
+    ordered = scores[order]
+    boundaries = np.r_[0, np.flatnonzero(ordered[:-1] > ordered[1:]) + 1, len(ordered)]
+    return order, boundaries
+
+
+def best_rate(scores, utilities):
+    """Override rate of the scalar threshold that maximises development utility."""
+    order, boundaries = _score_boundaries(scores)
+    cumulative = np.r_[0.0, np.cumsum(utilities[order])]
+    return int(boundaries[cumulative[boundaries].argmax()]) / len(scores)
+
+
+def fit_threshold(scores, rate):
+    """Select the cutoff nearest the target override rate, preferring fewer overrides on ties."""
+    order, boundaries = _score_boundaries(scores)
+    target = rate * len(scores)
+    distance = np.abs(boundaries - target)
+    accepted = boundaries[np.flatnonzero(np.isclose(distance, distance.min(), rtol=0, atol=1e-10))[0]]
+    return float(scores[order[accepted - 1]]) if accepted else None
+
+
+def apply_threshold(scores, threshold):
+    """Apply a saved numeric cutoff. None represents a policy that always retains the incumbent."""
+    return np.zeros(len(scores), dtype=bool) if threshold is None else scores >= threshold
 
 
 def accept_top(s, rate):
@@ -147,4 +174,18 @@ def permute_within(strata_of, rng):
     for s in np.unique(strata_of):
         m = np.flatnonzero(strata_of == s)
         donor[m] = m[rng.permutation(len(m))]
+    return donor
+
+
+def placebo_donors(ev, rng):
+    """Shuffle observed unordered pairs within support strata, moving both directions together."""
+    K = ev["K"]
+    pairs, inverse, counts = np.unique(ev["key"], return_inverse=True, return_counts=True)
+    reliable = np.bincount(inverse, weights=ev["phi"][:, 7]) >= 0.5 * counts
+    donated_pairs = pairs[permute_within(strata(counts, reliable), rng)]
+    first, second = np.divmod(pairs, K)
+    donor_first, donor_second = np.divmod(donated_pairs, K)
+    donor = np.arange(K * K)
+    donor[pairs] = donated_pairs
+    donor[second * K + first] = donor_second * K + donor_first
     return donor

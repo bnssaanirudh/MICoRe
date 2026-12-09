@@ -82,7 +82,7 @@ Weeks 3–4 fall over the holidays, so lighter progress there is expected. Phase
 
 ### Phase 5: gates on development data
 - Shared features φ and gates B0–B3, G0, G1, G1+, G2, G2S, G3, G4 and G5.
-- Placebos G3πI and G3πD, 100 permutations each, drawn within support strata.
+- Placebos G3πI and G3πD, 25 permutations per block at the full 125-triple budget (D-030), drawn within support strata over observed unordered pairs (D-031).
 - Apply the frozen comparator rule (D-008): the higher of G1+ and G2S on the inner folds, with ties going to G1+.
 
 ### Phase 6: primary comparison and shift
@@ -143,6 +143,18 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 - `history/` is read-only. New code lives in `src/micore_fuse/`, runs in `experiments/`, and outputs go to `results/`.
 - Rules for coding assistants and contributors: [AGENTS.md](AGENTS.md).
 
+## 9 December 2026 work session
+
+| Priority | Deliverable | Evidence required |
+|---|---|---|
+| 1 | Verify and prepare both physical benchmark archives and the Chambers reference graph on CPU | Archives and extracted files match the committed manifests |
+| 2 | Correct the Phase 5 development runner and verify the gate, threshold and placebo behavior | Regression tests for ties, pair separation and direction-preserving placebos |
+| 3 | Run the full-grid development gates on Chambers and exploratory LiU-ICE | Saved run-averaged utility, corrections and negative flips, score cutoffs, achieved override rates and recording-level contrasts |
+| 4 | Complete both placebo blocks and freeze the development-selected Chambers comparator | 25 refits per block, D-008 tie rule, saved penalties and cutoffs, and MDE check |
+| 5 | Prepare the independent Chambers comparison | Team cross-check of data and opportunity gates; open the locked recordings only for the prespecified Phase 6 comparison |
+
+Use the committed V8.2 study and its amendments for this session. The V9 concept adds conditional-sensor evidence and auditable asymmetric decisions. Consider those as follow-on hypotheses after the V8.2 development comparison, with separate evaluation for new hypotheses. For LiU-ICE, check MSO feasibility separately before claiming G4/G5; the primary Phase 5 gate experiment uses the existing structural and statistical descriptors.
+
 ## Change log
 
 | Date | Change |
@@ -157,3 +169,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-07 | Phase 3 done: baselines and audit on both benchmarks; Chambers has 54 eligible pairs (gate B criterion met); LiU-ICE f1 gives no net gain. Gate decision awaits cross-check (D-027) |
 | 2026-12-08 | Phase 4 done: Gaussian identities, shrinkage risk and the synthetic world generator validated by Monte Carlo (D-028). Next: phase 5, gates on development data |
 | 2026-12-08 | Audit before phase 5 (D-029): HGB now runs the protocol's fixed 200 iterations (early stopping had been on); phase 3 rerun, 52 eligible Chambers pairs, gate B criterion still met; docs brought up to date |
+| 2026-12-09 | Reconciled the revised study plan with V8.2 and Amendment 4; added the Phase 5 work session and recorded implementation clarifications (D-031) |
