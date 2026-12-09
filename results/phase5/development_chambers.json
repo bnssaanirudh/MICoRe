@@ -3,9 +3,9 @@
  "tuning_budget": "full",
  "perms": 25,
  "provenance": {
-  "git_commit": "3b5fdaaca2a83f7aa551d493c362e380e85ad5c5",
+  "git_commit": "58d1ffb48b27e2f8480efd6344b3473f0a7b7850",
   "git_dirty": false,
-  "protocol_sha256": "3b19dcbe9155d4706112afd3cfbd5858128403f3c94da77d12ef13f570397361",
+  "protocol_sha256": "ca0d99decd1b18a04661f4a404f2fbdc9aed59d0ef107e99ffbf4e1145b0bc00",
   "manifests": {
    "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab",
    "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
@@ -771,31 +771,31 @@
   "placebos": {
    "G3piI": {
     "permutations": 25,
-    "utility_mean": 0.1756606896551724,
-    "utility_sd": 0.0036356365374036756,
+    "utility_mean": 0.1745613793103448,
+    "utility_sd": 0.004414477533140973,
     "utility_q05_q95": [
-     0.1702068965517241,
-     0.18164137931034482
+     0.1689241379310345,
+     0.1816965517241379
     ],
-    "G3_minus_mean": 0.00385655172413793,
-    "share_placebos_at_least_G3": 0.2,
-    "logloss_mean": 0.5759946512043654,
+    "G3_minus_mean": 0.004955862068965533,
+    "share_placebos_at_least_G3": 0.24,
+    "logloss_mean": 0.5755656793961379,
     "G3_logloss": 0.5574084849891767,
-    "share_placebos_logloss_at_most_G3": 0.04
+    "share_placebos_logloss_at_most_G3": 0.12
    },
    "G3piD": {
     "permutations": 25,
-    "utility_mean": 0.17899310344827582,
-    "utility_sd": 0.0020045133378852366,
+    "utility_mean": 0.17957931034482758,
+    "utility_sd": 0.0014221284980347967,
     "utility_q05_q95": [
-     0.1758758620689655,
-     0.18131034482758615
+     0.17731724137931035,
+     0.18111724137931032
     ],
-    "G3_minus_mean": 0.0005241379310345073,
-    "share_placebos_at_least_G3": 0.48,
-    "logloss_mean": 0.5558687943657137,
+    "G3_minus_mean": -6.206896551724794e-05,
+    "share_placebos_at_least_G3": 0.64,
+    "logloss_mean": 0.5488176387325449,
     "G3_logloss": 0.5574084849891767,
-    "share_placebos_logloss_at_most_G3": 0.64
+    "share_placebos_logloss_at_most_G3": 0.76
    }
   }
  }

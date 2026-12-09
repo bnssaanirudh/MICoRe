@@ -159,3 +159,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-08 | Audit before phase 5 (D-029): HGB now runs the protocol's fixed 200 iterations (early stopping had been on); phase 3 rerun, 52 eligible Chambers pairs, gate B criterion still met; docs brought up to date |
 | 2026-12-09 | Phase 5 development run done (D-030 amended the tuning budget to the full grid, D-031 results): physics lowers held-out log-loss but no gate beats the plug-in rule on utility; G4/G5 deferred to 5.6/5.7 |
 | 2026-12-09 | G4/G5 dropped: MSO residual generators are not buildable from the released LiU-ICE model (D-032, Protocol Amendment 5); phase 5 complete |
+| 2026-12-10 | Audit before phase 6 (D-033): placebo strata and LiU-ICE bootstrap strata fixed, phase 5 rerun; all gate results reproduce, only placebo numbers and LiU-ICE intervals moved |
