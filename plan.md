@@ -157,3 +157,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-07 | Phase 3 done: baselines and audit on both benchmarks; Chambers has 54 eligible pairs (gate B criterion met); LiU-ICE f1 gives no net gain. Gate decision awaits cross-check (D-027) |
 | 2026-12-08 | Phase 4 done: Gaussian identities, shrinkage risk and the synthetic world generator validated by Monte Carlo (D-028). Next: phase 5, gates on development data |
 | 2026-12-08 | Audit before phase 5 (D-029): HGB now runs the protocol's fixed 200 iterations (early stopping had been on); phase 3 rerun, 52 eligible Chambers pairs, gate B criterion still met; docs brought up to date |
+| 2026-12-09 | Phase 5 development run done (D-030 amended the tuning budget to the full grid, D-031 results): physics lowers held-out log-loss but no gate beats the plug-in rule on utility; G4/G5 deferred to 5.6/5.7 |
