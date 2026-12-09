@@ -95,3 +95,17 @@ def test_threshold_utility_and_strata():
     st = g.strata(np.arange(100), np.tile([0, 1], 50))
     donor = g.permute_within(st, np.random.default_rng(0))
     assert (st[donor] == st).all() and sorted(donor) == list(range(100))
+
+
+def test_pair_strata_keep_the_diagonal_out_of_placebos():
+    K = 6
+    rng = np.random.default_rng(1)
+    n = rng.integers(0, 50, K * K)
+    st = g.pair_strata(n, rng.random(K * K) > 0.3, K)
+    diag = np.arange(K) * (K + 1)
+    assert (st[diag] == -1).all() and (st[np.setdiff1d(np.arange(K * K), diag)] >= 0).all()
+    for seed in range(20):
+        donor = g.permute_within(st, np.random.default_rng(seed))
+        assert (donor[diag] == diag).all()  # the diagonal neither receives nor gives a descriptor
+        assert not np.isin(donor[np.setdiff1d(np.arange(K * K), diag)], diag).any()
+        assert (st[donor] == st).all()  # donors come from the same stratum

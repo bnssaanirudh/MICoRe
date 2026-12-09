@@ -141,10 +141,19 @@ def strata(n_events, r_g, k=4):
     return q * 2 + r_g.astype(int)
 
 
+def pair_strata(n_events, r_g, K, k=4):
+    """Strata over the K*K ordered pairs p = a*K + b. Diagonal entries are not pairs: they get -1 and never donate or receive.
+    Quartiles are taken over the off-diagonal pairs only."""
+    a, b = np.divmod(np.arange(K * K), K)
+    st = np.full(K * K, -1)
+    st[a != b] = strata(n_events[a != b], r_g[a != b], k)
+    return st
+
+
 def permute_within(strata_of, rng):
-    """Donor index per item: a random permutation inside each stratum."""
+    """Donor index per item: a random permutation inside each stratum; items with a negative stratum keep their own value."""
     donor = np.arange(len(strata_of))
-    for s in np.unique(strata_of):
+    for s in np.unique(strata_of[strata_of >= 0]):
         m = np.flatnonzero(strata_of == s)
         donor[m] = m[rng.permutation(len(m))]
     return donor

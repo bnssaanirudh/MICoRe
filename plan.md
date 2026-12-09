@@ -81,8 +81,8 @@ Weeks 3–4 fall over the holidays, so lighter progress there is expected. Phase
 - Synthetic worlds with K = 8, 12 and 16 classes, varying baseline separation, descriptor accuracy and the number of independent training worlds. They include a null group.
 
 ### Phase 5: gates on development data
-- Shared features φ and gates B0–B3, G0, G1, G1+, G2, G2S, G3, G4 and G5.
-- Placebos G3πI and G3πD, 100 permutations each, drawn within support strata.
+- Shared features φ and gates B0–B3, G0, G1, G1+, G2, G2S, G3 (G4 and G5 dropped: no numerical residual generators, D-032).
+- Placebos G3πI and G3πD, drawn within support strata; 25 permutations each under the full-grid tuning budget (Amendment 4, D-030).
 - Apply the frozen comparator rule (D-008): the higher of G1+ and G2S on the inner folds, with ties going to G1+.
 
 ### Phase 6: primary comparison and shift

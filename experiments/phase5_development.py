@@ -18,7 +18,7 @@ from micore_fuse.data import liuice as li
 from micore_fuse.descriptors import (statistical_tables, structural_table_chambers, structural_table_liuice)
 from micore_fuse.pipeline import chambers_oof, liuice_oof
 from micore_fuse.provenance import provenance
-from micore_fuse.splits import pair_folds, stream
+from micore_fuse.splits import liuice_class, pair_folds, stream
 
 ROOT = Path(__file__).resolve().parents[1]
 BETAS, PRIMARY_BETA, N_DRAWS, BOOT = (1.0, 2.0, 5.0), 2.0, 25, 10_000
@@ -73,7 +73,9 @@ def setup(bench):
     ev = g.make_events(fam["P0"], fam["P1"], y, rec, split, np.ones(len(y)) if o["w"] is None else o["w"], reliability(XG, split))
     dD = statistical_tables(XS, np.hstack([XS, XG]), y, len(classes), split)
     # recording-level stratum for the bootstrap: the class of the recording
-    rec_class = np.array([y[rec == r][0] for r in range(len(recs))])
+    # (LiU-ICE windows before onset are labelled nominal, so the class comes from the recording name, not its first window)
+    rec_class = (np.array([y[rec == r][0] for r in range(len(recs))]) if bench == "chambers"
+                 else np.searchsorted(classes, [liuice_class(r) for r in recs]))
     return ev, dI, dD, pf, status, T, rec_class, list(classes), len(recs)
 
 
@@ -167,7 +169,7 @@ def run(bench):
         pid = ev["i"] * K + ev["j"]
         cnt = np.bincount(pid, minlength=K * K)
         rg_pair = np.where(cnt > 0, np.bincount(pid, weights=ev["phi"][:, 7], minlength=K * K) / np.maximum(cnt, 1), 1.0) >= 0.5
-        strat = g.strata(n_pair, rg_pair)
+        strat = g.pair_strata(n_pair, rg_pair, K)
         prng = stream("placebo")
         jobs = [(blk, g.permute_within(strat, prng)) for blk in ("I", "D") for _ in range(args.perms)]
 
