@@ -73,7 +73,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 6.1 | Open the held-out pairs; run the primary comparison of G3 against the selected comparator; secondary G3 vs G1+ and G3 vs G2S (Holm) | 8 | [ ] | |
+| 6.1 | Open the held-out pairs; run the primary comparison of G3 against the selected comparator; secondary G3 vs G1+ and G3 vs G2S (Holm) | 8 | [x] | `results/phase6/test_chambers.json`; D-035: H1 not supported (G3 − G1+ −0.0032 [−0.0081, 0.0000], MDE 0.006) |
 | 6.2 | Learning curves over independent recordings | 9 | [ ] | |
 | 6.3 | **Go/no-go C (G3 beats the frozen comparator and the placebos)** | 9 | [ ] | decisions.md entry |
 | 6.4 | Learn-then-Test risk control on synthetic data | 10 | [ ] | |
