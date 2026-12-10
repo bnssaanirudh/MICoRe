@@ -40,7 +40,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 ## Status
 
-Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis, the frozen protocol, baselines, the disagreement audit (phase 3) and the analytical and synthetic validation (phase 4) and the gate family on development data (phase 5; gates G4 and G5 dropped, D-032) are done. On development data no gate beats the plug-in rule; the primary comparison is phase 6. No test recording has been opened. Current status lives in [tasklist.md](tasklist.md).
+Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis, the frozen protocol, baselines, the disagreement audit (phase 3) and the analytical and synthetic validation (phase 4) and the gate family on development data (phase 5; gates G4 and G5 dropped, D-032) are done. On development data no gate beats the plug-in rule. Phase 6 (test set) is done: on held-out pairs G3 does not significantly beat its comparator (H1) and the learning-curve prediction (H2) is not significant, though both point the predicted way; H5 passes and Learn-then-Test is valid on synthetic data (D-036 to D-041). Current status lives in [tasklist.md](tasklist.md).
 
 ## Setup
 
@@ -63,4 +63,10 @@ uv pip install --python .venv/bin/python -e ".[structure,dev]"
 .venv/bin/python experiments/phase5_development.py --bench chambers --perms 25
 .venv/bin/python experiments/phase5_development.py --bench liuice --perms 25
 .venv/bin/python experiments/phase5_development.py --bench chambers --perms 100 --budget draws   # sensitivity run (25-draw budget)
+# phase 6 (opens the test set; placebo runs take several hours)
+.venv/bin/python experiments/phase6_test.py          # seen-pair (in-distribution) secondary result
+.venv/bin/python experiments/phase6_heldout.py --perms 25   # primary endpoint, held-out pairs
+.venv/bin/python experiments/phase6_learning_curve.py
+.venv/bin/python experiments/phase6_h5.py
+.venv/bin/python experiments/phase6_ltt.py           # synthetic only
 ```

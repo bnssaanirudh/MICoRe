@@ -73,12 +73,12 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 6.1 | Open the held-out pairs; run the primary comparison of G3 against the selected comparator; secondary G3 vs G1+ and G3 vs G2S (Holm) | 8 | [x] | `results/phase6/test_chambers.json`; D-035: H1 not supported (G3 − G1+ −0.0032 [−0.0081, 0.0000], MDE 0.006) |
-| 6.2 | Learning curves over independent recordings | 9 | [ ] | |
-| 6.3 | **Go/no-go C (G3 beats the frozen comparator and the placebos)** | 9 | [ ] | decisions.md entry |
-| 6.4 | Learn-then-Test risk control on synthetic data | 10 | [ ] | |
-| 6.5 | H5 robustness: LiU-ICE leave-magnitude-out and WLTP→FTP-75 cycle shift | 10 | [ ] | |
-| 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [ ] | decisions.md entry |
+| 6.1 | Open the held-out pairs; run the primary comparison of G3 against the selected comparator; secondary G3 vs G1+ and G3 vs G2S (Holm) | 8 | [x] | `results/phase6/test_chambers_heldout.json`; D-036 (corrects D-035): H1 not supported on held-out pairs, G3 − G1+ +0.0014 [−0.0008, +0.0048]; seen-pair result in `test_chambers.json` |
+| 6.2 | Learning curves over independent recordings | 9 | [x] | `results/phase6/learning_curve_chambers.json`; D-037, D-040: H2 not supported (+0.0060 [−0.0032, +0.0194]); gain over G2S shrinks monotonically with data |
+| 6.3 | **Go/no-go C (G3 beats the frozen comparator and the placebos)** | 9 | [x] | D-040: no-go for the headline claim; write up as a pre-registered near-null |
+| 6.4 | Learn-then-Test risk control on synthetic data | 10 | [x] | `results/phase6/ltt_synthetic.json`; D-039, D-041: valid (worst violation 0.055 ≤ 0.10) |
+| 6.5 | H5 robustness: LiU-ICE leave-magnitude-out and WLTP→FTP-75 cycle shift | 10 | [x] | `results/phase6/h5_liuice.json`; D-038, D-041: passes both shifts (δ̂ −0.0054, −0.0047); absolute utility collapses under shift |
+| 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [x] | D-041: risk claims on synthetic data only |
 
 ## Phase 7: SafeProcess 2027 competition entry (weeks 11–13 and 20–21; submit by 29 April)
 
