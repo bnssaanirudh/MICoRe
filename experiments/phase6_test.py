@@ -88,7 +88,7 @@ def build():
     rec_class_test = np.searchsorted(classes, [o["y_test"][rec_test == r][0] for r in range(len(rec_test_names))])
     return dict(ev=combined, train=train_idx, sel=sel_test, dI=dI, dD=dD, T=T, rec_class=rec_class_test,
                 rec_names=rec_test_names, classes=classes, n_dev_rec=n_dev_rec, ev_dev=ev_dev,
-                dev_trains=dev_trains, dev_tests=dev_tests, pf_count=len(elig_pairs))
+                dev_trains=dev_trains, dev_tests=dev_tests, pf_count=len(elig_pairs), pf=pf)
 
 
 def evaluate(st, accept_by_beta, name, extra=None):
@@ -218,19 +218,20 @@ def run():
     return out
 
 
-out = {"protocol": "docs/protocol.md (tag protocol-v1) + Amendments 4-6", "perms": PERMS, "provenance": PROV, "chambers_test": run()}
-dest = ROOT / "results/phase6/test_chambers.json"
-dest.parent.mkdir(parents=True, exist_ok=True)
-dest.write_text(json.dumps(out, indent=1) + "\n")
-r = out["chambers_test"]
-print(f"== chambers test: {r['events_scored']} events, {r['pairs_scored']} pairs, {r['recordings']} recordings, comparator={r['comparator']}")
-for n, v in r["gates"].items():
-    print(f"{n:7s} U2={v['beta=2']['utility']:+.4f} rate={v['beta=2']['override_rate']:.2f}")
-for n, v in r["contrasts_beta2"].items():
-    print(f"  {n:8s} {v['mean']:+.4f} {v['ci95']} p={v['p_bootstrap_two_sided']:.4f}")
-print("  Holm-adjusted:", {k: round(v, 4) for k, v in r["holm_adjusted_p"].items()})
-print("  MDE", r["mde_primary"], "primary endpoint supported:", r["primary_endpoint"]["supported"])
-for n, v in r["placebos"].items():
-    print(" ", n, {k: (round(x, 4) if isinstance(x, float) else x) for k, x in v.items()})
-for n, v in r["secondary_placebo_contrasts_beta2"].items():
-    print(" ", n, {k: round(x, 4) if isinstance(x, float) else x for k, x in v.items()})
+if __name__ == "__main__":
+    out = {"protocol": "docs/protocol.md (tag protocol-v1) + Amendments 4-6", "perms": PERMS, "provenance": PROV, "chambers_test": run()}
+    dest = ROOT / "results/phase6/test_chambers.json"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(out, indent=1) + "\n")
+    r = out["chambers_test"]
+    print(f"== chambers test: {r['events_scored']} events, {r['pairs_scored']} pairs, {r['recordings']} recordings, comparator={r['comparator']}")
+    for n, v in r["gates"].items():
+        print(f"{n:7s} U2={v['beta=2']['utility']:+.4f} rate={v['beta=2']['override_rate']:.2f}")
+    for n, v in r["contrasts_beta2"].items():
+        print(f"  {n:8s} {v['mean']:+.4f} {v['ci95']} p={v['p_bootstrap_two_sided']:.4f}")
+    print("  Holm-adjusted:", {k: round(v, 4) for k, v in r["holm_adjusted_p"].items()})
+    print("  MDE", r["mde_primary"], "primary endpoint supported:", r["primary_endpoint"]["supported"])
+    for n, v in r["placebos"].items():
+        print(" ", n, {k: (round(x, 4) if isinstance(x, float) else x) for k, x in v.items()})
+    for n, v in r["secondary_placebo_contrasts_beta2"].items():
+        print(" ", n, {k: round(x, 4) if isinstance(x, float) else x for k, x in v.items()})
