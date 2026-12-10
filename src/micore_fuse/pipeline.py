@@ -38,6 +38,26 @@ def chambers_oof(root=ROOT):
             "dev": dev, "test": test, "S": chambers.S, "G": chambers.G}
 
 
+def chambers_test_oof(root=ROOT):
+    """Final f0 / f1 fit on all development data, predicting the 20 held-out Causal Chambers test recordings
+    (docs/protocol.md section 6; phase 6 task 6.1). The scaler, family and hyperparameters are exactly the ones
+    chosen by chambers_oof on development data; nothing here is chosen from a test row."""
+    o = chambers_oof(root)
+    df, y, fam, primary = o["df"], o["y"], o["families"][o["primary"]], o["primary"]
+    test = json.loads((root / "results/protocol/splits.json").read_text())["chambers"]["test"]
+    dft = chambers.standardise(chambers.load(test), chambers.scaler_from_reference(test))
+    yt, classes = dft["target"].to_numpy(), fam["classes"]
+    make0 = dict(FAMILIES[primary])[fam["f0"]]
+    make1 = dict(FAMILIES[primary])[fam["f1"]]
+    m0 = make0().fit(df[chambers.S].to_numpy(), y)
+    m1 = make1().fit(df[chambers.S + chambers.G].to_numpy(), y)
+    assert list(m0.classes_) == list(classes) == list(m1.classes_)
+    return {"df_test": dft, "y_test": yt, "classes": classes,
+            "P0_test": m0.predict_proba(dft[chambers.S].to_numpy()),
+            "P1_test": m1.predict_proba(dft[chambers.S + chambers.G].to_numpy()),
+            "dev": o, "test_recordings": test}
+
+
 def liuice_oof(root=ROOT):
     """All 41 recordings under the 5 locked grouped folds; per-recording equal sample weights."""
     rec = json.loads((root / "results/protocol/splits.json").read_text())["liuice"]["recordings"]

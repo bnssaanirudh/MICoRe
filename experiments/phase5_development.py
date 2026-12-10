@@ -19,6 +19,7 @@ from micore_fuse.descriptors import (statistical_tables, structural_table_chambe
 from micore_fuse.pipeline import chambers_oof, liuice_oof
 from micore_fuse.provenance import provenance
 from micore_fuse.splits import liuice_class, pair_folds, stream
+from micore_fuse.stats import cluster_boot
 
 ROOT = Path(__file__).resolve().parents[1]
 BETAS, PRIMARY_BETA, N_DRAWS, BOOT = (1.0, 2.0, 5.0), 2.0, 25, 10_000
@@ -93,11 +94,8 @@ def run_gate(ev, dI, dD, trains, tests, spec, lams, donor_I=None, donor_D=None, 
 
 
 def boot_ci(diff, strat, rng, n=BOOT):
-    """95% percentile interval of the mean per-recording difference; recordings resampled within their class."""
-    groups = [np.flatnonzero(strat == s) for s in np.unique(strat)]
-    out = np.empty(n)
-    for b in range(n):
-        out[b] = np.concatenate([diff[rng.choice(m, len(m))] for m in groups]).mean()
+    """95% percentile interval of the mean per-recording difference (recording-clustered bootstrap, D-035)."""
+    out = cluster_boot(diff, strat, rng, n)
     return [float(np.percentile(out, 2.5)), float(np.percentile(out, 97.5))]
 
 
