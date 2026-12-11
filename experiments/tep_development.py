@@ -1,10 +1,10 @@
-"""Phase 7, step 1: Tennessee Eastman development run (docs/protocol.md Amendment 10, D-043).
+"""TEP step 1: Tennessee Eastman development run (docs/protocol.md Amendment 10, D-043).
 
 Training files, simulationRun 1-50 of the 18 classes only; the testing files are never opened. Cross-fitted f0 (S) and f1
 (S + analysers G), disagreement events, support audit (m_min = 20 events from >= 2 runs), 5 pair folds stratified by support
 quartile, gates B0-B3, G0, G1, G1+, G2 and the Oracle tuned on the full 125-triple grid with held-out pairs, common override
 rate r* from B3, comparator G1+, and the development MDE of T1 (G2 - G1+) for R = 1,800 test runs.
-Output: results/phase7/tep_development.json (frozen inputs of the calibration/test run).
+Output: results/tep/development.json (frozen inputs of the calibration/test run).
 """
 import json
 from pathlib import Path
@@ -99,7 +99,7 @@ def main():
            "common_override_rate": {f"{b:g}": rate[b] for b in BETAS}, "comparator": "G1+", "gates": gates,
            "T1_development": {"mean": float(d.mean()), "s_d": float(d.std(ddof=1)),
                               "mde_R1800": float(2.80 * d.std(ddof=1) / np.sqrt(R_TEST))}}
-    dest = ROOT / "results/phase7/tep_development.json"
+    dest = ROOT / "results/tep/development.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1) + "\n")
     print(f"family {o['primary']} f0 {fam['f0_macro_f1']:.3f} f1 {fam['f1_macro_f1']:.3f}; {len(ev['i'])} events, "

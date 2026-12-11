@@ -1,0 +1,143 @@
+{
+ "protocol": "docs/protocol.md + D-010 (empirical physical harm) + D-042",
+ "provenance": {
+  "git_commit": "a9eb13e0d61c67248cba6a00ef3e367eb014b843",
+  "git_dirty": false,
+  "protocol_sha256": "0177d689e38b674ad10729cec2979c150e428b5f5d0dfe8d46a4834da3b9cd51",
+  "manifests": {
+   "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab",
+   "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa"
+  }
+ },
+ "beta": 2.0,
+ "harm": {
+  "B1 (always fuse)": {
+   "mean_flip_rate": 0.027450000000000002,
+   "max_flip_rate": 0.222,
+   "recordings_with_a_flip": 11,
+   "recordings": 20,
+   "share_ci95_clopper_pearson": [
+    0.31527813304054847,
+    0.7694221032240758
+   ],
+   "per_recording_flip_rate": [
+    0.0,
+    0.0,
+    0.002,
+    0.004,
+    0.055,
+    0.078,
+    0.088,
+    0.056,
+    0.222,
+    0.038,
+    0.004,
+    0.0,
+    0.001,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "B3": {
+   "mean_flip_rate": 0.00935,
+   "max_flip_rate": 0.151,
+   "recordings_with_a_flip": 4,
+   "recordings": 20,
+   "share_ci95_clopper_pearson": [
+    0.05733399705003277,
+    0.4366140029966683
+   ],
+   "per_recording_flip_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.006,
+    0.004,
+    0.0,
+    0.0,
+    0.151,
+    0.026,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "G1+": {
+   "mean_flip_rate": 0.0122,
+   "max_flip_rate": 0.202,
+   "recordings_with_a_flip": 4,
+   "recordings": 20,
+   "share_ci95_clopper_pearson": [
+    0.05733399705003277,
+    0.4366140029966683
+   ],
+   "per_recording_flip_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.004,
+    0.0,
+    0.0,
+    0.202,
+    0.035,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "G3": {
+   "mean_flip_rate": 0.0119,
+   "max_flip_rate": 0.197,
+   "recordings_with_a_flip": 4,
+   "recordings": 20,
+   "share_ci95_clopper_pearson": [
+    0.05733399705003277,
+    0.4366140029966683
+   ],
+   "per_recording_flip_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.004,
+    0.0,
+    0.0,
+    0.197,
+    0.034,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

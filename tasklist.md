@@ -76,9 +76,12 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 6.1 | Open the held-out pairs; run the primary comparison of G3 against the selected comparator; secondary G3 vs G1+ and G3 vs G2S (Holm) | 8 | [x] | `results/phase6/test_chambers_heldout.json`; D-036 (corrects D-035): H1 not supported on held-out pairs, G3 − G1+ +0.0014 [−0.0008, +0.0048]; seen-pair result in `test_chambers.json` |
 | 6.2 | Learning curves over independent recordings | 9 | [x] | `results/phase6/learning_curve_chambers.json`; D-037, D-040: H2 not supported (+0.0060 [−0.0032, +0.0194]); gain over G2S shrinks monotonically with data |
 | 6.3 | **Go/no-go C (G3 beats the frozen comparator and the placebos)** | 9 | [x] | D-040: no-go for the headline claim; write up as a pre-registered near-null |
-| 6.4 | Learn-then-Test risk control on synthetic data | 10 | [x] | `results/phase6/ltt_synthetic.json`; D-039, D-041: valid (worst violation 0.055 ≤ 0.10) |
+| 6.4 | Learn-then-Test risk control on synthetic data | 10 | [x] | `results/phase6/ltt_synthetic.json`; D-039, D-041: valid (worst violation 0.055 ≤ 0.10). Internal check only, excluded from the paper (D-042) |
 | 6.5 | H5 robustness: LiU-ICE leave-magnitude-out and WLTP→FTP-75 cycle shift | 10 | [x] | `results/phase6/h5_liuice.json`; D-038, D-041: passes both shifts (δ̂ −0.0054, −0.0047); absolute utility collapses under shift |
-| 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [x] | D-041: risk claims on synthetic data only |
+| 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [x] | D-041, revised by D-042: no synthetic evidence in the paper; risk on published data comes from 6.9 |
+| 6.7 | Empirical harm on the 20 Chambers test recordings (D-010, D-042) | 10 | [x] | `results/phase6/harm_chambers.json`: recordings with a flip B1 11/20, B3/G1+/G3 4/20 [0.06, 0.44] |
+| 6.8 | Tennessee Eastman added (Amendment 10, D-043): download, manifest, loader, development run | 10 | [ ] | data and loader done (cc8ce2c, af8c5e1); `experiments/tep_development.py` |
+| 6.9 | TEP calibration and test: T1 (G2 − G1+), T2, Learn-then-Test on 1,800 calibration runs | 10 | [ ] | script written only after 6.8 results are committed |
 
 ## Phase 7: SafeProcess 2027 competition entry (weeks 11–13 and 20–21; submit by 29 April)
 
