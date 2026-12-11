@@ -163,3 +163,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-10 | Test set opened (D-034 Amendment 6 first, D-035 result): primary endpoint H1 not supported; bootstrap bug for single-recording classes found and fixed, development intervals recomputed |
 | 2026-12-10 | Phase 6 complete: D-035 was the seen-pair estimand, held-out primary recomputed (D-036, H1 not supported); Amendments 7–9 (D-037–D-039) before H2, H5 and LTT runs; go/no-go C no-go for the headline claim (D-040), go/no-go D synthetic-only risk claims (D-041) |
 | 2026-12-11 | No synthetic evidence in the paper (D-042); Chambers harm reported empirically; Tennessee Eastman added by Amendment 10 (D-043) for a risk certificate on published data; phase6_heldout made importable (the harm-script hang) |
+| 2026-12-12 | TEP run as pre-registered (D-044): T1 null by identity of G2 and G1+; run-harm certificate holds on test at α = 0.10 and 0.05, 2.1 % realised at α = 0.02 |
