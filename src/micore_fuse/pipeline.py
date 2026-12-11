@@ -6,8 +6,9 @@ import numpy as np
 import pandas as pd
 
 from micore_fuse.baselines import FAMILIES, FAMILIES_SCALED, block_f1, select
-from micore_fuse.data import chambers, liuice
+from micore_fuse.data import chambers, liuice, tep
 from micore_fuse.leakage import LIUICE_INPUTS, check_inputs, train_only
+from micore_fuse.splits import stream
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -70,3 +71,34 @@ def liuice_oof(root=ROOT):
     fams, primary = _fit_families(df[liuice.feature_names(liuice.S0)].to_numpy(),
                                   df[liuice.feature_names(liuice.S0 + liuice.G)].to_numpy(), y, split, w, FAMILIES_SCALED)
     return {"df": df, "y": y, "split": split, "w": w, "families": fams, "primary": primary, "rec": rec}
+
+
+DEV_RUNS = range(1, 51)  # Amendment 10: development = simulationRun 1-50 of every class in the training files
+
+
+def tep_folds(runs, k=5, name="tep"):
+    """Run -> fold. Within each class (sorted), runs in simulationRun order are shuffled and dealt round-robin, the offset
+    continuing across classes (as the LiU-ICE rule, section 3)."""
+    fold, offset, rng = {}, 0, stream(name)
+    by_class = {}
+    for r in runs:
+        by_class.setdefault(int(r.split(":")[0]), []).append(r)
+    for c in sorted(by_class):
+        members = sorted(by_class[c], key=lambda r: int(r.split(":")[1]))
+        for i in rng.permutation(len(members)):
+            fold[members[i]] = offset % k
+            offset += 1
+    return fold
+
+
+def tep_oof():
+    """Development runs only (training files, runs 1-50); the testing files are never opened here."""
+    df = tep.load("training", DEV_RUNS)
+    fold = tep_folds(sorted(df["run"].unique()))
+    split, y = df["run"].map(fold).to_numpy(), df["class"].to_numpy()
+    check_inputs(tep.S + tep.G, tep.TEP_INPUTS)
+    n_win = df.groupby("run")["run"].transform("size").to_numpy()
+    w = (1 / n_win) / (1 / n_win).mean()  # every run carries equal total weight
+    fams, primary = _fit_families(df[liuice.feature_names(tep.S)].to_numpy(),
+                                  df[liuice.feature_names(tep.S + tep.G)].to_numpy(), y, split, w, FAMILIES_SCALED)
+    return {"df": df, "y": y, "split": split, "w": w, "families": fams, "primary": primary, "fold": fold}
