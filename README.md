@@ -15,6 +15,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 - **Primary benchmark:** Causal Chambers light tunnel, `lt_interventions_standard_v1` (real physical testbed, 20 intervention targets).
 - **Industrial validation:** LiU-ICE engine air-path benchmark (2027 training data, 41 recordings).
+- **Risk benchmark:** Tennessee Eastman process data (Rieth et al. 2017, Harvard Dataverse), added by Protocol Amendment 10 for a run-harm certificate on independent runs.
 - **External blind test:** IFAC SafeProcess 2027 diagnostic competition, LiU-ICE track (submission due 29 April 2027).
 - **Target journal:** Control Engineering Practice.
 
@@ -29,18 +30,26 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 | [AGENTS.md](AGENTS.md) | Working rules for contributors and coding assistants |
 | [proposal/](proposal/) | Current proposal V8.2 (LaTeX + PDF) and earlier versions in `previous/` |
 | [docs/protocol.md](docs/protocol.md) | Study protocol (frozen, tag `protocol-v1`) |
-| `src/micore_fuse/` | Library code: data loading and manifests, structural analysis, splits, leakage guards, provenance, baselines, synthetic worlds; gates and evaluation next |
+| `src/micore_fuse/` | Library code: data loading (Chambers, LiU-ICE, TEP) and manifests, structural analysis, splits, leakage guards, provenance, baselines, descriptors, gates, statistics, Learn-then-Test, synthetic worlds |
 | `experiments/` | Run scripts, one per result file in `results/` (see Setup); `fetch_data.py` downloads and verifies all datasets |
 | `tests/` | Unit tests (`pytest`), including the leakage tests |
 | `competition/` | SafeProcess 2027 `DiagnosisSystem` entry and Docker setup (planned) |
 | `workbench/` | Interactive diagnostic workbench demo (planned) |
-| `data/` | `manifests/` tracked (sources, sizes, hashes); `raw/` is git-ignored |
-| `results/` | Frozen outputs of completed studies |
+| `data/` | `manifests/` tracked (sources, sizes, hashes); `raw/` and `derived/` (converted TEP arrays) are git-ignored |
+| `results/` | Frozen outputs of completed studies (`phase3`–`phase6`, `tep`), each with a provenance block |
 | [history/](history/) | Read-only record of all pre-V8 work (KG, V3, V4A, V4B, manuscripts, audits) |
 
 ## Status
 
-Proposal V8.2 complete ([PDF](proposal/MICoRe_FUSE_Proposal_V8_2.pdf)). Both datasets are downloaded and verified (manifests in `data/manifests/`); structure analysis, the frozen protocol, baselines, the disagreement audit (phase 3) and the analytical and synthetic validation (phase 4) and the gate family on development data (phase 5; gates G4 and G5 dropped, D-032) are done. On development data no gate beats the plug-in rule. Phase 6 (test set) is done: on held-out pairs G3 does not significantly beat its comparator (H1) and the learning-curve prediction (H2) is not significant, though both point the predicted way; H5 passes (D-036 to D-041). Paper evidence comes only from published datasets (D-042): the synthetic studies stay in the repository as internal checks, Chambers risk is reported as empirical harm, and the Tennessee Eastman benchmark (Amendment 10, D-043/D-044) adds a risk certificate on 1,800 independent runs: run harm certified at α = 0.10, 0.05, 0.02 and realised at 8.8, 4.0 and 2.1 % on test, while the descriptor gate again does not beat its comparator. Current status lives in [tasklist.md](tasklist.md).
+Phases 0–6 are done (12 Dec 2026); details and evidence in [tasklist.md](tasklist.md), reasons in [decisions.md](decisions.md).
+
+- **Main claim not supported.** On held-out pairs the physics-informed gate G3 does not significantly beat its frozen comparator (H1, D-036) and the learning-curve prediction is not significant (H2, D-040); both point the predicted way. Only the structural descriptor block survives its placebo, and only descriptively (G3 − G3πI +0.0025 [−0.0004, +0.0066]). No gate beats the simple plug-in rule B3 (G3 − B3 −0.0073 [−0.0182, −0.0005]).
+- **Harm.** On the 20 Chambers test recordings, gating roughly halves negative flips compared with always fusing (recordings with a flip 4/20 vs 11/20, D-042).
+- **Shift (H5).** Passes on LiU-ICE for the gap between gates, but absolute utility collapses under shift (D-041).
+- **Risk certificate (Tennessee Eastman, D-043/D-044).** Run harm certified on 1,800 independent calibration runs at α = 0.10, 0.05 and 0.02, realised at 8.8, 4.0 and 2.1 % on 1,800 test runs; the descriptor gate again equals its comparator.
+- **Data rule.** Paper evidence comes only from published datasets (D-042); the synthetic studies stay here as internal checks.
+
+Open: the paper framing (task 6.10) and the cross-checks that need both members (0.5, 1.5, 3.4).
 
 ## Setup
 
@@ -73,7 +82,7 @@ uv pip install --python .venv/bin/python -e ".[structure,dev]"
 
 # Tennessee Eastman (Amendment 10): download, convert, develop
 .venv/bin/python experiments/fetch_data.py tep_rieth2017
-Rscript experiments/convert_tep.R
+Rscript experiments/convert_tep.R                    # needs R; writes data/derived/tep_rieth2017
 .venv/bin/python experiments/tep_development.py
-.venv/bin/python experiments/tep_test.py              # opens the testing files
+.venv/bin/python experiments/tep_test.py              # opens the testing files (about 1 hour)
 ```

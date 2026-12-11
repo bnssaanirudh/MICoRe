@@ -6,6 +6,18 @@ Week 1 starts Monday 7 December 2026 (week n starts 7 Dec + 7(n−1) days; week 
 
 Update this file with every piece of work and push it with the change (see [AGENTS.md](AGENTS.md)).
 
+## Where we are (12 Dec 2026)
+
+Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman gives a run-harm certificate on 1,800 independent runs that holds on test (D-044). Paper evidence comes only from published datasets (D-042).
+
+**Next up, in order:**
+1. 6.10 — decide the paper framing (team decision).
+2. 0.5 — share the repository status with the other member (their 11 Dec idea packet assumes a broader, not-yet-run design).
+3. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
+4. 9.0 — verify the TEP primary sources and the new related work before any of it is cited.
+5. 9.1 — proposal revision note (V8.2 still describes synthetic evidence and has no TEP).
+6. Phase 7 — competition entry (registration from week 11; can start earlier).
+
 ## Phase 0: Repository and planning (week 1)
 
 | # | Task | Week | Status | Evidence |
@@ -14,6 +26,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 0.2 | New README, project.md, AGENTS.md, tasklist.md, decisions.md | 1 | [x] | restructure commit |
 | 0.3 | Confirm `history/tools/verify_v4b_results.py` still reproduces the nine V4B AP scores | 1 | [x] | script exits 0 after the move |
 | 0.4 | Confirm with the faculty guide: TARP review dates, report format, and each student's school affiliation | 1–2 | [ ] | pending: needs the guide's reply |
+| 0.5 | Share the repository status (phases 0–6, D-036 to D-044) with the other member and reconcile it with their 11 Dec V8 team idea packet, which proposes a broader design (temporal GNN, world model, acquisition policy, TEP as primary) that has not been run | 2 | [ ] | needs both members |
 
 ## Phase 1: Proposal V8.2 (week 1)
 
@@ -78,10 +91,11 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | 6.3 | **Go/no-go C (G3 beats the frozen comparator and the placebos)** | 9 | [x] | D-040: no-go for the headline claim; write up as a pre-registered near-null |
 | 6.4 | Learn-then-Test risk control on synthetic data | 10 | [x] | `results/phase6/ltt_synthetic.json`; D-039, D-041: valid (worst violation 0.055 ≤ 0.10). Internal check only, excluded from the paper (D-042) |
 | 6.5 | H5 robustness: LiU-ICE leave-magnitude-out and WLTP→FTP-75 cycle shift | 10 | [x] | `results/phase6/h5_liuice.json`; D-038, D-041: passes both shifts (δ̂ −0.0054, −0.0047); absolute utility collapses under shift |
-| 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [x] | D-041, revised by D-042: no synthetic evidence in the paper; risk on published data comes from 6.9 |
+| 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [x] | D-041, revised by D-042: no synthetic evidence in the paper; risk on published data comes from 6.9 (TEP certificate, D-044) |
 | 6.7 | Empirical harm on the 20 Chambers test recordings (D-010, D-042) | 10 | [x] | `results/phase6/harm_chambers.json`: recordings with a flip B1 11/20, B3/G1+/G3 4/20 [0.06, 0.44] |
 | 6.8 | Tennessee Eastman added (Amendment 10, D-043): download, manifest, loader, development run | 10 | [x] | `results/tep/development.json` (clean, 23c5f8f): f₀/f₁ hgb macro-F1 0.973/0.974, disagreement rate 0.9% (780 events), 10/153 pairs eligible; G1+ and G2 pick identical penalties and acceptances (T1 development s_d = 0); r\* 0.225 at β = 2 |
 | 6.9 | TEP calibration and test: T1 (G2 − G1+), T2, Learn-then-Test on 1,800 calibration runs | 10 | [x] | `results/tep/test.json` (clean, d29a321); D-044: T1 = 0 exactly (not supported); run harm certified at α 0.10/0.05/0.02, realised 8.8/4.0/2.1 % on 1,800 test runs |
+| 6.10 | **Decide the paper framing**: pre-registered near-null with the structural-placebo finding and the TEP certificate, or a pure negative result | 2 | [ ] | team decision; asked 11 Dec, open |
 
 ## Phase 7: SafeProcess 2027 competition entry (weeks 11–13 and 20–21; submit by 29 April)
 
@@ -106,7 +120,9 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 9.1 | Figures and tables generated only from `results/` | 16–17 | [ ] | |
-| 9.2 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
-| 9.3 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [ ] | decisions.md entry |
-| 9.4 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |
+| 9.0 | Verify before citing: the TEP faults 3, 9, 15 exclusion against its primary source (currently "common practice", D-043), Downs & Vogel (1993) for the process, Rieth et al. (2017) dataset citation; and the related work from the 11 Dec idea packet (KG-EIGNN 2026, IPIGN 2026, multi-level temporal graph networks 2026, physics-guided calibrated residual CRNNs 2026, two active sensor-selection papers) | 3 | [ ] | DOIs checked against Crossref, as task 1.1 |
+| 9.1 | Proposal revision note (V8.3 or an addendum): synthetic benchmark and synthetic Learn-then-Test out of the evidence (D-042), TEP added (D-043, D-044), G4/G5 dropped (D-032) | 3 | [ ] | needs both members' agreement before the proposal is edited |
+| 9.2 | Figures and tables generated only from `results/` | 16–17 | [ ] | |
+| 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
+| 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [ ] | decisions.md entry |
+| 9.5 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |

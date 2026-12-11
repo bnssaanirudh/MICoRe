@@ -18,7 +18,7 @@ In scope:
 - Closed-set, single-fault classification, plus nominal operation where a benchmark has it.
 - Disagreement pairs are combinations of known classes. Unseen pairs are pairs withheld from gate training, not unseen faults.
 - Utility U_β = correction − β·harm, with β = 2 as the primary value and β = 1 and 5 as sensitivity values.
-- Formal finite-sample risk certificates only where the independent-unit assumptions hold (synthetic studies). Physical risk is reported empirically.
+- Formal finite-sample risk certificates only where the independent-unit assumptions hold: on Tennessee Eastman, whose simulation runs are independent (D-043, D-044). Physical risk (Chambers) is reported empirically (D-042).
 
 Out of scope:
 - Autonomous control.
@@ -33,7 +33,8 @@ Out of scope:
 |---|---|---|---|---|
 | Causal Chambers `lt_interventions_standard_v1` | Primary methodological | ir_1..3, vis_1..3 | angle_1, angle_2, current | Gamella et al., Nat. Mach. Intell. 2025; MD5 `476664d024f88e8b7640998bb5e9ee33` |
 | LiU-ICE 2027 training data | Industrial validation (exploratory) | y_p_ic, y_p_im, y_W_af, y_omega_e, y_alpha_th, y_u_wg, y_wfc (D-022; CSV names in D-020) | y_T_ic (D-022) | Linköping University diagnostic competition page; 41 CSV recordings |
-| Synthetic Gaussian and structured worlds | Analytical checks and risk certificates | Generated | Generated | This project |
+| Tennessee Eastman (Rieth et al. 2017) | Risk certificate on independent runs (Amendment 10, reported separately) | xmeas_1–22, xmv_1–11 | xmeas_23–41 (composition analysers) | Harvard Dataverse doi:10.7910/DVN/6C3JR1, public domain |
+| Synthetic Gaussian and structured worlds | Internal analytical checks only; not paper evidence (D-042) | Generated | Generated | This project |
 
 ## Deliverables
 
@@ -49,6 +50,7 @@ Out of scope:
 ## Constraints
 
 - Two people. Standard laptops (CPU only). Public data only, with licences and checksums recorded.
+- Paper evidence comes only from published datasets, including published reference benchmarks used by nearby journals; data we generate ourselves are never evidence (D-042).
 - Use only the provided training data for the competition entry. The secret test data is never available.
 - Material in `history/` is never edited.
 - Protocol, splits and the comparator-selection rule are frozen and committed before any model is tuned. Held-out recordings and pairs are not opened until the primary comparison.

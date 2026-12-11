@@ -15,15 +15,19 @@ An incumbent fault classifier runs on existing sensors S. A fused classifier als
 We test one main claim: physical knowledge improves that decision for rare and held-out fault pairs, compared with equally regularised non-physical transfer. The physical knowledge is structural isolability and incremental distinguishability, shared across fault pairs by hierarchical shrinkage. The test runs on:
 - Causal Chambers (primary),
 - LiU-ICE (industrial validation),
-- synthetic worlds (theory checks),
+- Tennessee Eastman (published simulation benchmark, added by Amendment 10 for a risk certificate on independent runs, D-043),
 - the SafeProcess 2027 competition (blind external test).
+
+Synthetic worlds were used for theory checks (phase 4) and stay in the repository as internal checks only; paper evidence comes only from published datasets (D-042).
+
+**Outcome so far (phases 0–6 done by 12 Dec 2026):** the main claim is not supported. G3 does not beat its frozen comparator on held-out pairs (D-036) and the learning-curve prediction is not significant (D-040), though both point the predicted way; only the structural block survives its placebo, and only descriptively. Gating roughly halves harm compared with always fusing (Chambers, D-042), and on Tennessee Eastman a run-harm certificate from 1,800 calibration runs holds on 1,800 test runs (D-044). The paper framing is open (task 6.10).
 
 ## 2. Deliverables and hard dates
 
 | Deliverable | Due |
 |---|---|
 | Proposal V8.2 | 7 Dec 2026 (done) |
-| Frozen protocol `docs/protocol.md` | 20 Dec 2026 |
+| Frozen protocol `docs/protocol.md` | 7 Dec 2026 (done, D-024; 10 dated amendments) |
 | SafeProcess 2027 entry: code, results, ≤2-page description | **29 Apr 2027** (external deadline) |
 | Diagnostic workbench demo | 22 Mar 2027 |
 | TARP report and final review | around April 2027 (confirm with guide) |
@@ -38,15 +42,15 @@ Week n starts on Monday 7 Dec 2026 + 7(n−1) days.
 | 0. Repository and planning | 1 | 7–13 Dec | Organised repo; tracking files | done |
 | 1. Proposal V8.2 | 1 | 7–13 Dec | Verified, fixed proposal | done |
 | 2. Data, structure, protocol | 1–2 | 7–20 Dec | Data manifests; isolability matrices; **frozen protocol**; held-out recordings locked | done (D-024, tag `protocol-v1`) |
-| 3. Baselines and disagreement audit | 3–4 | 21 Dec–3 Jan | f0 and f1 on both benchmarks; disagreement-pair support | **A** data integrity, **B** opportunity |
-| 4. Analytical and synthetic validation | 5 | 4–10 Jan | Gaussian KL and Bayes-error identities; shrinkage-risk curve | Theory matches simulation |
-| 5. Gates on development data | 6–7 | 11–24 Jan | Full gate family and both placebos; comparator chosen by the frozen rule | Development report |
-| 6. Primary comparison and shift | 8–10 | 25 Jan–14 Feb | Held-out pair transfer; learning curves; LTT on synthetic data; H5 shift | **C** physics beats comparator; **D** risk claims valid |
+| 3. Baselines and disagreement audit | 3–4 | 21 Dec–3 Jan | f0 and f1 on both benchmarks; disagreement-pair support | **A**, **B**: criteria met (D-029); cross-check by the other member pending (3.4) |
+| 4. Analytical and synthetic validation | 5 | 4–10 Jan | Gaussian KL and Bayes-error identities; shrinkage-risk curve | done (D-028); internal check, not paper evidence (D-042) |
+| 5. Gates on development data | 6–7 | 11–24 Jan | Full gate family and both placebos; comparator chosen by the frozen rule | done (D-031, D-033): C\* = G1+ (Chambers), G2S (LiU-ICE) |
+| 6. Primary comparison, shift and risk | 8–10 | 25 Jan–14 Feb (done 12 Dec) | Held-out pair transfer; learning curves; H5 shift; Chambers empirical harm; TEP study and certificate | **C** no-go (D-040); **D** met on TEP (D-044) |
 | 7. Competition entry | 11–13, 20–21 | 15 Feb–7 Mar; 19 Apr–2 May | `DiagnosisSystem` in Docker; local FAR/TDR/FIA; submission | Submitted by 29 Apr |
 | 8. Workbench and TARP | 14–18 | 8 Mar–11 Apr | Demo; reproducibility audit; TARP report and review | TARP passed |
 | 9. Manuscript | 16–21 | 29 Mar–2 May | CEP-format paper from frozen results | **E** replication or transparent limits |
 
-Weeks 3–4 fall over the holidays, so lighter progress there is expected. Phase 4 can move into those weeks if baselines finish early.
+Weeks 3–4 fall over the holidays, so lighter progress there is expected. Phases 2–6 were finished in weeks 1–2, so the time freed goes to the paper (phase 9, started early with tasks 9.0 and 9.1) and an earlier start on the competition (phase 7).
 
 ## 4. How each phase is done
 
@@ -88,8 +92,10 @@ Weeks 3–4 fall over the holidays, so lighter progress there is expected. Phase
 ### Phase 6: primary comparison and shift
 - Open the held-out pairs once. The primary contrast is G3 − C\*. Secondary contrasts G3 − G1+ and G3 − G2S use Holm correction.
 - Learning curves over independent recordings.
-- Learn-then-Test risk control on synthetic data only (D-010).
+- Learn-then-Test risk control on synthetic data (D-010); kept as an internal check only (D-042).
 - H5 shift tests on LiU-ICE: leave magnitudes 0.85/1.15 out, and WLTP → FTP-75.
+- Empirical harm on the 20 Chambers test recordings, with Clopper–Pearson intervals (D-042).
+- Tennessee Eastman (Amendment 10): development on training runs 1–50, then T1 (G2 − G1+), T2 and Learn-then-Test on 1,800 calibration runs, checked on 1,800 test runs (D-043, D-044).
 
 ### Phase 7: SafeProcess 2027 competition
 - Register interest with the organisers and confirm the rules and test format.
@@ -118,8 +124,8 @@ No fixed owners. Tasks run in the order of [tasklist.md](tasklist.md); whoever s
 |---|---|---|
 | A | Labels viable, no leakage, identity probe passed? | Fix the data pipeline before going further |
 | B | Enough eligible disagreement pairs? | Analyse the missing opportunity; narrow the scope |
-| C | G3 beats C\* and both placebos on held-out pairs? | Drop the method claim; publish the benchmark analysis and the redundancy result |
-| D | Risk claims backed by independent units? | Report physical risk empirically only |
+| C | G3 beats C\* and both placebos on held-out pairs? | Drop the method claim; publish the benchmark analysis and the redundancy result. **Failed** (D-040) |
+| D | Risk claims backed by independent units? | Report physical risk empirically only. **Met on TEP** (1,800 independent runs, D-044); Chambers reported empirically (D-042) |
 | E | Replicated on the second benchmark, or limits stated? | Narrow the paper or redirect the venue |
 
 Confirmatory data are never used to rescue a hypothesis. Negative results are kept.
@@ -128,7 +134,9 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 
 | Risk | Likelihood | Response |
 |---|---|---|
-| Too few disagreement pairs on Chambers | Medium | Gate B; report support honestly; synthetic study carries the method test |
+| Too few disagreement pairs on Chambers | Medium | Gate B; report support honestly (52 eligible pairs, criterion met) |
+| A benchmark added after the main results looks like fishing | Medium | TEP pre-registered (Amendment 10) before any signal was read, run unchanged after a near-saturated development run, reported separately and disclosed (D-043, D-044) |
+| The two members work from different designs | Medium | Task 0.5: reconcile the 11 Dec idea packet with the executed protocol before any new work |
 | Recording identity leaks into class signal | Medium | Strength-shift split; identity probe |
 | FDT residual generation infeasible with unknown parameters | Medium | Use structural isolability only; drop G4/G5 on LiU-ICE |
 | Competition rules or data format change | Low–medium | Register early (week 11); keep the wrapper thin |
@@ -164,3 +172,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-10 | Phase 6 complete: D-035 was the seen-pair estimand, held-out primary recomputed (D-036, H1 not supported); Amendments 7–9 (D-037–D-039) before H2, H5 and LTT runs; go/no-go C no-go for the headline claim (D-040), go/no-go D synthetic-only risk claims (D-041) |
 | 2026-12-11 | No synthetic evidence in the paper (D-042); Chambers harm reported empirically; Tennessee Eastman added by Amendment 10 (D-043) for a risk certificate on published data; phase6_heldout made importable (the harm-script hang) |
 | 2026-12-12 | TEP run as pre-registered (D-044): T1 null by identity of G2 and G1+; run-harm certificate holds on test at α = 0.10 and 0.05, 2.1 % realised at α = 0.02 |
+| 2026-12-12 | Docs brought up to date: outcome summary, gate results, next tasks (6.10 framing, 0.5 sync with the other member, 9.0 source checks, 9.1 proposal note); phase 9 renumbered |

@@ -19,6 +19,8 @@ These rules apply to everyone who changes this repository: both team members and
 - Do not load, inspect or tune on held-out recordings or held-out disagreement pairs before the primary comparison. Leakage tests in `tests/` must pass.
 - Every number quoted in the proposal, report or paper must trace back to a file in `results/` or a cited primary source.
 - Keep negative results. If a gate fails, narrow the claim; do not change the endpoint.
+- Paper evidence comes only from published datasets (Chambers, LiU-ICE, Tennessee Eastman, or other published reference benchmarks). Synthetic data are internal checks only (D-042).
+- A dataset added after results are seen needs a protocol amendment committed before any of its signal values are read, and is reported separately (as Amendment 10).
 - Raw data goes in `data/raw/`, which is git-ignored. Record the source URL, size and SHA-256 of every file in `data/manifests/`.
 - Every experiment script calls `micore_fuse.provenance.provenance(...)`, which verifies the raw files against their manifests and records the commit, protocol hash and manifest hashes in its result file.
 - Every fit goes through the guards in `micore_fuse.leakage` (input whitelist, train-only rows, held-out pair removal).
