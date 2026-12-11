@@ -40,6 +40,20 @@ DATASETS = {
         "source": "https://github.com/juangamella/causal-chamber-package (MIT); graph of Fig. 3a in the paper",
         "citation": "Gamella, Peters, Buhlmann. Nature Machine Intelligence 7(1):107-118, 2025. doi:10.1038/s42256-024-00964-x",
     },
+    "tep_rieth2017": {  # Amendment 10 (D-043); public-domain dedication, MD5s and sizes from the Dataverse API
+        "files": [
+            {"url": f"https://dataverse.harvard.edu/api/access/datafile/{i}", "name": n, "md5": m, "size": b}
+            for i, n, m, b in [
+                (3031241, "TEP_FaultFree_Training.RData", "ec126484534331f85001d8c4ebce6d17", 24678017),
+                (3031240, "TEP_FaultFree_Testing.RData", "38ad9810fc871026157086ae2c2f0ee9", 47327663),
+                (3031242, "TEP_Faulty_Training.RData", "c5f594d54c47e620ff877feb58407fda", 494063194),
+                (3031243, "TEP_Faulty_Testing.RData", "556bdb64c83021bc0c5f92e427753565", 836882037),
+            ]
+        ],
+        "source": "https://doi.org/10.7910/DVN/6C3JR1 (public-domain dedication)",
+        "citation": "Rieth, Amsel, Tran, Cook. Additional Tennessee Eastman Process Simulation Data for Anomaly Detection "
+                    "Evaluation. Harvard Dataverse, V1, 2017. doi:10.7910/DVN/6C3JR1",
+    },
 }
 
 
@@ -52,7 +66,8 @@ def get(name, spec):
         record["archive"] = fetch(spec["archive"], zpath, md5=spec["md5"], size=spec["size"])
         safe_extract(zpath, out)
     else:
-        record["downloads"] = [fetch(u, out / u.rsplit("/", 1)[-1]) for u in spec["files"]]
+        record["downloads"] = [fetch(u["url"], out / u["name"], md5=u["md5"], size=u["size"]) if isinstance(u, dict)
+                               else fetch(u, out / u.rsplit("/", 1)[-1]) for u in spec["files"]]
     record["files"] = build_manifest(out)
     write_json(MANIFESTS / f"{name}.json", record)
     print(f"{name}: {len(record['files'])} files")

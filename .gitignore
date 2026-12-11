@@ -13,6 +13,7 @@ drafts/
 
 # Data (manifests are tracked; raw files are not)
 data/raw/
+data/derived/
 
 # LaTeX build files
 *.aux
