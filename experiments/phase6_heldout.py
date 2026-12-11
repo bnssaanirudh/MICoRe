@@ -23,9 +23,6 @@ from micore_fuse.stats import cluster_boot, holm, two_sided_p
 from phase6_test import BETAS, COMPARATOR, DEV, FULL_GRID, LAM, PRIMARY_BETA, RATE, build, evaluate
 
 ROOT = Path(__file__).resolve().parents[1]
-ap = argparse.ArgumentParser()
-ap.add_argument("--perms", type=int, default=25)
-args = ap.parse_args()
 
 
 def heldout_predict(st, test_fold, spec, lam, donor_I=None, donor_D=None):
@@ -107,14 +104,18 @@ def run():
     return out
 
 
-out = {"protocol": "docs/protocol.md (tag protocol-v1) + Amendments 4-6", "perms": args.perms,
-       "provenance": provenance("chambers_lt_interventions_standard_v1", "chambers_ground_truth"), "chambers_test_heldout": run()}
-dest = ROOT / "results/phase6/test_chambers_heldout.json"
-dest.write_text(json.dumps(out, indent=1) + "\n")
-r = out["chambers_test_heldout"]
-print(f"== held-out pairs: {r['events_scored']} events, {r['pairs_scored']} pairs, comparator {r['comparator']}")
-for n, v in r["gates"].items():
-    print(f"{n:7s} U2={v['beta=2']['utility']:+.4f}")
-for n, v in r["contrasts_beta2"].items():
-    print(f"  {n:9s} {v['mean']:+.4f} [{v['ci95'][0]:+.4f}, {v['ci95'][1]:+.4f}] p={v['p_bootstrap_two_sided']:.3f}")
-print("  Holm:", {k: round(v, 3) for k, v in r["holm_adjusted_p"].items()}, "| primary supported:", r["primary_endpoint"]["supported"])
+if __name__ == "__main__":  # importable: phase6_harm.py uses heldout_predict
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--perms", type=int, default=25)
+    args = ap.parse_args()
+    out = {"protocol": "docs/protocol.md (tag protocol-v1) + Amendments 4-6", "perms": args.perms,
+           "provenance": provenance("chambers_lt_interventions_standard_v1", "chambers_ground_truth"), "chambers_test_heldout": run()}
+    dest = ROOT / "results/phase6/test_chambers_heldout.json"
+    dest.write_text(json.dumps(out, indent=1) + "\n")
+    r = out["chambers_test_heldout"]
+    print(f"== held-out pairs: {r['events_scored']} events, {r['pairs_scored']} pairs, comparator {r['comparator']}")
+    for n, v in r["gates"].items():
+        print(f"{n:7s} U2={v['beta=2']['utility']:+.4f}")
+    for n, v in r["contrasts_beta2"].items():
+        print(f"  {n:9s} {v['mean']:+.4f} [{v['ci95'][0]:+.4f}, {v['ci95'][1]:+.4f}] p={v['p_bootstrap_two_sided']:.3f}")
+    print("  Holm:", {k: round(v, 3) for k, v in r["holm_adjusted_p"].items()}, "| primary supported:", r["primary_endpoint"]["supported"])
