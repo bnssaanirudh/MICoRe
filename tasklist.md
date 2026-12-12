@@ -8,15 +8,16 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 ## Where we are (12 Dec 2026)
 
-Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman gives a run-harm certificate on 1,800 independent runs that holds on test (D-044). Paper evidence comes only from published datasets (D-042).
+Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman supplies a separately reported run-harm calibration study on 1,800 runs (D-044); its 2% target has a 2.11% test estimate, and formal wording awaits the stated assumption check. Paper evidence comes only from published datasets (D-042).
 
 **Next up, in order:**
-1. 6.10 — decide the paper framing (team decision).
-2. 0.5 — share the repository status with the other member (their 11 Dec idea packet assumes a broader, not-yet-run design).
-3. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
-4. 9.0 — verify the TEP primary sources and the new related work before any of it is cited.
-5. 9.1 — proposal revision note (V8.2 still describes synthetic evidence and has no TEP).
-6. Phase 7 — competition entry (registration from week 11; can start earlier).
+1. Review the [12 December reconciliation](docs/team_reconciliation_2026-12-12.md) and [paper framing](docs/paper_framing.md). Anirudh selected near-null plus a separate TEP study; Akshat's acknowledgement remains open (6.10, 0.5).
+2. Finish 3.4 and 1.5: automated cross-check completed (all 62 tests pass, including structure and reporting); member acknowledgement and human PDF review still needed.
+3. Finish the [source register](docs/source_verification_2026-12-12.md) (9.0): Dataverse/DataCite revalidation, IPIGN and remaining Crossref metadata checks, plus the balanced-class certificate assumption check.
+4. Jointly adopt or revise the [draft proposal addendum](proposal/V8_2_revision_addendum_draft.md) (9.1), then edit/rebuild the proposal.
+5. Use the [competition preparation note](competition/README.md) for 7.1; interest email and organiser confirmation remain outstanding. Obtain the current harness before 7.2.
+6. Core 9.2 assets are ready in [paper/](paper/README.md); review captions during manuscript preparation.
+
 
 ## Phase 0: Repository and planning (week 1)
 
@@ -26,7 +27,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 0.2 | New README, project.md, AGENTS.md, tasklist.md, decisions.md | 1 | [x] | restructure commit |
 | 0.3 | Confirm `history/tools/verify_v4b_results.py` still reproduces the nine V4B AP scores | 1 | [x] | script exits 0 after the move |
 | 0.4 | Confirm with the faculty guide: TARP review dates, report format, and each student's school affiliation | 1–2 | [ ] | pending: needs the guide's reply |
-| 0.5 | Share the repository status (phases 0–6, D-036 to D-044) with the other member and reconcile it with their 11 Dec V8 team idea packet, which proposes a broader design (temporal GNN, world model, acquisition policy, TEP as primary) that has not been run | 2 | [ ] | needs both members |
+| 0.5 | Share the repository status (phases 0–6, D-036 to D-044) with the other member and reconcile it with their 11 Dec V8 team idea packet, which proposes a broader design (temporal GNN, world model, acquisition policy, TEP as primary) that has not been run | 2 | [~] | Reconciliation and detailed supplied-packet review in `docs/team_reconciliation_2026-12-12.md` and `docs/idea_packet_review_2026-12-12.md`; other member acknowledgement pending |
 
 ## Phase 1: Proposal V8.2 (week 1)
 
@@ -36,7 +37,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 1.2 | Merge V8.1 improvements into the LaTeX source (G1+, G2S, nested holdout, learning curves, placebo, support audit, H5, diagram) | 1 | [x] | `proposal/MICoRe_FUSE_Proposal_V8_2.tex` |
 | 1.3 | Fixes: placebo for statistical descriptors; pre-specified comparator rule; formal Proposition/Lemma; measurable H5; direct verified facts; SafeProcess section | 1 | [x] | V8.2 §1.2 change table |
 | 1.4 | Layout: no orphaned headings, no broken filenames, no overfull boxes; render every page | 1 | [x] | 24 pages, 0 overfull boxes |
-| 1.5 | Review V8.2 and approve or request changes | 1–2 | [ ] | pending: a human read of the rebuilt PDF (updated 7 Dec by the audit, D-026) |
+| 1.5 | Review V8.2 and approve or request changes | 1–2 | [~] | Source review requests changes; revision map in `proposal/V8_2_revision_addendum_draft.md`; human PDF read/approval still pending |
 
 ## Phase 2: Data, structure and protocol freeze (weeks 1–2)
 
@@ -59,7 +60,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 3.1 | Windowing and features (causal 5 s windows, 1 s stride; per-run balancing) | 3 | [x] | `src/micore_fuse/data/liuice.py`, `data/chambers.py`; window tests |
 | 3.2 | Incumbent f0 and fused f1 (logistic regression, histogram gradient boosting) with matched budgets | 3 | [x] | `src/micore_fuse/baselines.py`; `experiments/phase3_*_audit.py`; D-027, rerun after the HGB fix in D-029 |
 | 3.3 | Audit disagreements: actual eligible pairs, recordings per pair, correction and flip counts | 4 | [x] | `results/phase3/chambers_audit.json` (52 eligible pairs after the D-029 fix, folds committed), `liuice_audit.json` |
-| 3.4 | **Go/no-go A (data integrity) and B (enough correction opportunities)** | 4 | [~] | D-029 (supersedes D-027): criteria for A and B met; awaiting the other member's cross-check before marking passed |
+| 3.4 | **Go/no-go A (data integrity) and B (enough correction opportunities)** | 4 | [~] | 12 Dec cross-check: manifests/splits verified, 52 eligible Chambers pairs; all 62 tests pass in the recovered Python 3.12 environment, including FDT structure checks; member acknowledgement pending |
 
 ## Phase 4: Analytical and synthetic validation (week 5)
 
@@ -95,13 +96,13 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 6.7 | Empirical harm on the 20 Chambers test recordings (D-010, D-042) | 10 | [x] | `results/phase6/harm_chambers.json`: recordings with a flip B1 11/20, B3/G1+/G3 4/20 [0.06, 0.44] |
 | 6.8 | Tennessee Eastman added (Amendment 10, D-043): download, manifest, loader, development run | 10 | [x] | `results/tep/development.json` (clean, 23c5f8f): f₀/f₁ hgb macro-F1 0.973/0.974, disagreement rate 0.9% (780 events), 10/153 pairs eligible; G1+ and G2 pick identical penalties and acceptances (T1 development s_d = 0); r\* 0.225 at β = 2 |
 | 6.9 | TEP calibration and test: T1 (G2 − G1+), T2, Learn-then-Test on 1,800 calibration runs | 10 | [x] | `results/tep/test.json` (clean, d29a321); D-044: T1 = 0 exactly (not supported); run harm certified at α 0.10/0.05/0.02, realised 8.8/4.0/2.1 % on 1,800 test runs |
-| 6.10 | **Decide the paper framing**: pre-registered near-null with the structural-placebo finding and the TEP certificate, or a pure negative result | 2 | [ ] | team decision; asked 11 Dec, open |
+| 6.10 | **Decide the paper framing**: pre-registered near-null with the structural-placebo finding and the TEP certificate, or a pure negative result | 2 | [~] | Anirudh selected near-null plus separate TEP certificate study on 12 Dec; `docs/paper_framing.md`, D-045; Akshat acknowledgement pending |
 
 ## Phase 7: SafeProcess 2027 competition entry (weeks 11–13 and 20–21; submit by 29 April)
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 7.1 | Register interest with the organisers and confirm the 2027 rules and test-data format | 11 | [ ] | |
+| 7.1 | Register interest with the organisers and confirm the 2027 rules and test-data format | 11 | [~] | Official pages checked; `competition/README.md` contains unsent interest/clarification note; registration and organiser reply pending |
 | 7.2 | `competition/` `DiagnosisSystem` wrapper (Initialization; Input returns detection and isolation) | 11–12 | [ ] | |
 | 7.3 | Run in the organisers' Docker evaluation harness; compute FAR, TDR, FIA and total score locally with leave-recording-out validation | 12–13 | [ ] | |
 | 7.4 | Two-page technical description | 20 | [ ] | |
@@ -120,9 +121,9 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 9.0 | Verify before citing: the TEP faults 3, 9, 15 exclusion against its primary source (currently "common practice", D-043), Downs & Vogel (1993) for the process, Rieth et al. (2017) dataset citation; and the related work from the 11 Dec idea packet (KG-EIGNN 2026, IPIGN 2026, multi-level temporal graph networks 2026, physics-guided calibrated residual CRNNs 2026, two active sensor-selection papers) | 3 | [ ] | DOIs checked against Crossref, as task 1.1 |
-| 9.1 | Proposal revision note (V8.3 or an addendum): synthetic benchmark and synthetic Learn-then-Test out of the evidence (D-042), TEP added (D-043, D-044), G4/G5 dropped (D-032) | 3 | [ ] | needs both members' agreement before the proposal is edited |
-| 9.2 | Figures and tables generated only from `results/` | 16–17 | [ ] | |
+| 9.0 | Verify before citing: the TEP faults 3, 9, 15 exclusion against its primary source (currently "common practice", D-043), Downs & Vogel (1993) for the process, Rieth et al. (2017) dataset citation; and the related work from the 11 Dec idea packet (KG-EIGNN 2026, IPIGN 2026, multi-level temporal graph networks 2026, physics-guided calibrated residual CRNNs 2026, two active sensor-selection papers) | 3 | [~] | `docs/source_verification_2026-12-12.md`: primary exclusion source found; KG-EIGNN/CRNN Crossmark checked; registry access, IPIGN and some metadata checks pending |
+| 9.1 | Proposal revision note (V8.3 or an addendum): synthetic benchmark and synthetic Learn-then-Test out of the evidence (D-042), TEP added (D-043, D-044), G4/G5 dropped (D-032) | 3 | [~] | `proposal/V8_2_revision_addendum_draft.md` prepared; both members must adopt before LaTeX/PDF changes |
+| 9.2 | Figures and tables generated only from `results/` | 16–17 | [x] | `tools/build_paper_assets.py`, `paper/assets/`: 6 source-traced CSV tables (29 rows), 4 SVG figures, captions, Markdown and hash manifest; 7 reporting tests; byte-identical repeat export |
 | 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
 | 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [ ] | decisions.md entry |
 | 9.5 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |
