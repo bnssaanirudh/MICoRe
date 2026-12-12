@@ -10,7 +10,11 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman supplies a separately reported run-harm calibration study on 1,800 runs (D-044); its 2% target has a 2.11% test estimate, and formal wording awaits the stated assumption check. Paper evidence comes only from published datasets (D-042).
 
-**Next up, in order:**
+**Active implementation (user requested the packet implementation on 12 Dec):**
+1. Follow [the acquisition plan](docs/acquisition_implementation_plan.md), tasks 10.1–10.10. Replay and reference policies are implemented; run the committed development-only engineering smoke (10.2).
+2. Complete TEP readiness and freeze disjoint extension splits before any new model fit (10.3), then classification and acquisition baselines (10.4–10.5).
+
+**Existing study / writing follow-up:**
 1. Review the [12 December reconciliation](docs/team_reconciliation_2026-12-12.md) and [paper framing](docs/paper_framing.md). Anirudh selected near-null plus a separate TEP study; Akshat's acknowledgement remains open (6.10, 0.5).
 2. Finish 3.4 and 1.5: automated cross-check completed (all 62 tests pass, including structure and reporting); member acknowledgement and human PDF review still needed.
 3. Finish the [source register](docs/source_verification_2026-12-12.md) (9.0): Dataverse/DataCite revalidation, IPIGN and remaining Crossref metadata checks, plus the balanced-class certificate assumption check.
@@ -127,3 +131,20 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
 | 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [ ] | decisions.md entry |
 | 9.5 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |
+
+## Phase 10: V8 budgeted acquisition extension (started 12 Dec 2026)
+
+This workstream implements the supplied packet under D-048/D-049. It does not relabel prior opened test sets or change the old study. Detailed acceptance criteria: [implementation plan](docs/acquisition_implementation_plan.md).
+
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| 10.1 | Engineering replay contract and implementation plan | [x] | `docs/acquisition_implementation_plan.md`, `docs/acquisition_protocol_v1.md`; protocol hash in D-049 |
+| 10.2 | Replay engine, fixed/random reference policies and published-development smoke | [~] | `src/micore_fuse/acquisition/`, leakage/cost/reset tests; `experiments/acquisition_smoke.py` ready; run after committing |
+| 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [ ] | Raw TEP/R and run-identity audit pending; no new model fit yet |
+| 10.4 | Classical/masked and simple temporal classification baselines | [ ] | Depends on 10.3 |
+| 10.5 | Matched-budget random/fixed/entropy/structural acquisition pilot | [ ] | Depends on 10.4 and verified signatures/distributions |
+| 10.6 | Retain/revise/defer metrics and independent episode calibration | [ ] | Freeze policy family/target before calibration; representative independent runs required |
+| 10.7 | Predictor and graph ablations with complexity gates | [ ] | Persistence/linear before GRU/TCN/GNN; downstream acquisition benefit required |
+| 10.8 | Robustness, LiU-ICE exploration and independent replication | [ ] | New frozen stress schedules and grouped inference |
+| 10.9 | Tested CPU replay demo and reproducible packaging | [ ] | Streamlit over the replay boundary; measured outputs only |
+| 10.10 | Conditional action-model/intervention extension | [ ] | Optional; validated simulator and separate protocol required |

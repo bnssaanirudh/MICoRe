@@ -59,3 +59,7 @@ Out of scope:
 ## Team
 
 Akshat Agrawal (23MIC0079) and Badampudi Agasthya Anirudh (23MID0054). No fixed roles: tasks are done in the order of `tasklist.md`, and each member reviews the other's results before a gate is marked passed.
+
+## Acquisition extension authorised 12 December 2026
+
+The supplied V8 packet is now being implemented as a separate workstream (D-048), following [the staged plan](docs/acquisition_implementation_plan.md). Its objective is budgeted evidence acquisition and calibrated retain/revise/defer decisions, with predictive/graph components included only after justified ablations. The earlier scope and benchmark roles above describe the completed fixed-sensor study. The extension needs its own split and research-protocol freeze; its initial [engineering contract](docs/acquisition_protocol_v1.md) permits only a development replay smoke, without model fitting or scientific performance claims.

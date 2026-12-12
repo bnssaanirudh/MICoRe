@@ -90,3 +90,7 @@ Rscript experiments/convert_tep.R                    # needs R; writes data/deri
 ## Paper assets
 
 Run `python tools/build_paper_assets.py` after installing `.[paper]` to rebuild the initial tables and SVG figures from frozen JSON only. No TEP raw files or R are required. See [paper/README.md](paper/README.md) for provenance and remaining figure work, and the [supplied-packet review](docs/idea_packet_review_2026-12-12.md) for the architectural scope assessment.
+
+## V8 acquisition implementation
+
+Started at the user's request on 12 December: see the [implementation plan](docs/acquisition_implementation_plan.md). The first slice provides a leakage-tested replay engine, immutable revealed observations, missing-value masks, budget/cost accounting and fixed/seeded-random policies in `src/micore_fuse/acquisition/`. After committing the code, `python experiments/acquisition_smoke.py` runs the engineering-only check on a manifest-verified Chambers development recording. It needs no TEP or R, fits no models and does not report accuracy or risk control. New research training waits for task 10.3's split/protocol freeze.
