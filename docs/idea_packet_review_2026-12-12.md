@@ -16,3 +16,5 @@ The packet is a coherent proposed extension. It is not an accurate status report
 | 17–19: novelty and references | Architecture combinations and calibration alone do not establish novelty; the packet also says this explicitly. | Complete the source register and objective-level closest-work comparison before a priority claim. |
 
 Recommended sequence: complete the current near-null paper and risk-assumption review; build the replay demo of the implemented method; then decide whether a narrowly defined acquisition pilot merits a fresh study. A temporal GNN and world model should earn inclusion by improving that pilot's decisions, not be treated as prerequisites for writing up the existing evidence.
+
+Follow-up: the user requested implementation after this review. D-048 and the [implementation plan](acquisition_implementation_plan.md) now authorise the separate workstream, starting with the engineering replay boundary. This does not turn the proposed experimental claims into completed findings.
