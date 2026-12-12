@@ -11,7 +11,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman supplies a separately reported run-harm calibration study on 1,800 runs (D-044); its 2% target has a 2.11% test estimate, and formal wording awaits the stated assumption check. Paper evidence comes only from published datasets (D-042).
 
 **Active implementation (user requested the packet implementation on 12 Dec):**
-1. Follow [the acquisition plan](docs/acquisition_implementation_plan.md), tasks 10.1–10.10. Replay and reference policies are implemented; run the committed development-only engineering smoke (10.2).
+1. Follow [the acquisition plan](docs/acquisition_implementation_plan.md), tasks 10.1–10.10. Tasks 10.1–10.2 are complete: replay/reference policies, 23 new tests and a clean-provenance published-development smoke.
 2. Complete TEP readiness and freeze disjoint extension splits before any new model fit (10.3), then classification and acquisition baselines (10.4–10.5).
 
 **Existing study / writing follow-up:**
@@ -139,7 +139,7 @@ This workstream implements the supplied packet under D-048/D-049. It does not re
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | 10.1 | Engineering replay contract and implementation plan | [x] | `docs/acquisition_implementation_plan.md`, `docs/acquisition_protocol_v1.md`; protocol hash in D-049 |
-| 10.2 | Replay engine, fixed/random reference policies and published-development smoke | [~] | `src/micore_fuse/acquisition/`, leakage/cost/reset tests; `experiments/acquisition_smoke.py` ready; run after committing |
+| 10.2 | Replay engine, fixed/random reference policies and published-development smoke | [x] | `src/micore_fuse/acquisition/`; 23 new tests (85 total pass); clean `results/acquisition/engineering_smoke.json` from `0246855`: both policies replay 64 samples, spend 12/12 proxy units and reproduce their traces |
 | 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [ ] | Raw TEP/R and run-identity audit pending; no new model fit yet |
 | 10.4 | Classical/masked and simple temporal classification baselines | [ ] | Depends on 10.3 |
 | 10.5 | Matched-budget random/fixed/entropy/structural acquisition pilot | [ ] | Depends on 10.4 and verified signatures/distributions |

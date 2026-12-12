@@ -94,3 +94,5 @@ Run `python tools/build_paper_assets.py` after installing `.[paper]` to rebuild 
 ## V8 acquisition implementation
 
 Started at the user's request on 12 December: see the [implementation plan](docs/acquisition_implementation_plan.md). The first slice provides a leakage-tested replay engine, immutable revealed observations, missing-value masks, budget/cost accounting and fixed/seeded-random policies in `src/micore_fuse/acquisition/`. After committing the code, `python experiments/acquisition_smoke.py` runs the engineering-only check on a manifest-verified Chambers development recording. It needs no TEP or R, fits no models and does not report accuracy or risk control. New research training waits for task 10.3's split/protocol freeze.
+
+The first engineering smoke is [recorded here](results/acquisition/engineering_smoke.json): both reference policies replay 64 development samples with 12 paid queries and exactly respect the 12-unit proxy budget; resets reproduce their action-trace hashes. The full test suite passes 85 tests. This completes plan tasks 10.1–10.2; TEP data readiness and new split/protocol freeze are next.
