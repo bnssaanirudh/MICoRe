@@ -86,3 +86,7 @@ Rscript experiments/convert_tep.R                    # needs R; writes data/deri
 .venv/bin/python experiments/tep_development.py
 .venv/bin/python experiments/tep_test.py              # opens the testing files (about 1 hour)
 ```
+
+## Paper assets
+
+Run `python tools/build_paper_assets.py` after installing `.[paper]` to rebuild the initial tables and SVG figures from frozen JSON only. No TEP raw files or R are required. See [paper/README.md](paper/README.md) for provenance and remaining figure work, and the [supplied-packet review](docs/idea_packet_review_2026-12-12.md) for the architectural scope assessment.

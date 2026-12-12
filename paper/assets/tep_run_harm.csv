@@ -1,0 +1,7 @@
+gate,alpha,calibration_certified,development_quantile_position,harmful_test_runs,test_runs,observed_harm,ci_low,ci_high,source,json_path
+G1+,0.1,True,0.55,159,1800,0.08833333333333333,0.075624976812285,0.10240123891627623,results/tep/test.json,ltt.gates.G1+.alpha=0.1/harm
+G1+,0.05,True,0.3,72,1800,0.04,0.03142672091169149,0.050110456356239855,results/tep/test.json,ltt.gates.G1+.alpha=0.05/harm
+G1+,0.02,True,0.15,38,1800,0.021111111111111112,0.014981741055319608,0.028862412825501987,results/tep/test.json,ltt.gates.G1+.alpha=0.02/harm
+G2,0.1,True,0.55,159,1800,0.08833333333333333,0.075624976812285,0.10240123891627623,results/tep/test.json,ltt.gates.G2.alpha=0.1/harm
+G2,0.05,True,0.3,72,1800,0.04,0.03142672091169149,0.050110456356239855,results/tep/test.json,ltt.gates.G2.alpha=0.05/harm
+G2,0.02,True,0.15,38,1800,0.021111111111111112,0.014981741055319608,0.028862412825501987,results/tep/test.json,ltt.gates.G2.alpha=0.02/harm

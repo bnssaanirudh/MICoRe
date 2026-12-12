@@ -12,10 +12,11 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 **Next up, in order:**
 1. Review the [12 December reconciliation](docs/team_reconciliation_2026-12-12.md) and [paper framing](docs/paper_framing.md). Anirudh selected near-null plus a separate TEP study; Akshat's acknowledgement remains open (6.10, 0.5).
-2. Finish 3.4 and 1.5: automated cross-check completed (52 tests pass; three structure tests blocked by missing Fault Diagnosis Toolbox); member acknowledgement and human PDF review still needed.
+2. Finish 3.4 and 1.5: automated cross-check completed (all 62 tests pass, including structure and reporting); member acknowledgement and human PDF review still needed.
 3. Finish the [source register](docs/source_verification_2026-12-12.md) (9.0): Dataverse/DataCite revalidation, IPIGN and remaining Crossref metadata checks, plus the balanced-class certificate assumption check.
 4. Jointly adopt or revise the [draft proposal addendum](proposal/V8_2_revision_addendum_draft.md) (9.1), then edit/rebuild the proposal.
 5. Use the [competition preparation note](competition/README.md) for 7.1; interest email and organiser confirmation remain outstanding. Obtain the current harness before 7.2.
+6. Core 9.2 assets are ready in [paper/](paper/README.md); review captions during manuscript preparation.
 
 
 ## Phase 0: Repository and planning (week 1)
@@ -26,7 +27,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 0.2 | New README, project.md, AGENTS.md, tasklist.md, decisions.md | 1 | [x] | restructure commit |
 | 0.3 | Confirm `history/tools/verify_v4b_results.py` still reproduces the nine V4B AP scores | 1 | [x] | script exits 0 after the move |
 | 0.4 | Confirm with the faculty guide: TARP review dates, report format, and each student's school affiliation | 1–2 | [ ] | pending: needs the guide's reply |
-| 0.5 | Share the repository status (phases 0–6, D-036 to D-044) with the other member and reconcile it with their 11 Dec V8 team idea packet, which proposes a broader design (temporal GNN, world model, acquisition policy, TEP as primary) that has not been run | 2 | [~] | Reconciliation prepared in `docs/team_reconciliation_2026-12-12.md`; packet read, broader architecture separated from completed study; other member acknowledgement pending |
+| 0.5 | Share the repository status (phases 0–6, D-036 to D-044) with the other member and reconcile it with their 11 Dec V8 team idea packet, which proposes a broader design (temporal GNN, world model, acquisition policy, TEP as primary) that has not been run | 2 | [~] | Reconciliation and detailed supplied-packet review in `docs/team_reconciliation_2026-12-12.md` and `docs/idea_packet_review_2026-12-12.md`; other member acknowledgement pending |
 
 ## Phase 1: Proposal V8.2 (week 1)
 
@@ -59,7 +60,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 3.1 | Windowing and features (causal 5 s windows, 1 s stride; per-run balancing) | 3 | [x] | `src/micore_fuse/data/liuice.py`, `data/chambers.py`; window tests |
 | 3.2 | Incumbent f0 and fused f1 (logistic regression, histogram gradient boosting) with matched budgets | 3 | [x] | `src/micore_fuse/baselines.py`; `experiments/phase3_*_audit.py`; D-027, rerun after the HGB fix in D-029 |
 | 3.3 | Audit disagreements: actual eligible pairs, recordings per pair, correction and flip counts | 4 | [x] | `results/phase3/chambers_audit.json` (52 eligible pairs after the D-029 fix, folds committed), `liuice_audit.json` |
-| 3.4 | **Go/no-go A (data integrity) and B (enough correction opportunities)** | 4 | [~] | 12 Dec cross-check: manifests/splits verified, 52 eligible Chambers pairs, 52 tests pass; three structure tests not run (missing FDT); member acknowledgement pending |
+| 3.4 | **Go/no-go A (data integrity) and B (enough correction opportunities)** | 4 | [~] | 12 Dec cross-check: manifests/splits verified, 52 eligible Chambers pairs; all 62 tests pass in the recovered Python 3.12 environment, including FDT structure checks; member acknowledgement pending |
 
 ## Phase 4: Analytical and synthetic validation (week 5)
 
@@ -122,7 +123,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 |---|---|---|---|---|
 | 9.0 | Verify before citing: the TEP faults 3, 9, 15 exclusion against its primary source (currently "common practice", D-043), Downs & Vogel (1993) for the process, Rieth et al. (2017) dataset citation; and the related work from the 11 Dec idea packet (KG-EIGNN 2026, IPIGN 2026, multi-level temporal graph networks 2026, physics-guided calibrated residual CRNNs 2026, two active sensor-selection papers) | 3 | [~] | `docs/source_verification_2026-12-12.md`: primary exclusion source found; KG-EIGNN/CRNN Crossmark checked; registry access, IPIGN and some metadata checks pending |
 | 9.1 | Proposal revision note (V8.3 or an addendum): synthetic benchmark and synthetic Learn-then-Test out of the evidence (D-042), TEP added (D-043, D-044), G4/G5 dropped (D-032) | 3 | [~] | `proposal/V8_2_revision_addendum_draft.md` prepared; both members must adopt before LaTeX/PDF changes |
-| 9.2 | Figures and tables generated only from `results/` | 16–17 | [ ] | |
+| 9.2 | Figures and tables generated only from `results/` | 16–17 | [x] | `tools/build_paper_assets.py`, `paper/assets/`: 6 source-traced CSV tables (29 rows), 4 SVG figures, captions, Markdown and hash manifest; 7 reporting tests; byte-identical repeat export |
 | 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
 | 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [ ] | decisions.md entry |
 | 9.5 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |

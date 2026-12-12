@@ -1,0 +1,79 @@
+{
+  "generator": {
+    "src/micore_fuse/reporting.py": "09aed838cf596ae7f6efc109218f94be84304fc5520e1134766b37d575670de3"
+  },
+  "inputs": {
+    "results/phase6/h5_liuice.json": {
+      "experiment_provenance": {
+        "git_commit": "82f7312fcd476f7003d555560395fc77c62f8de7",
+        "git_dirty": false,
+        "manifests": {
+          "liuice_trainingdata_2027": "017551992e694605d71a8c5daa71d6cf7d84bab17197b51169267c3da4e01eaa"
+        },
+        "protocol_sha256": "07b6de1ae154e6c8221edba6f0a0537ee94a3f44d1c69a4303c4a8a88d9c0c29"
+      },
+      "sha256": "af0ca48dc5a9ddf56ccf1230879a2750fc9dee27a35ee884b23728b6d50cb6d6"
+    },
+    "results/phase6/harm_chambers.json": {
+      "experiment_provenance": {
+        "git_commit": "a9eb13e0d61c67248cba6a00ef3e367eb014b843",
+        "git_dirty": false,
+        "manifests": {
+          "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
+          "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab"
+        },
+        "protocol_sha256": "0177d689e38b674ad10729cec2979c150e428b5f5d0dfe8d46a4834da3b9cd51"
+      },
+      "sha256": "d6bfd2b1feeaa747f7978c3f35856dcfe94de1801e72241a2c38079d176b0ef8"
+    },
+    "results/phase6/learning_curve_chambers.json": {
+      "experiment_provenance": {
+        "git_commit": "dd86af41fe52a77e3730279608cedaa67e49665d",
+        "git_dirty": false,
+        "manifests": {
+          "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
+          "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab"
+        },
+        "protocol_sha256": "b73270772df38429703ef9a36aa88dd60f1ecc14af897d38984841a386e74ee0"
+      },
+      "sha256": "17f41844755d03d31ff4e3cf18a7e7fc9bea5bb5cb57ffcadb6e3f99e2366c02"
+    },
+    "results/phase6/test_chambers_heldout.json": {
+      "experiment_provenance": {
+        "git_commit": "44e2866912d471ace785121ebee8d4e7ac20cf3d",
+        "git_dirty": false,
+        "manifests": {
+          "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
+          "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab"
+        },
+        "protocol_sha256": "560fa3d6aba70054231f319c6e750d75cc2fcc40ffdf00d60dd8b33e7772d01a"
+      },
+      "sha256": "0033825c8fa7f3b407c3eaaa758106aef95f62a2fedc3a8c495c704200b47a4e"
+    },
+    "results/tep/test.json": {
+      "experiment_provenance": {
+        "git_commit": "d29a3214bf9eea92d70e2c08d0c622fb9b717733",
+        "git_dirty": false,
+        "manifests": {
+          "tep_rieth2017": "15216045e6f9a5f0034bb689ece94761b9ab295849f9da158059691411336100"
+        },
+        "protocol_sha256": "0177d689e38b674ad10729cec2979c150e428b5f5d0dfe8d46a4834da3b9cd51"
+      },
+      "sha256": "40a2913d5377a38cf0b9944b9075d3dcf05ae2558607f3b9d41a4006f5eaccb7"
+    }
+  },
+  "new_experiment": false,
+  "outputs": {
+    "chambers_H2.csv": "eba2fb933e60fc4ef68c7817d969ceb382f8d4488cb8a10c7be347b7d34f1762",
+    "chambers_contrasts.csv": "a37eaf8c44aa5ab48c5b22d003c8b2b97d71c63f7f71c7765eba897b6c68197e",
+    "chambers_contrasts.svg": "704d01915fce344bd61f74e910a467e21d5addaca9e294c154c0d18a604406d8",
+    "chambers_harm.csv": "2301896d0d1f0a9f3a9a81953227731d6ded7186bea40b5877751057ea2749ce",
+    "chambers_learning.csv": "6384af9971fa833dc684a082c55b3208f38995ef8af0d8e03b777ab174baad45",
+    "chambers_learning.svg": "36b6ea1b7a61ccabb8b5f38778e3729a5e09a09bff7eaaeda43bd973c0bfd25c",
+    "liuice_shift.csv": "a6b2a9181001709ddff67c47b3403f3f34394ab15069372b5581ac1b77b36584",
+    "liuice_shift.svg": "bbdf88421d297f1ab52cd7e343b5f4b39fc7f377df236ff557a44af83704b989",
+    "tables.md": "c7f093a189cae521fc37baa143fdd7b125ec76a3ff53787b1bb695cf1c6af167",
+    "tep_run_harm.csv": "f5bfa184ece8343243cafd049de749ee7a910b81ddf2d259e84e662ea62ce395",
+    "tep_run_harm.svg": "d6f535ea508f4382a4344732c77fdced08df5f8932af494f975d7711ab2ad2f0"
+  }
+}
