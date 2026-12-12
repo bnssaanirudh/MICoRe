@@ -46,10 +46,10 @@ Phases 0–6 are done (12 Dec 2026); details and evidence in [tasklist.md](taskl
 - **Main claim not supported.** On held-out pairs the physics-informed gate G3 does not significantly beat its frozen comparator (H1, D-036) and the learning-curve prediction is not significant (H2, D-040); both point the predicted way. Only the structural descriptor block survives its placebo, and only descriptively (G3 − G3πI +0.0025 [−0.0004, +0.0066]). No gate beats the simple plug-in rule B3 (G3 − B3 −0.0073 [−0.0182, −0.0005]).
 - **Harm.** On the 20 Chambers test recordings, gating roughly halves negative flips compared with always fusing (recordings with a flip 4/20 vs 11/20, D-042).
 - **Shift (H5).** Passes on LiU-ICE for the gap between gates, but absolute utility collapses under shift (D-041).
-- **Risk certificate (Tennessee Eastman, D-043/D-044).** Run harm certified on 1,800 independent calibration runs at α = 0.10, 0.05 and 0.02, realised at 8.8, 4.0 and 2.1 % on 1,800 test runs; the descriptor gate again equals its comparator.
+- **Risk certificate (Tennessee Eastman, D-043/D-044).** Run harm certified on 1,800 independent calibration runs at α = 0.10, 0.05 and 0.02, test estimates were 8.8, 4.0 and 2.1 % on 1,800 test runs (the last is above its 2% target); the descriptor gate again equals its comparator. See the [framing note](docs/paper_framing.md) for the certificate assumptions and interpretation.
 - **Data rule.** Paper evidence comes only from published datasets (D-042); the synthetic studies stay here as internal checks.
 
-Open: the paper framing (task 6.10) and the cross-checks that need both members (0.5, 1.5, 3.4).
+Working framing: near-null plus a separate TEP risk study, selected by Anirudh on 12 Dec; Akshat's acknowledgement is pending (6.10). The [reconciliation and cross-check](docs/team_reconciliation_2026-12-12.md), [source register](docs/source_verification_2026-12-12.md), [draft proposal addendum](proposal/V8_2_revision_addendum_draft.md) and [competition preparation](competition/README.md) record completed work and the remaining member/source checks.
 
 ## Setup
 
