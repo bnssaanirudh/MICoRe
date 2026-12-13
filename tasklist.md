@@ -140,11 +140,11 @@ This workstream implements the supplied packet under D-048/D-049. It does not re
 |---|---|---|---|
 | 10.1 | Engineering replay contract and implementation plan | [x] | `docs/acquisition_implementation_plan.md`, `docs/acquisition_protocol_v1.md`; protocol hash in D-049 |
 | 10.2 | Replay engine, fixed/random reference policies and published-development smoke | [x] | `src/micore_fuse/acquisition/`; 23 new tests (85 total pass); clean `results/acquisition/engineering_smoke.json` from `0246855`: both policies replay 64 samples, spend 12/12 proxy units and reproduce their traces |
-| 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [ ] | Raw TEP/R and run-identity audit pending; no new model fit yet |
+| 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [~] | Candidate prior-use exclusion/register and metadata checker added; actual raw/R checks, seed/identity audit and protocol freeze pending; no fitting |
 | 10.4 | Classical/masked and simple temporal classification baselines | [ ] | Depends on 10.3 |
 | 10.5 | Matched-budget random/fixed/entropy/structural acquisition pilot | [ ] | Depends on 10.4 and verified signatures/distributions |
 | 10.6 | Retain/revise/defer metrics and independent episode calibration | [ ] | Freeze policy family/target before calibration; representative independent runs required |
 | 10.7 | Predictor and graph ablations with complexity gates | [ ] | Persistence/linear before GRU/TCN/GNN; downstream acquisition benefit required |
 | 10.8 | Robustness, LiU-ICE exploration and independent replication | [ ] | New frozen stress schedules and grouped inference |
-| 10.9 | Tested CPU replay demo and reproducible packaging | [ ] | Streamlit over the replay boundary; measured outputs only |
+| 10.9 | Tested CPU replay demo and reproducible packaging | [~] | Initial frozen-results and development replay Streamlit implementation; launch, tests and learned diagnostics pending |
 | 10.10 | Conditional action-model/intervention extension | [ ] | Optional; validated simulator and separate protocol required |
