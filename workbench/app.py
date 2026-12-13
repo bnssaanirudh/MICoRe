@@ -7,7 +7,7 @@ import streamlit as st
 
 from micore_fuse.acquisition import Replay
 from micore_fuse.acquisition.datasets import chambers_development
-from micore_fuse.provenance import provenance
+from micore_fuse.provenance import verify_manifest
 from micore_fuse.data.chambers import S, G
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +46,8 @@ with tab2:
         st.session_state.pop("replay", None)
         st.session_state.pop("replay_key", None)
         try:
-            provenance("chambers_lt_interventions_standard_v1")
+            # Read-only replay does not produce a scientific result or require a Git checkout.
+            verify_manifest("chambers_lt_interventions_standard_v1", root=ROOT)
             episode = chambers_development(recording, root=ROOT, limit=int(limit))
             st.session_state.replay = Replay(episode, initial=S, costs={c: 1 for c in G}, budget=int(budget))
             st.session_state.replay_key = key

@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[3]
 EXPECTED_FILES = {
     "TEP_FaultFree_Training": 250_000,
@@ -55,6 +57,42 @@ def sha256(path):
     return h.hexdigest()
 
 
+def inventory_grid(path, columns, *, faults, runs, samples, chunk_size=250_000):
+    """Check every key in the released metadata grid, without reading signal columns."""
+    metadata = ("faultNumber", "simulationRun", "sample")
+    if any(columns.count(name) != 1 for name in metadata):
+        raise ValueError("missing or ambiguous metadata column")
+    if min(runs, samples, chunk_size) < 1 or not faults:
+        raise ValueError("invalid grid dimensions")
+    low, high = faults[0], faults[-1]
+    if tuple(faults) != tuple(range(low, high + 1)):
+        raise ValueError("expected a contiguous set of faults")
+    nrow = len(faults) * runs * samples
+    if path.stat().st_size != len(columns) * nrow * 4:
+        raise ValueError("converted file size disagrees with metadata grid")
+    seen = np.zeros(nrow, dtype=bool)
+    views = [
+        np.memmap(path, dtype="<f4", mode="r", offset=columns.index(name)*nrow*4,
+                  shape=(nrow,))
+        for name in metadata
+    ]
+    for start in range(0, nrow, chunk_size):
+        blocks = [v[start:start + chunk_size] for v in views]
+        for block, (lo, hi) in zip(blocks, ((low, high), (1, runs), (1, samples)), strict=True):
+            if not (np.isfinite(block).all() and (block >= lo).all()
+                    and (block <= hi).all() and (block == np.floor(block)).all()):
+                raise ValueError("nonintegral, nonfinite or out-of-range metadata key")
+        f, r, t = (a.astype(np.int64) for a in blocks)
+        keys = ((f - low) * runs + (r - 1)) * samples + (t - 1)
+        unique = np.unique(keys)
+        if unique.size != keys.size or seen[unique].any():
+            raise ValueError("duplicate metadata key; the grid is incomplete")
+        seen[unique] = True
+    if not seen.all():
+        raise ValueError("incomplete metadata grid")
+    return {"groups": len(faults) * runs, "rows": nrow, "samples_per_group": samples}
+
+
 def audit(root=ROOT):
     root = Path(root)
     manifest = root / "data/manifests/tep_rieth2017.json"
@@ -62,6 +100,7 @@ def audit(root=ROOT):
     raw = root / "data/raw/tep_rieth2017"
     derived = root / "data/derived/tep_rieth2017"
     checks = {}
+    inventories = {}
     entries = {e["path"]: e for e in spec["files"]}
     for name, nrow in EXPECTED_FILES.items():
         path = raw / (name + ".RData")
@@ -80,8 +119,19 @@ def audit(root=ROOT):
                                 and binary.stat().st_size == nrow * len(cols) * 4)
             except (ValueError, TypeError, KeyError):
                 pass
+        if raw_ok and converted_ok:
+            try:
+                inventories[name] = inventory_grid(
+                    binary, cols, faults=(0,) if "FaultFree" in name else tuple(range(1, 21)),
+                    runs=500, samples=500 if name.endswith("_Training") else 960,
+                )
+            except (OSError, ValueError) as exc:
+                inventories[name] = {"error": str(exc)}
+        else:
+            inventories[name] = {"status": "not_checked"}
         checks[name] = {"raw_manifest_match": raw_ok,
-                        "converted_metadata_and_size_match": converted_ok}
+                        "converted_metadata_and_size_match": converted_ok,
+                        "metadata_grid_match": "groups" in inventories[name]}
     groups = candidate_register()
     validate_register(groups)
     return {
@@ -91,9 +141,10 @@ def audit(root=ROOT):
         "candidate_groups": groups,
         "included_classes": CLASSES,
         "checks": checks,
+        "metadata_inventory": inventories,
         "local_file_checks_pass": all(all(v.values()) for v in checks.values()),
-        "blockers": ["First-party release and seed identity verification",
-                     "Metadata-only run inventory and duplicate/seed audit",
+        "blockers": ["Verify exact seed mapping and any dependence across fault classes",
+                     "Run inventory against checksum-verified local converted files",
                      "Conversion provenance and independent-unit assumptions",
                      "Commit separate research protocol before fitting"],
     }

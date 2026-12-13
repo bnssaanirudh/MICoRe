@@ -9,5 +9,12 @@ The frozen-evidence tab reads existing source-traced CSVs. The replay tab requir
 manifest-verified Chambers raw data, restricts recording IDs to the frozen
 development allowlist, and displays only revealed sensor values. Costs are
 proxy units. No new model, operational control, or safety guarantee is implied.
-The application has not yet been launched or browser-tested on this branch.
-Task 10.9 remains in progress; learned diagnosis and failure-path tests remain.
+After downloading the Chambers source, run `python workbench/smoke_check.py`
+with the same optional workbench dependencies. This is a Streamlit AppTest,
+not a browser or deployment test. The frozen tables, development allowlist,
+masking, paid sensor query, end of episode, reset, and value-free audit
+were exercised on the SHA-256-verified public Chambers development release.
+The read-only replay works from a GitHub archive; no Git metadata is required
+to verify the source dataset. Scientific experiment runners still record full
+Git/protocol provenance. Task 10.9 remains in progress; no learned diagnostic
+has been implemented in the workbench.
