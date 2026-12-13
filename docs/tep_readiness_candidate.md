@@ -42,3 +42,16 @@ status even when local checks pass. Before any fit, verify the real grid and
 conversion provenance, audit prior usage and cross-fault seed dependence,
 and commit the follow-on protocol and frozen split. No new training run,
 risk certificate or paper claim follows from this check.
+
+## Calibration feasibility found on 13 December
+
+Conservative grouping yields only 50 candidate calibration groups, not 900
+independent fault episodes. Even assuming those 50 groups are independent and
+representative, the packet's Bonferroni illustration cannot certify a 5% harmful
+episode target at 95% confidence with zero harms: one policy requires 59 groups,
+ten policies require 104. The best-case zero-event upper bounds at n=50 are
+5.82% and 10.05%, respectively. Errors increase sample needs. This does not
+apply a new test to the old fixed-sequence TEP study. Resolve the split allocation
+and policy family before freeze; the current candidate is not silently changed.
+`python tools/check_extension_readiness.py` reports the missing-data gate and
+this planning calculation, and exits 2 while the protocol remains unfrozen.
