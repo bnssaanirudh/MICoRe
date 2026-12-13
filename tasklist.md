@@ -6,11 +6,12 @@ Week 1 starts Monday 7 December 2026 (week n starts 7 Dec + 7(n−1) days; week 
 
 Update this file with every piece of work and push it with the change (see [AGENTS.md](AGENTS.md)).
 
-## Where we are (12 Dec 2026)
+## Where we are (13 Dec 2026)
 
-Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman supplies a separately reported run-harm calibration study on 1,800 runs (D-044); its 2% target has a 2.11% test estimate, and formal wording awaits the stated assumption check. Paper evidence comes only from published datasets (D-042).
+The core fixed-sensor comparisons are complete, but the original proposal is not fully discharged: E5 explanatory analysis, parts of the synthetic ladder, delivery and review obligations remain open (Phase 11 below). Frozen results remain in `results/`; the seen-pair secondary provenance caveat in D-035 remains. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman supplies a separately reported run-harm calibration study on 1,800 runs (D-044); its 2% target has a 2.11% test estimate, and formal wording awaits the stated assumption check. Paper evidence comes only from published datasets (D-042).
 
 **Active implementation (user requested the packet implementation on 12 Dec):**
+0. Follow the ordered [completion plan](docs/completion_plan_2026-12-13.md). Engineering features and offline revision accounting are implemented; they are not trained classifiers or calibrated policies. The candidate's 50 calibration groups cannot meet the packet's illustrated 5%/95% zero-harm target even for one policy (59 groups required); resolve the split before freeze.
 1. Follow [the acquisition plan](docs/acquisition_implementation_plan.md), tasks 10.1–10.10. Tasks 10.1–10.2 are complete: replay/reference policies, 23 new tests and a clean-provenance published-development smoke.
 2. Complete TEP readiness and freeze disjoint extension splits before any new model fit (10.3), then classification and acquisition baselines (10.4–10.5).
 
@@ -140,11 +141,20 @@ This workstream implements the supplied packet under D-048/D-049. It does not re
 |---|---|---|---|
 | 10.1 | Engineering replay contract and implementation plan | [x] | `docs/acquisition_implementation_plan.md`, `docs/acquisition_protocol_v1.md`; protocol hash in D-049 |
 | 10.2 | Replay engine, fixed/random reference policies and published-development smoke | [x] | `src/micore_fuse/acquisition/`; 23 new tests (85 total pass); clean `results/acquisition/engineering_smoke.json` from `0246855`: both policies replay 64 samples, spend 12/12 proxy units and reproduce their traces |
-| 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [ ] | Raw TEP/R and run-identity audit pending; no new model fit yet |
-| 10.4 | Classical/masked and simple temporal classification baselines | [ ] | Depends on 10.3 |
+| 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [~] | Dataverse V1 file metadata matched 4/4; exact key-grid audit passed all four synthetic file shapes. Actual TEP grid, conversion and seed provenance, and split freeze still pending. No fitting. |
+| 10.4 | Classical/masked and simple temporal classification baselines | [~] | Causal masked-history feature extractor and leakage/missingness tests implemented. No fit or baseline research result; training still depends on 10.3. |
 | 10.5 | Matched-budget random/fixed/entropy/structural acquisition pilot | [ ] | Depends on 10.4 and verified signatures/distributions |
-| 10.6 | Retain/revise/defer metrics and independent episode calibration | [ ] | Freeze policy family/target before calibration; representative independent runs required |
+| 10.6 | Retain/revise/defer metrics and independent episode calibration | [~] | Offline state-checked accounting, explicit rate denominators and trace CLI implemented. Calibration feasibility calculator exposes 50-group candidate shortfall; independent population, policy family and target still need freeze. No certificate. |
 | 10.7 | Predictor and graph ablations with complexity gates | [ ] | Persistence/linear before GRU/TCN/GNN; downstream acquisition benefit required |
 | 10.8 | Robustness, LiU-ICE exploration and independent replication | [ ] | New frozen stress schedules and grouped inference |
-| 10.9 | Tested CPU replay demo and reproducible packaging | [ ] | Streamlit over the replay boundary; measured outputs only |
+| 10.9 | Tested CPU replay demo and reproducible packaging | [~] | Streamlit AppTest passed on manifest-verified Chambers development data, including query budget and reset, without Git metadata. Browser check and learned diagnostics pending. |
 | 10.10 | Conditional action-model/intervention extension | [ ] | Optional; validated simulator and separate protocol required |
+
+## Phase 11: Proposal reconciliation and completion controls (13 December)
+
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| 11.1 | Map V8.2 and packet requirements to actual evidence and an ordered completion plan | [x] | `docs/completion_plan_2026-12-13.md`; broad phase completion wording corrected without changing historical task outcomes |
+| 11.2 | Resolve the missing V8.2 E5/RQ2 crossed-class explanatory analysis | [ ] | No dedicated script/result found; do not count descriptor/gate results as this model. Any post-outcome analysis needs explicit exploratory status and a logged analysis plan. |
+| 11.3 | Resolve outstanding full synthetic gate/world-count/corruption and recording-count curve obligations | [ ] | D-028 names unfinished gate/world replication; generator checks alone do not complete it. Remains internal under D-042; completion or explicit scope amendment required. |
+| 11.4 | Validate current engineering source and workbench; preserve separate limits on scientific reproduction | [~] | 140 tests pass across main/preflight checks; three structural tests excluded for missing Fault Diagnosis Toolbox. Streamlit AppTest passes on manifest-verified development data. Full independent experiment rerun remains open (D-053). |

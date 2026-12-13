@@ -34,14 +34,14 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 | `experiments/` | Run scripts, one per result file in `results/` (see Setup); `fetch_data.py` downloads and verifies all datasets |
 | `tests/` | Unit tests (`pytest`), including the leakage tests |
 | `competition/` | SafeProcess 2027 `DiagnosisSystem` entry and Docker setup (planned) |
-| `workbench/` | Interactive diagnostic workbench demo (planned) |
+| `workbench/` | Initial frozen-evidence viewer and development sensor replay; learned diagnostic interface pending |
 | `data/` | `manifests/` tracked (sources, sizes, hashes); `raw/` and `derived/` (converted TEP arrays) are git-ignored |
 | `results/` | Frozen outputs of completed studies (`phase3`–`phase6`, `tep`), each with a provenance block |
 | [history/](history/) | Read-only record of all pre-V8 work (KG, V3, V4A, V4B, manuscripts, audits) |
 
 ## Status
 
-Phases 0–6 are done (12 Dec 2026); details and evidence in [tasklist.md](tasklist.md), reasons in [decisions.md](decisions.md).
+The core fixed-sensor comparisons are complete; the full proposal is not. The [completion plan](docs/completion_plan_2026-12-13.md) separates missing analyses, acquisition research, integration and final delivery. Details and evidence are in [tasklist.md](tasklist.md), reasons in [decisions.md](decisions.md).
 
 - **Main claim not supported.** On held-out pairs the physics-informed gate G3 does not significantly beat its frozen comparator (H1, D-036) and the learning-curve prediction is not significant (H2, D-040); both point the predicted way. Only the structural descriptor block survives its placebo, and only descriptively (G3 − G3πI +0.0025 [−0.0004, +0.0066]). No gate beats the simple plug-in rule B3 (G3 − B3 −0.0073 [−0.0182, −0.0005]).
 - **Harm.** On the 20 Chambers test recordings, gating roughly halves negative flips compared with always fusing (recordings with a flip 4/20 vs 11/20, D-042).
@@ -96,3 +96,5 @@ Run `python tools/build_paper_assets.py` after installing `.[paper]` to rebuild 
 Started at the user's request on 12 December: see the [implementation plan](docs/acquisition_implementation_plan.md). The first slice provides a leakage-tested replay engine, immutable revealed observations, missing-value masks, budget/cost accounting and fixed/seeded-random policies in `src/micore_fuse/acquisition/`. After committing the code, `python experiments/acquisition_smoke.py` runs the engineering-only check on a manifest-verified Chambers development recording. It needs no TEP or R, fits no models and does not report accuracy or risk control. New research training waits for task 10.3's split/protocol freeze.
 
 The first engineering smoke is [recorded here](results/acquisition/engineering_smoke.json): both reference policies replay 64 development samples with 12 paid queries and exactly respect the 12-unit proxy budget; resets reproduce their action-trace hashes. The full test suite passes 85 tests. This completes plan tasks 10.1–10.2; TEP data readiness and new split/protocol freeze are next.
+
+The [13 December completion plan](docs/completion_plan_2026-12-13.md) adds causal masked-history features and offline sequential revision accounting, with separate truth input and explicit denominators. Run `python tools/check_extension_readiness.py` for metadata and calibration-feasibility preflight; candidate-only status exits 2. The candidate has 50 calibration groups, below the packet's best-case 59/104 requirement for one/ten policies at a 5% target and 95% confidence. No new classifier or acquisition policy has been trained. Current local validation is 140 passing tests across the main and preflight runs, with the three structural tests excluded because Fault Diagnosis Toolbox is unavailable; this does not supersede the earlier complete 85-test run or establish independent reproduction.
