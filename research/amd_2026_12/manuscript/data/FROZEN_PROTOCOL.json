@@ -1,0 +1,275 @@
+{
+  "run_sha": "185526e32e5c48fb4431893d169edb78b7e09902cfed21d5f601d3d7542fa8c6",
+  "ids": [
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500
+  ],
+  "entries": [
+    {
+      "f": 8,
+      "kind": "tcn",
+      "seed": 11,
+      "threshold": 0.05,
+      "gate_scores": {
+        "0": 0.7074285714285715,
+        "1": 0.7074285714285715,
+        "2": 0.6891428571428572,
+        "3": 0.6038095238095239,
+        "4": 0.5177142857142857,
+        "5": 0.5070476190476191
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f8_tcn_s11_train/model.pt": "fe0a9b9a8fe5bfd23d1b25e7e287dcc91041e399ae27b74dddd7b9b296f0714b",
+        "/root/micore_v6_results/drift_f8_tcn_s11_train/model.pt": "9d55c8fd2ce0316155a43154902f9b366557ea154e5d2c32548da877d41624b1"
+      }
+    },
+    {
+      "f": 8,
+      "kind": "tcn",
+      "seed": 23,
+      "threshold": 0.15,
+      "gate_scores": {
+        "0": 0.7211428571428572,
+        "1": 0.7215238095238095,
+        "2": 0.7001904761904761,
+        "3": 0.6247619047619047,
+        "4": 0.5413333333333334,
+        "5": 0.532952380952381
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f8_tcn_s23_train/model.pt": "6dba4d0f1f9d23860da88cc5aac866aae83e8d38eefd522f360b2434726c36a2",
+        "/root/micore_v6_results/drift_f8_tcn_s23_train/model.pt": "624231232e97d01c101890e41088b65bcdf60fdb4ac2f98638ee3934079815f8"
+      }
+    },
+    {
+      "f": 8,
+      "kind": "tcn",
+      "seed": 47,
+      "threshold": 0.15,
+      "gate_scores": {
+        "0": 0.7123809523809523,
+        "1": 0.7127619047619047,
+        "2": 0.696,
+        "3": 0.6125714285714285,
+        "4": 0.5215238095238096,
+        "5": 0.5051428571428571
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f8_tcn_s47_train/model.pt": "0f87fed26c8ce207bd5f79e8753b264af2fc37a493c6cb2b349c7c06820d97dc",
+        "/root/micore_v6_results/drift_f8_tcn_s47_train/model.pt": "ad6a8f7b429ff7cc4cc062dac7a78f1863b449f5d31cc90f07e58f1804b9ecbe"
+      }
+    },
+    {
+      "f": 8,
+      "kind": "transformer",
+      "seed": 11,
+      "threshold": 0.15,
+      "gate_scores": {
+        "0": 0.7714285714285714,
+        "1": 0.7733333333333332,
+        "2": 0.7493333333333333,
+        "3": 0.6163809523809525,
+        "4": 0.4152380952380953,
+        "5": 0.3904761904761905
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f8_transformer_s11_train/model.pt": "f7aea7cc3c841a54b34f315114ccbf78fb8d46712b20ea6ff53500b0bb25c51b",
+        "/root/micore_v6_results/drift_f8_transformer_s11_train/model.pt": "b0e225f84a42fa32b61e84d50da4b9ec336f3aa46046d8026aee55e93cda6a06"
+      }
+    },
+    {
+      "f": 8,
+      "kind": "transformer",
+      "seed": 23,
+      "threshold": 0.15,
+      "gate_scores": {
+        "0": 0.7782857142857142,
+        "1": 0.7805714285714286,
+        "2": 0.7508571428571428,
+        "3": 0.6133333333333334,
+        "4": 0.4121904761904761,
+        "5": 0.388952380952381
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f8_transformer_s23_train/model.pt": "dd849ca9d298aae8b12c8803eb4b784a57ccd5eda995d56d93821edfbb3a3f98",
+        "/root/micore_v6_results/drift_f8_transformer_s23_train/model.pt": "a4282385716dcf0edf0afbafcfb5013246cd2c4fffd80fe0b40dfc81a5b5cb65"
+      }
+    },
+    {
+      "f": 8,
+      "kind": "transformer",
+      "seed": 47,
+      "threshold": 0.15,
+      "gate_scores": {
+        "0": 0.7653333333333333,
+        "1": 0.7687619047619048,
+        "2": 0.7432380952380953,
+        "3": 0.6285714285714287,
+        "4": 0.4438095238095238,
+        "5": 0.41790476190476183
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f8_transformer_s47_train/model.pt": "4b604192213b3cad4d52a32564da5cf7a8adb9bce27948a37cacc0a181fe0f73",
+        "/root/micore_v6_results/drift_f8_transformer_s47_train/model.pt": "523b75e7e6a5b68539d9a8bd735f449ca2bc2ca93ecc882d50119f86e95b7036"
+      }
+    },
+    {
+      "f": 16,
+      "kind": "tcn",
+      "seed": 11,
+      "threshold": 0.3,
+      "gate_scores": {
+        "0": 0.7001904761904761,
+        "1": 0.7059047619047619,
+        "2": 0.7272380952380952,
+        "3": 0.6468571428571429,
+        "4": 0.5329523809523808,
+        "5": 0.5051428571428571
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f16_tcn_s11_train/model.pt": "18bf42d77a2f40a120e7bcd116a9f8d9c38eb00b74b99a3ac2d61f554d98fa26",
+        "/root/micore_v6_results/drift_f16_tcn_s11_train/model.pt": "f398debd5ccb55a40353460fe3cd976d13a6ef29f8abf1fc05b542c78a388412"
+      }
+    },
+    {
+      "f": 16,
+      "kind": "tcn",
+      "seed": 23,
+      "threshold": 0.3,
+      "gate_scores": {
+        "0": 0.7253333333333332,
+        "1": 0.7310476190476191,
+        "2": 0.7527619047619046,
+        "3": 0.6777142857142857,
+        "4": 0.5337142857142857,
+        "5": 0.510095238095238
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f16_tcn_s23_train/model.pt": "bebdb95fee6de8678d5fae7dcc28fc992467ea4459ef2593a7e07b11501d5b4e",
+        "/root/micore_v6_results/drift_f16_tcn_s23_train/model.pt": "374cf202a819691541587ce34ae6425459d9844036b5edeb3004c71c004698d1"
+      }
+    },
+    {
+      "f": 16,
+      "kind": "tcn",
+      "seed": 47,
+      "threshold": 0.3,
+      "gate_scores": {
+        "0": 0.7276190476190476,
+        "1": 0.732952380952381,
+        "2": 0.7535238095238096,
+        "3": 0.668952380952381,
+        "4": 0.5234285714285714,
+        "5": 0.5032380952380953
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f16_tcn_s47_train/model.pt": "a5c8778672329403e760b420062a8a451ee179e9c0dcbb3927b708ca2994a1bd",
+        "/root/micore_v6_results/drift_f16_tcn_s47_train/model.pt": "c244e3075747ae0244003db1f91a5062ff0af9101c22e9277a350129d2a8b5ad"
+      }
+    },
+    {
+      "f": 16,
+      "kind": "transformer",
+      "seed": 11,
+      "threshold": 0.3,
+      "gate_scores": {
+        "0": 0.803047619047619,
+        "1": 0.8045714285714286,
+        "2": 0.8099047619047617,
+        "3": 0.715047619047619,
+        "4": 0.4883809523809523,
+        "5": 0.45219047619047614
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f16_transformer_s11_train/model.pt": "ac7dd74c632a9ef74d30f485de75ec9a802283f0cebf1251d2394801f085127e",
+        "/root/micore_v6_results/drift_f16_transformer_s11_train/model.pt": "a56ab920758635b760475cd31bcddbbc05d99df6fbb4a9cd221ad1994ff204a0"
+      }
+    },
+    {
+      "f": 16,
+      "kind": "transformer",
+      "seed": 23,
+      "threshold": 0.3,
+      "gate_scores": {
+        "0": 0.8064761904761906,
+        "1": 0.8060952380952381,
+        "2": 0.8102857142857143,
+        "3": 0.7203809523809523,
+        "4": 0.49714285714285716,
+        "5": 0.460952380952381
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f16_transformer_s23_train/model.pt": "d7db942cc1d662aa6abd90b556019b1195ae8d05c065519dcd686daa7f2413db",
+        "/root/micore_v6_results/drift_f16_transformer_s23_train/model.pt": "70fc3797b8e2bf3fe825a43f21ad803818dd693f603c44eb5240dc5105df556e"
+      }
+    },
+    {
+      "f": 16,
+      "kind": "transformer",
+      "seed": 47,
+      "threshold": 0.3,
+      "gate_scores": {
+        "0": 0.8160000000000001,
+        "1": 0.8175238095238095,
+        "2": 0.8217142857142857,
+        "3": 0.7146666666666668,
+        "4": 0.49371428571428577,
+        "5": 0.4567619047619048
+      },
+      "hashes": {
+        "/root/micore_v5_results/memory_f16_transformer_s47_train/model.pt": "66f16b6b2b21c9e4df779637ddf63f2ed89a2cfba8340f034e3f46b4cfd8cc1f",
+        "/root/micore_v6_results/drift_f16_transformer_s47_train/model.pt": "a4da5266ade84093ade768f61c5476a36ac79d7b467bd3ccce287a5988482b39"
+      }
+    }
+  ],
+  "primary": "route vs clean vs drift; final accuracy, trajectory accuracy and cost; all seeds and all conditions reported; no selection on protected outcomes",
+  "note": "Protected numeric IDs only; cross-fault simulator seed independence not certified. Do not retune on these outcomes."
+}
