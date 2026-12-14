@@ -1,11 +1,30 @@
 #!/usr/bin/env python3
 """Verify evidence and reproduce V6 protected tables, with no GPU required."""
-import argparse, csv, hashlib, itertools, json, pathlib, re, statistics, tarfile
+import argparse, csv, hashlib, io, itertools, json, pathlib, re, statistics, tarfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def sha(b): return hashlib.sha256(b).hexdigest()
-def read_archive(p):
+def archive_bytes(p):
     if p.is_file():
-        with tarfile.open(p) as t:
+        return p.read_bytes()
+    parts=p.with_name(p.name+".parts")
+    if parts.is_dir():
+        layout=json.loads((p.parent/"public_archive_layout.json").read_text())[p.name]
+        assert layout["storage"]=="ordered_parts"
+        raw=[]
+        for name,expected in sorted(layout["parts"].items()):
+            b=(parts/name).read_bytes()
+            assert sha(b)==expected, name
+            raw.append(b)
+        assert set(x.name for x in parts.iterdir())==set(layout["parts"])
+        data=b"".join(raw)
+        assert sha(data)==layout["original_sha256"], p.name
+        return data
+    return None
+
+def read_archive(p):
+    raw=archive_bytes(p)
+    if raw is not None:
+        with tarfile.open(fileobj=io.BytesIO(raw),mode="r:gz") as t:
             return {m.name:t.extractfile(m).read() for m in t if m.isfile()}
     d=p.parent/"decoded"/p.name.removesuffix(".tar.gz")
     assert d.is_dir(), f"Missing evidence: {p}"
@@ -18,11 +37,30 @@ def audit():
     inv=json.loads((e/"archive_inventory.json").read_text())
     for name,m in inv.items():
         p=e/name
-        if p.is_file():
-            assert sha(p.read_bytes())==m["sha256"],name
+        raw=archive_bytes(p)
+        if raw is not None:
+            assert sha(raw)==m["sha256"],name
+            # Check complete metrics manifests where present. V1's derived
+            # archive intentionally omits files listed by the original manifest.
+            if name.startswith(("micore_v3_1_","micore_v4_","micore_v5_","micore_v6_")):
+                files=read_archive(p)
+                lines=files["./METRICS_SHA256SUMS"].decode().splitlines()
+                for line in lines:
+                    h,rel=line.split(maxsplit=1)
+                    assert sha(files[rel.strip()])==h, (name,rel)
+            print("Verified original archive:",name)
         else:
-            assert (e/"decoded"/name.removesuffix(".tar.gz")).is_dir(),name
-            print("Original compressed archive not in clone; checking decoded V6 manifests instead:",name)
+            decoded=e/"decoded"/name.removesuffix(".tar.gz")
+            assert decoded.is_dir(),name
+            layout_path=e/"public_archive_layout.json"
+            if layout_path.is_file():
+                layout=json.loads(layout_path.read_text()).get(name)
+                if layout and layout["storage"]=="decoded_json_subset":
+                    for rel,expected in layout["files"].items():
+                        assert sha((decoded/rel).read_bytes())==expected,rel
+                    print("Verified public CPU JSON subset; original archive retained privately:",name)
+                    continue
+            print("Original compressed archive not in clone; decoded evidence present:",name)
     cf=read_archive(e/"micore_v6_confirm_metrics.tar.gz")
     ex=read_archive(e/"micore_v6_explore_metrics.tar.gz")
     for fs,count in [(cf,3769),(ex,3049)]:

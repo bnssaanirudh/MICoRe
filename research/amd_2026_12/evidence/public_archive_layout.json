@@ -1,0 +1,29 @@
+{
+  "micore_v3_1_metrics.tar.gz": {
+    "storage": "ordered_parts",
+    "parts": {
+      "part-000": "d848d1fd472d5870f626bfd37d01b79a2e768b5009719f6f250fc080e74b4f49",
+      "part-001": "128f5e12994dbef476be27fb17d80dae6c94a3e7eb04791f21b05dfeffb287df",
+      "part-002": "8f96bd45f48c8e042324d098ceb93067a3205ab858ea6fcbfc27438788bf26d8"
+    },
+    "original_sha256": "1787b98ffd0f6e10a727eb908e46fca4cd56e32b537d428b1c35ca1faa1c2d51",
+    "reason": "single-blob transfer limit; concatenation exactly reconstructs original archive"
+  },
+  "micore_fast_cpu_evidence.tar.gz": {
+    "storage": "decoded_json_subset",
+    "files": {
+      "staged/prepared.json": "44eec996c0e44e109da3a8aebeba560e0e4d2b34c03d18a0a33567729f1497be",
+      "staged/tep_inventory.json": "0a5d519ef6ed783467fe1d7866ae8a0c9d1abdaab388109d6dbe766b22e95c97",
+      "cpu_results/provenance.json": "3dd2413e66f52e34b4361b10e583de358d8aea60ef93c86f04210c7823829e56",
+      "cpu_results/metrics.json": "5e57542d410e8fb796792a605ce291f5994a198f6f9e35dc24937e20d04fe8c9"
+    },
+    "original_sha256": "01c2ec80c756d169006b1896ca8a9d6c8e1b64ff284907582f5d8ab81f562b8b",
+    "omitted": [
+      "cpu_results/hgb_traces.npz",
+      "cpu_results/logistic_traces.npz",
+      "preparation.log",
+      "cpu_baselines.log"
+    ],
+    "reason": "public repository excludes raw prediction traces and full run logs; original archive retained in private handoff"
+  }
+}

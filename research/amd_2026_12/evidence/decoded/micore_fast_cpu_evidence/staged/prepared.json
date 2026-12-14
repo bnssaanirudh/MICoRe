@@ -1,0 +1,22 @@
+{
+  "repo_commit": "0baee71b52cf28458704e2e13d9ed91791861646",
+  "manifests": {
+    "tep_rieth2017": "15216045e6f9a5f0034bb689ece94761b9ab295849f9da158059691411336100",
+    "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab",
+    "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
+    "liuice_trainingdata_2027": "017551992e694605d71a8c5daa71d6cf7d84bab17197b51169267c3da4e01eaa"
+  },
+  "converted": {
+    "TEP_FaultFree_Testing.f32": "3ec9303a1ea786b1ba6d3421114d4ae06ab94b4874e0855ae99769e4309eee7a",
+    "TEP_FaultFree_Testing.json": "df72ffe730d0de2453dcc2aa69d310fd839402962dc5c70050e1d2e2dac80b25",
+    "TEP_FaultFree_Training.f32": "69ec9e684b6f0e21ba9762640e6810dfaf5dd24d557ff37780f381267bc8d10b",
+    "TEP_FaultFree_Training.json": "3ff97c3869b4d267fc92362d68b5e8e07816484a9dbdbad37b704ea63ebb3693",
+    "TEP_Faulty_Testing.f32": "ed4e932eef31f7afb3f0e6be9594777378e0324783c0e62d13ed5626d64198c7",
+    "TEP_Faulty_Testing.json": "b2a556caa97313068266709e90a748f54fc1e3a1004f23433b0878c6044ba3a7",
+    "TEP_Faulty_Training.f32": "a574493424312294ebc653235b5d63c4fdaf2c43b103fbe8a4b9e9e4d5310b04",
+    "TEP_Faulty_Training.json": "31b339f006a0edf71e548ad688d30471fce67d4672070fa963f47dfc8400b3b6"
+  },
+  "converter_sha256": "08bba711fdb5cd6d156051d26dddb7939edc312910107afae9a9b8342806ff24",
+  "local_file_checks_pass": true,
+  "status": "exploratory_only_seed_independence_and_protocol_not_certified"
+}
