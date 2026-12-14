@@ -90,3 +90,7 @@ Rscript experiments/convert_tep.R                    # needs R; writes data/deri
 ## AMD secondary research extension (14 Dec 2026)
 
 See [`research/amd_2026_12/`](research/amd_2026_12/README.md) for the archived V1–V6 campaign code, compact evidence, 1,513 exploratory and 360 protected V6 evaluations, CPU reproduction scripts, paired contrasts and vector figures. This is a separate secondary study; the original V8 frozen protocol, primary near-null physics-gate result and original TEP run-harm certificate remain unchanged. Physical leakage review, private checkpoint/trace backup and author agreement on manuscript scope are still required.
+
+## Latest integrated research report (14 December 2026)
+
+The separate AMD extension and expanded 58-page author-review report are available in [research/amd_2026_12/](research/amd_2026_12/). [Read the compiled report](research/amd_2026_12/manuscript/expanded_report.pdf), [browse the LaTeX and assets](research/amd_2026_12/manuscript/), and [see the proposed next framework](research/amd_2026_12/docs/UNIFIED_FRAMEWORK_PLAN.md). The original V8 protocol, near-null result and separate TEP certificate remain intact. The next framework is not yet validated.

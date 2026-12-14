@@ -139,3 +139,13 @@ The original V8 phases, primary near-null result and TEP certificate remain unch
 | AMD.4 | Audit physical splits, labels, leakage, source licences and simulator seed independence | [ ] | Especially hydraulic valve; do not retune protected outcomes |
 | AMD.5 | Reconcile V8 proposal and the secondary AMD study with both authors; decide paper scope | [ ] | No retroactive change to frozen V8 protocol |
 | AMD.6 | Reproduce tables and figures from committed evidence, finish manuscript and review claims | [~] | CPU verifier passed on matching public layout; 108 paired contrasts and 3 vector figures generated. Manuscript and author claim review pending |
+
+## Expanded integrated report and next research direction (14 Dec 2026)
+
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| AMD.7 | Preserve expanded author-review report and visual atlas | [x] | 58-page PDF, exact LaTeX source, 43 vector figures, 31 tables and nine extra CSVs in `research/amd_2026_12/manuscript/` |
+| AMD.8 | Verify paper-facing code, asset checksums and reconstruction from clean checkout | [~] | Exact report assets and existing source blobs committed; public reconstruction helper added; full clean-clone execution and independent author review remain open |
+| AMD.9 | Recover full raw predictions/checkpoints privately and audit physical benchmark splits | [ ] | Required for classwise confusion, calibration, detection-time and final leakage claims |
+| AMD.10 | Evaluate proposed unified risk-controlled budget-aware sequential framework | [ ] | `research/amd_2026_12/docs/UNIFIED_FRAMEWORK_PLAN.md`; new protocol, independent confirmation cohort and matched controls required; no new experiment or certificate claimed |
+| AMD.11 | Final journal selection, manuscript compression, references and author approval | [ ] | Control Engineering Practice remains candidate; no submission implied |

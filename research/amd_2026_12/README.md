@@ -43,3 +43,7 @@ See [claim register](docs/CLAIMS.md), [paper assets](docs/PAPER_ASSETS.md), [rep
 ## What is not in the public repository
 
 No raw published datasets, trained model checkpoints, full raw GPU prediction traces, credentials, or large full result archives. Four JSON records from the V1 CPU archive are included; its two prediction NPZ files and run logs remain in the separate private handoff. The original full V2 upload was truncated; retain or replace the full server output before instance deletion. The compact results are sufficient to regenerate the protected tables, but not a substitute for a complete independently reproducible training run. Preserve full private backups, verify physical splits and dataset terms, reconcile with the original study and obtain author review before submission.
+
+## Expanded author-review manuscript
+
+[Report PDF](manuscript/expanded_report.pdf) · [LaTeX and figure assets](manuscript/) · [Proposed next research framework](docs/UNIFIED_FRAMEWORK_PLAN.md). The 58-page report includes 43 vector figures, 31 tables and nine expanded analytical CSVs. No original protocol or protected outcome has been modified.
