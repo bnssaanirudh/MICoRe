@@ -134,8 +134,8 @@ The original V8 phases, primary near-null result and TEP certificate remain unch
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | AMD.1 | Run V6 exploratory and frozen numeric-group confirmation | [x] | 1,513 + 360 completed; archive verification and tables in research/amd_2026_12/ |
-| AMD.2 | Preserve source versions, compact metrics, hashes, and paper tables in the repository | [~] | Summary and handoff pushed; full portable package prepared for import |
+| AMD.2 | Preserve source versions, compact metrics, hashes, and paper tables in the repository | [x] | `research/amd_2026_12/`: complete available source snapshots, exact compact metric archives, protected per-job/group tables, contrasts, figures and CPU verifier; private backup remains AMD.3 |
 | AMD.3 | Verify full checkpoints/raw traces and preserve private off-instance backup | [ ] | Full files absent from compact archives; replace truncated full V2 archive |
 | AMD.4 | Audit physical splits, labels, leakage, source licences and simulator seed independence | [ ] | Especially hydraulic valve; do not retune protected outcomes |
 | AMD.5 | Reconcile V8 proposal and the secondary AMD study with both authors; decide paper scope | [ ] | No retroactive change to frozen V8 protocol |
-| AMD.6 | Reproduce tables and figures from committed evidence, finish manuscript and review claims | [ ] | Retain null results and limitations |
+| AMD.6 | Reproduce tables and figures from committed evidence, finish manuscript and review claims | [~] | CPU verifier passed on matching public layout; 108 paired contrasts and 3 vector figures generated. Manuscript and author claim review pending |

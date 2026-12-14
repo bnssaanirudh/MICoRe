@@ -86,3 +86,7 @@ Rscript experiments/convert_tep.R                    # needs R; writes data/deri
 .venv/bin/python experiments/tep_development.py
 .venv/bin/python experiments/tep_test.py              # opens the testing files (about 1 hour)
 ```
+
+## AMD secondary research extension (14 Dec 2026)
+
+See [`research/amd_2026_12/`](research/amd_2026_12/README.md) for the archived V1–V6 campaign code, compact evidence, 1,513 exploratory and 360 protected V6 evaluations, CPU reproduction scripts, paired contrasts and vector figures. This is a separate secondary study; the original V8 frozen protocol, primary near-null physics-gate result and original TEP run-harm certificate remain unchanged. Physical leakage review, private checkpoint/trace backup and author agreement on manuscript scope are still required.
