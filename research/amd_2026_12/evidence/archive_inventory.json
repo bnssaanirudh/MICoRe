@@ -1,0 +1,44 @@
+{
+  "micore_dense_v2_metrics.tar.gz": {
+    "sha256": "8e8d55e945a71b03b9a7c4a913cec5c38ed77208e72e9250c7a348f5ca7a588d",
+    "bytes": 222379,
+    "provided_sha256_verified": false
+  },
+  "micore_fast_cpu_evidence.tar.gz": {
+    "sha256": "01c2ec80c756d169006b1896ca8a9d6c8e1b64ff284907582f5d8ab81f562b8b",
+    "bytes": 14398,
+    "provided_sha256_verified": false
+  },
+  "micore_fast_metrics_derived.tar.gz": {
+    "sha256": "6c4a01f2f2ac05d6e3d9a7058300dc89d08e2f1569322a14c48dbe986afd3d74",
+    "bytes": 86193,
+    "source": "micore_fast_results.tar.gz",
+    "source_sha256": "f69cf200c3a532387b4a2f2612cfcf54f258c1649c44f04e6fe5a1fcc602950c",
+    "kind": "derived JSON/text only; original checksum manifest covers omitted files"
+  },
+  "micore_v3_1_metrics.tar.gz": {
+    "sha256": "1787b98ffd0f6e10a727eb908e46fca4cd56e32b537d428b1c35ca1faa1c2d51",
+    "bytes": 4810046,
+    "provided_sha256_verified": true
+  },
+  "micore_v4_metrics.tar.gz": {
+    "sha256": "2d125451a964140ab84ce8e018a2f7a70b2715810b8c2b5a3505f2a2457ba124",
+    "bytes": 949218,
+    "provided_sha256_verified": true
+  },
+  "micore_v5_metrics.tar.gz": {
+    "sha256": "c827be3f039d3c9b4f90e08977703f7fc0117d9eab3f7e21549f20805003a384",
+    "bytes": 2242833,
+    "provided_sha256_verified": true
+  },
+  "micore_v6_confirm_metrics.tar.gz": {
+    "sha256": "d6ddd61548f3650d449b970a162383469418157cdb01d2225077a8139a612302",
+    "bytes": 2537505,
+    "provided_sha256_verified": true
+  },
+  "micore_v6_explore_metrics.tar.gz": {
+    "sha256": "76aa9ab758bc4c8624e66d75d4024c7e1bb47069cc76bbf6bf2e5cbfe5e116f4",
+    "bytes": 1791712,
+    "provided_sha256_verified": true
+  }
+}

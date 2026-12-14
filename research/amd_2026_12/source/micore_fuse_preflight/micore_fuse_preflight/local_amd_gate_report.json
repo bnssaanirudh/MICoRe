@@ -1,0 +1,79 @@
+{
+  "engineering_only": true,
+  "training_authorized": false,
+  "risk_certificate_issued": false,
+  "device": {
+    "torch": "2.10.0+cpu",
+    "hip": null,
+    "gpu_available": false,
+    "device": "cpu",
+    "amd_verified": false,
+    "error": "AMD ROCm GPU unavailable; refusing CPU fallback"
+  },
+  "readiness": {
+    "passed": false,
+    "error": "No repository supplied"
+  },
+  "calibration_plan": [
+    {
+      "policies": 1,
+      "harms": 0,
+      "minimum_independent_groups": 59
+    },
+    {
+      "policies": 1,
+      "harms": 1,
+      "minimum_independent_groups": 93
+    },
+    {
+      "policies": 1,
+      "harms": 2,
+      "minimum_independent_groups": 124
+    },
+    {
+      "policies": 1,
+      "harms": 3,
+      "minimum_independent_groups": 153
+    },
+    {
+      "policies": 3,
+      "harms": 0,
+      "minimum_independent_groups": 80
+    },
+    {
+      "policies": 3,
+      "harms": 1,
+      "minimum_independent_groups": 119
+    },
+    {
+      "policies": 3,
+      "harms": 2,
+      "minimum_independent_groups": 153
+    },
+    {
+      "policies": 3,
+      "harms": 3,
+      "minimum_independent_groups": 184
+    },
+    {
+      "policies": 10,
+      "harms": 0,
+      "minimum_independent_groups": 104
+    },
+    {
+      "policies": 10,
+      "harms": 1,
+      "minimum_independent_groups": 146
+    },
+    {
+      "policies": 10,
+      "harms": 2,
+      "minimum_independent_groups": 182
+    },
+    {
+      "policies": 10,
+      "harms": 3,
+      "minimum_independent_groups": 216
+    }
+  ]
+}
