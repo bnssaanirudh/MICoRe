@@ -1,0 +1,16 @@
+{
+  "purpose": "CPU fixture only, not MI300X performance or benchmark evidence",
+  "torch": "2.10.0+cpu",
+  "device": "x86_64",
+  "batch": 64,
+  "window": 20,
+  "channels": 52,
+  "candidates": 19,
+  "quadrature_points": 3,
+  "median_seconds": {
+    "full_window": 0.13330067100014276,
+    "cached_prefix": 0.0100586349999503
+  },
+  "speedup": 13.25236187621893,
+  "max_abs_score_delta": 0.0
+}
