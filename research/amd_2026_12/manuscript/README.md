@@ -45,7 +45,3 @@ The original frozen physics-informed study, TEP risk calibration and later AMD r
 - The preserved original `reproducibility/verify_and_summarize.py` expects the original paper package layout; the new `expand_analysis.py` is directly runnable in this report bundle.
 - Overleaf: main.tex, XeLaTeX. No GPU/Python needed to compile.
 - This is an author-review report and not a claim that the open leakage, simulator independence or author/publication checks have been resolved.
-
-## Public GitHub checkout
-
-The expanded report is preserved here as `main.tex` and `expanded_report.pdf`, with 43 vector PDFs, nine expanded analytical tables, campaign source snapshots and compact results. Compile directly with XeLaTeX (twice); figures are already embedded as separate assets. For CPU analysis, first run `python prepare_public_report.py` to reconstruct the original V3.1 archive from the verified parts in the sibling evidence directory and check the original package asset manifest. Then run `python expand_analysis.py`, `python reproduce_protected_contrasts.py`, and the atlas regeneration scripts as needed. The full V1 CPU archive containing raw prediction arrays and run logs is intentionally private; its four public JSON records remain in the sibling evidence directory. The manifest is retained verbatim from the Overleaf handoff; the helper reports this private omission explicitly. No GPU or private data are needed to compile the LaTeX report. The final report remains an author-review draft, not an accepted manuscript.
