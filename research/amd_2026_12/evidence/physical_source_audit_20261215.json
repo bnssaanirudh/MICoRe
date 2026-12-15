@@ -1,0 +1,106 @@
+{
+  "scope": "post-hoc descriptive source audit; not independent model validation",
+  "archive_sha256": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+  "loader_sha256": "566974be6ba01ad594502aa35f3bcfb0b8517b9b9e36fb49401eef89254cb1e8",
+  "train_cycles": 1425,
+  "test_cycles": 780,
+  "train_blocks": 146,
+  "test_blocks": 48,
+  "cross_split_exact_cycle_matches": 0,
+  "distinct_condition_combinations_train": 116,
+  "distinct_condition_combinations_test": 46,
+  "condition_combinations_shared": 18,
+  "test_cycles_with_seen_condition_combination": 489,
+  "per_task": {
+    "hydraulic_cooler": {
+      "classes": [
+        "3.0",
+        "20.0",
+        "100.0"
+      ],
+      "train_support": [
+        420,
+        429,
+        576
+      ],
+      "test_support": [
+        312,
+        303,
+        165
+      ],
+      "label_only_probe_accuracy": 0.016666666666666666,
+      "warning": "Other component ground-truth labels are unavailable at deployment; this is only a co-condition confounding diagnostic."
+    },
+    "hydraulic_valve": {
+      "classes": [
+        "73.0",
+        "80.0",
+        "90.0",
+        "100.0"
+      ],
+      "train_support": [
+        280,
+        260,
+        270,
+        615
+      ],
+      "test_support": [
+        80,
+        100,
+        90,
+        510
+      ],
+      "label_only_probe_accuracy": 0.5551282051282052,
+      "warning": "Other component ground-truth labels are unavailable at deployment; this is only a co-condition confounding diagnostic."
+    },
+    "hydraulic_pump": {
+      "classes": [
+        "0.0",
+        "1.0",
+        "2.0"
+      ],
+      "train_support": [
+        677,
+        361,
+        387
+      ],
+      "test_support": [
+        544,
+        131,
+        105
+      ],
+      "label_only_probe_accuracy": 0.27307692307692305,
+      "warning": "Other component ground-truth labels are unavailable at deployment; this is only a co-condition confounding diagnostic."
+    },
+    "hydraulic_accumulator": {
+      "classes": [
+        "90.0",
+        "100.0",
+        "115.0",
+        "130.0"
+      ],
+      "train_support": [
+        536,
+        265,
+        327,
+        297
+      ],
+      "test_support": [
+        272,
+        134,
+        72,
+        302
+      ],
+      "label_only_probe_accuracy": 0.001282051282051282,
+      "warning": "Other component ground-truth labels are unavailable at deployment; this is only a co-condition confounding diagnostic."
+    }
+  },
+  "physical_recording_ids": {
+    "chambers_fit": 29,
+    "chambers_test": 20,
+    "liuice_fit": 20,
+    "liuice_test": 19
+  },
+  "tep_numeric_id_disjointness": true,
+  "tep_cross_fault_rng_independence": "not established by numeric IDs"
+}
