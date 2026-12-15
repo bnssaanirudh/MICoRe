@@ -145,7 +145,8 @@ The original V8 phases, primary near-null result and TEP certificate remain unch
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | AMD.7 | Preserve expanded author-review report and visual atlas | [x] | 58-page PDF, exact LaTeX source, 43 vector figures, 31 tables and nine extra CSVs in `research/amd_2026_12/manuscript/` |
-| AMD.8 | Verify paper-facing code, asset checksums and reconstruction from clean checkout | [~] | Exact report assets and existing source blobs committed; public reconstruction helper added; full clean-clone execution and independent author review remain open |
+| AMD.8 | Verify paper-facing code, asset checksums and reconstruction from clean checkout | [~] | Public-evidence clean-checkout GitHub Actions job passed (run 49457443665): 137 asset checksums, 1,873 jobs, 360 evaluations, 18,000 group records and reproduced core/expanded CSVs. TeX dependency correction committed; current workflow and author review remain to be checked |
 | AMD.9 | Recover full raw predictions/checkpoints privately and audit physical benchmark splits | [ ] | Required for classwise confusion, calibration, detection-time and final leakage claims |
 | AMD.10 | Evaluate proposed unified risk-controlled budget-aware sequential framework | [ ] | `research/amd_2026_12/docs/UNIFIED_FRAMEWORK_PLAN.md`; new protocol, independent confirmation cohort and matched controls required; no new experiment or certificate claimed |
 | AMD.11 | Final journal selection, manuscript compression, references and author approval | [ ] | Control Engineering Practice remains candidate; no submission implied |
+| AMD.12 | Automated public-bundle validation and reproducibility CI | [x] | `scripts/validate_public_bundle.py`, `.github/workflows/micore-research-validation.yml`; public-evidence job passed, first TeX build exposed missing lmodern.sty and dependency setup was corrected. See current Actions status for compilation. |
