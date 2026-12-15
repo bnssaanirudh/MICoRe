@@ -25,7 +25,7 @@ Checked existing entries against retrieved publication or dataset records. The a
 | 6 | Correct pages to 14299–14308 | https://mlanthology.org/cvpr/2021/yan2021cvpr-positivecongruent/ |
 | 7 | Title and author list match preprint | https://arxiv.org/abs/2107.01057 |
 | 8 | DOI, pages 1010–1022 and authors match ACL; official title has typographical error | https://aclanthology.org/2023.findings-eacl.74/ |
-| 9 | Correct pages to 7076–7087 | https://proceedings.mlr.press/v119/mozannar20b.html |
+| 9 | Page range 7076–7087 matches | https://proceedings.mlr.press/v119/mozannar20b.html |
 | 10 | Title and author list match NeurIPS | https://papers.neurips.cc/paper_files/paper/2023/hash/1f09e1ee5035a4c3fe38a5681cae5815-Abstract-Conference.html |
 | 11 | DOI, authors, year and volume/issue match Stanford record; final page range to recheck | https://gsbpreserve.stanford.edu/view/32366/learn-then-test-calibrating-predictive-algorithms-to-achieve-risk-control |
 | 12 | Title, authors and ICLR year match | https://openreview.net/forum?id=33XGfHLtZg |
