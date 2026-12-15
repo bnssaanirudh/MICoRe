@@ -150,3 +150,15 @@ The original V8 phases, primary near-null result and TEP certificate remain unch
 | AMD.10 | Evaluate proposed unified risk-controlled budget-aware sequential framework | [ ] | `research/amd_2026_12/docs/UNIFIED_FRAMEWORK_PLAN.md`; new protocol, independent confirmation cohort and matched controls required; no new experiment or certificate claimed |
 | AMD.11 | Final journal selection, manuscript compression, references and author approval | [ ] | Control Engineering Practice remains candidate; no submission implied |
 | AMD.12 | Automated public-bundle validation and reproducibility CI | [x] | `scripts/validate_public_bundle.py`, `.github/workflows/micore-research-validation.yml`; public-evidence job passed, first TeX build exposed missing lmodern.sty and dependency setup was corrected. See current Actions status for compilation. |
+
+## Pre-submission review (15 Dec 2026)
+
+| Task | Status | Evidence |
+|---|---|---|
+| Public evidence and master report clean checkout | [x] | Both jobs passed in Actions run 49457708458; 58 pages compiled. |
+| Physical raw-source split audit | [x] | Run 49458410797; exact UCI archive, zero duplicate processed cycles, 489/780 test cycles share fitting condition combinations. |
+| Bibliography metadata review | [~] | 20 entries reviewed; corrections recorded; full citation-to-claim review and source licence checks remain. |
+| Journal candidate | [~] | `research/amd_2026_12/submission/cep/` separate draft and highlights; build and live journal guide/author declarations still need verification. |
+| Simulator independence | [~] | Numeric allocations and source loader reviewed; cross-fault RNG independence remains unproven. Study B risk guarantee explicitly conditional in candidate. |
+| Private evidence backup | [ ] | Backup helper committed; execute on AMD and verify off-instance archive. |
+| Both authors' sign-off | [ ] | Issue #5 created; genuine author approval required. |
