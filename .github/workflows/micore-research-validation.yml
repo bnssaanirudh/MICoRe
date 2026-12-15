@@ -44,3 +44,9 @@ jobs:
         run: |
           test -s main.pdf
           if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined|Overfull \\[hv]box|Missing character:' main.log; then exit 1; fi
+      - name: Compile separate journal candidate
+        working-directory: research/amd_2026_12/submission/cep
+        run: |
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+          test -s main.pdf
+          if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined|Missing character:' main.log; then exit 1; fi
