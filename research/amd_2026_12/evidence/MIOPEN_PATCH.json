@@ -1,0 +1,6 @@
+{
+  "previous_sha256": "6fbe43c73263e3e98f032b1471c1e0dcb68f95b262f481b90cf3ce2d762a82f1",
+  "patched_sha256": "3446d5cd320e14726ea9965ad208c029ce08670bf456edbed1b5f687afc57a7d",
+  "reason": "Contiguous GRU hidden states for MIOpen",
+  "completed_jobs_preserved": true
+}

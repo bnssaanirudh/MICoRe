@@ -126,3 +126,39 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
 | 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [ ] | decisions.md entry |
 | 9.5 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |
+
+## AMD secondary research extension (14 Dec 2026)
+
+The original V8 phases, primary near-null result and TEP certificate remain unchanged. This extension is recorded separately; the completed jobs do not establish all original proposal claims.
+
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| AMD.1 | Run V6 exploratory and frozen numeric-group confirmation | [x] | 1,513 + 360 completed; archive verification and tables in research/amd_2026_12/ |
+| AMD.2 | Preserve source versions, compact metrics, hashes, and paper tables in the repository | [x] | `research/amd_2026_12/`: complete available source snapshots, exact compact metric archives, protected per-job/group tables, contrasts, figures and CPU verifier; private backup remains AMD.3 |
+| AMD.3 | Verify full checkpoints/raw traces and preserve private off-instance backup | [ ] | Full files absent from compact archives; replace truncated full V2 archive |
+| AMD.4 | Audit physical splits, labels, leakage, source licences and simulator seed independence | [ ] | Especially hydraulic valve; do not retune protected outcomes |
+| AMD.5 | Reconcile V8 proposal and the secondary AMD study with both authors; decide paper scope | [ ] | No retroactive change to frozen V8 protocol |
+| AMD.6 | Reproduce tables and figures from committed evidence, finish manuscript and review claims | [~] | CPU verifier passed on matching public layout; 108 paired contrasts and 3 vector figures generated. Manuscript and author claim review pending |
+
+## Expanded integrated report and next research direction (14 Dec 2026)
+
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| AMD.7 | Preserve expanded author-review report and visual atlas | [x] | 58-page PDF, exact LaTeX source, 43 vector figures, 31 tables and nine extra CSVs in `research/amd_2026_12/manuscript/` |
+| AMD.8 | Verify paper-facing code, asset checksums and reconstruction from clean checkout | [~] | Public-evidence clean-checkout GitHub Actions job passed (run 49457443665): 137 asset checksums, 1,873 jobs, 360 evaluations, 18,000 group records and reproduced core/expanded CSVs. TeX dependency correction committed; current workflow and author review remain to be checked |
+| AMD.9 | Recover full raw predictions/checkpoints privately and audit physical benchmark splits | [ ] | Required for classwise confusion, calibration, detection-time and final leakage claims |
+| AMD.10 | Evaluate proposed unified risk-controlled budget-aware sequential framework | [ ] | `research/amd_2026_12/docs/UNIFIED_FRAMEWORK_PLAN.md`; new protocol, independent confirmation cohort and matched controls required; no new experiment or certificate claimed |
+| AMD.11 | Final journal selection, manuscript compression, references and author approval | [ ] | Control Engineering Practice remains candidate; no submission implied |
+| AMD.12 | Automated public-bundle validation and reproducibility CI | [x] | `scripts/validate_public_bundle.py`, `.github/workflows/micore-research-validation.yml`; public-evidence job passed, first TeX build exposed missing lmodern.sty and dependency setup was corrected. See current Actions status for compilation. |
+
+## Pre-submission review (15 Dec 2026)
+
+| Task | Status | Evidence |
+|---|---|---|
+| Public evidence and master report clean checkout | [x] | Both jobs passed in Actions run 49457708458; 58 pages compiled. |
+| Physical raw-source split audit | [x] | Run 49458410797; exact UCI archive, zero duplicate processed cycles, 489/780 test cycles share fitting condition combinations. |
+| Bibliography metadata review | [~] | 20 entries reviewed; corrections recorded; full citation-to-claim review and source licence checks remain. |
+| Journal candidate | [~] | `research/amd_2026_12/submission/cep/` separate draft and highlights; build and live journal guide/author declarations still need verification. |
+| Simulator independence | [~] | Numeric allocations and source loader reviewed; cross-fault RNG independence remains unproven. Study B risk guarantee explicitly conditional in candidate. |
+| Private evidence backup | [ ] | Backup helper committed; execute on AMD and verify off-instance archive. |
+| Both authors' sign-off | [ ] | Issue #5 created; genuine author approval required. |

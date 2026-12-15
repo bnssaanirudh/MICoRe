@@ -1,0 +1,88 @@
+{
+  "chambers": {
+    "train": 1450,
+    "dev": 1000,
+    "classes": [
+      "blue",
+      "diode_ir_1",
+      "diode_ir_2",
+      "diode_ir_3",
+      "green",
+      "osr_angle_1",
+      "osr_angle_2",
+      "osr_c",
+      "pol_1",
+      "pol_2",
+      "red",
+      "t_ir_1",
+      "t_ir_2",
+      "t_ir_3",
+      "t_vis_1",
+      "t_vis_2",
+      "t_vis_3",
+      "v_angle_1",
+      "v_angle_2",
+      "v_c"
+    ],
+    "fit_groups": 29,
+    "dev_groups": 20
+  },
+  "liuice": {
+    "train": 35680,
+    "dev": 16213,
+    "classes": [
+      "f_pic",
+      "f_pim",
+      "f_waf",
+      "nominal"
+    ],
+    "fit_groups": 20,
+    "dev_groups": 19
+  },
+  "hydraulic_cooler": {
+    "train": 1425,
+    "dev": 780,
+    "classes": [
+      "3.0",
+      "20.0",
+      "100.0"
+    ],
+    "fit_groups": 146,
+    "dev_groups": 48
+  },
+  "hydraulic_valve": {
+    "train": 1425,
+    "dev": 780,
+    "classes": [
+      "73.0",
+      "80.0",
+      "90.0",
+      "100.0"
+    ],
+    "fit_groups": 146,
+    "dev_groups": 48
+  },
+  "hydraulic_pump": {
+    "train": 1425,
+    "dev": 780,
+    "classes": [
+      "0.0",
+      "1.0",
+      "2.0"
+    ],
+    "fit_groups": 146,
+    "dev_groups": 48
+  },
+  "hydraulic_accumulator": {
+    "train": 1425,
+    "dev": 780,
+    "classes": [
+      "90.0",
+      "100.0",
+      "115.0",
+      "130.0"
+    ],
+    "fit_groups": 146,
+    "dev_groups": 48
+  }
+}

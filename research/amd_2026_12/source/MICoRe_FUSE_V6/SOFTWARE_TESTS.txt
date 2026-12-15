@@ -1,0 +1,2 @@
+PASS: matched cache/reset ablations, training, drift masks, router causal hidden-value invariance, exact budgets, physical class-balanced training and causal replay
+Additional completed CPU tests: one epoch Transformer full-reference training and one epoch drift-augmented robust TCN training. Python compilation and bash syntax passed. Synthetic CPU tests only; real-data ROCm execution not tested.

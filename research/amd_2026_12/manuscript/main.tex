@@ -1,0 +1,2796 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Liberation Serif}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.87in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{english}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Liberation Serif}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{cite}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={When Should Additional Sensor Evidence Change an Industrial Diagnosis?},
+  pdfauthor={Badampudi Agasthya Anirudh; Akshat Agrawal},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{When Should Additional Sensor Evidence Change an Industrial
+Diagnosis?}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{MICoRe-FUSE: a controlled study of selective updates,
+run-level risk and corruption-robust sequential acquisition}
+\author{Badampudi Agasthya Anirudh \and Akshat Agrawal}
+\date{14 December 2026}
+
+\usepackage{caption}
+\captionsetup[figure]{font=small,labelfont=bf,labelsep=period}
+\usepackage{float}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MICoRe-FUSE}
+\fancyhead[R]{\small Integrated research report}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+
+\emph{Vellore Institute of Technology, Vellore, India. Anirudh: School
+of Computer Science and Engineering (SCOPE). Coauthor's school, author
+order, corresponding author and declarations are to be confirmed by both
+authors before submission.}
+
+\textbf{Integrated research manuscript --- author-review draft.}
+Evidence cutoff: 14 December 2026. The original frozen study, subsequent
+Tennessee Eastman amendment and later AMD campaign are explicitly
+distinguished. The document is structured for a Control Engineering
+Practice submission but has not yet been checked against the journal's
+current formatting or word-limit requirements. This expanded report includes a complete indexed visual supplement; its additional analyses are descriptive and do not change the frozen evaluation.
+
+\section{Abstract}\label{abstract}
+\begingroup\small
+
+Industrial fault classifiers can benefit from additional sensor
+evidence, yet replacing an existing diagnosis can convert a correct
+prediction into a wrong one. We investigate whether physical descriptors
+improve selective diagnostic updates, whether the harm of these updates
+can be bounded at the run level, and which temporal and acquisition
+mechanisms remain useful when sensors become unreliable. In the primary
+frozen study, a hierarchical gate uses structural isolability and
+incremental statistical distinguishability to transfer knowledge across
+disagreement pairs. Evaluation on 20 held-out Causal Chambers recordings
+and 52 eligible held-out pairs yielded a mean utility difference of
+0.00135 (95\% recording-bootstrap interval −0.00075 to 0.00480) against
+the selected non-physical comparator; the superiority hypothesis was not
+supported. The proposed gate produced harm on 4/20 recordings versus
+11/20 for always accepting the fused label, but did not outperform the
+simple posterior plug-in rule. In a separately amended Tennessee Eastman
+process (TEP) study, descriptor and class-sharing gates made identical
+decisions. Learn-then-Test calibration on 1,800 runs yielded run-harm
+targets of 10\%, 5\% and 2\%, with observed harm on 159, 72 and 38 of
+1,800 test runs, respectively. In a subsequent exploratory
+sequential-acquisition programme, matched controls attributed clean
+diagnostic gains primarily to recurrence rather than the explicit
+paid-evidence cache. A frozen confirmation on 1,050 episodes from 50
+reserved TEP numeric groups found mean accuracy of 47.25\%, 76.49\% and
+77.19\% for clean, drift-trained and routed models across five equally
+weighted conditions with five paid acquisition attempts. Under drift
+alone, drift-trained accuracy reached 75.21\% versus 25.87\% for the
+clean model. Physical-sequence results on measured engine, chamber and
+hydraulic data were heterogeneous. We conclude that explicit
+attribution, corruption-aware training and carefully scoped risk control
+are more defensible than a universal physics-guided fusion advantage.
+The study separates physical recordings from simulator groups and
+distinguishes formal calibration claims from descriptive robustness
+evidence.
+
+\textbf{Keywords:} fault isolation; selective sensor fusion; negative
+flips; structural diagnosability; hierarchical shrinkage; risk control;
+sensor corruption; active acquisition; temporal recurrence.
+
+\endgroup
+\clearpage
+\tableofcontents
+\clearpage
+\section{1. Introduction}\label{introduction}
+
+A fault diagnosis system is not merely a multiclass predictor. Its
+output informs inspection, troubleshooting and maintenance, so changing
+an already correct diagnosis can have a consequence quite different from
+failing to correct an incorrect one. An incumbent system may operate on
+a limited sensor suite, while a candidate system can exploit an
+additional sensor or a newly available measurement group. The candidate
+may improve aggregate accuracy and nevertheless introduce negative flips
+on individual samples. An engineer therefore needs to know when
+additional evidence is worth acting upon, not only whether a larger
+model has a higher aggregate score.
+
+Structural model-based diagnosis provides information about which faults
+can in principle be distinguished using a measurement set \cite{ref1,ref2,ref3,ref4}.
+Data-driven models offer an alternative when complete physical
+equations, parameters or reliable residual generators are unavailable
+\cite{ref5}. These approaches are often combined, but the presence of a
+graph or a structural descriptor in an architecture does not establish
+that it provides information unavailable to a strong statistical
+comparator. In particular, the estimated posteriors of incumbent and
+fused classifiers may already encode much of the useful sensor evidence.
+A fair test must isolate the incremental contribution of physical
+knowledge at comparable model capacity, regularization and decision
+coverage.
+
+MICoRe-FUSE began as a broader attempt to exploit physical mechanisms
+and multiple evidence channels for robust diagnosis. Early prototypes
+and audits led to a narrower question: can physics-informed transfer
+improve the decision to accept a fused prediction, particularly for rare
+or unseen disagreement pairs? The primary study was frozen before
+held-out evaluation. Its near-null result motivates a second question,
+addressed in a distinct TEP calibration study: can the probability of
+accepting at least one harmful change in a run be controlled even if
+descriptors provide little incremental benefit?
+
+A later AMD MI300X research extension considered a different operational
+constraint: a fixed free sensor subset, optional paid scalar
+measurements and sequential observation under noise, dropout, outages
+and drift. Its endpoints are diagnostic accuracy, trajectory accuracy
+and acquisition cost, not the original gate utility. It tests temporal
+recurrence, persistent evidence, acquisition policies, robust training
+and observable-quality routing. This extension was conducted after the
+original results, so it is not a replacement for the initial internally
+frozen comparison.
+
+The contributions are threefold. First, we provide a finite-sample
+explanation and controlled empirical test of physics-informed
+disagreement-pair transfer against equally regularized non-physical
+gates. Second, we separate empirical negative-flip reduction from a
+run-level calibration certificate on a published simulator benchmark.
+Third, we identify which components of a more elaborate budgeted
+sequential diagnosis pipeline survive matched ablation and a frozen
+held-out numeric-group confirmation. Positive and negative findings are
+reported together; model and benchmark versions are not treated as
+independent statistical replications.
+
+\section{2. Related work and study
+position}\label{related-work-and-study-position}
+
+\subsection{2.1 Physical fault diagnosability and statistical
+information}\label{physical-fault-diagnosability-and-statistical-information}
+
+Structural isolability concerns whether candidate faults can be
+distinguished in a model with a specified set of measurements.
+Quantitative diagnosability additionally considers distributions and
+noise \cite{ref1}. Sensor placement and selection methods use these
+distinctions to guide measurement design \cite{ref2,ref3}. The Fault Diagnosis
+Toolbox supports analysis of structural equations \cite{ref4}. These methods
+address a different question from the realized utility of switching
+between learned classifiers, and the existence of a structural
+distinction is not a guarantee of empirical separability under finite
+data, model mismatch or sensor corruption.
+
+The closest engineering context is hybrid model-based and data-driven
+fault isolation \cite{ref5}. Physical descriptors may provide useful
+regularization or transfer, especially when a fault pair has limited
+labeled support. However, purely statistical descriptors and shared
+class effects can also facilitate transfer. Comparing the proposed
+structural and statistical prior against both alternatives is necessary
+to attribute its effect.
+
+\subsection{2.2 Backward-compatible prediction and
+deferral}\label{backward-compatible-prediction-and-deferral}
+
+Negative flips have been studied in model updates, including
+positive-congruent training \cite{ref6}, probabilistic backward-compatible
+updates \cite{ref7} and gated fusion \cite{ref8}. Learning to defer and
+confidence-based cascades also study selective use of competing decision
+systems \cite{ref9,ref10}. In contrast to a standard defer-to-expert
+formulation, the two alternatives here are diagnoses for the same
+observation derived from different sensor sets, and the objective
+explicitly penalizes correct-to-incorrect changes. The proposed gate
+estimates correction and harm probabilities separately. The simplest
+posterior utility rule is an essential comparator rather than a weak
+baseline.
+
+\subsection{2.3 Finite-sample risk
+control}\label{finite-sample-risk-control}
+
+Learn-then-Test (LTT) treats risk control as a family of hypothesis
+tests on a calibration set \cite{ref11}. Conformal risk control \cite{ref12} and
+prediction beyond exchangeability \cite{ref13} provide related perspectives,
+but neither removes the need to justify the calibration unit and target
+population. For a time-series diagnosis problem, treating overlapping
+windows as independent trials would generally inflate the apparent
+calibration sample. We therefore distinguish binary run harm from
+per-window loss and empirical physical-recording harm. Formal risk
+claims in this manuscript concern the separately defined TEP study only.
+
+\subsection{2.4 Sequential acquisition and benchmark
+realism}\label{sequential-acquisition-and-benchmark-realism}
+
+Additional sensing can be evaluated by asking how posterior predictions
+change after revealing a measurement. The resulting score is
+model-dependent; a forecast-based entropy surrogate is not guaranteed to
+identify the most useful measurement or to optimize a sequence of future
+queries. The later extension compares fixed, random, entropy and
+decision-based policies at matched acquisition counts and tests whether
+explicit memory helps beyond local history and recurrent state. Real
+measurements from the Causal Chambers \cite{ref14}, LiU-ICE \cite{ref15} and a
+hydraulic test rig \cite{ref18} complement the published Tennessee Eastman
+simulator \cite{ref16,ref17}. The measured studies are exploratory and must not
+be mistaken for external blind tests.
+
+\section{3. Research evolution and evidence
+boundaries}\label{research-evolution-and-evidence-boundaries}
+
+The historical project record includes several generations of
+prototypes. Table 1 documents the trajectory from early evidence fusion
+to the controlled experiments. Earlier work is retained for provenance,
+but its metrics are not pooled with subsequent results. The notation
+``V3--V8'' in the original proposal and the later AMD V1--V6 campaign
+are distinct version series.
+
+\textbf{Table 1. Research history and audit status.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Research direction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence status
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Early KG / FUSE & Knowledge graph and binary intervention detection &
+Reported joint / independent AP 0.9290 / 0.9283; older provenance
+incomplete. \\
+Original V3 & Weak anchors, paired residuals, mechanism localization &
+Reported 0.6240 vs logistic 0.6188; paired gain 0.0052 {[}−0.0049,
+0.0157{]}. \\
+Original V4A & Synthetic sparse recovery and covariance & Sparse and
+oracle AP 0.931843; oracle-information imbalance; original archive
+unreadable. \\
+Original V4B & Measured Chamber pilot & Recomputed AP: full covariance
+0.465933, early-fusion LR 0.653190. Within-recording split. \\
+Original V5--V7 & Adaptive and diagnosability-aware selective updates &
+Confounding between pair identity and physics prompted redesign. \\
+V8.0--V8.2 & Hierarchical transfer, matched gates, nested evaluation &
+Protocol frozen 7 Dec; primary comparisons completed by 12 Dec. \\
+TEP amendment 10 & Separate run-harm study & Completed 12 Dec;
+certificate reported separately. \\
+AMD V1--V5 & Budgeted sequential replay, memory, corruption and physical
+models & Exploratory, iterative model changes on development data. \\
+AMD V6 & Matched controls and frozen numeric-group confirmation & 1,513
+exploratory + 360 protected evaluations completed 14 Dec. \\
+\end{longtable}
+
+The original V4B archive's nine saved AP values were recomputed using
+the repository's prediction-to-metric script, but this does not
+establish independent training or recording-level generalization. Its
+test partition comprised 1,440 rows from a temporal split of
+experiments, not 1,440 independent recordings. The historical V4A
+archive was truncated; its values are reported historical observations
+rather than newly verified results. PRONTO and DoWhy were blocked in the
+earlier pipeline and are not counted as completed benchmarks. The V8
+redesign addressed oracle-information imbalance, weak non-physical
+comparators, support for disagreement pairs and recording-level
+dependence. Synthetic checks remain internal rather than primary paper
+evidence, as required by the project's decision D-042.
+
+Figure~\ref{fig:study-design} summarizes the three evaluation designs. Study A is the
+original frozen physics-gate evaluation. Study B was added after the
+measured-recording results and uses a separately specified protocol.
+Study C is a later GPU exploration with a frozen confirmation of a
+subset of mechanisms. Even though Studies B and C use the same published
+TEP resource, their fault-class definitions, sensor budgets, partitions
+and endpoints differ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/study_design.pdf}
+\caption{Study architecture and separation of evidence. The
+branches are different estimands, not stages of a single confirmatory
+experiment.}
+\label{fig:study-design}
+\end{figure}
+
+\section{4. Study A: selective diagnostic
+updates}\label{study-a-selective-diagnostic-updates}
+
+\subsection{4.1 Problem formulation}\label{problem-formulation}
+
+Let \(X_S\) denote incumbent measurements and \(X_G\) a fixed additional
+sensor group. The incumbent classifier \(f_0\) and fused classifier
+\(f_1\) produce class posteriors \(p_0\) and \(p_1\) and decisions
+\(i=\arg\max_k p_0(k)\) and \(j=\arg\max_k p_1(k)\). On disagreement
+(\(i\ne j\)), the event is a correction if \(j=Y\) and \(i\ne Y\), a
+negative flip if \(i=Y\) and \(j\ne Y\), and neutral otherwise. Let
+\(A\in\{0,1\}\) indicate acceptance of the candidate label. For a harm
+penalty \(\beta\), the sample utility is
+
+\[u_\beta(A,i,j,Y)=A\,[\mathbf{1}(j=Y)-\beta\mathbf{1}(i=Y)]\mathbf{1}(i\ne j). \tag{1}\]
+
+The primary value is \(\beta=2\), with 1 and 5 prespecified sensitivity
+values. The penalty is an engineering preference, not an experimentally
+estimated financial or safety cost. The output is \(\hat Y=j\) when the
+candidate is accepted and \(i\) otherwise.
+
+\subsection{4.2 Why physical descriptors might help, and when they
+cannot}\label{why-physical-descriptors-might-help-and-when-they-cannot}
+
+\textbf{Decision-theoretic proposition.} If the true posterior
+\(\pi(Y\mid X_S,X_G)\) is available, the optimal unconstrained update
+accepts the disagreement when
+
+\[\pi(j\mid X_S,X_G)-\beta\pi(i\mid X_S,X_G)>0. \tag{2}\]
+
+The proof follows by taking the conditional expectation of (1) and
+maximizing pointwise. A feature that is a deterministic function of the
+same observations and pair cannot improve this Bayes decision. A
+practical benefit of physical descriptors must therefore arise through
+estimation, regularization, transfer, or genuinely additional
+information.
+
+\textbf{Pair-identity redundancy.} For unrestricted pair coefficients
+\(b_{ij}\), adding a pair-level term \(\gamma^\top d_{ij}\) does not
+enlarge the function class: the added term can be absorbed into a new
+\(b_{ij}\). Under coherent models the conditional log likelihood ratio
+of the added group is
+
+\[
+\log\frac{p(X_G\mid X_S,Y=j)}{p(X_G\mid X_S,Y=i)}
+=\log\frac{\pi(j\mid X_S,X_G)}{\pi(i\mid X_S,X_G)}
+-\log\frac{\pi(j\mid X_S)}{\pi(i\mid X_S)}. \tag{3}
+\]
+
+This identity explains why posterior-only models may already capture
+much of the sensor evidence. Regularized models are not equivalent
+merely because their unregularized function classes coincide; transfer
+remains an empirical question.
+
+\subsection{4.3 Physical and statistical
+descriptors}\label{physical-and-statistical-descriptors}
+
+Write \(I_{ij}(S)\) for a structural isolability indicator and define
+incremental isolability by \(\Delta I_{ij}=I_{ij}(S\cup G)-I_{ij}(S)\).
+The Chamber signatures are constructed from the published graph using
+reachability to measured outputs. For LiU-ICE, the structural model and
+the Fault Diagnosis Toolbox identify isolability relations. These
+descriptors are structural priors; they are not guaranteed measures of
+separation in the measured signal distribution.
+
+For class-conditional distributions \(P_i\) and \(P_j\), define
+\(D_{ji}(S)=D_{KL}(P_j(X_S)\|P_i(X_S))\). The incremental information is
+
+\[\Delta D_{ji}=D_{ji}(S\cup G)-D_{ji}(S)
+= \mathbb{E}_{P_j(X_S)} D_{KL}\!\left(P_j(X_G\mid X_S)\|P_i(X_G\mid X_S)\right)\geq0. \tag{4}\]
+
+The empirical estimates use training-only Gaussian class means and a
+shared Ledoit--Wolf covariance. Consistent marginalization of a joint
+fitted distribution avoids comparing incompatible covariance estimates.
+For shared positive-definite covariance and mean difference
+\(\delta=(\delta_S,\delta_G)\), the Schur complement
+\(C=\Sigma_{GG}-\Sigma_{GS}\Sigma_{SS}^{-1}\Sigma_{SG}\) and conditional
+mean difference \(v=\delta_G-\Sigma_{GS}\Sigma_{SS}^{-1}\delta_S\) yield
+\(\Delta D=\tfrac12 v^\top C^{-1}v\). These are classical information
+identities, not claimed new theorems.
+
+\subsection{4.4 Hierarchical gate and matched
+comparators}\label{hierarchical-gate-and-matched-comparators}
+
+Let \(o\) be the correction, flip or neutral outcome, and use neutral as
+the reference category. A multinomial gate uses event features
+\(\phi(e)\) and pair effects:
+
+\[
+\eta_o(e)=\alpha_o+\theta_o^\top\phi(e)+b_{o,ij},\quad
+b_{o,ij}=a_{o,i}+c_{o,j}+\gamma_{o,I}^\top d^I_{ij}+\gamma_{o,D}^\top d^D_{ij}+u_{o,ij}. \tag{5}
+\]
+
+The residual pair effect has a Gaussian shrinkage interpretation,
+\(u_{o,ij}\sim\mathcal N(0,\tau_o^2)\). The shared incumbent-class and
+candidate-class terms transfer across pairs. Features include the
+relevant incumbent and fused posterior probabilities, margins, evidence
+gain, support counts and a sensor-quality flag. The gate estimates
+\(\hat c\) and \(\hat h\) and ranks disagreements by
+\(q_\beta=\hat c-\beta\hat h\). On a held-out pair the residual pair
+term is zero, while learned class and descriptor effects can still be
+used. Penalized likelihood implements the regularization.
+
+\textbf{Table 2. Gate family and the attribution question.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pair information / decision rule
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B0 / B1 & Never accept / always accept the additional sensor
+decision. \\
+B2 / B3 & Confidence margin / plug-in fused posterior utility. \\
+G0 & Shared event features only. \\
+G1 & Pair identity with no held-out-pair transfer. \\
+G1+ & Shared class effects plus residual pair effect. \\
+G2 & G1+ plus structural descriptors. \\
+G2S & G1+ plus statistical descriptors. \\
+G3 & G1+ plus both structural and statistical descriptors. \\
+G3πI / G3πD & Matched structural / statistical block permutations. \\
+Oracle & Retrospective label-aware correction-only decision. \\
+G4 / G5 & Residual-evidence designs; dropped before held-out tests
+because the released engine equations were not numerically complete. \\
+\end{longtable}
+
+A normal--normal shrinkage model illustrates why the proposed effect
+should be strongest when pair support is scarce. If the residual
+between-pair variance after using descriptors is \(\tau_d^2\), and there
+are \(n\) independent observations with variance \(\sigma^2\), the
+posterior-mean Bayes risk is
+
+\[R_d(n)=\frac{\sigma^2\tau_d^2}{n\tau_d^2+\sigma^2},\qquad R_d(0)=\tau_d^2. \tag{6}\]
+
+Without descriptors, replace \(\tau_d^2\) by \(\tau_0^2\ge\tau_d^2\).
+Their risk gap decreases with support and vanishes asymptotically. If
+descriptors explain no between-pair variation, the gap is zero. Lower
+estimation risk does not imply improved diagnostic utility; event
+dependence and imperfect model specification require empirical
+verification. This reasoning motivates the primary superiority
+hypothesis H1, the scarcity/learning-curve hypothesis H2 and the
+descriptor placebo comparisons.
+
+\subsection{4.5 Data and frozen
+evaluation}\label{data-and-frozen-evaluation}
+
+The study protocol was frozen on 7 December 2026, with dated amendments
+before the corresponding test stages. The primary endpoint is the
+difference in recording-averaged utility between G3 and a
+development-selected comparator \(C^*\) (G1+ or G2S). Ties within 0.001
+favor G1+. On the Causal Chambers primary benchmark, \(C^*\) is G1+. The
+selection is fixed before held-out recordings are scored. Support
+requires at least 20 development disagreement events from at least two
+recordings; held-out scoring requires at least ten test events from at
+least two recordings. Both directions of each held-out pair are removed
+from gate fitting and selection. The primary test uses five pair folds
+and 20 test recordings.
+
+\textbf{Table 3. Study A data, measurement groups and partitions.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Benchmark
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Units and labels
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Design
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Causal Chambers \cite{ref14} & 49 recordings, 20 intervention targets (1,000
+rows each); separate 10,000-row reference for scaling & 29
+weaker-strength development recordings; 20 strongest-strength test
+recordings. S: 3 IR + 3 visible signals; G: 2 angles + current. \\
+LiU-ICE \cite{ref15} & 41 recordings; nominal, f\_pic, f\_pim, f\_waf,
+f\_iml & Five recording-grouped folds. S: seven engine signals; G:
+charge-air temperature. Magnitude and WLTP→FTP-75 shift analyses. \\
+Gaussian internal check & 8/12/16 classes, 200 worlds per setting &
+Analytical and software checks only, excluded from paper outcome
+evidence. \\
+\end{longtable}
+
+The Chamber experiment excludes single-strength targets and camera
+inputs. Raw values are standardized using the reference recording.
+Development cross-fitting uses five contiguous blocks per recording
+because most classes have only one development recording; this may
+retain shared recording effects and is an explicit limitation. In
+LiU-ICE, causal five-second windows at 20 Hz with one-second stride are
+summarized by mean, standard deviation, slope and last value. Pre-onset
+windows remain in their original recording; an onset transition interval
+is excluded. Train-only scaling, class support and recording-level
+partition guards are implemented. Labels, run identifiers, timestamps,
+manipulated actuators and fault magnitudes are not model features in
+Study A.
+
+Logistic regression and histogram gradient boosting are matched across
+incumbent and fused measurement sets. Selection is by development macro
+F1 of the fused classifier. Logistic regularization and HGB depth are
+selected in the same blocked design. Gate regularization ultimately uses
+all 125 combinations of three penalties in \{0.01, 0.1, 1, 10, 100\}, an
+amendment made on development data because the earlier 25-draw grid
+introduced variation larger than the effect of interest. Twenty-five
+placebo permutations per block are used with the final tuning budget,
+stratified by support and reliability. The original
+100-permutation/25-draw sensitivity study is kept in the repository.
+
+\subsection{4.6 Endpoints and
+uncertainty}\label{endpoints-and-uncertainty}
+
+Recording utility averages (1) over the eligible time points of each
+test recording, assigning zero to non-disagreements and unaccepted
+disagreements. Results average these recording utilities. The primary
+comparison uses 10,000 recording-clustered bootstrap replicates and a
+95\% percentile interval. The development minimum detectable effect
+(MDE) is 2.80 times the standard deviation of paired recording utility
+differences divided by the square root of 20. Superiority requires a
+positive interval and MDE no greater than 0.02. Secondary comparisons
+are adjusted with Holm within the predeclared families. Placebo
+contrasts estimate descriptor sensitivity, not causal effects of
+physical structure under arbitrary confounding.
+
+H2 compares the advantage of G3 over G1+ when no other training pairs
+share a class with the target pair against the advantage when all such
+pairs are available. LiU-ICE H5 evaluates whether the G3-to-comparator
+utility gap degrades by more than 0.02 under magnitude or driving-cycle
+shift; this endpoint does not establish high absolute utility.
+
+\section{5. Study A results}\label{study-a-results}
+
+\subsection{5.1 Primary held-out-pair
+comparison}\label{primary-held-out-pair-comparison}
+
+There were 6,060 scored disagreement events spanning 52 eligible
+unordered pairs and 20 test recordings. The development-selected common
+override target at β = 2 was 0.70582 among disagreements. G3 − G1+ was
++0.00135 (95\% interval −0.00075 to +0.00480); MDE = 0.01299. The
+interval includes zero and the primary superiority claim is not
+supported. A small positive estimate does not establish equivalence or
+the absence of any benefit. It instead excludes a large positive effect
+within the estimated interval for this design.
+
+\textbf{Table 4. Held-out-pair utility contrasts (β = 2).}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean ΔU
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% interval
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+G3 − G1+ (primary) & +0.00135 & {[}−0.00075, 0.00480{]} & Not supported;
+p = 0.461. \\
+G3 − G2S & +0.00205 & {[}−0.00050, 0.00565{]} & Holm p = 0.454. \\
+G3 − G3πI & +0.002494 & {[}−0.000352, 0.006622{]} & Holm p = 0.163. \\
+G3 − G3πD & −0.001832 & {[}−0.004152, −0.000102{]} & Holm p = 0.0368;
+negative. \\
+G3 − B3 & −0.00730 & {[}−0.01820, −0.00045{]} & Plug-in comparator
+better in this contrast. \\
+H2: scarce − abundant & +0.00595 & {[}−0.00320, 0.01940{]} & Not
+supported; p = 0.3224. \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/primary_forest.pdf}
+\caption{Primary and secondary held-out utility contrasts.
+Horizontal bars are recording-bootstrap 95\% intervals; the utility
+scale is multiplied by 100. The H2 contrast is a different
+learning-curve estimand.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{atlas_figures/02_correction_harm_map.pdf}
+\caption[Corrective updates versus negative flips]{Corrective updates versus negative flips. G3 and the learned comparators are tightly clustered; the plug-in B3 has fewer negative flips at a similar correction count. Oracle is label-aware and not deployable.}
+\label{fig:atlas2}
+\par\smallskip{\footnotesize\raggedright Evidence: results/phase6/test\_chambers\_heldout.json, beta=2.\par}
+\end{figure}
+
+\subsection{5.2 Scarcity and descriptor
+ablations}\label{scarcity-and-descriptor-ablations}
+
+The G3 − G1+ advantage is 0.00395, 0.00401, 0.00399 and −0.00200 at
+zero, one, two and all sharing-pair levels, respectively. The estimated
+scarcity contrast is positive but uncertain. Against G2S, the
+corresponding advantages are 0.00300, 0.00231, 0.00165 and −0.00095,
+consistent descriptively with diminishing structural benefit as support
+increases. The structural permutation mean lies below G3, but its
+interval includes zero. The statistical placebo mean lies above G3 and
+its adjusted comparison is negative. Thus the measured study does not
+show that a joint physical/statistical prior universally improves
+transfer.
+
+The internally frozen primary hypothesis remains unsupported despite the
+controlled Gaussian internal checks. Those checks verified 360
+incremental-information and Bayes-error cells and the expected Gaussian
+shrinkage risk trends; they are verification of mathematical assumptions
+and implementation, not evidence of industrial effectiveness.
+
+\subsection{5.3 Empirical negative-flip
+reduction}\label{empirical-negative-flip-reduction}
+
+The harm analysis was defined after the other Chamber test results, and
+is reported as descriptive. Always accepting a disagreement yields at
+least one negative flip on 11/20 held-out recordings, compared with 4/20
+for B3, G1+ and G3. Averaged over recordings, the observed negative-flip
+rate declines from 2.745\% to 1.190\% for G3. However, G3 has no
+advantage over the simpler plug-in gate on the occurrence of run harm,
+and the latter has lower mean flip rate.
+
+\textbf{Table 5. Empirical harm on measured Chamber recordings.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean flip rate (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Maximum (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Runs with ≥1 flip
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+95\% exact interval
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B1 always fuse & 2.745 & 22.2 & 11/20 & 31.5--76.9\% \\
+B3 plug-in & 0.935 & 15.1 & 4/20 & 5.7--43.7\% \\
+G1+ & 1.220 & 20.2 & 4/20 & 5.7--43.7\% \\
+G3 & 1.190 & 19.7 & 4/20 & 5.7--43.7\% \\
+\end{longtable}
+
+\subsection{5.4 Engine shift evaluation}\label{engine-shift-evaluation}
+
+The LiU-ICE development-selected comparator is G2S. In the
+leave-magnitude-out study, G3 yields utility 0.002533 versus 0.000053
+for G2S; the shifted gap is +0.002480 (95\% interval −0.006459 to
++0.012396). The H5 gap-degradation estimate is −0.005376, satisfying the
+0.02 tolerance. For the cycle shift, G3 utility is −0.012982 versus
+−0.014777 for G2S; the shifted gap is +0.001795 (interval −0.002599 to
++0.007805), with H5 degradation −0.004691. Both H5 comparisons pass
+their relative-gap criterion. The negative absolute utilities under
+cycle shift mean that accepting updates can still be harmful despite a
+stable relative comparison.
+
+\section{6. Study B: separate run-level risk calibration on Tennessee
+Eastman}\label{study-b-separate-run-level-risk-calibration-on-tennessee-eastman}
+
+\subsection{6.1 Design and endpoints}\label{design-and-endpoints}
+
+Following the original tests, the published Tennessee Eastman process
+simulator data \cite{ref16,ref17} were added in protocol amendment 10 (11
+December). This study is not a replication of the Chamber physics-gate
+hypothesis. It uses incumbent measurements xmeas\_1--22 and xmv\_1--11
+and an added group of 19 analyzer signals xmeas\_23--41. Faults 3, 9 and
+15 are excluded under the amendment's stated detectability convention;
+that convention needs final primary-source verification. Nominal and
+remaining faults form 18 classes. Development uses runs 1--50 of the
+training files; calibration uses testing runs 101--200; test uses
+testing runs 1--100. There are 1,800 calibration and 1,800 test runs.
+The certificate presumes that the selected runs are independent draws
+for the specified simulator mixture; simulator random-seed independence
+across faults should be documented more fully in the final reproduction
+audit.
+
+The comparison is between class-sharing G1+ and the descriptor gate
+labelled G2 in the TEP implementation. Because a published structural
+model sufficient for this implementation was not used, G2 here contains
+the statistical descriptor block, not the original Chamber structural
+G2. The risk analysis is on the two fitted gates, with threshold
+candidates defined on development data. The main endpoint T1 is G2 − G1+
+in run-averaged utility.
+
+\subsection{6.2 Calibration of binary run
+harm}\label{calibration-of-binary-run-harm}
+
+For a fixed threshold \(\lambda\), define \(H_r(\lambda)=1\) if at least
+one accepted diagnostic change within run \(r\) is a negative flip, and
+zero otherwise. The target risk is \(R(\lambda)=\Pr\{H_r(\lambda)=1\}\).
+With \(n\) independent calibration runs and \(k\) observed harmful runs,
+a one-sided binomial test of \(H_0:R(\lambda)>\alpha\) uses the lower
+tail
+
+\[p_\lambda=\Pr\{\operatorname{Binomial}(n,\alpha)\le k\}. \tag{7}\]
+
+LTT \cite{ref11} controls selection across a fixed sequence of tested
+thresholds using \(\delta=0.10\). The grid ranges from 0.05 to 1.00 as a
+nominal acceptance fraction in steps of 0.05, defined on development
+data. The binary run-harm endpoint differs from the mean per-window
+loss. For the latter, the original study used a Hoeffding bound; it can
+be vacuous if even unrestricted fusion has small average window loss. No
+LTT certificate is inferred for the physical Chamber sample or the later
+AMD mechanism.
+
+\subsection{6.3 TEP test outcomes}\label{tep-test-outcomes}
+
+In the 1,800 test runs (335,100 windows), incumbent and fused accuracies
+were 97.58\% and 97.67\%, respectively. Of 2,492 disagreements, 1,934
+met the held-out pair scoring conditions. G1+ and G2 selected identical
+penalties and accepted identical events, giving T1 exactly zero with
+interval {[}0,0{]}. The numerical contrast against the permuted
+descriptor is approximately \(3.4\times10^{-19}\), a floating-point
+rounding artifact; its nominal bootstrap p-value of zero is not a
+finding. The G2 − B3 utility difference was 0.000030 {[}−0.000092,
+0.000155{]} (Holm p = 0.6236).
+
+\textbf{Table 6. TEP utility and binary run harm at the
+development-selected operating point.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Utility
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Corrections accepted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Flips accepted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Runs with flip
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B1 & −0.001635 & 1,039 & 794 & 429 \\
+B3 & +0.000776 & 376 & 58 & 51 \\
+G1+ / G2 & +0.000806 & 376 & 53 & 48 \\
+Oracle & +0.003100 & 1,039 & 0 & 0 \\
+\end{longtable}
+
+\textbf{Table 7. Separately calibrated TEP run-harm targets (identical
+for G1+ and G2).} The test counts are not the calibration counts;
+uncertainty intervals are exact binomial intervals on test runs.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Risk target α
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nominal acceptance fraction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Calibration harms / 1,800
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Test harms / 1,800
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observed test risk (95\% CI)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.10 & 0.55 & 110 & 159 & 8.83\% (7.56--10.24\%) \\
+0.05 & 0.30 & 69 & 72 & 4.00\% (3.14--5.01\%) \\
+0.02 & 0.15 & 13 & 38 & 2.11\% (1.50--2.89\%) \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/tep_certificate.pdf}
+\caption{Test run-harm prevalence against the calibrated risk
+targets. At the 2\% target the observed test point estimate is slightly
+above target; the calibration procedure is probabilistic, not a
+guarantee for every finite test sample.}
+\end{figure}
+
+The source calibration procedure reported certified thresholds at all
+three binary run-harm targets under its assumptions. The test results
+must be reported as observed, including the slight exceedance at α =
+0.02. This does not prove that the target will hold for a particular
+plant, a changed simulator distribution or all future runs. In the
+bounded-window-loss analysis, unrestricted fusion was certified at α =
+0.10 and 0.05 despite negative utility; the bound was insufficient at α
+= 0.02. This demonstrates that choosing a risk estimand is an
+engineering decision, not simply a statistical one.
+
+\section{7. Study C: sequential diagnosis under a restricted sensing
+budget}\label{study-c-sequential-diagnosis-under-a-restricted-sensing-budget}
+
+\subsection{7.1 Scope and retrospective
+replay}\label{scope-and-retrospective-replay}
+
+The AMD extension uses the published TEP release, Causal Chambers and
+LiU-ICE, later adding measured hydraulic data \cite{ref18}. TEP has 52
+process variables. A small subset is freely observed, while optional
+variables can be queried as individual current scalar measurements. A
+paid attempt consumes one unit even when the measurement is unavailable.
+This is retrospective replay of available recorded values, not physical
+activation or intervention. The benchmark schedule is aligned to known
+fault onset; a deployed system would require a separate causal onset
+detector or a schedule independent of that knowledge.
+
+The AMD campaign intentionally uses different partitions from Study B.
+Numeric IDs 201--300 from the training files supply 2,100 fitting
+episodes (21 classes including nominal); 301--325 from the training
+files provide 525 gate episodes; 326--350 from the testing files provide
+525 development episodes. IDs 351--450 remain unused in V6, and 451--500
+are reserved for the final frozen confirmation, totaling 1,050 episodes.
+IDs 1--200 are excluded from this programme. The same numeric ID is
+grouped across faults to reduce pseudo-replication, but the simulator's
+cross-fault seed dependence has not been certified.
+
+The V3.1 models learn from 203,700 causal 20-sample fitting windows. V5
+reconstructs 2,100 episodes into 1,050,000 rows for sequence modelling
+and longer-horizon evaluation. Ordinary replay uses 49 checkpoints; the
+long sensitivity study uses 161 checkpoints spanning roughly 40 hours
+after onset. These are repeated measurements of each episode, not
+independent observations.
+
+\textbf{Table 8. AMD campaign inventory and evolution.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Campaign
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Completed jobs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Key research purpose
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+V1 FAST & 151 & Initial real-data pipeline, masked temporal baselines
+and replay. \\
+Dense V2 & 100 & Denser TCN/GRU models and query headroom. \\
+V3.1 & 1,352 & Rotating fixed control, random streams, early schedules,
+TCN/Transformer and sensor-budget sweeps. \\
+V4 & 807 & Compact summaries, recurrence and lookahead controls. \\
+V5 & 1,818 & Raw-window hybrid, explicit cache, robust training,
+two-query planning and measured datasets. \\
+V6 exploratory & 1,513 & Matched ablations, drift training, routing,
+joint alarms and physical sequence controls. \\
+V6 protected & 360 & Frozen clean/drift/routing evaluation; no
+retraining. \\
+Total & 6,101 & Computational jobs, not 6,101 independent trials. \\
+\end{longtable}
+
+\subsection{7.2 Causal observations and
+state}\label{causal-observations-and-state}
+
+At checkpoint \(t\), let \(w_t\) be a causal local window and \(m_t\)
+its observation mask. Missing values are zero-filled after
+standardization, with the mask supplied to the model. The backbone
+\(F_\theta(w_t,m_t)\) is a temporal convolutional network or
+Transformer. A recurrent adapter ingests this embedding and a cache of
+previously purchased readings. For a paid sensor \(k\), the cache
+contains its most recent successfully acquired value \(\ell_{t,k}\), age
+\(a_{t,k}\) and seen indicator \(s_{t,k}\). A schematic update is
+
+\[z_t=[F_\theta(w_t,m_t),\ell_t,a_t,s_t],\qquad h_t=\operatorname{GRU}(z_t,h_{t-1}). \tag{8}\]
+
+The diagnostic head combines the local backbone with a learned recurrent
+residual. A separate conditional Gaussian head predicts candidate
+readings from the observed diagnostic representation; auxiliary heads
+support detection and forecast metrics. A hypothetical query never
+receives unobserved ground-truth values before the selection step. After
+an actual attempted query, the acquired value, mask and cache are
+updated if available. Time-varying masks and sensor ages prevent
+interpreting an old paid value as a contemporaneous measurement.
+
+V6's NoCache variant supplies zero values, unit ages and false seen
+flags in the explicit cache while retaining the local paid history and
+recurrent state. NoRec resets the recurrent state at each checkpoint,
+retaining the explicit cache and local window. CacheControl uses the
+same warm start and continued training. The matched contrasts isolate
+the explicit interface and persistent recurrent state as implemented,
+not all forms of memory. In particular, NoCache can remember information
+through the hidden state and raw window.
+
+\subsection{7.3 Acquisition policies and conditional
+lookahead}\label{acquisition-policies-and-conditional-lookahead}
+
+The fixed control rotates through eligible channels and the random
+control samples eligible channels. Entropy-based and decision-based
+policies use predicted candidate values and posterior changes. A generic
+conditional information surrogate for a sensor \(k\) is
+
+\[\widehat{I}_k=H\!\left(\sum_l\omega_l p(Y\mid O_t,x_{k,l})\right)-\sum_l\omega_l H[p(Y\mid O_t,x_{k,l})], \tag{9}\]
+
+where \(x_{k,l}\) are hypothetical readings drawn or constructed from
+the conditional measurement model and \(\omega_l\) their normalized
+weights. This is an approximate predictive entropy score; it is not
+certified expected information gain under the actual joint distribution.
+Decision-aware scores use model confidence and should not be confused
+with expected correctness.
+
+The V5 two-query policy shortlists three candidate channels, integrates
+three hypothetical first-query outcomes and scores a second purchase
+conditional on each outcome. The actual second acquisition is selected
+after the first observed reading. The search concerns two purchases at
+the same checkpoint rather than an optimal policy over future time.
+Matched fixed and entropy policies use the same paired schedule and
+acquisition count. The long-horizon comparison uses the same development
+groups, not a new dataset.
+
+\subsection{7.4 Corruption-aware training and observable-quality
+routing}\label{corruption-aware-training-and-observable-quality-routing}
+
+Sensor noise, random dropout and whole-channel outage are introduced on
+observed signal values in the exploratory design. RobustControl
+continues the existing robust training with these masks. Drift training
+starts from the same robust model and additionally injects training-only
+ramp and step shifts. The V6 augmentation draws an active mask with
+probability 0.55 and a Gaussian per-channel slope with standard
+deviation 0.65 in normalized units, modulating a ramp and a randomly
+timed step. The augmentation is evaluated against an equally continued
+robust control on the development partition.
+
+The adaptive router uses only free-channel missingness and observed
+first differences. Let \(q_t\) be the sum of the missing fraction and
+mean absolute valid adjacent difference. With threshold \(\vartheta\)
+and fixed sharpness 12, the robust-expert mixing weight is
+
+\[g_t=\operatorname{sigmoid}(12(q_t-\vartheta)),\quad
+p_t=(1-g_t)p_{\mathrm{clean},t}+g_t p_{\mathrm{drift},t}. \tag{10}\]
+
+The router does not receive the true corruption label or hidden
+readings. The clean expert is the V5 memory model and the robust expert
+is the V6 drift-trained model. Hypothetical measurements are predicted
+with the robust conditional head. Thresholds are chosen from \{0.05,
+0.15, 0.30, 0.50, 0.80, 1.20\} on gate data, using equal-weight final
+accuracy across the five conditions and budget zero. The final protected
+protocol freezes the selected thresholds, exact numeric IDs, run hash
+and 24 checkpoint digests. Thresholds were 0.05 or 0.15 for eight free
+channels and 0.30 for sixteen.
+
+\subsection{7.5 Physical-sequence
+models}\label{physical-sequence-models}
+
+The physical extension uses the same published measured sources, with a
+masked local or recurrent model operating within each fixed window. The
+next-checkpoint forecast is an auxiliary learning target. Physical
+replay reveals only current measured scalar values when acquired; state
+is reset between windows and is not carried across full recordings. A
+Causal Chambers projection derived from structural signatures is
+compared with shuffled and identity projections. It is a graph-based
+inductive bias, not a verified solution of mass, energy or dynamical
+equations.
+
+The hydraulic dataset contains 2,205 measured 60-second load cycles.
+Four separate targets represent cooler, valve, pump and accumulator
+condition. Fourteen actual sensor channels are retained, while the three
+virtual efficiency/power signals are removed. Each raw signal is reduced
+to one-second means. Entire contiguous condition blocks are assigned to
+training or development with class coverage. Neighboring blocks may
+remain dependent and physical labels or schedule proxies could leak
+information; unusually high valve accuracy is therefore flagged for
+verification.
+
+For all six measured tasks, the class-balanced robust variant uses
+inverse square-root class-frequency weighting and corruption
+augmentation. It cannot isolate the effect of weighting separately from
+robust training. The local control resets state; the memory model
+retains state within each window; full-sensor models are independently
+trained references, not guaranteed performance ceilings.
+
+\textbf{Table 9. Measured sequence datasets in the AMD extension.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset / target
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Train
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Development
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Classes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Train / dev groups
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Causal Chambers & 1,450 & 1,000 & 20 & 29 / 20 recordings \\
+LiU-ICE & 35,680 & 16,213 & 4 & 20 / 19 recordings \\
+Hydraulic cooler & 1,425 & 780 & 3 & 146 / 48 blocks \\
+Hydraulic valve & 1,425 & 780 & 4 & 146 / 48 blocks \\
+Hydraulic pump & 1,425 & 780 & 3 & 146 / 48 blocks \\
+Hydraulic accumulator & 1,425 & 780 & 4 & 146 / 48 blocks \\
+\end{longtable}
+
+LiU-ICE in this AMD adapter has four classes (nominal, f\_pic, f\_pim,
+f\_waf); it is not the same five-class study reported in Study A. The
+four hydraulic targets share the same measurement cycles and must not be
+counted as four independent external cohorts.
+
+\subsection{7.6 Implementation, freeze and statistical
+analysis}\label{implementation-freeze-and-statistical-analysis}
+
+The MI300X campaign used ROCm PyTorch, with recorded GPU, software
+versions, staged data manifests and job-completion records. The V6 run
+contains 144 training jobs and 3,270 scheduled epochs, plus evaluations
+and joint analysis. A GRU hidden-state layout incompatibility in the
+MIOpen library was repaired by making two sliced hidden states
+contiguous. The change was recorded before protected evaluation;
+completed job outputs were preserved. A CPU audit rechecked both
+compressed archives against their inventory, their internal SHA-256
+manifests, the run and protocol hashes, the patched code hash, all job
+identifiers and 3,038 unchanged exploratory files. This audit validates
+stored metrics and their consistency, not the missing full checkpoint
+and raw trace bytes.
+
+For confirmation, the design is fully crossed: two backbones, two
+free-sensor counts, three seeds, three expert variants, five conditions
+and two budgets (0 and 5). All 360 combinations are retained. Final
+accuracy is the fraction of correct labels at the last checkpoint;
+trajectory accuracy is the mean across the replay trajectory. For each
+comparison, metrics are paired by numeric group; the 50 group-level
+contrasts are averaged across the matched configurations and requested
+conditions, then resampled jointly 20,000 times with replacement.
+Percentile 95\% intervals are descriptive uncertainty summaries; no
+familywise hypothesis testing or external generalization claim is made.
+Equal weighting of the five conditions is a benchmark convention rather
+than a statement of field prevalence. Training seeds share the same
+group sets and are not counted as independent plant samples.
+
+\section{8. Study C exploratory
+results}\label{study-c-exploratory-results}
+
+\subsection{8.1 Evolution of acquisition and
+memory}\label{evolution-of-acquisition-and-memory}
+
+The early V2 configurations with 33 free channels were close to
+saturation: reported final accuracy for the TCN with no acquisition was
+92.46\%, compared with 92.30\% for entropy acquisition at five. The V3.1
+free-sensor sweep showed that paid acquisitions were most helpful in
+restrictive regimes, and had little or inconsistent marginal benefit in
+well-observed settings. V4 recurrence on compact summaries improved
+performance over reset-state controls, but the change in local
+representation reduced comparability with the raw-window baseline. V5
+restored raw windows and added recurrence, paid-evidence memory and
+corruption-aware training. The original three-seed matched controls
+indicate stronger ordinary recurrence effects than incremental
+query-policy effects.
+
+\textbf{Table 10. V5 raw-window exploratory clean final accuracy (\%),
+budget five, entropy acquisition.} Means over three seeds; these are
+development results, not frozen independent test estimates.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Backbone / free sensors & No-memory base & Memory & Robust \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TCN -- 8 & 74.92 & 81.90 & 79.81 \\
+TRANSFORMER -- 8 & 80.32 & 86.92 & 84.32 \\
+TCN -- 16 & 89.21 & 93.52 & 82.67 \\
+TRANSFORMER -- 16 & 88.95 & 94.86 & 89.52 \\
+TCN -- 24 & 92.06 & 95.11 & 94.16 \\
+TCN -- 33 & 91.81 & 95.62 & 94.10 \\
+\end{longtable}
+
+The V5 same-checkpoint planner did not produce a stable advantage over
+entropy acquisition. Across 72 matched comparisons, it recorded 28 wins,
+16 ties and 28 losses (a win is higher final accuracy). Long-horizon
+comparisons were essentially identical. These results suggest that the
+more elaborate planning computation does not justify a claim of superior
+sequential decision-making. The V6 acquisition comparison therefore
+retained entropy and fixed zero-budget policies rather than carrying all
+exploratory mechanisms into protected evaluation.
+
+\subsection{8.2 Explicit cache versus
+recurrence}\label{explicit-cache-versus-recurrence}
+
+V6 uses the matched warm-started controls to address a key attribution
+question. Across two architectures, two sensor counts and three seeds,
+the mean clean final accuracy at budget five is 89.79\% for
+CacheControl, 89.94\% with the explicit cache disabled and 83.98\% with
+recurrent state reset. The approximately 5.81 percentage-point decrease
+when resetting recurrence is much larger than the difference
+attributable to the explicit cache. NoCache retaining local history and
+recurrent state explains why disabling only the cache does not remove
+all prior evidence.
+
+\textbf{Table 11. Matched V6 memory ablations: clean development final
+accuracy (\%).}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Configuration & Cache control & No explicit cache & No recurrence \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TCN -- 8 & 81.84 & 81.65 & 76.25 \\
+TRANSFORMER -- 8 & 87.49 & 87.81 & 81.08 \\
+TCN -- 16 & 94.29 & 94.22 & 88.63 \\
+TRANSFORMER -- 16 & 95.56 & 96.06 & 89.97 \\
+\end{longtable}
+
+The full-information reference improves from 85.84\% in V5 to 93.78\% in
+V6 after stronger warm-started training. Some restricted configurations
+exceed this number, including the sixteen-free Transformer control. Full
+information therefore denotes an observation regime and reference model,
+not an empirical or theoretical accuracy upper bound.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{atlas_figures/17_v6_cache_recurrence_paired.pdf}
+\caption[Explicit cache and temporal recurrence ablations]{Explicit cache and temporal recurrence ablations. Matched results distinguish ordinary temporal recurrence from explicit paid-evidence caching. The no-cache effect is near zero, whereas no-recurrence is consistently harmful.}
+\label{fig:atlas17}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz.\par}
+\end{figure}
+
+\subsection{8.3 Drift robustness against an equally trained robust
+control}\label{drift-robustness-against-an-equally-trained-robust-control}
+
+The drift-augmented model improves drift accuracy from 46.63\% to
+74.54\% in the matched exploratory comparison (+27.91 percentage
+points). Under noise, dropout and outage it performs worse than the
+matched RobustControl, and clean accuracy declines. Routing recovers
+some clean performance but is not uniformly superior. The drift-specific
+improvement is strong evidence for this particular augmentation under
+the benchmark corruption; it does not establish a general online
+correction mechanism.
+
+\textbf{Table 12. V6 matched exploratory corruption accuracy (\%),
+budget five.}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Condition & Robust control & Drift-trained & Routed \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Clean & 85.86 & 82.52 & 87.19 \\
+Noise & 76.49 & 74.38 & 74.37 \\
+Dropout & 82.73 & 78.21 & 78.13 \\
+Outage & 73.67 & 71.05 & 70.67 \\
+Drift & 46.63 & 74.54 & 73.35 \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/matched_robustness.pdf}
+\caption{Matched exploratory robust control and drift
+augmentation. The robust-control comparison is not repeated on protected
+groups in the frozen V6 design.}
+\end{figure}
+
+\subsection{8.4 Measured-sequence performance and physical-model
+limitations}\label{measured-sequence-performance-and-physical-model-limitations}
+
+The measured physical results vary sharply by task. Temporal memory
+modestly improves LiU-ICE (62.86\% vs 60.40\% accuracy) and the
+hydraulic accumulator (57.91\% vs 41.84\%). The valve task exhibits a
+large apparent gain to 99.32\%, from 65.34\% for the local control.
+Because the hydraulic conditions are structured in contiguous blocks,
+this extreme result should remain exploratory pending a feature/split
+audit. Conversely, on hydraulic pump diagnosis, recurrence reduces
+accuracy from 85.94\% to 68.63\%. Class-balanced robust training does
+not consistently improve macro F1. These differences argue against
+assuming that all physical tasks benefit from the same temporal
+architecture.
+
+\textbf{Table 13. Measured-sequence development results, sensitivity
+acquisition budget two, three-seed means.} Each cell is accuracy / macro
+F1 in percent.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Benchmark & Local control & Temporal memory & Balanced + robust \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Chambers & 32.87 / 23.60 & 33.20 / 23.88 & 34.37 / 25.11 \\
+LiU-ICE & 60.40 / 51.44 & 62.86 / 55.11 & 58.91 / 50.11 \\
+Cooler & 93.25 / 93.80 & 93.80 / 94.24 & 93.89 / 94.67 \\
+Valve & 65.34 / 19.76 & 99.32 / 99.03 & 98.50 / 98.09 \\
+Pump & 85.94 / 71.67 & 68.63 / 57.60 & 75.68 / 54.07 \\
+Accumulator & 41.84 / 26.24 & 57.91 / 41.73 & 41.24 / 25.47 \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/physical_macro_f1.pdf}
+\caption{Measured benchmark macro F1. Targets share physical
+source data; repeated windows and the four hydraulic labels are not
+independent cohorts.}
+\end{figure}
+
+The exploratory graph-signature projection also does not establish a
+consistent advantage over simpler identity and shuffled controls. It
+should be described as a tested inductive bias rather than a validated
+mechanistic model. No validated online drift-correction algorithm or
+physical law constraint was implemented in V6. The physical tasks do not
+inherit the formal TEP certificate.
+
+\subsection{8.5 Joint detection and
+revision}\label{joint-detection-and-revision}
+
+A gate-selected grid over detector threshold and revision stability is
+evaluated on the clean development groups without paid acquisition. It
+selects the candidate maximizing detection sensitivity minus nominal
+false alarms on gate data. The implemented unrestricted comparison uses
+threshold zero and stability one, so the prediction is forced into a
+non-nominal fault class. Its 100\% nominal false alarm rate is a
+consequence of this deliberately unrestricted comparator, not the
+nominal false-alarm performance of an ordinary multiclass classifier.
+
+\textbf{Table 14. V6 joint detection/revision trade-off (12
+configurations, development).}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Metric & Unrestricted control & Joint mechanism \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Final accuracy & 86.92\% & 81.33\% \\
+Trajectory accuracy & 77.88\% & 75.91\% \\
+Nominal false alarm rate & 100.00\% & 10.92\% \\
+Detection sensitivity & 100.00\% & 81.79\% \\
+Mean harmful revision count & 264.25 & 341.83 \\
+\end{longtable}
+
+Although the controlled mechanism reduces false alarms in this
+comparison, it reduces final and trajectory accuracy and increases the
+implemented harmful-revision count. It is a trade-off and a negative
+finding for a broad reliability claim, not evidence of a safety
+certificate.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{atlas_figures/24_joint_alarm_revision_tradeoff.pdf}
+\caption[Joint detection and revision trade-off]{Joint detection and revision trade-off. Each line connects the same configuration. Alarm reductions do not imply fewer harmful revisions; this is not a formal safety certificate.}
+\label{fig:atlas24}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz, joint\_detection\_revision/*.json.\par}
+\end{figure}
+
+\section{9. Study C frozen
+confirmation}\label{study-c-frozen-confirmation}
+
+\subsection{9.1 Protocol compliance and main
+outcome}\label{protocol-compliance-and-main-outcome}
+
+The frozen manifest names all 12 architecture/sensor/seed
+configurations, selected gate thresholds and 24 checkpoint hash records.
+The final confirmation uses only numeric IDs 451--500. A complete audit
+of the compact archive found 1,873 distinct completed V6 jobs, 360
+protected combinations, one recovered historical failed attempt and no
+incomplete attempts. The protected archive includes 18,000 group-level
+metric records (360 configurations × 50 groups). No selection on
+protected outcomes is reported. The exploratory and confirmation compact
+archives share the same frozen protocol and run configuration. The
+latter contains the complete exploration plus the protected results.
+
+\textbf{Table 15. Protected final accuracy (\%), five paid acquisition
+attempts.} Each condition averages 12 architecture/sensor/seed
+configurations; the overall mean weights five conditions equally.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Condition & Clean model & Drift-trained & Routed \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Clean & 89.80 & 82.49 & 88.00 \\
+Noise & 36.25 & 74.63 & 74.57 \\
+Dropout & 43.70 & 78.44 & 78.40 \\
+Outage & 40.65 & 71.67 & 71.50 \\
+Drift & 25.87 & 75.21 & 73.47 \\
+Overall & 47.25 & 76.49 & 77.19 \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/protected_accuracy.pdf}
+\caption{Protected TEP numeric-group confirmation with five
+paid attempts. The clean expert is highly susceptible to corruption;
+drift augmentation and routing improve robustness under the tested
+conditions.}
+\end{figure}
+
+The clean model attains 89.80\% under clean operation but only 25.87\%
+under sensor drift. Drift augmentation achieves 75.21\% in the latter
+condition, while the routed mixture reaches 73.47\%. Overall, routing
+has the highest equal-condition mean, 77.19\% compared with 76.49\% for
+drift-trained and 47.25\% for the clean expert. The routed model
+recovers clean performance (88.00\% versus 82.49\% for the drift expert)
+while giving up part of the latter's corrupted-condition accuracy. It is
+not an unconditional improvement: across 60 matched
+condition/configuration comparisons, it has 21 wins, 9 ties and 30
+losses versus the drift expert.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{atlas_figures/25_protected_accuracy_trajectories.pdf}
+\caption[Protected diagnostic trajectories]{Protected diagnostic trajectories. Shaded regions are observed configuration ranges, not confidence intervals. Temporal averaging reveals differences that a final-checkpoint metric misses.}
+\label{fig:atlas25}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz, 12 matched configurations per curve.\par}
+\end{figure}
+
+\subsection{9.2 Paired uncertainty and architecture
+sensitivity}\label{paired-uncertainty-and-architecture-sensitivity}
+
+\textbf{Table 16. Paired descriptive protected contrasts (percentage
+points).} Intervals are obtained by jointly resampling the 50 numeric
+groups 20,000 times, not by treating configurations, seeds or windows as
+independent.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Contrast & Mean gain & 95\% descriptive interval \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Drift vs clean, drift condition & +49.34 & {[}48.44, 50.23{]} \\
+Route vs clean, all conditions & +29.94 & {[}29.39, 30.50{]} \\
+Route vs drift, clean condition & +5.51 & {[}5.10, 5.90{]} \\
+Route vs drift, all conditions & +0.70 & {[}0.55, 0.84{]} \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth,height=\textheight]{figures/protected_effects.pdf}
+\caption{Paired protected effect sizes for selected contrasts.
+The small group-bootstrap intervals are conditional on the fixed numeric
+group set and benchmark design; they are not external-deployment
+confidence bounds.}
+\end{figure}
+
+The large drift-versus-clean effect is consistent across both backbones
+and both free-sensor counts. This protected comparison is not the same
+as the development matched RobustControl comparison: the frozen
+reference is the V5 clean memory expert, not an equally continued robust
+model. A causal interpretation specifically attributing the entire
+49.34-point gain to the drift augmentation alone is therefore not
+warranted. The matched exploratory contrast supports a more specific
+attribution within development data.
+
+\textbf{Table 17. Protected final accuracy under drift by architecture,
+budget five (\%).}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Configuration & Clean & Drift-trained & Routed \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TCN -- 8 & 25.08 & 69.21 & 68.86 \\
+TRANSFORMER -- 8 & 25.65 & 79.81 & 79.62 \\
+TCN -- 16 & 23.43 & 70.76 & 67.65 \\
+TRANSFORMER -- 16 & 29.30 & 81.05 & 77.75 \\
+\end{longtable}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{atlas_figures/31_protected_routing_condition_strip.pdf}
+\caption[Routing versus the drift expert across conditions]{Routing versus the drift expert across conditions. Dots are 12 matched configurations per condition, diamonds are means. The clean advantage dominates the modest equally weighted overall routing gain.}
+\label{fig:atlas31}
+\par\smallskip{\footnotesize\raggedright Evidence: protected\_jobs.csv.\par}
+\end{figure}
+
+\subsection{9.3 Marginal effect of paid
+acquisitions}\label{marginal-effect-of-paid-acquisitions}
+
+The five-attempt budget yields modest gains over no paid attempts. The
+actual final cost is exactly zero for the zero-budget reports and five
+for the five-budget reports. Costs are unit counts rather than currency,
+energy, measurement delay or monetary sensor costs. The contrast changes
+the policy as well as the budget (fixed zero versus entropy five), so it
+cannot isolate entropy selection relative to an equally costly optimized
+static policy. For the routed model, the overall final accuracy rises
+only 1.06 percentage points.
+
+\textbf{Table 18. Protected performance averaged over all conditions and
+configurations.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accuracy B=0 (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accuracy B=5 (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Δ (pp)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Trajectory B=5 (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Clean & 46.63 & 47.25 & +0.62 & 44.75 \\
+Drift-trained & 75.33 & 76.49 & +1.16 & 68.44 \\
+Routed & 76.13 & 77.19 & +1.06 & 69.70 \\
+\end{longtable}
+
+Routing improves budget-five trajectory accuracy by 1.26 points relative
+to the drift-trained expert. The protected data therefore support a
+specific interpretation: the dominant effect is training robustness;
+routing provides a small average gain by reducing the clean-condition
+cost of robust training; paid sensing contributes less under the tested
+schedules.
+
+
+\subsection*{Additional diagnostics beyond final accuracy}
+The full protected factorial matrix and lower-tail numeric-group summaries are provided in \hyperref[app:expanded]{Appendix E}. The additional analysis shows that acquisition does not improve every matched setting, and routing's benefit depends on operating prevalence. In particular, the unrestricted argmax nominal alarm rate remains high even when most faulty episodes trigger a nonzero prediction. The stronger isolation results therefore do not establish operational alarm reliability. \hyperref[app:implementation]{Appendix F} sets out the replay algorithm, the scope of Study B's risk-control argument and the evidence needed before submission.
+
+\section{10. Integrated discussion}\label{integrated-discussion}
+
+\subsection{10.1 What the studies collectively
+establish}\label{what-the-studies-collectively-establish}
+
+The original physics-prior gate was designed to improve transfer for
+rare and unseen disagreement pairs. Its principal theoretical motivation
+remains sound: informative descriptors can improve finite-sample
+shrinkage. But the empirical superiority test fails, and the simple
+plug-in gate is competitive or stronger. This is a substantive negative
+result, not a failure of the experimental design. It identifies the
+difference between having physically meaningful descriptors and
+demonstrating incremental diagnostic value over well-controlled
+statistical features.
+
+The separate TEP certificate shows that a gate can be calibrated for an
+explicit binary run-harm objective without establishing a descriptor
+advantage. The same calibration outcomes for G1+ and G2 indicate that
+descriptor complexity is unnecessary for this result. The slight test
+exceedance at the strictest target reinforces the probabilistic nature
+of the guarantee. The result applies to the fixed risk definition and
+the modeled run population, conditional on independence assumptions; it
+does not certify real plant operation.
+
+The later AMD work asks why budget-constrained diagnosis improves under
+corrupted observations. The matched cache and recurrence controls show
+that persistent recurrent state matters more than the explicit
+value-age-seen cache in the studied settings. Drift augmentation
+addresses a particular systematic shift where the initial robust
+training is weak; it does not improve every corruption. Adaptive mixing
+recovers clean performance and preserves much, but not all, of the
+robust expert's advantage. The protected results provide evidence within
+the reserved numeric groups, not an independent plant deployment.
+
+These three observations point to a common design principle: separate
+the value of additional observations from the value of model
+architecture, training distribution and decision calibration. A complex
+diagnostic stack can appear to improve overall accuracy because several
+ingredients change simultaneously. The matched controls reveal which
+ingredients are genuinely useful and where more complicated mechanisms
+have no demonstrable advantage.
+
+\subsection{10.2 Practical implications}\label{practical-implications}
+
+For engineering decision support, a strong posterior baseline and a
+matched non-physical transfer gate should be established before
+investing in detailed structural descriptors. If the problem requires a
+bounded probability of harmful changes, the risk unit should be an
+entire independently sampled run or recording, rather than a single
+window. Threshold selection and evaluation should be separated. The cost
+of sensing should be measured explicitly; a five-attempt budget with a
+one-point accuracy gain may not be worthwhile if real measurements
+impose substantial latency or financial cost.
+
+For corrupted-sensor operation, augmentation should reflect plausible
+degradation modes and should be compared against equally trained
+controls. A quality-aware router is useful when the robust model
+sacrifices clean accuracy, but may fail if the observable proxy does not
+discriminate corruption regimes. The evaluation should include
+class-specific metrics and real operating shifts. Large accuracy gains
+on one physical task should not be generalized to other tasks without
+reviewing feature availability, recording identity and split structure.
+
+\subsection{10.3 Claims and hypothesis
+register}\label{claims-and-hypothesis-register}
+
+\textbf{Table 19. Outcome of the principal research questions.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Defensible conclusion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Physics-prior transfer (H1) & Primary near-null & No demonstrated
+superiority over the frozen class-sharing comparator. \\
+Scarcity hypothesis (H2) & Not supported & Learning-curve pattern is
+suggestive but uncertain. \\
+Descriptor sensitivity & Mixed & Structural placebo contrast
+descriptive; statistical block does not establish benefit. \\
+Engine shift (H5) & Relative-gap pass & Absolute cycle-shift utility
+remains negative. \\
+Physical empirical harm & Descriptive positive & Fewer recordings with
+flips than always fusing; no physical certificate. \\
+TEP run harm & Conditional calibration result & Risk targets certified
+by the separate LTT procedure under run assumptions; test outcomes
+reported exactly. \\
+Explicit paid cache & Near-null incremental effect & Local history and
+recurrence can retain evidence without this interface. \\
+Temporal recurrence & Matched exploratory benefit & Strong TEP
+improvement; heterogeneous measured tasks. \\
+Drift augmentation & Strong exploratory gain; protected robust-vs-clean
+improvement & Drift resistance improves, with trade-offs in other
+regimes. \\
+Adaptive routing & Modest protected overall gain & Main benefit is clean
+performance recovery. \\
+Two-query planning & Near-null on development & No consistent
+superiority at matched cost. \\
+Physics graph / joint certificate & Not established & No universal graph
+gain; joint revision mechanism has trade-offs. \\
+\end{longtable}
+
+\section{11. Threats to validity and required publication
+checks}\label{threats-to-validity-and-required-publication-checks}
+
+\textbf{Internal validity and dependence.} Study A's Chamber development
+blocks share recordings, which can retain identity effects; the outer
+recording partition is the key protection. The original V4B split lacks
+independent-recording validation. Study C's numeric groups are disjoint
+by ID, but cross-fault simulation seed independence has not been
+certified. Multiple seeds, query budgets, conditions and checkpoints
+share episodes. Group bootstrap resampling is appropriate as a
+descriptive paired analysis; it cannot demonstrate independence or
+quantify domain shift. A seed-generation audit is required before
+stronger inferential language is used.
+
+\textbf{Feature and partition leakage.} Study A includes explicit input
+whitelists, group guards and training-only feature estimation. Study C
+uses separate adapters. Its measured benchmark inventory and
+group-overlap check are necessary but not sufficient for a full audit.
+The hydraulic valve result is unusually high and must be checked for
+class proxies, correlated condition schedules, preprocessing leakage,
+recording identity and block dependence. The physical results should be
+treated as development evidence until those checks are independently
+reproduced. The late addition of hydraulic data is not covered by the
+original V8 freeze.
+
+\textbf{Construct validity.} Utility with β = 2 is a specific proxy for
+diagnostic harm. Binary run harm is not equivalent to machinery safety
+or severity-weighted loss. An onset-aligned retrospective acquisition
+schedule does not demonstrate deployable detection. Equal condition
+weighting is not a field distribution. Unit query counts omit energy,
+price and latency. A learned forecasting head is not a mechanistic world
+model, and graph projection is not a physical-law constraint.
+
+\textbf{External validity.} TEP is a published simulated process; its
+results do not establish real plant robustness. The Chamber is a
+controlled physical testbed and not a representative industrial plant.
+LiU-ICE engine recordings and hydraulic cycles are measured but have
+limited operating regimes and group counts. No blind SafeProcess 2027
+submission or external production trial has been completed. The original
+project plan includes such an evaluation, and it should remain future
+work rather than a result.
+
+\textbf{Statistical interpretation.} The frozen primary near-null
+outcome is retained. The later V6 analyses are exploratory or held-out
+numeric-group confirmation, not retroactive protocol registration. The
+protected design does not include the equal-training RobustControl
+reference, so drift-versus-clean gains cannot isolate augmentation from
+all training differences. The selected paired descriptive intervals are
+not multiplicity-adjusted, and the number of experimental jobs cannot be
+substituted for statistical sample size.
+
+\textbf{Reproducibility.} Compact evidence archives were verified, but
+actual raw traces and model checkpoint files are absent from the compact
+package. Their hashes can be matched to completion records, not
+independently validated from those records alone. The full V2 archive
+was truncated; its readable compact metrics archive is retained. Source
+code and exact patch provenance are available, while a clean-clone full
+rerun and off-instance private archive still need author verification.
+The original proposal's historical KG and V4A evidence has unresolved
+provenance. The current manuscript is a review draft, not a declaration
+that these issues have been resolved.
+
+\section{12. Conclusion}\label{conclusion}
+
+MICoRe-FUSE evaluates sensor-augmented fault diagnosis as a selective
+decision under uncertainty. The primary held-out-pair study finds no
+reliable incremental advantage for the hierarchical physics-informed
+gate against matched class-sharing and statistical alternatives, despite
+a plausible finite-sample shrinkage mechanism. A simple posterior rule
+remains a strong comparator. Separate TEP risk calibration provides a
+concrete binary run-harm result under explicit assumptions and
+demonstrates that risk control is possible without a descriptor-specific
+performance gain. The later budgeted sequential study finds large
+protected improvements in corruption robustness with drift-aware
+training, modest gains from observable-quality routing, and
+substantially greater attribution to recurrent state than to the
+explicit paid-evidence cache. Active sensing and more elaborate planning
+offer limited incremental benefits under the studied budgets; physical
+sequence results are task dependent.
+
+The central conclusion is not that physical knowledge or additional
+sensing is ineffective. It is that their contribution must be
+demonstrated against appropriate controls and bounded by the population,
+risk and operational definitions actually evaluated. Future work should
+confirm simulator independence, audit measured-data splits, compare
+robust training controls on a new prespecified holdout, and test the
+approach on independently collected operational data. These tasks should
+be completed without retuning on the now-open V6 protected groups.
+
+\section{Data and code availability}\label{data-and-code-availability}
+
+The original study source, frozen protocol, dated decisions and result
+files are in the MICoRe repository:
+\url{https://github.com/bnssaanirudh/MICoRe}. Original study evidence
+was reopened at commit
+\texttt{443653f258bdaf7a145c71d292ccebf2688ba4bf}. The AMD research
+extension is in pull request 4 and the branch
+\texttt{research/amd-v6-evidence}:
+\url{https://github.com/bnssaanirudh/MICoRe/pull/4}. The precise
+availability of all remote binary and split archives should be checked
+against the local package before journal submission. Published source
+datasets are identified by \cite{ref14,ref15,ref16,ref17,ref18}; raw redistribution is not
+assumed. The local compact evidence package contains the original
+metrics, frozen manifest and source versions, with a CPU verification
+and summarization script. Full weights and traces are to be deposited
+privately with a durable checksum manifest; source dataset licenses and
+any public artifact restrictions should be reviewed before release.
+
+\section{Declarations}\label{declarations}
+
+\textbf{Author contributions:} both named authors must confirm the final
+CRediT contribution taxonomy, affiliation details, author order and
+approval before submission. The project repository identifies both
+authors as team members; individual contributions are not inferred
+beyond the recorded work.
+
+\textbf{Funding and resources:} the AMD Instinct MI300X experimental
+campaign used GPU compute credits. The precise provider, sponsorship
+terms, amount to disclose and any formal funding statement require
+confirmation. No competing-interest statement is asserted on behalf of
+either author without confirmation.
+
+\textbf{Ethics and competing interests:} the studies use existing
+engineering datasets and simulator measurements rather than a
+human-participant experiment. Authors should confirm institutional
+requirements and declare any competing interests. AI-assisted drafting,
+coding and analysis should be disclosed according to the target
+journal's policy; authors are responsible for checking all results, code
+and claims.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{ref1}
+Eriksson, D., Frisk, E., and Krysander, M. (2013). A method for
+quantitative fault diagnosability analysis of stochastic linear
+descriptor models. Automatica, 49(6), 1591--1600.
+
+\bibitem{ref2}
+Frisk, E., Krysander, M., and Åslund, J. (2009). Sensor
+placement for fault isolation in linear differential-algebraic systems.
+Automatica, 45(2), 364--371.
+\url{https://doi.org/10.1016/j.automatica.2008.08.013}.
+
+\bibitem{ref3}
+Jung, D., Dong, Y., Frisk, E., Krysander, M., and Biswas, G.
+(2020). Sensor selection for fault diagnosis in uncertain systems.
+International Journal of Control, 93(3), 629--639.
+\url{https://doi.org/10.1080/00207179.2018.1484171}.
+
+\bibitem{ref4}
+Frisk, E., Krysander, M., and Jung, D. (2017). A toolbox for
+analysis and design of model based diagnosis systems for large scale
+models. IFAC-PapersOnLine, 50(1), 3287--3293.
+\url{https://doi.org/10.1016/j.ifacol.2017.08.504}.
+
+\bibitem{ref5}
+Jung, D., Ng, K. Y., Frisk, E., and Krysander, M. (2018).
+Combining model-based diagnosis and data-driven anomaly classifiers for
+fault isolation. Control Engineering Practice, 80, 146--156.
+\url{https://doi.org/10.1016/j.conengprac.2018.08.013}.
+
+\bibitem{ref6}
+Yan, S., Xiong, Y., Kundu, K., Yang, S., Deng, S., Wang, M.,
+Xia, W., and Soatto, S. (2021). Positive-congruent training: towards
+regression-free model updates. CVPR, 14294--14303.
+\url{https://doi.org/10.1109/CVPR46437.2021.01407}.
+
+\bibitem{ref7}
+Träuble, F., von Kügelgen, J., Kleindessner, M., Locatello, F.,
+Schölkopf, B., and Gehler, P. (2021). Backward-compatible prediction
+updates: a probabilistic approach. NeurIPS. arXiv:2107.01057.
+
+\bibitem{ref8}
+Lai, Y., Mansimov, E., Xie, Y., and Zhang, Y. (2023). Improving
+prediction backward-compatibility in NLP model upgrade with gated
+fusion. Findings of EACL, 1010--1022.
+\url{https://doi.org/10.18653/v1/2023.findings-eacl.74}.
+
+\bibitem{ref9}
+Mozannar, H., and Sontag, D. (2020). Consistent estimators for
+learning to defer to an expert. ICML, PMLR 119, 7076--7087.
+
+\bibitem{ref10}
+Jitkrittum, W., Gupta, N., Menon, A. K., Narasimhan, H., Rawat,
+A. S., and Kumar, S. (2023). When does confidence-based cascade deferral
+suffice? NeurIPS. arXiv:2307.02764.
+
+\bibitem{ref11}
+Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I.,
+and Lei, L. (2025). Learn then test: calibrating predictive algorithms
+to achieve risk control. Annals of Applied Statistics, 19(2),
+1641--1662. \url{https://doi.org/10.1214/24-AOAS1998}.
+
+\bibitem{ref12}
+Angelopoulos, A. N., Bates, S., Fisch, A., Lei, L., and
+Schuster, T. (2024). Conformal risk control. ICLR.
+
+\bibitem{ref13}
+Barber, R. F., Candès, E. J., Ramdas, A., and Tibshirani, R. J.
+(2023). Conformal prediction beyond exchangeability. Annals of
+Statistics, 51(2), 816--845. \url{https://doi.org/10.1214/23-AOS2276}.
+
+\bibitem{ref14}
+Gamella, J. L., Peters, J., and Bühlmann, P. (2025). Causal
+chambers as a real-world physical testbed for AI methodology. Nature
+Machine Intelligence, 7, 107--118.
+\url{https://doi.org/10.1038/s42256-024-00964-x}.
+
+\bibitem{ref15}
+Jung, D., Frisk, E., and Krysander, M. (2024). The LiU-ICE
+benchmark: an industrial fault diagnosis case study. arXiv:2408.13269.
+Benchmark data: Linköping University, diagnostic competition site.
+
+\bibitem{ref16}
+Downs, J. J., and Vogel, E. F. (1993). A plant-wide industrial
+process control problem. Computers \& Chemical Engineering, 17(3),
+245--255. \url{https://doi.org/10.1016/0098-1354(93)80018-I}.
+
+\bibitem{ref17}
+Rieth, C. A., Amsel, B. D., Tran, R., and Cook, M. B. (2017).
+Additional Tennessee Eastman Process Simulation Data for Anomaly
+Detection Evaluation. Harvard Dataverse, V1.
+\url{https://doi.org/10.7910/DVN/6C3JR1}.
+
+\bibitem{ref18}
+Helwig, N., Pignanelli, E., and Schütze, A. (2018). Condition
+monitoring of hydraulic systems. UCI Machine Learning Repository.
+\url{https://doi.org/10.24432/C5CW21}.
+
+
+\bibitem{ref19}
+Janisch, J., Pevn\'y, T., and Lis\'y, V. (2019).
+Classification with costly features using deep reinforcement learning.
+Proceedings of the AAAI Conference on Artificial Intelligence, 33(1).
+\url{https://doi.org/10.1609/aaai.v33i01.33013959}.
+
+\bibitem{ref20}
+Ma, C., Tschiatschek, S., Palla, K., Hern\'andez-Lobato, J. M.,
+Nowozin, S., and Zhang, C. (2019).
+EDDI: Efficient dynamic discovery of high-value information with partial VAE.
+Proceedings of ICML, PMLR 97, 4234--4243.
+\url{https://proceedings.mlr.press/v97/ma19c.html}.
+
+\end{thebibliography}
+
+\section{Appendix A. Source-to-claim evidence
+register}\label{appendix-a.-source-to-claim-evidence-register}
+
+This appendix is supplied for author review and reproducibility, rather
+than as a new experimental result. The original source files below are
+relative to the original repository root; AMD filenames refer to the
+compact local research package. The historical proposal references are
+as recorded in V8.2. Bibliographic metadata for key benchmark papers and
+LTT were checked against public records in this drafting session;
+remaining entries are retained from the proposal's prior verification
+and should be checked again before submission.
+
+\textbf{Table A1. Provenance map.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Claim or table
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+History, V4B pilot & proposal/MICoRe\_FUSE\_Proposal\_V8\_2.tex;
+history/tools/verify\_v4b\_results.py \\
+Study A methods & docs/protocol.md; decisions.md; proposal V8.2 \\
+Primary contrast and placebos &
+results/phase6/test\_chambers\_heldout.json \\
+Learning curve & results/phase6/learning\_curve\_chambers.json \\
+Physical harm & results/phase6/harm\_chambers.json \\
+LiU-ICE shift & results/phase6/h5\_liuice.json \\
+TEP certificate & results/tep/test.json; decisions D-043/D-044 \\
+V1--V5 progression & AMD campaign READMEs, compact metrics archives and
+ledgers \\
+V6 cache, drift, joint controls & micore\_v6\_explore\_metrics.tar.gz;
+v6.py; exploratory\_robustness.csv \\
+Physical task metrics & exploratory\_physical.csv;
+physical\_inventory.json \\
+Protected outcomes & micore\_v6\_confirm\_metrics.tar.gz;
+protected\_jobs.csv; protected\_groups.csv; protected\_summary.csv \\
+Protected protocol and hashes & FROZEN\_PROTOCOL.json; run.json;
+MIOPEN\_PATCH.json; METRICS\_SHA256SUMS \\
+Verification & scripts/verify\_and\_summarize.py; paired group
+calculations in manuscript source \\
+\end{longtable}
+
+\section{Appendix B. Reproduction checklist and frozen
+provenance}\label{appendix-b.-reproduction-checklist-and-frozen-provenance}
+
+The final V6 metrics can be regenerated without GPU retraining using the
+compact research package's \texttt{scripts/verify\_and\_summarize.py}.
+Original V8 results are reproduced by the CPU experiment scripts
+documented in the repository README, using original dataset manifests
+and locked dependencies. A full AMD rerun requires the original source
+checkout, staged datasets, scaler, V3.1 and V5 weights, exact ROCm
+environment and V6 code. Do not overwrite results or regenerate a new
+protocol after observing protected outcomes.
+
+\textbf{Table B1. Frozen V6 integrity and exclusions.}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Audit item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Exploration and confirmation counts & 1,513 + 360; 1,873 completed V6
+jobs. \\
+Manifest entries & 3,049 exploration; 3,769 confirmation. \\
+Unchanged exploratory job files & 3,038 compared byte-for-byte. \\
+Protected groups and records & 50 numeric IDs (451--500); 18,000
+group-level metric records. \\
+Freeze entries & 12 configurations; 24 checkpoint digests. \\
+Execution patch & Two contiguous hidden-state slices; documented before
+protected phase. \\
+Missing full artifacts & 144 V6 model checkpoints and 1,728 raw
+prediction trace arrays not included in final compact archive. \\
+Outstanding & Verify complete private server backup, seed independence,
+physical leakage, coauthor approval and source-license requirements. \\
+\end{longtable}
+
+\textbf{Archive fingerprints (SHA-256):} the exact values are listed in
+the accompanying evidence inventory rather than manually abbreviated in
+tables. The source bundle contains machine-readable table exports and
+vector figures. These figures are generated from the identified results,
+not illustrative performance estimates.
+
+\textbf{Editorial note.} This integrated manuscript deliberately retains
+the original near-null outcome and separate TEP calibration study,
+followed by the later AMD extension. The authors may elect to split
+Study C into a separate manuscript after internal review, but should not
+silently change the prespecified primary study or reuse the same
+evidence as independent validation.
+
+
+\clearpage
+\section{Appendix C. Complete visual supplement}\label{appendix-visual}
+The supplementary figures below complement the main-text figures. Each
+plot retains its original archived evidence and interpretation. The five
+atlas figures already incorporated in the main text are cross-referenced
+in the index below. The atlas order is retained within the remaining
+supplement. Historical comparisons are not independent validations,
+development results are not held-out confirmations, and the protected
+group analysis is descriptive. No additional model was trained and no
+threshold was selected using protected outcomes.
+
+\subsection*{Atlas-to-report figure index}
+\begingroup\small\renewcommand{\arraystretch}{0.93}
+\begin{longtable}{@{}p{0.09\linewidth}p{0.62\linewidth}p{0.21\linewidth}@{}}
+\toprule
+Atlas & Visual analysis & Report figure\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & Historical diagnostic controls & \ref{fig:atlas1} \\
+2 & Corrective updates versus negative flips & \ref{fig:atlas2} \\
+3 & Transfer under scarce pair evidence & \ref{fig:atlas3} \\
+4 & Recording-level negative-flip rates & \ref{fig:atlas4} \\
+5 & Absolute utility under engine distribution shift & \ref{fig:atlas5} \\
+6 & TEP risk versus acceptance & \ref{fig:atlas6} \\
+7 & TEP corrections and harmful updates & \ref{fig:atlas7} \\
+8 & Experimental campaign inventory & \ref{fig:atlas8} \\
+9 & V1 acquisition policy sweep & \ref{fig:atlas9} \\
+10 & V2 matched-seed policy effects & \ref{fig:atlas10} \\
+11 & V3.1 sensor scarcity and acquisition & \ref{fig:atlas11} \\
+12 & V3.1 scheduling trajectories & \ref{fig:atlas12} \\
+13 & V4 recurrence versus local controls & \ref{fig:atlas13} \\
+14 & V5 temporal memory across sensor budgets & \ref{fig:atlas14} \\
+15 & Two-query planning versus entropy & \ref{fig:atlas15} \\
+16 & Long-horizon development replay & \ref{fig:atlas16} \\
+17 & Explicit cache and temporal recurrence ablations & \ref{fig:atlas17} \\
+18 & Matched corruption-control differences & \ref{fig:atlas18} \\
+19 & Development routing threshold selection & \ref{fig:atlas19} \\
+20 & Full-information training losses & \ref{fig:atlas20} \\
+21 & Physical diagnosis accuracy and macro F1 & \ref{fig:atlas21} \\
+22 & Physical forecasting and diagnosis & \ref{fig:atlas22} \\
+23 & Physical memory under imposed corruption & \ref{fig:atlas23} \\
+24 & Joint detection and revision trade-off & \ref{fig:atlas24} \\
+25 & Protected diagnostic trajectories & \ref{fig:atlas25} \\
+26 & Protected group performance distributions & \ref{fig:atlas26} \\
+27 & Paired group-level improvement distributions & \ref{fig:atlas27} \\
+28 & Marginal value of paid acquisition & \ref{fig:atlas28} \\
+29 & Trajectory versus final accuracy & \ref{fig:atlas29} \\
+30 & Protected drift robustness by seed & \ref{fig:atlas30} \\
+31 & Routing versus the drift expert across conditions & \ref{fig:atlas31} \\
+32 & Protected paired effects with uncertainty & \ref{fig:atlas32} \\
+33 & Structural projection and graph controls & \ref{fig:atlas33} \\
+34 & Protected detection operating curves & \ref{fig:atlas34} \\
+35 & Revision stability sensitivity & \ref{fig:atlas35} \\
+36 & Operating-condition prevalence sensitivity & \ref{fig:atlas36} \\
+\end{longtable}
+\endgroup
+\clearpage
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{C.\arabic{figure}}
+\renewcommand{\theHfigure}{appendixC.\arabic{figure}}
+
+\noindent{\normalsize\bfseries Historical diagnostic controls}\par
+\smallskip
+\noindent{\small History \quad (original atlas 1)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/01_historical_controls.pdf}
+\caption[Historical diagnostic controls]{Historical diagnostic controls. Early and original V3 results have incomplete provenance; V4B metrics were recomputed but used a within-recording split. These are context, not independent confirmation.}
+\label{fig:atlas1}
+\par\smallskip{\footnotesize\raggedright Evidence: V8.2 proposal historical ledger; V4B saved-prediction check.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Transfer under scarce pair evidence}\par
+\smallskip
+\noindent{\small Study A \quad (original atlas 3)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/03_scarcity_intervals.pdf}
+\caption[Transfer under scarce pair evidence]{Transfer under scarce pair evidence. The uncertainty intervals include zero at every level; the scarcity hypothesis remains unsupported. Do not infer equivalence from non-significance.}
+\label{fig:atlas3}
+\par\smallskip{\footnotesize\raggedright Evidence: results/phase6/learning\_curve\_chambers.json.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Recording-level negative-flip rates}\par
+\smallskip
+\noindent{\small Study A \quad (original atlas 4)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/04_recording_harm_heatmap.pdf}
+\caption[Recording-level negative-flip rates]{Recording-level negative-flip rates. Gating reduces the number of affected recordings from 11/20 to 4/20, but a small set of recordings still experiences substantial harm.}
+\label{fig:atlas4}
+\par\smallskip{\footnotesize\raggedright Evidence: results/phase6/harm\_chambers.json.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Absolute utility under engine distribution shift}\par
+\smallskip
+\noindent{\small Study A \quad (original atlas 5)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/05_shift_absolute_utility.pdf}
+\caption[Absolute utility under engine distribution shift]{Absolute utility under engine distribution shift. The relative robustness criterion passes, while both gates have negative absolute utility on the driving-cycle shift.}
+\label{fig:atlas5}
+\par\smallskip{\footnotesize\raggedright Evidence: results/phase6/h5\_liuice.json.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries TEP risk versus acceptance}\par
+\smallskip
+\noindent{\small Study B \quad (original atlas 6)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/06_tep_risk_acceptance_curve.pdf}
+\caption[TEP risk versus acceptance]{TEP risk versus acceptance. The 2\% certified target has observed test harm 2.11\%; the finite-sample calibration statement is not a deterministic bound on the observed test fraction.}
+\label{fig:atlas6}
+\par\smallskip{\footnotesize\raggedright Evidence: results/tep/test.json, ltt.gates.G2.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries TEP corrections and harmful updates}\par
+\smallskip
+\noindent{\small Study B \quad (original atlas 7)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/07_tep_correction_flip_dumbbell.pdf}
+\caption[TEP corrections and harmful updates]{TEP corrections and harmful updates. G1+ and G2 have identical acceptances and utility. Oracle is a retrospective, label-aware comparison, not a feasible method.}
+\label{fig:atlas7}
+\par\smallskip{\footnotesize\raggedright Evidence: results/tep/test.json, test.gates.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Experimental campaign inventory}\par
+\smallskip
+\noindent{\small Study C \quad (original atlas 8)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/08_campaign_inventory.pdf}
+\caption[Experimental campaign inventory]{Experimental campaign inventory. V6 includes 360 protected evaluations. Counts include training, gate evaluations and other work, not statistically independent trials; V1 derived archive has fewer metric reports than total completed jobs.}
+\label{fig:atlas8}
+\par\smallskip{\footnotesize\raggedright Evidence: Archived summary.json and metrics.json inventory.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries V1 acquisition policy sweep}\par
+\smallskip
+\noindent{\small Study C / V1 \quad (original atlas 9)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/09_v1_policy_sweep.pdf}
+\caption[V1 acquisition policy sweep]{V1 acquisition policy sweep. Means use available seed-policy records. Initial sweep used different training and observation protocols from later campaigns; it is not a version-to-version leaderboard.}
+\label{fig:atlas9}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_fast\_metrics\_derived.tar.gz.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries V2 matched-seed policy effects}\par
+\smallskip
+\noindent{\small Study C / V2 \quad (original atlas 10)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/10_v2_seed_slopes.pdf}
+\caption[V2 matched-seed policy effects]{V2 matched-seed policy effects. Each thin line is a matched training seed; large markers give the mean. Acquisition-policy gains are small in the dense-model setting.}
+\label{fig:atlas10}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_dense\_v2\_metrics.tar.gz.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries V3.1 sensor scarcity and acquisition}\par
+\smallskip
+\noindent{\small Study C / V3.1 \quad (original atlas 11)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/11_v3_scarcity_policy_heatmap.pdf}
+\caption[V3.1 sensor scarcity and acquisition]{V3.1 sensor scarcity and acquisition. Policy effects are largest when few sensors are continuously available and shrink as free coverage increases.}
+\label{fig:atlas11}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v3\_1\_metrics.tar.gz.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries V3.1 scheduling trajectories}\par
+\smallskip
+\noindent{\small Study C / V3.1 \quad (original atlas 12)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/12_v3_schedule_trajectories.pdf}
+\caption[V3.1 scheduling trajectories]{V3.1 scheduling trajectories. Early, uniform and trigger scheduling trade the timing of acquired evidence against the evolving diagnosis. Cost is attempted acquisitions, not a financial estimate.}
+\label{fig:atlas12}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v3\_1\_metrics.tar.gz.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries V4 recurrence versus local controls}\par
+\smallskip
+\noindent{\small Study C / V4 \quad (original atlas 13)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/13_v4_recurrence_dumbbell.pdf}
+\caption[V4 recurrence versus local controls]{V4 recurrence versus local controls. Compact summaries with temporal recurrence generally outperform matched local/reset models in these development evaluations.}
+\label{fig:atlas13}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v4\_metrics.tar.gz.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries V5 temporal memory across sensor budgets}\par
+\smallskip
+\noindent{\small Study C / V5 \quad (original atlas 14)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/14_v5_memory_sensor_curves.pdf}
+\caption[V5 temporal memory across sensor budgets]{V5 temporal memory across sensor budgets. Bands show the observed minimum and maximum of three training seeds, not statistical confidence intervals. Missing configurations are not interpolated beyond the observed sensor range.}
+\label{fig:atlas14}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v5\_metrics.tar.gz.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Two-query planning versus entropy}\par
+\smallskip
+\noindent{\small Study C / V5 \quad (original atlas 15)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/15_v5_planner_paired_points.pdf}
+\caption[Two-query planning versus entropy]{Two-query planning versus entropy. 72 matched records; diamonds indicate group means. Win/tie/loss: 28/16/28. No independent-run significance claim.}
+\label{fig:atlas15}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v5\_metrics.tar.gz.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Long-horizon development replay}\par
+\smallskip
+\noindent{\small Study C / V5 \quad (original atlas 16)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/16_v5_long_horizon_replay.pdf}
+\caption[Long-horizon development replay]{Long-horizon development replay. Long-horizon replays reuse development groups; close traces are evidence against a large planning advantage in this setting, not proof of equivalence.}
+\label{fig:atlas16}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v5\_metrics.tar.gz.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Matched corruption-control differences}\par
+\smallskip
+\noindent{\small Study C / V6 \quad (original atlas 18)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/18_v6_matched_corruption_delta.pdf}
+\caption[Matched corruption-control differences]{Matched corruption-control differences. Drift augmentation gives a large gain under drift but can reduce performance under other corruptions. The protected protocol did not include the equally trained robust control.}
+\label{fig:atlas18}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Development routing threshold selection}\par
+\smallskip
+\noindent{\small Study C / V6 \quad (original atlas 19)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/19_v6_gate_threshold_sweep.pdf}
+\caption[Development routing threshold selection]{Development routing threshold selection. Each curve is one of 12 model configurations; filled markers identify maximal recorded gate scores. Protected outcomes were not used for selection.}
+\label{fig:atlas19}
+\par\smallskip{\footnotesize\raggedright Evidence: FROZEN\_PROTOCOL.json, entries.gate\_scores.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Full-information training losses}\par
+\smallskip
+\noindent{\small Study C / V6 \quad (original atlas 20)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/20_v6_full_reference_training.pdf}
+\caption[Full-information training losses]{Full-information training losses. Training losses are diagnostic evidence only. Falling training loss does not establish external generalization or an upper bound.}
+\label{fig:atlas20}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz, epochs.json.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Physical diagnosis accuracy and macro F1}\par
+\smallskip
+\noindent{\small Study C / V6 \quad (original atlas 21)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/21_physical_accuracy_f1_gap.pdf}
+\caption[Physical diagnosis accuracy and macro F1]{Physical diagnosis accuracy and macro F1. Small symbols are individual seeds and large symbols their means. Hydraulic valve memory results need leakage verification; accuracy alone is inadequate for imbalanced classes.}
+\label{fig:atlas21}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Physical forecasting and diagnosis}\par
+\smallskip
+\noindent{\small Study C / V6 \quad (original atlas 22)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/22_physical_graph_forecast_scatter.pdf}
+\caption[Physical forecasting and diagnosis]{Physical forecasting and diagnosis. Forecasting error and classification quality are separate endpoints. The physical graph is not established as universally superior to shuffled or simpler controls.}
+\label{fig:atlas22}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Physical memory under imposed corruption}\par
+\smallskip
+\noindent{\small Study C / V6 \quad (original atlas 23)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/23_physical_corruption_memory_delta.pdf}
+\caption[Physical memory under imposed corruption]{Physical memory under imposed corruption. The zero-budget matched comparison shows mixed effects across tasks and conditions. Corruption is imposed in replay; the underlying recordings are measured.}
+\label{fig:atlas23}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Protected group performance distributions}\par
+\smallskip
+\noindent{\small Study C / protected \quad (original atlas 26)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/26_protected_group_violin.pdf}
+\caption[Protected group performance distributions]{Protected group performance distributions. Each point is a reserved numeric group aggregated across configurations and conditions; groups are paired, and cross-fault seed independence remains uncertified.}
+\label{fig:atlas26}
+\par\smallskip{\footnotesize\raggedright Evidence: protected\_groups.csv + protected\_jobs.csv.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Paired group-level improvement distributions}\par
+\smallskip
+\noindent{\small Study C / protected \quad (original atlas 27)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/27_protected_paired_ecdf.pdf}
+\caption[Paired group-level improvement distributions]{Paired group-level improvement distributions. The empirical CDF shows heterogeneity of within-group improvements. The small routed-versus-drift difference is on a much smaller scale than robustness gains.}
+\label{fig:atlas27}
+\par\smallskip{\footnotesize\raggedright Evidence: protected\_groups.csv + protected\_jobs.csv.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Marginal value of paid acquisition}\par
+\smallskip
+\noindent{\small Study C / protected \quad (original atlas 28)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/28_protected_acquisition_delta_heatmap.pdf}
+\caption[Marginal value of paid acquisition]{Marginal value of paid acquisition. Both policy and budget change in this comparison; it is not a pure policy-effect ablation. Cost gains vary substantially by operating condition.}
+\label{fig:atlas28}
+\par\smallskip{\footnotesize\raggedright Evidence: protected\_jobs.csv.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Trajectory versus final accuracy}\par
+\smallskip
+\noindent{\small Study C / protected \quad (original atlas 29)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/29_protected_trajectory_final_map.pdf}
+\caption[Trajectory versus final accuracy]{Trajectory versus final accuracy. Each circle is a configuration-condition evaluation, diamonds are model-condition means. Repeated groups preclude treating circles as independent samples.}
+\label{fig:atlas29}
+\par\smallskip{\footnotesize\raggedright Evidence: protected\_jobs.csv.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Protected drift robustness by seed}\par
+\smallskip
+\noindent{\small Study C / protected \quad (original atlas 30)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/30_protected_seed_drift_dumbbell.pdf}
+\caption[Protected drift robustness by seed]{Protected drift robustness by seed. The drift-trained benefit over the clean model is positive in each of the 12 protected configurations; routed performance is usually close to the drift-trained expert.}
+\label{fig:atlas30}
+\par\smallskip{\footnotesize\raggedright Evidence: protected\_jobs.csv.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Protected paired effects with uncertainty}\par
+\smallskip
+\noindent{\small Study C / protected \quad (original atlas 32)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/32_protected_condition_forest.pdf}
+\caption[Protected paired effects with uncertainty]{Protected paired effects with uncertainty. Resampling unit is the numeric group (n=50), shared across configurations and models. Intervals are descriptive, not independent external validation.}
+\label{fig:atlas32}
+\par\smallskip{\footnotesize\raggedright Evidence: protected\_groups.csv; paired bootstrap, seed 20261214.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Structural projection and graph controls}\par
+\smallskip
+\noindent{\small Study C / V5 \quad (original atlas 33)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/33_v5_structural_projection_controls.pdf}
+\caption[Structural projection and graph controls]{Structural projection and graph controls. Each point is a seed; diamonds are three-seed means. The physical projection fails to establish superiority over the non-graph baselines.}
+\label{fig:atlas33}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v5\_metrics.tar.gz.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Protected detection operating curves}\par
+\smallskip
+\noindent{\small Study C / protected \quad (original atlas 34)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/34_protected_detection_operating_curves.pdf}
+\caption[Protected detection operating curves]{Protected detection operating curves. Descriptive post-hoc curves of already recorded thresholds, not a conventional independent ROC analysis. No operating point is selected from protected data.}
+\label{fig:atlas34}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz, detection\_thresholds.\par}
+\end{figure}
+\vspace{0.5em}
+
+\noindent{\normalsize\bfseries Revision stability sensitivity}\par
+\smallskip
+\noindent{\small Study C / V6 \quad (original atlas 35)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/35_v6_revision_tradeoff_paths.pdf}
+\caption[Revision stability sensitivity]{Revision stability sensitivity. Development-only sensitivity view of the stored confidence and stability grid. Stronger restrictions can lower harmful revisions while delaying or degrading diagnosis.}
+\label{fig:atlas35}
+\par\smallskip{\footnotesize\raggedright Evidence: micore\_v6\_confirm\_metrics.tar.gz, revision.\par}
+\end{figure}
+\clearpage
+
+\noindent{\normalsize\bfseries Operating-condition prevalence sensitivity}\par
+\smallskip
+\noindent{\small Study C / protected \quad (original atlas 36)}\par
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{atlas_figures/36_protected_prevalence_sensitivity.pdf}
+\caption[Operating-condition prevalence sensitivity]{Operating-condition prevalence sensitivity. The four corruption conditions are equally weighted within the non-clean fraction. This is a hypothetical weighting sensitivity analysis, not measured deployment prevalence or a newly tuned policy.}
+\label{fig:atlas36}
+\par\smallskip{\footnotesize\raggedright Evidence: protected\_jobs.csv; arithmetic reweighting of means.\par}
+\end{figure}
+\clearpage
+
+\section{Appendix D. Reproducible figure and table assets}
+The editable report source, vector figures, complete figure index and
+compact evidence tables are distributed together. The source bundle also
+retains the earlier atlas-generation scripts and the selected protected
+contrast reproduction script. Reproduction of plot assets and statistical
+summaries is distinct from retraining the models. The original full
+checkpoints and raw trace arrays must be obtained from the private
+off-instance backup if a training or raw-prediction audit is required.
+
+\begin{itemize}
+\item \texttt{main.tex}: report entry point, with all figure captions and
+cross-references.
+\item \texttt{figures/}: the seven original manuscript vector figures.
+\item \texttt{atlas\_figures/}: all 36 additional vector figures.
+\item \texttt{FIGURE\_INDEX.csv}: source and placement for every atlas figure.
+\item \texttt{data/}: compact metrics, per-job and per-group tables,
+frozen protocol and extracted original results.
+\item \texttt{reproducibility/}: original figure generation scripts.
+\end{itemize}
+The report uses the current integrated draft's references and source-to-claim
+register. Author approval, full checkpoint preservation, physical leakage
+checks, simulator seed independence and journal-specific formatting remain
+open before submission.
+
+
+\clearpage
+\section{Appendix E. Expanded quantitative audit and complete protected result matrices}\label{app:expanded}
+This extension makes the compressed headline tables in Sections 8--9 auditable at the configuration and numeric-group levels. All quantities below are calculated from the original frozen V6 archive, not from a new training or evaluation run. The nine additional machine-readable tables are included in \texttt{analysis\_tables/}; the script \texttt{expand\_analysis.py} checks every protected metric and group record against the archive before generating them. The analyses in this appendix are descriptive and were constructed after evaluation. No threshold, hyperparameter, model selection, or inferential endpoint has been altered.
+
+\subsection*{E.1 Complete factorial coverage and backbone dependence}
+The protected design contains exactly $2\times 2\times 3\times 5\times 2\times 3=360$ cells: two backbones, two free-sensor counts, three seeds, five corruption conditions, two acquisition budgets and three model variants. Each cell is evaluated on the same 50 reserved numeric groups and 21 classes. Therefore, the design represents 378,000 episode evaluations across conditions and variants, but only 1,050 reserved episodes, with simulator seed independence across faults still unresolved. Averaging across seeds is useful for summarizing implementation variability; it does not multiply the number of independent test cases.
+
+The matrix below reports all 120 architecture/free-sensor/condition/budget/model means rather than only the strongest configurations. The difference between the 16-sensor and eight-sensor settings is conditional on the prescribed channel subsets and independently trained models, not a general causal estimate of the benefit of eight arbitrary additional sensors. TCN and Transformer comparisons likewise describe the implemented backbones and settings, rather than a universal ranking of architecture families.
+
+\footnotesize
+\begin{longtable}{@{}lrlrrrrrr@{}}
+\caption{Protected final accuracy (percent) for every architecture, free-sensor count and condition. Entries average the three seeds. C, D and R denote clean, drift-trained and routed variants; suffixes denote the paid budget.}\label{tab:fullcfg}\\
+\toprule
+Backbone & Free & Condition & C0 & D0 & R0 & C5 & D5 & R5 \\
+\midrule\endfirsthead
+\toprule
+Backbone & Free & Condition & C0 & D0 & R0 & C5 & D5 & R5 \\
+\midrule\endhead
+\bottomrule\endfoot
+TCN & 8 & Clean & 81.87 & 77.94 & 78.54 & 82.44 & 78.48 & 78.63 \\
+TCN & 8 & Noise & 45.65 & 73.11 & 73.02 & 46.86 & 74.19 & 74.16 \\
+TCN & 8 & Dropout & 62.03 & 75.08 & 75.08 & 64.00 & 75.49 & 75.62 \\
+TCN & 8 & Outage & 42.86 & 64.19 & 64.22 & 43.65 & 65.71 & 65.65 \\
+TCN & 8 & Drift & 24.79 & 68.03 & 67.62 & 25.08 & 69.21 & 68.86 \\
+TCN & 16 & Clean & 94.25 & 74.98 & 93.21 & 94.41 & 77.81 & 93.62 \\
+TCN & 16 & Noise & 47.11 & 76.35 & 76.48 & 47.56 & 77.37 & 77.27 \\
+TCN & 16 & Dropout & 50.10 & 71.27 & 71.11 & 50.57 & 74.51 & 74.51 \\
+TCN & 16 & Outage & 35.90 & 64.95 & 64.57 & 36.54 & 67.21 & 66.79 \\
+TCN & 16 & Drift & 23.33 & 69.43 & 66.44 & 23.43 & 70.76 & 67.65 \\
+Transformer & 8 & Clean & 87.21 & 84.83 & 85.43 & 87.40 & 85.08 & 85.71 \\
+Transformer & 8 & Noise & 17.02 & 69.75 & 69.75 & 17.27 & 70.73 & 70.79 \\
+Transformer & 8 & Dropout & 25.49 & 79.78 & 79.81 & 26.54 & 80.63 & 80.57 \\
+Transformer & 8 & Outage & 42.10 & 72.60 & 72.51 & 43.52 & 75.59 & 75.65 \\
+Transformer & 8 & Drift & 25.11 & 79.30 & 78.79 & 25.65 & 79.81 & 79.62 \\
+Transformer & 16 & Clean & 94.95 & 88.63 & 94.13 & 94.95 & 88.60 & 94.03 \\
+Transformer & 16 & Noise & 32.44 & 76.51 & 76.35 & 33.30 & 76.25 & 76.06 \\
+Transformer & 16 & Dropout & 33.21 & 82.70 & 82.54 & 33.68 & 83.11 & 82.92 \\
+Transformer & 16 & Outage & 38.29 & 76.38 & 76.03 & 38.89 & 78.16 & 77.90 \\
+Transformer & 16 & Drift & 28.95 & 80.73 & 77.05 & 29.30 & 81.05 & 77.75 \\
+\end{longtable}\normalsize
+
+\subsection*{E.2 Early diagnosis, trajectory performance and convergence}
+Final diagnostic accuracy does not characterize how long an operator would see an incorrect diagnosis. The archived implementation reports early accuracy over checkpoint indices 1 through 8, trajectory accuracy over all replay checkpoints (including the initial nominal checkpoint), and final accuracy at the last checkpoint. Let $z_{it}$ be the argmax prediction and $y_{it}$ the time-dependent label. For $N$ episodes and $T$ checkpoints, the reported estimands are
+\[
+ A_{\mathrm{early}}=\frac{1}{8N}\sum_{i=1}^N\sum_{t=1}^8\mathbf 1[z_{it}=y_{it}],\quad
+ A_{\mathrm{traj}}=\frac{1}{NT}\sum_{i=1}^N\sum_{t=0}^{T-1}\mathbf 1[z_{it}=y_{it}],
+\]
+\[
+ A_{\mathrm{final}}=\frac{1}{N}\sum_{i=1}^N\mathbf 1[z_{i,T-1}=y_{i,T-1}].
+\]
+These quantities are deliberately kept separate: a fault can be recognized late even when final accuracy is high, and a correct nominal prediction before fault onset can increase trajectory accuracy without improving isolation after onset. A higher early accuracy is not equivalent to earlier alarm detection, which has its own threshold and false-positive trade-off.
+
+\small
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Protected early, trajectory and final diagnostic accuracy (percent; budget five). Early accuracy uses checkpoints 1--8 after the first nominal checkpoint. Final minus early is an arithmetic difference, not an independent temporal effect.}\label{tab:temporal}\\
+\toprule
+Condition & Model & Early & Trajectory & Final & Final $-$ early \\
+\midrule\endfirsthead
+\toprule
+Condition & Model & Early & Trajectory & Final & Final $-$ early \\
+\midrule\endhead
+\bottomrule\endfoot
+Clean & Clean & 59.26 & 82.55 & 89.80 & +30.54 \\
+Clean & Drift-trained & 48.67 & 74.50 & 82.49 & +33.83 \\
+Clean & Routed & 56.65 & 81.09 & 88.00 & +31.35 \\
+Noise & Clean & 17.64 & 30.40 & 36.25 & +18.61 \\
+Noise & Drift-trained & 37.22 & 65.32 & 74.63 & +37.41 \\
+Noise & Routed & 37.27 & 65.33 & 74.57 & +37.30 \\
+Dropout & Clean & 26.83 & 37.53 & 43.70 & +16.87 \\
+Dropout & Drift-trained & 42.86 & 69.61 & 78.44 & +35.58 \\
+Dropout & Routed & 42.99 & 69.63 & 78.40 & +35.41 \\
+Outage & Clean & 25.74 & 36.00 & 40.65 & +14.91 \\
+Outage & Drift-trained & 37.44 & 62.89 & 71.67 & +34.23 \\
+Outage & Routed & 38.08 & 63.06 & 71.50 & +33.42 \\
+Drift & Clean & 42.35 & 37.28 & 25.87 & -16.48 \\
+Drift & Drift-trained & 46.91 & 69.87 & 75.21 & +28.30 \\
+Drift & Routed & 48.66 & 69.39 & 73.47 & +24.81 \\
+\end{longtable}\normalsize
+
+\subsection*{E.3 Lower-tail and between-group outcomes}
+The protected group summaries make it possible to examine performance on less favorable numeric IDs without selecting a subset for retraining. For each condition and model, the per-group accuracy is first averaged across the twelve matched architecture, free-sensor and training-seed configurations. The distribution of the resulting fifty numbers is reported below. The minimum and tenth percentile are descriptive stress summaries, not distribution-free future-run guarantees. Because the grouping is by numeric simulator identifier rather than by a verified independent plant, no tail-risk certificate follows from these quantiles.
+
+\small
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Distribution of protected numeric-group final accuracy (percent; budget five), after averaging the 12 matched architecture/free-sensor/seed configurations within each group. Quantiles use linear interpolation.}\label{tab:tail}\\
+\toprule
+Condition & Model & Min. & P10 & Median & P90 & Max. \\
+\midrule\endfirsthead
+\toprule
+Condition & Model & Min. & P10 & Median & P90 & Max. \\
+\midrule\endhead
+\bottomrule\endfoot
+Clean & Clean & 83.33 & 87.30 & 90.28 & 91.67 & 92.06 \\
+Clean & Drift-trained & 80.16 & 80.95 & 82.54 & 83.73 & 86.51 \\
+Clean & Routed & 81.75 & 86.47 & 88.49 & 89.68 & 90.87 \\
+Noise & Clean & 29.37 & 32.50 & 36.31 & 39.76 & 43.65 \\
+Noise & Drift-trained & 71.43 & 72.18 & 74.60 & 76.98 & 78.17 \\
+Noise & Routed & 70.63 & 72.18 & 74.60 & 76.98 & 78.57 \\
+Dropout & Clean & 36.51 & 39.68 & 43.45 & 48.13 & 52.78 \\
+Dropout & Drift-trained & 74.60 & 75.79 & 78.97 & 80.95 & 82.54 \\
+Dropout & Routed & 74.21 & 76.15 & 78.57 & 80.95 & 82.14 \\
+Outage & Clean & 30.56 & 34.48 & 41.07 & 45.24 & 49.60 \\
+Outage & Drift-trained & 63.49 & 68.65 & 72.02 & 74.64 & 76.19 \\
+Outage & Routed & 63.10 & 67.86 & 71.83 & 74.25 & 75.79 \\
+Drift & Clean & 21.03 & 22.22 & 25.79 & 29.40 & 32.94 \\
+Drift & Drift-trained & 68.65 & 73.37 & 75.00 & 77.38 & 79.76 \\
+Drift & Routed & 61.51 & 70.99 & 73.61 & 75.87 & 77.78 \\
+\end{longtable}\normalsize
+
+\subsection*{E.4 Acquisition benefits and negative outcomes}
+A fixed-zero control and a five-query entropy policy differ in both availability of additional readings and the policy used to choose them. Their difference cannot isolate the quality of the entropy score. We retain every matched pair, including cases where acquisition degrades performance. Under outage, both robust variants improve in all twelve matched configurations, whereas gains are not uniformly positive under clean conditions, noise, or dropout. This is evidence for limited context-dependent value of purchases, not a justification for acquiring five readings in every deployment. The experiment charges an attempt even when a sensor is unavailable.
+
+\small
+\begin{longtable}{@{}llrrrl@{}}
+\caption{Matched budget-five entropy versus budget-zero fixed-policy final-accuracy differences (percentage points). Each row compares the same 12 configurations; W/T/L counts use a numerical tie tolerance of $10^{-12}$.}\label{tab:purchase}\\
+\toprule
+Condition & Model & Mean & Min. & Max. & W/T/L \\
+\midrule\endfirsthead
+\toprule
+Condition & Model & Mean & Min. & Max. & W/T/L \\
+\midrule\endhead
+\bottomrule\endfoot
+Clean & Clean & +0.23 & -0.19 & +1.33 & 9/2/1 \\
+Clean & Drift-trained & +0.90 & -0.48 & +3.24 & 9/2/1 \\
+Clean & Routed & +0.17 & -0.57 & +0.76 & 7/1/4 \\
+Noise & Clean & +0.69 & +0.00 & +1.90 & 11/1/0 \\
+Noise & Drift-trained & +0.71 & -0.38 & +2.38 & 9/0/3 \\
+Noise & Routed & +0.67 & -0.67 & +2.10 & 10/0/2 \\
+Dropout & Clean & +0.99 & +0.10 & +2.67 & 12/0/0 \\
+Dropout & Drift-trained & +1.23 & -0.29 & +3.52 & 10/0/2 \\
+Dropout & Routed & +1.27 & -0.19 & +3.62 & 9/0/3 \\
+Outage & Clean & +0.87 & +0.29 & +1.81 & 12/0/0 \\
+Outage & Drift-trained & +2.13 & +1.05 & +3.81 & 12/0/0 \\
+Outage & Routed & +2.17 & +1.05 & +4.00 & 12/0/0 \\
+Drift & Clean & +0.32 & +0.00 & +0.76 & 10/2/0 \\
+Drift & Drift-trained & +0.83 & +0.00 & +1.90 & 10/2/0 \\
+Drift & Routed & +0.99 & +0.48 & +1.90 & 12/0/0 \\
+\end{longtable}\normalsize
+
+\subsection*{E.5 Routing as a clean-versus-corrupted trade-off}
+The paired contrasts reveal that routing is not uniformly superior. Under clean operation, it wins in eleven of twelve configurations, ties once and never loses. Under drift, it loses in eleven of twelve configurations. The remaining conditions have mixed or small differences. In an engineering setting the relative prevalence and costs of these conditions matter more than an arbitrary equal-weight mean. For a hypothetical clean prevalence $w$, with the four non-clean conditions given equal conditional weights, define
+\[
+ \Delta(w)=w(A_{R,c}-A_{D,c})+
+ (1-w)\frac14\sum_{k\ne c}(A_{R,k}-A_{D,k}).
+\]
+The observed clean contrast is +5.51 percentage points and the equally weighted non-clean contrast is -0.50 percentage points. The arithmetic crossover is $w=0.0832$ (approximately 8.3\%). This describes the recorded accuracy trade-off under a hypothetical weighting, not the true operating prevalence, a decision rule selected on protected data, or a cost-sensitive guarantee.
+
+\small
+\begin{longtable}{@{}lrrrrl@{}}
+\caption{Routed minus drift-trained paired final-accuracy differences (percentage points; budget five).}\label{tab:routepairs}\\
+\toprule
+Condition & Mean & Median & Min. & Max. & W/T/L \\
+\midrule\endfirsthead
+\toprule
+Condition & Mean & Median & Min. & Max. & W/T/L \\
+\midrule\endhead
+\bottomrule\endfoot
+Clean & +5.51 & +2.95 & +0.00 & +16.10 & 11/1/0 \\
+Noise & -0.06 & +0.00 & -0.57 & +0.29 & 3/5/4 \\
+Dropout & -0.03 & -0.05 & -0.29 & +0.29 & 3/3/6 \\
+Outage & -0.17 & -0.14 & -0.86 & +0.19 & 3/0/9 \\
+Drift & -1.74 & -0.95 & -4.00 & +0.10 & 1/0/11 \\
+\end{longtable}\normalsize
+
+\subsection*{E.6 Unrestricted alarm burden and forecast calibration}
+Fault isolation and alarm reliability are different tasks. The raw argmax alarm metric is the proportion of checkpoints with a nonzero predicted class among entirely nominal episodes. The pre-fault metric is the proportion of nonzero predictions at the initial nominal checkpoint across all episodes. Fault-episode detection means any nonzero prediction after the first checkpoint in a faulty episode; even an incorrect nonzero fault class satisfies that event. The forecast negative log-likelihood and coverage summarize the stored Gaussian auxiliary head on available next-checkpoint targets. Coverage at a nominal 95 percent interval is not conformal calibration and cannot certify arbitrary future conditions.
+
+The table exposes a serious operational limitation: high detection fractions coexist with frequent alarms on nominal trajectories. For example, the routed model under noise reports an unrestricted nominal false-alarm proportion near 88 percent. Even a high final isolation score does not resolve alarm fatigue. Thresholded detection and revision curves in Figures~\ref{fig:atlas34} and~\ref{fig:atlas35} provide descriptive operating trade-offs; the separately calibrated Study B certificate must not be transferred to these deep models. Both the clean and drift-trained models require a separately validated operating policy before deployment.
+
+\footnotesize
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Protected unrestricted argmax alarm and forecasting diagnostics (budget five). Alarm rates, episode detection and nominal interval coverage are percentages; Gaussian negative log-likelihood (NLL) is on normalized signal values. These are means over jobs, not pooled independent observations.}\label{tab:diagfull}\\
+\toprule
+Condition & Model & Nominal FA & Pre-fault FA & Detected & NLL & Coverage \\
+\midrule\endfirsthead
+\toprule
+Condition & Model & Nominal FA & Pre-fault FA & Detected & NLL & Coverage \\
+\midrule\endhead
+\bottomrule\endfoot
+Clean & Clean & 71.09 & 38.33 & 100.00 & 0.154 & 94.86 \\
+Clean & Drift-trained & 66.21 & 0.00 & 99.59 & 0.350 & 96.44 \\
+Clean & Routed & 59.78 & 0.00 & 99.87 & 0.350 & 96.45 \\
+Noise & Clean & 100.00 & 100.00 & 100.00 & 2.290 & 75.26 \\
+Noise & Drift-trained & 87.66 & 0.14 & 99.99 & 0.814 & 94.10 \\
+Noise & Routed & 87.97 & 0.14 & 99.99 & 0.815 & 94.10 \\
+Dropout & Clean & 99.42 & 87.29 & 100.00 & 1.387 & 88.08 \\
+Dropout & Drift-trained & 79.43 & 0.18 & 99.94 & 0.437 & 96.50 \\
+Dropout & Routed & 79.59 & 0.18 & 99.94 & 0.437 & 96.50 \\
+Outage & Clean & 98.00 & 88.35 & 100.00 & 1.858 & 85.88 \\
+Outage & Drift-trained & 76.12 & 0.25 & 99.95 & 0.492 & 96.20 \\
+Outage & Routed & 76.48 & 0.25 & 99.96 & 0.492 & 96.20 \\
+Drift & Clean & 98.88 & 61.32 & 100.00 & 2.866 & 73.51 \\
+Drift & Drift-trained & 79.32 & 0.06 & 99.93 & 0.750 & 93.82 \\
+Drift & Routed & 85.00 & 0.10 & 99.98 & 0.750 & 93.82 \\
+\end{longtable}\normalsize
+
+\subsection*{E.7 Freeze-selection margin and reproducible threshold grid}
+The six router thresholds were evaluated on the gate partition, not the protected numeric groups. The selected threshold maximizes the stored equally weighted final-accuracy score over conditions at budget zero; a tied score takes the earliest index. The grid is $\{0.05,0.15,0.30,0.50,0.80,1.20\}$. In several eight-sensor configurations the best score is only a fraction of a percentage point above the next candidate. Thus the precise chosen threshold may be sensitive to the gate sample. We report the margin rather than suggesting that a grid maximum proves a physically universal switching point. The selected values and checkpoint digests remain frozen.
+
+\small
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Frozen router grid selection. Gate-only scores are averaged over five conditions and the zero-query policy. Margin is the selected score minus the next-best score in percentage points. Ties select the first grid index.}\label{tab:gatesel}\\
+\toprule
+Backbone & Free & Seed & $\vartheta$ & Best (\%) & Next (\%) & Margin (pp) \\
+\midrule\endfirsthead
+\toprule
+Backbone & Free & Seed & $\vartheta$ & Best (\%) & Next (\%) & Margin (pp) \\
+\midrule\endhead
+\bottomrule\endfoot
+tcn & 8 & 11 & 0.05 & 70.74 & 70.74 & 0.000 \\
+tcn & 8 & 23 & 0.15 & 72.15 & 72.11 & 0.038 \\
+tcn & 8 & 47 & 0.15 & 71.28 & 71.24 & 0.038 \\
+transformer & 8 & 11 & 0.15 & 77.33 & 77.14 & 0.190 \\
+transformer & 8 & 23 & 0.15 & 78.06 & 77.83 & 0.229 \\
+transformer & 8 & 47 & 0.15 & 76.88 & 76.53 & 0.343 \\
+tcn & 16 & 11 & 0.30 & 72.72 & 70.59 & 2.133 \\
+tcn & 16 & 23 & 0.30 & 75.28 & 73.10 & 2.171 \\
+tcn & 16 & 47 & 0.30 & 75.35 & 73.30 & 2.057 \\
+transformer & 16 & 11 & 0.30 & 80.99 & 80.46 & 0.533 \\
+transformer & 16 & 23 & 0.30 & 81.03 & 80.65 & 0.381 \\
+transformer & 16 & 47 & 0.30 & 82.17 & 81.75 & 0.419 \\
+\end{longtable}\normalsize
+
+\subsection*{E.8 Training seed sensitivity}
+Seed-level summaries show whether an average over the three training seeds conceals a configuration-specific drop. The shared protected episodes and repeated corruption conditions mean that these ranges must not be interpreted as confidence intervals. Full per-condition seed and job records are preserved in the CSV files.
+
+\small
+\begin{longtable}{@{}lrlrrrrr@{}}
+\caption{Protected equal-condition-weighted final accuracy (percent) across individual training seeds, budget five. Range is descriptive sensitivity to seed choice; all seeds reuse the same protected episodes.}\label{tab:seedfull}\\
+\toprule
+Backbone & Free & Model & 11 & 23 & 47 & Mean & Range \\
+\midrule\endfirsthead
+\toprule
+Backbone & Free & Model & 11 & 23 & 47 & Mean & Range \\
+\midrule\endhead
+\bottomrule\endfoot
+tcn & 8 & Clean & 51.56 & 54.55 & 51.10 & 52.41 & 3.45 \\
+tcn & 8 & Drift-trained & 72.21 & 73.26 & 72.38 & 72.62 & 1.05 \\
+tcn & 8 & Routed & 72.15 & 73.35 & 72.25 & 72.58 & 1.20 \\
+tcn & 16 & Clean & 50.84 & 50.42 & 50.25 & 50.50 & 0.59 \\
+tcn & 16 & Drift-trained & 72.53 & 74.38 & 73.68 & 73.53 & 1.85 \\
+tcn & 16 & Routed & 74.91 & 76.63 & 76.36 & 75.97 & 1.71 \\
+transformer & 8 & Clean & 39.81 & 39.66 & 40.76 & 40.08 & 1.10 \\
+transformer & 8 & Drift-trained & 79.41 & 78.50 & 77.20 & 78.37 & 2.21 \\
+transformer & 8 & Routed & 79.54 & 78.51 & 77.35 & 78.47 & 2.19 \\
+transformer & 16 & Clean & 45.75 & 46.04 & 46.29 & 46.03 & 0.53 \\
+transformer & 16 & Drift-trained & 81.33 & 81.10 & 81.87 & 81.43 & 0.76 \\
+transformer & 16 & Routed & 81.96 & 81.20 & 82.04 & 81.73 & 0.84 \\
+\end{longtable}\normalsize
+
+\subsection*{E.9 Evidence boundary}
+The compact metrics store per-group means rather than per-episode predicted classes and probabilities. They support the tables above, paired group summaries and already recorded detection, revision and forecasting metrics. They cannot support a new fault-wise confusion matrix, class-specific precision/recall, calibration error for the complete posterior, independent episode-level paired tests, or a new raw-trace time-to-detection analysis. Such claims require the omitted raw predictions and labels, or a controlled rerun. A publication should not substitute interpolated, reconstructed or simulated prediction arrays for missing observations.
+
+\clearpage
+\section{Appendix F. Implementation contract and publication audit}\label{app:implementation}
+\subsection*{F.1 Sequential replay algorithm (implementation-level abstraction)}
+The following pseudocode describes the stored V5/V6 replay rather than proposing a different algorithm. In particular, acquisition scoring uses hypothetical measurements; the actual hidden value is accessed only after a query has been selected. The scheduler assigns the per-checkpoint purchase quota before inference and the model uses the same chronology for fixed and adaptive policies.
+
+\begin{enumerate}
+\item Load a complete episode, but expose only the causal history of the designated free sensors, their masks, and previously purchased readings. Initialize the hidden state, cache values, seen flags and cumulative query count. Use the training-fitted normalization.
+\item At each checkpoint form a causal window; update the observation masks for the chosen stress condition. Obtain the local and recurrent representation from the current observed window and carried state.
+\item If the quota permits a purchase, enumerate eligible paid channels. For fixed/random policies use the corresponding preset selector. For conditional policies generate hypothetical readings from the conditional head, construct the resulting hypothetical class probabilities, and score candidate channels without inspecting their actual hidden measurements.
+\item Select the candidate; charge one unit for the attempted acquisition. Reveal only that current reading if available, updating its observation mask and cache. Continue until the assigned quota is reached. The two-query planner conditions its second decision on the realized first acquisition.
+\item Commit the model state using the realized observations, emit the predicted label and stored diagnostic quantities, and age cached readings as time advances. Repeat without exposing future readings or labels.
+\item After replay, compare predictions with the stored time-dependent labels and aggregate early, trajectory, final and group-level outcomes. Keep model training, gate selection and protected evaluation separate.
+\end{enumerate}
+
+\subsection*{F.2 Risk-control scope and statistical assumptions}
+Let $L_r(\lambda)=\mathbf 1\{\text{at least one harmful accepted update on run }r\}$ in Study B. For a threshold fixed without calibration labels, $K=\sum_rL_r$ is binomial under independent identically distributed Bernoulli run indicators. The exact lower-tail test of the unsafe null $H_0:R(\lambda)\geq\alpha$ uses
+\[
+ p_\lambda=\sum_{k=0}^{K}\binom{n}{k}\alpha^k(1-\alpha)^{n-k}.
+\]
+The prespecified fixed sequence evaluates thresholds from restrictive to permissive and stops at the first failure to reject at $\delta=0.10$. The probability of rejecting the first true unsafe null is controlled by $\delta$ under the test assumptions. This argument is conditional on the locked threshold ordering and validity of each calibration test; it is not a safety certification for machinery or for arbitrary distribution shift. The observed test fraction can exceed $\alpha$, as in the 38/1,800 result for the 0.02 target, because a risk-control statement is not a deterministic finite-test-sample bound. A separate two-sided interval on the held-out test proportion is descriptive.
+
+Study C does not use the same gate, endpoints or calibration sample. Its numeric-group bootstrap cannot inherit the Study B proof. The correct next step for the deep models would be a newly specified calibration design on independent runs with a defined binary alarm/revision harm endpoint and a subsequent untouched evaluation; it is not legitimate to choose a new operating point using the already-opened protected groups.
+
+\subsection*{F.3 Comparison to active feature acquisition literature}
+Cost-sensitive feature acquisition studies treat the selection of a measurement as part of the prediction problem. Janisch et al.~\cite{ref19} learn a policy trading classification errors against acquisition costs; Ma et al.~\cite{ref20} use conditional prediction of missing features and a Bayesian-design acquisition objective. These works establish that neither sequential feature selection nor approximate information-based purchase scoring is, by itself, new. MICoRe-FUSE instead investigates the relative value of these mechanisms in a time-indexed industrial replay setting, where robustness, recurrence and sensor availability can dominate the benefit of a more elaborate purchase policy. A numerical cross-paper ranking would not be meaningful without identical data splits, feature availability, query costs, and fault-onset conventions. We do not claim that the current implementation exceeds those methods.
+
+\subsection*{F.4 Publication claim-control matrix}
+
+\small
+\begin{longtable}{@{}p{0.25\linewidth}p{0.68\linewidth}@{}}
+\caption{Outstanding work and acceptance criteria for a publication-grade evidence chain. These are proposed audit actions, not completed experiments.}\label{tab:publicationaudit}\\
+\toprule
+Item & Required check / acceptance criterion \\
+\midrule\endfirsthead
+\toprule
+Item & Required check / acceptance criterion \\
+\midrule\endhead
+\bottomrule\endfoot
+Historical evidence & Recover V4A intact archive; otherwise retain provenance caveat and exclude from main quantitative claims. \\
+Study A replication & Clean checkout; locked data hashes and CPU dependencies; reproduce utility, learning and harm files; record discrepancies. \\
+Study B calibration & Verify seed generation, run sampling and calibration independence; confirm threshold testing order; retain exact test counts. \\
+Study C raw evidence & Preserve full checkpoint and prediction arrays privately; rehash actual bytes and map to recorded completion metadata. \\
+Physical leakage & Check input whitelists, condition/schedule proxies, scaler fit, whole-recording or block separation, neighboring-block dependence and valve results. \\
+Timing and costs & Distinguish simulated acquisition attempts from instrument latency, monetary cost and deployment energy; measure hardware costs only if tested. \\
+External generalization & Reserve an unseen independent dataset or the official blind competition evaluation; no use of its outcome for model tuning. \\
+Statistical analysis & Maintain separate frozen and post-hoc estimands; validate dependence assumptions before confirmatory inference. \\
+Reporting & Coauthor approval, affiliations, actual compute credit disclosures, dataset rights and reproducibility availability; recheck references and target-journal format. \\
+\end{longtable}\normalsize
+
+\subsection*{F.5 Data and code handoff}
+The added CSV files are regenerated using \texttt{python expand\_analysis.py} (Python with NumPy and pandas). The script verifies the confirmation archive's internal manifest and matches all job and group metrics before writing the summaries. The complete exploration archive is now bundled with the confirmation archive; their integrity is separate from validation of omitted raw files. The expanded report preserves the earlier report's native LaTeX bibliography, figures, references, and core statistical analysis. The new literature discussion and two added references are context, not additional evidence of experimental performance.
+
+
+\end{document}

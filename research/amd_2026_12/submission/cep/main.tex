@@ -1,0 +1,253 @@
+\documentclass[preprint,12pt,numbers]{elsarticle}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage[margin=1in]{geometry}
+\graphicspath{{../../manuscript/figures/}{../../manuscript/atlas_figures/}}
+\journal{Control Engineering Practice}
+\begin{document}
+\begin{frontmatter}
+\title{When should additional sensor evidence change an industrial diagnosis? A controlled study of selective updates, run harm and corruption robustness}
+\author{Badampudi Agasthya Anirudh}
+\author{Akshat Agrawal}
+\address{Vellore Institute of Technology, Vellore, India (author affiliations and corresponding author to be confirmed)}
+\begin{abstract}
+Additional measurements can improve industrial fault diagnosis yet also overturn correct decisions. We examine three distinct questions about this trade-off. First, a frozen selective-fusion study on Causal Chambers and LiU-ICE compares structural and statistical descriptors against matched non-physical transfer. On 20 held-out Chamber recordings, the proposed gate improves utility by 0.00135 over the development-selected comparator (95\% interval $[-0.00075,0.00480]$), without establishing superiority. Second, a separate Tennessee Eastman Process (TEP) study evaluates calibration of run-level negative-flip risk. At the 5\% target, the selected gate incurs harm in 72 of 1,800 test runs; the formal risk interpretation is conditional on the calibration sampling assumptions. Third, a subsequent sequential diagnostic study evaluates temporal recurrence, paid acquisition, corruption-aware training and routing. Across 360 frozen protected evaluations of 50 numeric groups, drift training raises final accuracy under drift from 25.87\% to 75.21\%. Routing recovers clean performance but adds only 0.70 percentage points to equal-condition accuracy over the drift-trained model. These results distinguish effective robustness mechanisms from near-null fusion, cache and planning effects. The physical studies and simulator results are reported separately; neither deployment safety nor a unified risk guarantee is established.
+\end{abstract}
+\begin{keyword}
+industrial fault diagnosis \sep selective sensor fusion \sep negative flips \sep active measurement \sep risk control \sep sensor corruption
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+An industrial monitoring system may acquire additional sensor information intermittently, for example because a composition analyser has a longer sampling interval than a pressure sensor. A more informative observation set does not ensure that every realised diagnostic update is beneficial. In particular, a correct incumbent decision can become an incorrect candidate decision after fusion. The resulting engineering problem concerns both the usefulness of new evidence and the reliability of decisions made from that evidence.
+
+Classical diagnosability analysis and sensor placement address whether faults can be separated using available measurements \cite{ref1,ref2,ref3,ref4}. Model-based and learned diagnosis can complement one another \cite{ref5}. Work on backward-compatible prediction updates and selective deferral identifies the risk of negative flips and the limitations of confidence alone \cite{ref6,ref7,ref8,ref9,ref10}. Sequential costly-feature acquisition offers another mechanism for managing limited observations \cite{ref19,ref20}. We ask whether these mechanisms demonstrably improve engineering utility under controlled, matched evaluation.
+
+The research comprises three distinct studies rather than one retrospectively declared experiment. Study A tests descriptor-based transfer under the original frozen protocol. Study B is a later, separately frozen TEP calibration study. Study C is the AMD exploratory extension and its frozen protected confirmation. We retain the original primary endpoint and negative findings. We do not pool evidence from the studies or transfer a certificate between their policies.
+
+\section{Selective update formulation}
+Let $S$ be the incumbent sensor set and $G$ an added sensor group. Classifiers $f_0$ and $f_1$ receive $X_S$ and $(X_S,X_G)$ respectively. For a disagreement $i=\arg\max f_0$, $j=\arg\max f_1$, define correction and negative flip indicators $C=\mathbf{1}\{Y=j,i\ne Y\}$ and $H=\mathbf{1}\{Y=i,j\ne Y\}$. An acceptance rule $A\in\{0,1\}$ receives utility $A(C-\beta H)$, with primary $\beta=2$.
+
+By conditioning on observed information, the optimal update accepts whenever $\Pr(Y=j\mid X)-\beta\Pr(Y=i\mid X)>0$ for a disagreement. Additional deterministic descriptors of $X$ and the pair cannot improve an exact posterior rule. Their possible contribution lies in finite-sample estimation and transfer. An unrestricted pair intercept absorbs any fixed pair-level descriptor; therefore, a comparison against pair identity alone does not establish physics-guided generalisation.
+
+For an ordered pair $i\to j$, incremental statistical distinguishability is
+\begin{equation}
+\Delta D_{ji} = D_{\mathrm{KL}}(P_j(X_S,X_G)\Vert P_i(X_S,X_G)) -
+D_{\mathrm{KL}}(P_j(X_S)\Vert P_i(X_S)).
+\end{equation}
+The KL chain rule gives a nonnegative expected conditional divergence. Structural signatures and statistical distinguishability are distinct blocks. The former are derived from the documented physical graph; the latter use fitting-data class-conditional Gaussian models with shrinkage covariance. They are not equivalent to evidence of a causal physical law.
+
+For outcome $o$ in correction, flip and neutral, the multinomial gate uses the linear predictor
+\begin{equation}
+\eta_o=\alpha_o+\theta_o^\top\phi+a_{o,i}+c_{o,j}+
+\gamma_{o,I}^\top d^I_{ij}+\gamma_{o,D}^\top d^D_{ij}+u_{o,ij}.
+\end{equation}
+Ridge penalties share information between pairs; a held-out pair has no estimated pair-specific residual. All learned comparators receive identical posterior and reliability features. G1+ shares class effects, G2S adds statistical descriptors and G3 includes both descriptor blocks. B3 directly uses the fused posterior utility. B0 and B1 never and always accept, respectively. The retrospective oracle is not deployable.
+
+\section{Study A: physical selective fusion}
+\subsection{Evaluation design}
+The primary Causal Chambers benchmark \cite{ref14} contains 20 intervention targets, with 29 weaker-strength development recordings and 20 strongest-strength test recordings. The original protocol fixes the six incumbent optical channels and three added mechanical/electrical measurements. Development uses blocked cross-fitting because most classes lack multiple development recordings; residual recording dependence is a limitation. At the gate level, both directions of each held-out unordered pair are excluded from fitting and tuning. Eligibility requires at least 20 development disagreement events from at least two recordings; held-out evaluation has its own minimum support floor. The selected comparator is G1+, with thresholds set to a common development override rate. Results use recording-level utility and 10,000 recording-clustered bootstrap draws.
+
+The LiU-ICE benchmark \cite{ref15} provides exploratory recording-grouped and magnitude/cycle-shift evaluations. Five-second causal windows use per-signal summaries and train-only scaling. Label onset and recording identity are not inputs. These experiments are not the external blind competition evaluation.
+
+\subsection{Results}
+The primary endpoint is not supported (Table~\ref{tab:a}). The development MDE is 0.01299, below the prespecified 0.02 planning target, but the primary interval crosses zero. The simple B3 gate has higher utility than G3. The scarcity learning-curve contrast is +0.00595 (interval $[-0.00320,0.01940]$); the scarcity prediction is not supported. Descriptor placebos do not establish the incremental contribution of the full physics prior.
+
+\begin{table}[ht]
+\centering
+\caption{Frozen Causal Chambers contrasts in recording-averaged utility, $\beta=2$.}
+\label{tab:a}
+\begin{tabular}{lrr}
+\toprule
+Contrast & Estimate & 95\% interval\\
+\midrule
+G3--G1+ (primary) & .00135 & $[-.00075,.00480]$\\
+G3--G2S & .00205 & $[-.00050,.00565]$\\
+G3--B3 & -.00730 & $[-.01820,-.00045]$\\
+G3--structural placebo & .00249 & $[-.00035,.00662]$\\
+G3--statistical placebo & -.00183 & $[-.00415,-.00010]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht]\centering\includegraphics[width=.85\linewidth]{primary_forest.pdf}\caption{Primary and secondary selective-fusion contrasts. The physical-descriptor advantage is not established.}\end{figure}
+
+Always accepting yields 549 negative flips across 20,000 rows, with at least one flip in 11 of 20 recordings. B3 accepts 187 flips and G3 accepts 238, with flips in four recordings each. A gate can thus reduce harm even when its physical-descriptor addition does not improve matched utility. In LiU-ICE, the relative shift criterion passes descriptively; absolute G3 utility on the cycle shift is negative ($-0.01298$). A relative pass is not operational reliability.
+
+\section{Study B: conditional run-level risk calibration}
+The separate TEP amendment was fixed after the physical study and before TEP signal values were examined. The published Rieth data \cite{ref16,ref17} supply 18 classes (normal and 17 faults), 900 development runs, 1,800 calibration runs and 1,800 test runs. Faults 3, 9 and 15 are excluded in this study. The incumbent uses continuous measurements and manipulated variables; the candidate adds composition analysers. The same selective-update endpoints are used, with G1+ as comparator and no structural TEP descriptors.
+
+For a complete run $r$, let $Z_r=1$ if any accepted negative flip occurs. For a frozen nested threshold grid, the Learn-then-Test procedure \cite{ref11,ref12,ref13} uses fixed-sequence tests of the risk target $\alpha$ at failure probability $\delta=0.10$. The exact binomial calibration interpretation requires valid independent sampling assumptions for these binary run losses. The data description and numeric allocations alone do not establish cross-fault RNG independence or exchangeability of every pooled fault-run pair. Consequently we preserve the recorded calibration result while stating its conditional nature.
+
+\begin{table}[ht]
+\centering
+\caption{Recorded TEP run-harm calibration and realised test harm.}
+\begin{tabular}{rrrr}
+\toprule
+Target & Accepted share & Harmed runs / 1800 & Observed harm\\
+\midrule
+10\% & 55\% & 159 & 8.83\%\\
+5\% & 30\% & 72 & 4.00\%\\
+2\% & 15\% & 38 & 2.11\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht]\centering\includegraphics[width=.85\linewidth]{tep_certificate.pdf}\caption{Run-harm calibration results under the recorded sampling assumptions. The 2\% test estimate slightly exceeds its target.}\end{figure}
+The two learned gates G1+ and G2 produce identical utility and acceptance counts. At the matched development rate, their utility is 0.0008064; B3 yields 0.0007764 and B1 yields $-0.0016346$. Run-averaged bounded loss can certify a permissive threshold despite negative utility and is not interchangeable with binary run harm. The 2\% realised test harm slightly exceeds its target; a calibration statement is not a deterministic test-fraction guarantee. No result here certifies an AMD sequential policy or a physical deployment.
+
+\section{Study C: budget-constrained sequential diagnosis}
+The subsequent AMD study uses a different 21-class TEP allocation. Fit numeric IDs 201--300, gate IDs 301--325, development IDs 326--350 and protected IDs 451--500 are disjoint; the latter are accessed only in confirmation. The 52 measured process variables are the inputs. Raw identifiers and fault labels are excluded. Causal windows, masks and a remaining acquisition budget define the observations; a paid query reveals a current scalar, not the entire future sensor series. Missing measurements are charged when attempted. The recurrent state commits once per checkpoint after all queries.
+
+The V1--V6 exploratory progression tests fixed/random/entropy acquisition, TCN and Transformer backbones, recurrence, explicit paid-value caches, forecast-based scoring, corruption training and adaptive routing. In V6, matched continued-training controls isolate cache and recurrence removal and drift augmentation. The router mixes a clean and drift-trained expert using observed free-channel missingness and roughness; it does not receive the corruption identity. Twelve routing thresholds are selected on gate data and frozen with hashes of the two experts. Confirmation crosses 2 architectures, 2 free-sensor counts, 3 seeds, 3 models, 5 conditions and 2 acquisition policies/budgets, yielding 360 jobs. The numeric groups, not the 18,000 group-model records, are the units used for descriptive paired bootstrap. The compact evidence verifies all combinations and the 24 checkpoint hash records, but actual private checkpoint bytes are not available for fresh reproduction.
+
+\subsection{Exploratory findings}
+Matched recurrence ablation supports temporal state; removing the explicit cache yields near-null additional effects. Two-query planning also produces mixed results at matched cost. Drift augmentation substantially improves development drift accuracy versus the matched robust control, while potentially reducing performance on other conditions. The protected protocol compares the clean, drift-trained and routed models, not the matched robust-training control; this distinction prevents attributing all protected gains solely to drift augmentation.
+
+\begin{figure}[ht]\centering\includegraphics[width=.86\linewidth]{17_v6_cache_recurrence_paired.pdf}\caption{Matched exploratory recurrence and explicit cache ablations.}\end{figure}
+\subsection{Protected confirmation}
+\begin{table}[ht]
+\centering
+\caption{Protected final accuracy (\%) at budget five, equally weighted over 12 configurations per condition.}
+\begin{tabular}{lrrr}
+\toprule
+Condition & Clean & Drift-trained & Routed\\
+\midrule
+Clean &89.80&82.49&88.00\\
+Noise &36.25&74.63&74.57\\
+Dropout &43.70&78.44&78.40\\
+Outage &40.65&71.67&71.50\\
+Drift &25.87&75.21&73.47\\
+Equal-condition mean &47.25&76.49&77.19\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht]\centering\includegraphics[width=.87\linewidth]{protected_accuracy.pdf}\caption{Protected accuracy across conditions. Training robustness is the main observed effect.}\end{figure}
+Under drift, the drift-trained model exceeds the clean model by 49.34 percentage points. Routing recovers 5.51 points on clean data relative to drift training, but loses 1.74 points under drift; the equally weighted advantage is only 0.70 points. The descriptive paired 95\% interval for the latter is approximately [0.55,0.84] points, using 20,000 resamples of numeric groups. These are not external-validation intervals. At zero versus five purchases, the routed mean is 76.13 versus 77.19\%; this contrast also changes policy and is not a pure acquisition-method effect.
+\begin{figure}[ht]\centering\includegraphics[width=.88\linewidth]{25_protected_accuracy_trajectories.pdf}\caption{Protected time-resolved diagnostic accuracy; final accuracy alone does not describe early diagnosis.}\end{figure}
+
+\subsection{Physical sensitivity and reliability limitations}
+The later physical sequence experiments use the original Chamber recording split, a WLTP-to-FTP LiU-ICE split and the measured hydraulic UCI dataset \cite{ref18}. The hydraulic loader retains 14 physical channels, removes virtual efficiency/power features and profile fields, and holds out contiguous condition blocks. A post-hoc audit of the exact source archive reproduced 1,425 fitting and 780 test cycles in 146 and 48 disjoint blocks. No byte-identical resampled cycle crosses the split. However, 18 of the 46 distinct test condition combinations also occur in fitting data, covering 489 of the 780 test cycles (62.69\%). The split is not a condition-combination holdout. The valve's unusually large memory-associated gain is therefore exploratory, not demonstrated condition-independent generalisation. The cooler, pump and accumulator show mixed memory effects, and graph-based advantage is not established. High unrestricted nominal alarm rates persist in the protected TEP study despite high fault detection. No joint detection/revision safety certificate is established.
+\begin{figure}[ht]\centering\includegraphics[width=.84\linewidth]{physical_macro_f1.pdf}\caption{Exploratory physical task macro-F1; hydraulic valve requires additional confounding and leakage scrutiny.}\end{figure}
+
+\section{Discussion and conclusions}
+The studies support a narrower engineering conclusion than a universal physics-informed fusion claim. Selective updating can reduce harmful decisions, but the descriptor prior does not outperform the matched comparator on the primary endpoint. The run-harm calibration is useful only under its stated assumptions. Sequential recurrence and corruption-aware training deliver stronger observed gains than explicit caching or multi-query planning; routing trades clean accuracy against robustness. These findings motivate a future budget-aware acquisition and revision policy with a new frozen protocol, matched controls and genuinely independent calibration. They do not validate such a policy already.
+
+Threats include finite recording support, development cross-fitting dependence, physical condition confounding, simulator RNG dependence, absent external blind validation, and missing private raw traces and checkpoints. Historical computational jobs are not independent trials. We report all conditions, avoid protected retuning and preserve negative results. A separate supplemental master report contains the 43 figures, detailed 31 tables, historical evidence and full reproducibility register.
+
+\section*{Data and code availability}
+The public repository contains the frozen protocols, compact metric archives, source snapshots, analysis tables and scripts: \url{https://github.com/bnssaanirudh/MICoRe}. See the research branch and its public checkout instructions. Original datasets are available through their providers subject to their terms. Full checkpoints and raw traces are not included in the public bundle; private preservation and verification remain outstanding.
+
+\section*{Declarations (author review required)}
+This is a submission-preparation draft, not a submitted manuscript. Confirm affiliations, corresponding author, CRediT roles, funding and computing credits, competing interests, applicable ethics statements, dataset licences, and any required disclosure of AI-assisted writing before submission. No declaration or coauthor approval is asserted here.
+\begin{thebibliography}{99}
+\bibitem{ref1}
+Eriksson, D., Frisk, E., and Krysander, M. (2013). A method for
+quantitative fault diagnosability analysis of stochastic linear
+descriptor models. Automatica, 49(6), 1591--1600.\newline\url{https://doi.org/10.1016/j.automatica.2013.02.045}.
+
+\bibitem{ref2}
+Frisk, E., Krysander, M., and Åslund, J. (2009). Sensor
+placement for fault isolation in linear differential-algebraic systems.
+Automatica, 45(2), 364--371.
+\url{https://doi.org/10.1016/j.automatica.2008.08.013}.
+
+\bibitem{ref3}
+Jung, D., Dong, Y., Frisk, E., Krysander, M., and Biswas, G.
+(2020). Sensor selection for fault diagnosis in uncertain systems.
+International Journal of Control, 93(3), 629--639.
+\url{https://doi.org/10.1080/00207179.2018.1484171}.
+
+\bibitem{ref4}
+Frisk, E., Krysander, M., and Jung, D. (2017). A toolbox for
+analysis and design of model based diagnosis systems for large scale
+models. IFAC-PapersOnLine, 50(1), 3287--3293.
+\url{https://doi.org/10.1016/j.ifacol.2017.08.504}.
+
+\bibitem{ref5}
+Jung, D., Ng, K. Y., Frisk, E., and Krysander, M. (2018).
+Combining model-based diagnosis and data-driven anomaly classifiers for
+fault isolation. Control Engineering Practice, 80, 146--156.
+\url{https://doi.org/10.1016/j.conengprac.2018.08.013}.
+
+\bibitem{ref6}
+Yan, S., Xiong, Y., Kundu, K., Yang, S., Deng, S., Wang, M.,
+Xia, W., and Soatto, S. (2021). Positive-congruent training: towards
+regression-free model updates. CVPR, 14299--14308.
+\url{https://doi.org/10.1109/CVPR46437.2021.01407}.
+
+\bibitem{ref7}
+Träuble, F., von Kügelgen, J., Kleindessner, M., Locatello, F.,
+Schölkopf, B., and Gehler, P. (2021). Backward-compatible prediction
+updates: a probabilistic approach. NeurIPS. arXiv:2107.01057.
+
+\bibitem{ref8}
+Lai, Y., Mansimov, E., Xie, Y., and Zhang, Y. (2023). Improving
+prediction backward-compatibility in NLP model upgrade with gated
+fusion. Findings of EACL, 1010--1022.
+\url{https://doi.org/10.18653/v1/2023.findings-eacl.74}.
+
+\bibitem{ref9}
+Mozannar, H., and Sontag, D. (2020). Consistent estimators for
+learning to defer to an expert. ICML, PMLR 119, 7076--7087.
+
+\bibitem{ref10}
+Jitkrittum, W., Gupta, N., Menon, A. K., Narasimhan, H., Rawat,
+A. S., and Kumar, S. (2023). When does confidence-based cascade deferral
+suffice? NeurIPS. arXiv:2307.02764.
+
+\bibitem{ref11}
+Angelopoulos, A. N., Bates, S., Candès, E. J., Jordan, M. I.,
+and Lei, L. (2025). Learn then test: calibrating predictive algorithms
+to achieve risk control. Annals of Applied Statistics, 19(2),
+1641--1662. \url{https://doi.org/10.1214/24-AOAS1998}.
+
+\bibitem{ref12}
+Angelopoulos, A. N., Bates, S., Fisch, A., Lei, L., and
+Schuster, T. (2024). Conformal risk control. ICLR.
+
+\bibitem{ref13}
+Barber, R. F., Candès, E. J., Ramdas, A., and Tibshirani, R. J.
+(2023). Conformal prediction beyond exchangeability. Annals of
+Statistics, 51(2), 816--845. \url{https://doi.org/10.1214/23-AOS2276}.
+
+\bibitem{ref14}
+Gamella, J. L., Peters, J., and Bühlmann, P. (2025). Causal
+chambers as a real-world physical testbed for AI methodology. Nature
+Machine Intelligence, 7, 107--118.
+\url{https://doi.org/10.1038/s42256-024-00964-x}.
+
+\bibitem{ref15}
+Jung, D., Frisk, E., and Krysander, M. (2024). The LiU-ICE
+benchmark: an industrial fault diagnosis case study. arXiv:2408.13269.
+Benchmark data: Linköping University, diagnostic competition site.
+
+\bibitem{ref16}
+Downs, J. J., and Vogel, E. F. (1993). A plant-wide industrial
+process control problem. Computers \& Chemical Engineering, 17(3),
+245--255. \url{https://doi.org/10.1016/0098-1354(93)80018-I}.
+
+\bibitem{ref17}
+Rieth, C. A., Amsel, B. D., Tran, R., and Cook, M. B. (2017).
+Additional Tennessee Eastman Process Simulation Data for Anomaly
+Detection Evaluation. Harvard Dataverse, V1.
+\url{https://doi.org/10.7910/DVN/6C3JR1}.
+
+\bibitem{ref18}
+Helwig, N., Pignanelli, E., and Schütze, A. (2018). Condition
+monitoring of hydraulic systems. UCI Machine Learning Repository.
+\url{https://doi.org/10.24432/C5CW21}.
+
+
+\bibitem{ref19}
+Janisch, J., Pevn\'y, T., and Lis\'y, V. (2019).
+Classification with costly features using deep reinforcement learning.
+Proceedings of the AAAI Conference on Artificial Intelligence, 33(1).
+\url{https://doi.org/10.1609/aaai.v33i01.33013959}.
+
+\bibitem{ref20}
+Ma, C., Tschiatschek, S., Palla, K., Hern\'andez-Lobato, J. M.,
+Nowozin, S., and Zhang, C. (2019).
+EDDI: Efficient dynamic discovery of high-value information with partial VAE.
+Proceedings of ICML, PMLR 97, 4234--4243.
+\url{https://proceedings.mlr.press/v97/ma19c.html}.
+
+\end{thebibliography}
+\end{document}

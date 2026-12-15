@@ -1,0 +1,3 @@
+Local CPU software fixtures; real dataset and AMD execution not performed locally.
+PASS: exact backbone identity, memory step/sequence parity, raw-window training, full reference, robust fine-tune, budgets, two-query planning, future and hidden-value invariance, physical replay
+Python and shell syntax checks passed.
