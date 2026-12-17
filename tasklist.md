@@ -113,7 +113,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
 | 8.1 | Diagnostic workbench (single Streamlit app): replay a recording, compare incumbent and fused models, show descriptors and the gate decision | 14–15 | [ ] | |
-| 8.2 | Whole-repository code audit and reproducibility check from a clean clone | 15 | [ ] | |
+| 8.2 | Whole-repository code audit and reproducibility check from a clean clone | 15 | [x] | D-054: clean clone 56/56 tests; 8 result files reproduce exactly; 3 bugs fixed (CI on main, unit-test CI, seed-audit path) |
 | 8.3 | TARP report draft | 15–16 | [ ] | |
 | 8.4 | TARP final review and demo | 16–18 | [ ] | |
 
@@ -123,7 +123,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 |---|---|---|---|---|
 | 9.0 | Verify before citing: the TEP faults 3, 9, 15 exclusion against its primary source (currently "common practice", D-043), Downs & Vogel (1993) for the process, Rieth et al. (2017) dataset citation; and the related work from the 11 Dec idea packet (KG-EIGNN 2026, IPIGN 2026, multi-level temporal graph networks 2026, physics-guided calibrated residual CRNNs 2026, two active sensor-selection papers) | 3 | [x] | D-052 (TEP: Chiang & Braatz 2003 for faults 3/9/15, Downs & Vogel 1993, Rieth et al. 2017) and D-053 (seven related-work papers, metadata). Each paper's content still to be read when it is cited (9.4) |
 | 9.1 | Proposal revision note (V8.3 or an addendum): synthetic benchmark and synthetic Learn-then-Test out of the evidence (D-042), TEP added (D-043, D-044), G4/G5 dropped (D-032) | 3 | [ ] | needs both members' agreement before the proposal is edited |
-| 9.2 | Figures and tables generated only from `results/` | 16–17 | [ ] | |
+| 9.2 | Figures and tables generated only from `results/` | 16–17 | [~] | TEP seed-level figure from `results/tep/seed_ltt.json` (`experiments/fig_tep_seed_ltt.py`); Study A table numbers checked against `results/phase6/` (D-054); remaining manuscript figures come from the other member's report pipeline |
 | 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
 | 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [ ] | decisions.md entry |
 | 9.5 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |
@@ -158,8 +158,8 @@ The original V8 phases, primary near-null result and TEP results remain unchange
 |---|---|---|
 | Public evidence and master report clean checkout | [x] | Both jobs passed in Actions run 49457708458; 58 pages compiled. |
 | Physical raw-source split audit | [x] | Run 49458410797; exact UCI archive, zero duplicate processed cycles, 489/780 test cycles share fitting condition combinations. |
-| Bibliography metadata review | [~] | 20 entries reviewed; corrections recorded; full citation-to-claim review and source licence checks remain. |
-| Journal candidate | [~] | `research/amd_2026_12/submission/cep/` separate draft and highlights; build and live journal guide/author declarations still need verification. |
+| Bibliography metadata review | [~] | 20 entries reviewed; corrections recorded; full citation-to-claim review and source licence checks remain. 17 Dec: ref21 (Chiang & Braatz 2003) added; CVPR pages and UCI year corrected; Learn-then-Test entry confirmed (D-052, D-054). |
+| Journal candidate | [~] | `research/amd_2026_12/submission/cep/` separate draft and highlights; build and live journal guide/author declarations still need verification. 17 Dec: Elsevier build passes in CI on main (D-054); Study B on D-051. Live journal guide and declarations still open. |
 | Simulator independence | [x] | Resolved 17 Dec (D-050): runs sharing a simulationRun share one seed across all 21 classes; independent units are the 500 seeds per file. Study B re-analysed with seeds as the unit (D-051). Manuscript candidate updated to D-051 on 17 Dec (abstract, Study B, table, discussion, threats, highlight); the stale `tep_certificate.pdf` figure was removed from the candidate and should be regenerated from `results/tep/seed_ltt.json` if wanted. The 58-page master report is unchanged and still shows the run-level analysis. |
 | Private evidence backup | [ ] | Backup helper committed; execute on AMD and verify off-instance archive. |
 | Both authors' sign-off | [ ] | Issue #5 created; genuine author approval required. |

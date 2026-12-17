@@ -175,3 +175,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-12 | Docs brought up to date: outcome summary, gate results, next tasks (6.10 framing, 0.5 sync with the other member, 9.0 source checks, 9.1 proposal note); phase 9 renumbered |
 | 2026-12-17 | D-050: TEP runs sharing a simulationRun share one seed across classes; D-044 certificate not valid as stated; task 6.11 opened |
 | 2026-12-17 | D-051 (Amendment 11): seed-level certificate holds at α = 0.10 (30 % eligible, test 4.0 %) and 0.05 (15 %, test 2.1 %), fails at 0.02 |
+| 2026-12-17 | Audit (D-054): clean clone passes, 8 result files reproduce exactly, CI now runs on main with unit tests, seed-audit path bug fixed, manuscript bibliography fixes |

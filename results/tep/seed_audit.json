@@ -1,8 +1,8 @@
 {
  "provenance": {
-  "git_commit": "78162bc9957290d3eb26661025a1bdc72fd74259",
+  "git_commit": "4b05b8c4ecad6edd21766b455cdda1832e2ffd0e",
   "git_dirty": false,
-  "protocol_sha256": "0177d689e38b674ad10729cec2979c150e428b5f5d0dfe8d46a4834da3b9cd51",
+  "protocol_sha256": "de9339d45111776929a63f169dc160cfa03647419d9050d4e8399ab4d04b1423",
   "manifests": {
    "tep_rieth2017": "15216045e6f9a5f0034bb689ece94761b9ab295849f9da158059691411336100"
   }
