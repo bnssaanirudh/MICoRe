@@ -1,0 +1,28 @@
+{
+ "provenance": {
+  "git_commit": "78162bc9957290d3eb26661025a1bdc72fd74259",
+  "git_dirty": false,
+  "protocol_sha256": "0177d689e38b674ad10729cec2979c150e428b5f5d0dfe8d46a4834da3b9cd51",
+  "manifests": {
+   "tep_rieth2017": "15216045e6f9a5f0034bb689ece94761b9ab295849f9da158059691411336100"
+  }
+ },
+ "prefix_samples": 10,
+ "training": {
+  "units": 10500,
+  "distinct_prefixes": 500,
+  "group_sizes": {
+   "21": 500
+  },
+  "every_group_is_one_simulationRun": true
+ },
+ "testing": {
+  "units": 10500,
+  "distinct_prefixes": 500,
+  "group_sizes": {
+   "21": 500
+  },
+  "every_group_is_one_simulationRun": true
+ },
+ "min_distance_training_run1_to_any_testing_run": 33.89990234375
+}

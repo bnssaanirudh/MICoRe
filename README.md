@@ -15,7 +15,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 
 - **Primary benchmark:** Causal Chambers light tunnel, `lt_interventions_standard_v1` (real physical testbed, 20 intervention targets).
 - **Industrial validation:** LiU-ICE engine air-path benchmark (2027 training data, 41 recordings).
-- **Risk benchmark:** Tennessee Eastman process data (Rieth et al. 2017, Harvard Dataverse), added by Protocol Amendment 10 for a run-harm certificate on independent runs.
+- **Risk benchmark:** Tennessee Eastman process data (Rieth et al. 2017, Harvard Dataverse), added by Protocol Amendment 10 for a run-harm certificate; runs with the same run number share a seed across classes (D-050), so only 100 seeds per split are independent.
 - **External blind test:** IFAC SafeProcess 2027 diagnostic competition, LiU-ICE track (submission due 29 April 2027).
 - **Target journal:** Control Engineering Practice.
 
@@ -46,7 +46,7 @@ Phases 0–6 are done (12 Dec 2026); details and evidence in [tasklist.md](taskl
 - **Main claim not supported.** On held-out pairs the physics-informed gate G3 does not significantly beat its frozen comparator (H1, D-036) and the learning-curve prediction is not significant (H2, D-040); both point the predicted way. Only the structural descriptor block survives its placebo, and only descriptively (G3 − G3πI +0.0025 [−0.0004, +0.0066]). No gate beats the simple plug-in rule B3 (G3 − B3 −0.0073 [−0.0182, −0.0005]).
 - **Harm.** On the 20 Chambers test recordings, gating roughly halves negative flips compared with always fusing (recordings with a flip 4/20 vs 11/20, D-042).
 - **Shift (H5).** Passes on LiU-ICE for the gap between gates, but absolute utility collapses under shift (D-041).
-- **Risk certificate (Tennessee Eastman, D-043/D-044).** Run harm certified on 1,800 independent calibration runs at α = 0.10, 0.05 and 0.02, realised at 8.8, 4.0 and 2.1 % on 1,800 test runs; the descriptor gate again equals its comparator.
+- **Risk certificate (Tennessee Eastman, D-043/D-044).** Run harm certified on 1,800 calibration runs at α = 0.10, 0.05 and 0.02, realised at 8.8, 4.0 and 2.1 % on 1,800 test runs; the descriptor gate again equals its comparator. **Not valid as stated:** the runs are 100 seeds shared across 18 classes (D-050); remedy open (task 6.11).
 - **Data rule.** Paper evidence comes only from published datasets (D-042); the synthetic studies stay here as internal checks.
 
 Open: the paper framing (task 6.10) and the cross-checks that need both members (0.5, 1.5, 3.4).
@@ -89,7 +89,7 @@ Rscript experiments/convert_tep.R                    # needs R; writes data/deri
 
 ## AMD secondary research extension (14 Dec 2026)
 
-See [`research/amd_2026_12/`](research/amd_2026_12/README.md) for the archived V1–V6 campaign code, compact evidence, 1,513 exploratory and 360 protected V6 evaluations, CPU reproduction scripts, paired contrasts and vector figures. This is a separate secondary study; the original V8 frozen protocol, primary near-null physics-gate result and original TEP run-harm certificate remain unchanged. Physical leakage review, private checkpoint/trace backup and author agreement on manuscript scope are still required.
+See [`research/amd_2026_12/`](research/amd_2026_12/README.md) for the archived V1–V6 campaign code, compact evidence, 1,513 exploratory and 360 protected V6 evaluations, CPU reproduction scripts, paired contrasts and vector figures. This is a separate secondary study; the original V8 frozen protocol, primary near-null physics-gate result and original TEP run-harm results remain unchanged (the certificate itself is not valid as stated: runs share seeds across classes, D-050). Physical leakage review, private checkpoint/trace backup and author agreement on manuscript scope are still required.
 
 ## Latest integrated research report (14 December 2026)
 

@@ -20,7 +20,7 @@ We test one main claim: physical knowledge improves that decision for rare and h
 
 Synthetic worlds were used for theory checks (phase 4) and stay in the repository as internal checks only; paper evidence comes only from published datasets (D-042).
 
-**Outcome so far (phases 0–6 done by 12 Dec 2026):** the main claim is not supported. G3 does not beat its frozen comparator on held-out pairs (D-036) and the learning-curve prediction is not significant (D-040), though both point the predicted way; only the structural block survives its placebo, and only descriptively. Gating roughly halves harm compared with always fusing (Chambers, D-042), and on Tennessee Eastman a run-harm certificate from 1,800 calibration runs holds on 1,800 test runs (D-044). The paper framing is open (task 6.10).
+**Outcome so far (phases 0–6 done by 12 Dec 2026):** the main claim is not supported. G3 does not beat its frozen comparator on held-out pairs (D-036) and the learning-curve prediction is not significant (D-040), though both point the predicted way; only the structural block survives its placebo, and only descriptively. Gating roughly halves harm compared with always fusing (Chambers, D-042), and on Tennessee Eastman a run-harm certificate from 1,800 calibration runs holds on 1,800 test runs (D-044); those runs share 100 seeds across classes, so the certificate is not valid as stated (D-050, task 6.11). The paper framing is open (task 6.10).
 
 ## 2. Deliverables and hard dates
 
@@ -173,3 +173,4 @@ Confirmatory data are never used to rescue a hypothesis. Negative results are ke
 | 2026-12-11 | No synthetic evidence in the paper (D-042); Chambers harm reported empirically; Tennessee Eastman added by Amendment 10 (D-043) for a risk certificate on published data; phase6_heldout made importable (the harm-script hang) |
 | 2026-12-12 | TEP run as pre-registered (D-044): T1 null by identity of G2 and G1+; run-harm certificate holds on test at α = 0.10 and 0.05, 2.1 % realised at α = 0.02 |
 | 2026-12-12 | Docs brought up to date: outcome summary, gate results, next tasks (6.10 framing, 0.5 sync with the other member, 9.0 source checks, 9.1 proposal note); phase 9 renumbered |
+| 2026-12-17 | D-050: TEP runs sharing a simulationRun share one seed across classes; D-044 certificate not valid as stated; task 6.11 opened |

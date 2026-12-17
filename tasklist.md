@@ -6,12 +6,12 @@ Week 1 starts Monday 7 December 2026 (week n starts 7 Dec + 7(n−1) days; week 
 
 Update this file with every piece of work and push it with the change (see [AGENTS.md](AGENTS.md)).
 
-## Where we are (12 Dec 2026)
+## Where we are (17 Dec 2026)
 
-Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman gives a run-harm certificate on 1,800 independent runs that holds on test (D-044). Paper evidence comes only from published datasets (D-042).
+Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman gave a run-harm certificate that holds on test (D-044), but its 1,800 runs turned out to be 100 shared seeds × 18 classes, so the certificate is not valid as stated (D-050, task 6.11). The other member's AMD extension (V1–V6, D-045 to D-049) is archived separately in `research/amd_2026_12/`. Paper evidence comes only from published datasets (D-042).
 
 **Next up, in order:**
-1. 6.10 — decide the paper framing (team decision).
+1. 6.11 — decide how to handle the TEP certificate after D-050 (seeds shared across classes), then 6.10 — the paper framing (team decisions).
 2. 0.5 — share the repository status with the other member (their 11 Dec idea packet assumes a broader, not-yet-run design).
 3. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
 4. 9.0 — verify the TEP primary sources and the new related work before any of it is cited.
@@ -95,6 +95,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 6.7 | Empirical harm on the 20 Chambers test recordings (D-010, D-042) | 10 | [x] | `results/phase6/harm_chambers.json`: recordings with a flip B1 11/20, B3/G1+/G3 4/20 [0.06, 0.44] |
 | 6.8 | Tennessee Eastman added (Amendment 10, D-043): download, manifest, loader, development run | 10 | [x] | `results/tep/development.json` (clean, 23c5f8f): f₀/f₁ hgb macro-F1 0.973/0.974, disagreement rate 0.9% (780 events), 10/153 pairs eligible; G1+ and G2 pick identical penalties and acceptances (T1 development s_d = 0); r\* 0.225 at β = 2 |
 | 6.9 | TEP calibration and test: T1 (G2 − G1+), T2, Learn-then-Test on 1,800 calibration runs | 10 | [x] | `results/tep/test.json` (clean, d29a321); D-044: T1 = 0 exactly (not supported); run harm certified at α 0.10/0.05/0.02, realised 8.8/4.0/2.1 % on 1,800 test runs |
+| 6.11 | **TEP certificate after D-050** (runs sharing a simulationRun share a seed; 100 independent seeds per split, not 1,800): either pre-register a cluster-level re-analysis (Amendment 11, seeds as units) before running it, or report TEP run harm empirically only, as for Chambers | 2 | [ ] | team decision; `results/tep/seed_audit.json` |
 | 6.10 | **Decide the paper framing**: pre-registered near-null with the structural-placebo finding and the TEP certificate, or a pure negative result | 2 | [ ] | team decision; asked 11 Dec, open |
 
 ## Phase 7: SafeProcess 2027 competition entry (weeks 11–13 and 20–21; submit by 29 April)
@@ -159,6 +160,6 @@ The original V8 phases, primary near-null result and TEP certificate remain unch
 | Physical raw-source split audit | [x] | Run 49458410797; exact UCI archive, zero duplicate processed cycles, 489/780 test cycles share fitting condition combinations. |
 | Bibliography metadata review | [~] | 20 entries reviewed; corrections recorded; full citation-to-claim review and source licence checks remain. |
 | Journal candidate | [~] | `research/amd_2026_12/submission/cep/` separate draft and highlights; build and live journal guide/author declarations still need verification. |
-| Simulator independence | [~] | Numeric allocations and source loader reviewed; cross-fault RNG independence remains unproven. Study B risk guarantee explicitly conditional in candidate. |
+| Simulator independence | [x] | Resolved 17 Dec (D-050): runs sharing a simulationRun share one seed across all 21 classes; independent units are the 500 seeds per file. Study B certificate not valid as stated; remedy is task 6.11. Manuscript text on Study B and the AMD bootstrap units needs updating once 6.11 is decided. |
 | Private evidence backup | [ ] | Backup helper committed; execute on AMD and verify off-instance archive. |
 | Both authors' sign-off | [ ] | Issue #5 created; genuine author approval required. |
