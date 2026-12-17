@@ -121,7 +121,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 9.0 | Verify before citing: the TEP faults 3, 9, 15 exclusion against its primary source (currently "common practice", D-043), Downs & Vogel (1993) for the process, Rieth et al. (2017) dataset citation; and the related work from the 11 Dec idea packet (KG-EIGNN 2026, IPIGN 2026, multi-level temporal graph networks 2026, physics-guided calibrated residual CRNNs 2026, two active sensor-selection papers) | 3 | [~] | TEP sources done (D-052: Chiang & Braatz 2003 for faults 3/9/15, Downs & Vogel 1993, Rieth et al. 2017 paper + dataset DOI); the packet's related-work papers remain |
+| 9.0 | Verify before citing: the TEP faults 3, 9, 15 exclusion against its primary source (currently "common practice", D-043), Downs & Vogel (1993) for the process, Rieth et al. (2017) dataset citation; and the related work from the 11 Dec idea packet (KG-EIGNN 2026, IPIGN 2026, multi-level temporal graph networks 2026, physics-guided calibrated residual CRNNs 2026, two active sensor-selection papers) | 3 | [x] | D-052 (TEP: Chiang & Braatz 2003 for faults 3/9/15, Downs & Vogel 1993, Rieth et al. 2017) and D-053 (seven related-work papers, metadata). Each paper's content still to be read when it is cited (9.4) |
 | 9.1 | Proposal revision note (V8.3 or an addendum): synthetic benchmark and synthetic Learn-then-Test out of the evidence (D-042), TEP added (D-043, D-044), G4/G5 dropped (D-032) | 3 | [ ] | needs both members' agreement before the proposal is edited |
 | 9.2 | Figures and tables generated only from `results/` | 16–17 | [ ] | |
 | 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
