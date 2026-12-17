@@ -91,12 +91,12 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 6.3 | **Go/no-go C (G3 beats the frozen comparator and the placebos)** | 9 | [x] | D-040: no-go for the headline claim; write up as a pre-registered near-null |
 | 6.4 | Learn-then-Test risk control on synthetic data | 10 | [x] | `results/phase6/ltt_synthetic.json`; D-039, D-041: valid (worst violation 0.055 ≤ 0.10). Internal check only, excluded from the paper (D-042) |
 | 6.5 | H5 robustness: LiU-ICE leave-magnitude-out and WLTP→FTP-75 cycle shift | 10 | [x] | `results/phase6/h5_liuice.json`; D-038, D-041: passes both shifts (δ̂ −0.0054, −0.0047); absolute utility collapses under shift |
-| 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [x] | D-041, revised by D-042: no synthetic evidence in the paper; risk on published data comes from 6.9 (TEP certificate, D-044) |
+| 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [x] | D-041, revised by D-042: no synthetic evidence in the paper; risk on published data comes from 6.9 (TEP certificate, D-044, re-analysed with seeds as the unit in D-051) |
 | 6.7 | Empirical harm on the 20 Chambers test recordings (D-010, D-042) | 10 | [x] | `results/phase6/harm_chambers.json`: recordings with a flip B1 11/20, B3/G1+/G3 4/20 [0.06, 0.44] |
 | 6.8 | Tennessee Eastman added (Amendment 10, D-043): download, manifest, loader, development run | 10 | [x] | `results/tep/development.json` (clean, 23c5f8f): f₀/f₁ hgb macro-F1 0.973/0.974, disagreement rate 0.9% (780 events), 10/153 pairs eligible; G1+ and G2 pick identical penalties and acceptances (T1 development s_d = 0); r\* 0.225 at β = 2 |
 | 6.9 | TEP calibration and test: T1 (G2 − G1+), T2, Learn-then-Test on 1,800 calibration runs | 10 | [x] | `results/tep/test.json` (clean, d29a321); D-044: T1 = 0 exactly (not supported); run harm certified at α 0.10/0.05/0.02, realised 8.8/4.0/2.1 % on 1,800 test runs |
 | 6.11 | ~~TEP certificate after D-050~~ done: re-analysed with seeds as the unit (Amendment 11, D-051); certified at α = 0.10 (30 % eligible) and 0.05 (15 %), not at 0.02. Kept at α = 0.10 and 0.05 (user, 17 Dec). **TEP certificate after D-050** (runs sharing a simulationRun share a seed; 100 independent seeds per split, not 1,800): either pre-register a cluster-level re-analysis (Amendment 11, seeds as units) before running it, or report TEP run harm empirically only, as for Chambers | 2 | [x] | `results/tep/seed_ltt.json`; kept at α = 0.10 and 0.05 |
-| 6.10 | **Decide the paper framing**: pre-registered near-null with the structural-placebo finding and the TEP certificate, or a pure negative result | 2 | [ ] | team decision; asked 11 Dec, open |
+| 6.10 | **Decide the paper framing**: pre-registered near-null with the structural-placebo finding and the seed-level TEP certificate (D-051), or a pure negative result | 2 | [ ] | team decision; asked 11 Dec, open |
 
 ## Phase 7: SafeProcess 2027 competition entry (weeks 11–13 and 20–21; submit by 29 April)
 
@@ -130,7 +130,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 ## AMD secondary research extension (14 Dec 2026)
 
-The original V8 phases, primary near-null result and TEP certificate remain unchanged. This extension is recorded separately; the completed jobs do not establish all original proposal claims.
+The original V8 phases, primary near-null result and TEP results remain unchanged (the TEP certificate was later re-analysed with seeds as the unit, D-051). This extension is recorded separately; the completed jobs do not establish all original proposal claims.
 
 | # | Task | Status | Evidence |
 |---|---|---|---|

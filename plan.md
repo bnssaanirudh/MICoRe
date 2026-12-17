@@ -15,7 +15,7 @@ An incumbent fault classifier runs on existing sensors S. A fused classifier als
 We test one main claim: physical knowledge improves that decision for rare and held-out fault pairs, compared with equally regularised non-physical transfer. The physical knowledge is structural isolability and incremental distinguishability, shared across fault pairs by hierarchical shrinkage. The test runs on:
 - Causal Chambers (primary),
 - LiU-ICE (industrial validation),
-- Tennessee Eastman (published simulation benchmark, added by Amendment 10 for a risk certificate on independent runs, D-043),
+- Tennessee Eastman (published simulation benchmark, added by Amendment 10 for a risk certificate, D-043; seeds are the independent unit, Amendment 11, D-051),
 - the SafeProcess 2027 competition (blind external test).
 
 Synthetic worlds were used for theory checks (phase 4) and stay in the repository as internal checks only; paper evidence comes only from published datasets (D-042).
@@ -45,7 +45,7 @@ Week n starts on Monday 7 Dec 2026 + 7(n−1) days.
 | 3. Baselines and disagreement audit | 3–4 | 21 Dec–3 Jan | f0 and f1 on both benchmarks; disagreement-pair support | **A**, **B**: criteria met (D-029); cross-check by the other member pending (3.4) |
 | 4. Analytical and synthetic validation | 5 | 4–10 Jan | Gaussian KL and Bayes-error identities; shrinkage-risk curve | done (D-028); internal check, not paper evidence (D-042) |
 | 5. Gates on development data | 6–7 | 11–24 Jan | Full gate family and both placebos; comparator chosen by the frozen rule | done (D-031, D-033): C\* = G1+ (Chambers), G2S (LiU-ICE) |
-| 6. Primary comparison, shift and risk | 8–10 | 25 Jan–14 Feb (done 12 Dec) | Held-out pair transfer; learning curves; H5 shift; Chambers empirical harm; TEP study and certificate | **C** no-go (D-040); **D** met on TEP (D-044) |
+| 6. Primary comparison, shift and risk | 8–10 | 25 Jan–14 Feb (done 12 Dec) | Held-out pair transfer; learning curves; H5 shift; Chambers empirical harm; TEP study and certificate | **C** no-go (D-040); **D** met on TEP (D-044; seed-level re-analysis D-051) |
 | 7. Competition entry | 11–13, 20–21 | 15 Feb–7 Mar; 19 Apr–2 May | `DiagnosisSystem` in Docker; local FAR/TDR/FIA; submission | Submitted by 29 Apr |
 | 8. Workbench and TARP | 14–18 | 8 Mar–11 Apr | Demo; reproducibility audit; TARP report and review | TARP passed |
 | 9. Manuscript | 16–21 | 29 Mar–2 May | CEP-format paper from frozen results | **E** replication or transparent limits |
@@ -125,7 +125,7 @@ No fixed owners. Tasks run in the order of [tasklist.md](tasklist.md); whoever s
 | A | Labels viable, no leakage, identity probe passed? | Fix the data pipeline before going further |
 | B | Enough eligible disagreement pairs? | Analyse the missing opportunity; narrow the scope |
 | C | G3 beats C\* and both placebos on held-out pairs? | Drop the method claim; publish the benchmark analysis and the redundancy result. **Failed** (D-040) |
-| D | Risk claims backed by independent units? | Report physical risk empirically only. **Met on TEP** (1,800 independent runs, D-044); Chambers reported empirically (D-042) |
+| D | Risk claims backed by independent units? | Report physical risk empirically only. **Met on TEP** at α = 0.10 and 0.05 over 100 independent seeds (D-051; the run-level D-044 analysis is superseded); Chambers reported empirically (D-042) |
 | E | Replicated on the second benchmark, or limits stated? | Narrow the paper or redirect the venue |
 
 Confirmatory data are never used to rescue a hypothesis. Negative results are kept.

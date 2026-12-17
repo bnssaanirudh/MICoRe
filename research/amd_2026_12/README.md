@@ -1,6 +1,6 @@
 # MICoRe-FUSE — AMD research extension (December 2026)
 
-This directory preserves the separate V1–V6 AMD investigation of temporal modelling, budget-constrained acquisition, sensor corruption, and adaptive routing. It does not replace the original V8 frozen protocol, physics-gate near-null result, or original TEP run-harm certificate. It is secondary/post hoc relative to that study.
+This directory preserves the separate V1–V6 AMD investigation of temporal modelling, budget-constrained acquisition, sensor corruption, and adaptive routing. It does not replace the original V8 frozen protocol, physics-gate near-null result, or original TEP run-harm results (whose certificate was later re-analysed with seeds as the unit, D-051). It is secondary/post hoc relative to that study.
 
 ## Status and evidence
 
