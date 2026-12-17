@@ -1,5 +1,5 @@
 Matched controls do not establish a physics-descriptor utility advantage.
 Selective fusion reduces harmful updates on physical recordings.
-Run-harm calibration is reported with explicit sampling assumptions.
+Run-harm risk is certified over independent simulator seeds.
 Drift training improves protected diagnosis under simulated sensor drift.
 Expert routing recovers clean accuracy but offers modest average gains.
