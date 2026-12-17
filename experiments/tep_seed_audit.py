@@ -45,7 +45,7 @@ def main():
     # training and testing seeds: nearest testing prefix to training run 1
     T = prefixes("TEP_FaultFree_Testing", 960)
     res["min_distance_training_run1_to_any_testing_run"] = min(float(np.abs(x - first["Training"]).max()) for x in T.values())
-    dest = Path("results/tep/seed_audit.json")
+    dest = Path(__file__).resolve().parents[1] / "results/tep/seed_audit.json"
     dest.write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k != "provenance"}, indent=1))
 
