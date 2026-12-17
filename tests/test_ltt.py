@@ -20,3 +20,11 @@ def test_binomial_certificate_is_valid():
     rng, n, alpha, delta = np.random.default_rng(0), 300, 0.05, 0.1
     rejections = [p_binomial(rng.binomial(n, alpha), n, alpha) <= delta for _ in range(4000)]
     assert np.mean(rejections) <= delta + 0.015
+
+
+def test_hoeffding_bentkus():
+    from micore_fuse.ltt import p_hoeffding_bentkus as hb
+    assert hb(0.10, 100, 0.10) == 1.0  # at the null
+    assert hb(0.0, 100, 0.10) < 1e-4   # no loss: exp(-100 * log(1/0.9)) = 0.9**100
+    assert abs(hb(0.0, 100, 0.10) - 0.9 ** 100) < 1e-12
+    assert hb(0.02, 100, 0.10) < hb(0.05, 100, 0.10) < hb(0.08, 100, 0.10)
