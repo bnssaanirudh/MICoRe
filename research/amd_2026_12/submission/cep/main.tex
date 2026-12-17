@@ -73,7 +73,7 @@ G3--statistical placebo & -.00183 & $[-.00415,-.00010]$\\
 Always accepting yields 549 negative flips across 20,000 rows, with at least one flip in 11 of 20 recordings. B3 accepts 187 flips and G3 accepts 238, with flips in four recordings each. A gate can thus reduce harm even when its physical-descriptor addition does not improve matched utility. In LiU-ICE, the relative shift criterion passes descriptively; absolute G3 utility on the cycle shift is negative ($-0.01298$). A relative pass is not operational reliability.
 
 \section{Study B: seed-level run-harm risk calibration}
-The separate TEP amendment was fixed after the physical study and before TEP signal values were examined. The published Rieth data \cite{ref16,ref17} supply 18 classes (normal and 17 faults), 900 development runs, 1,800 calibration runs (simulation indices 101--200) and 1,800 test runs (indices 1--100). Faults 3, 9 and 15 are excluded in this study. The incumbent uses continuous measurements and manipulated variables; the candidate adds composition analysers. The same selective-update endpoints are used, with G1+ as comparator and no structural TEP descriptors.
+The separate TEP amendment was fixed after the physical study and before TEP signal values were examined. The published Rieth data \cite{ref16,ref17} supply 18 classes (normal and 17 faults), 900 development runs, 1,800 calibration runs (simulation indices 101--200) and 1,800 test runs (indices 1--100). Faults 3, 9 and 15, which are unobservable in the measured variables \cite{ref21}, are excluded. The incumbent uses continuous measurements and manipulated variables; the candidate adds composition analysers. The same selective-update endpoints are used, with G1+ as comparator and no structural TEP descriptors.
 
 For a complete run $r$, let $Z_r=1$ if any accepted negative flip occurs. The pre-registered analysis treated the 1,800 calibration runs as independent. A read-only audit of the first ten pre-fault samples shows otherwise: in both the training and the testing files, the 21 runs (fault-free and 20 faults) with the same simulation index have byte-identical pre-fault trajectories, so they share one random seed, while training and testing seeds differ. The independent unit is therefore the seed. A second amendment, fixed before it was run and without retuning any model, gate or threshold grid, defines the seed loss $L_s$ as the share of the seed's 18 class runs with $Z_r=1$; $L_s\in[0,1]$ is independent across seeds and its mean is the same balanced-class run-harm risk. For the frozen nested grid of 20 development-score quantiles, the Learn-then-Test procedure \cite{ref11,ref12,ref13} applies fixed-sequence Hoeffding--Bentkus tests of $\mathbb{E}[L_s]\ge\alpha$ over the 100 calibration seeds at $\delta=0.10$. Test intervals resample the 100 test seeds. The original run-level binomial analysis is superseded; at its thresholds the seed-level test intervals are about twice as wide as the run-level ones it reported.
 
@@ -246,6 +246,12 @@ Ma, C., Tschiatschek, S., Palla, K., Hern\'andez-Lobato, J. M.,
 Nowozin, S., and Zhang, C. (2019).
 EDDI: Efficient dynamic discovery of high-value information with partial VAE.
 Proceedings of ICML, PMLR 97, 4234--4243.
+
+\bibitem{ref21}
+Chiang, L. H., and Braatz, R. D. (2003). Process monitoring using causal map and
+multivariate statistics: fault detection and identification. Chemometrics and
+Intelligent Laboratory Systems, 65(2), 159--178.
+\url{https://doi.org/10.1016/S0169-7439(02)00140-5}.
 \url{https://proceedings.mlr.press/v97/ma19c.html}.
 
 \end{thebibliography}
