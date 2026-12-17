@@ -90,6 +90,7 @@ Target & Eligible share & Harmed test runs / 1800 & Mean test run harm\\
 \bottomrule
 \end{tabular}
 \end{table}
+\begin{figure}[ht]\centering\includegraphics[width=.85\linewidth]{tep_seed_certificate.pdf}\caption{Seed-level run-harm calibration on TEP. Grey: mean run harm per calibration seed along the frozen threshold grid; dashed lines: targets; squares: realised test harm over 100 test seeds (95\% seed-bootstrap interval) at the certified thresholds. No threshold is certified at 2\%.}\end{figure}
 The two learned gates G1+ and G2 produce identical utility and acceptance counts. At the matched development rate, their utility is 0.0008064; B3 yields 0.0007764 and B1 yields $-0.0016346$. Run-averaged bounded loss can certify a permissive threshold despite negative utility and is not interchangeable with binary run harm. Both certified levels are realised within target on test; a calibration statement holds with probability $1-\delta$ over calibration seeds and is not a deterministic test-fraction guarantee. No result here certifies an AMD sequential policy or a physical deployment.
 
 \section{Study C: budget-constrained sequential diagnosis}
@@ -169,7 +170,7 @@ fault isolation. Control Engineering Practice, 80, 146--156.
 \bibitem{ref6}
 Yan, S., Xiong, Y., Kundu, K., Yang, S., Deng, S., Wang, M.,
 Xia, W., and Soatto, S. (2021). Positive-congruent training: towards
-regression-free model updates. CVPR, 14299--14308.
+regression-free model updates. CVPR, 14294--14303.
 \url{https://doi.org/10.1109/CVPR46437.2021.01407}.
 
 \bibitem{ref7}
@@ -230,7 +231,7 @@ Detection Evaluation. Harvard Dataverse, V1.
 \url{https://doi.org/10.7910/DVN/6C3JR1}.
 
 \bibitem{ref18}
-Helwig, N., Pignanelli, E., and Schütze, A. (2018). Condition
+Helwig, N., Pignanelli, E., and Schütze, A. (2015). Condition
 monitoring of hydraulic systems. UCI Machine Learning Repository.
 \url{https://doi.org/10.24432/C5CW21}.
 
