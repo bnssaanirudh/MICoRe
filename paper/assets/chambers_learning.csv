@@ -1,0 +1,9 @@
+retained_related_pairs,contrast,mean,ci_low,ci_high,source,json_path
+0,G3-G1+,0.003950000000000003,-0.0028499999999999997,0.013851249999999987,results/phase6/learning_curve_chambers.json,learning_curve_chambers.levels.0.G3-G1+
+0,G3-G2S,0.003000000000000002,-0.0005499999999999999,0.008800000000000004,results/phase6/learning_curve_chambers.json,learning_curve_chambers.levels.0.G3-G2S
+1,G3-G1+,0.004010000000000001,-0.0026199999999999978,0.01371,results/phase6/learning_curve_chambers.json,learning_curve_chambers.levels.1.G3-G1+
+1,G3-G2S,0.0023099999999999952,-0.0006300000000000044,0.007299999999999996,results/phase6/learning_curve_chambers.json,learning_curve_chambers.levels.1.G3-G2S
+2,G3-G1+,0.003990000000000002,-0.00278,0.014010249999999997,results/phase6/learning_curve_chambers.json,learning_curve_chambers.levels.2.G3-G1+
+2,G3-G2S,0.0016500000000000045,-0.0008399999999999955,0.005530000000000005,results/phase6/learning_curve_chambers.json,learning_curve_chambers.levels.2.G3-G2S
+all,G3-G1+,-0.002000000000000004,-0.0056000000000000095,0.0005499999999999999,results/phase6/learning_curve_chambers.json,learning_curve_chambers.levels.all.G3-G1+
+all,G3-G2S,-0.0009500000000000012,-0.003450000000000003,0.0006000000000000001,results/phase6/learning_curve_chambers.json,learning_curve_chambers.levels.all.G3-G2S

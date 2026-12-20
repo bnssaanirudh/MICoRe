@@ -1,0 +1,79 @@
+{
+  "generator": {
+    "src/micore_fuse/reporting.py": "6315a1a4f9c875ec61ba8ad6492c62e5e05c09f4e812581864ea73a09809deb7"
+  },
+  "inputs": {
+    "results/phase6/h5_liuice.json": {
+      "experiment_provenance": {
+        "git_commit": "82f7312fcd476f7003d555560395fc77c62f8de7",
+        "git_dirty": false,
+        "manifests": {
+          "liuice_trainingdata_2027": "017551992e694605d71a8c5daa71d6cf7d84bab17197b51169267c3da4e01eaa"
+        },
+        "protocol_sha256": "07b6de1ae154e6c8221edba6f0a0537ee94a3f44d1c69a4303c4a8a88d9c0c29"
+      },
+      "sha256": "af0ca48dc5a9ddf56ccf1230879a2750fc9dee27a35ee884b23728b6d50cb6d6"
+    },
+    "results/phase6/harm_chambers.json": {
+      "experiment_provenance": {
+        "git_commit": "a9eb13e0d61c67248cba6a00ef3e367eb014b843",
+        "git_dirty": false,
+        "manifests": {
+          "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
+          "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab"
+        },
+        "protocol_sha256": "0177d689e38b674ad10729cec2979c150e428b5f5d0dfe8d46a4834da3b9cd51"
+      },
+      "sha256": "d6bfd2b1feeaa747f7978c3f35856dcfe94de1801e72241a2c38079d176b0ef8"
+    },
+    "results/phase6/learning_curve_chambers.json": {
+      "experiment_provenance": {
+        "git_commit": "dd86af41fe52a77e3730279608cedaa67e49665d",
+        "git_dirty": false,
+        "manifests": {
+          "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
+          "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab"
+        },
+        "protocol_sha256": "b73270772df38429703ef9a36aa88dd60f1ecc14af897d38984841a386e74ee0"
+      },
+      "sha256": "17f41844755d03d31ff4e3cf18a7e7fc9bea5bb5cb57ffcadb6e3f99e2366c02"
+    },
+    "results/phase6/test_chambers_heldout.json": {
+      "experiment_provenance": {
+        "git_commit": "44e2866912d471ace785121ebee8d4e7ac20cf3d",
+        "git_dirty": false,
+        "manifests": {
+          "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
+          "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab"
+        },
+        "protocol_sha256": "560fa3d6aba70054231f319c6e750d75cc2fcc40ffdf00d60dd8b33e7772d01a"
+      },
+      "sha256": "0033825c8fa7f3b407c3eaaa758106aef95f62a2fedc3a8c495c704200b47a4e"
+    },
+    "results/tep/seed_ltt.json": {
+      "experiment_provenance": {
+        "git_commit": "578b95d2f08ac5548f6854d181c0e247ffa82410",
+        "git_dirty": false,
+        "manifests": {
+          "tep_rieth2017": "15216045e6f9a5f0034bb689ece94761b9ab295849f9da158059691411336100"
+        },
+        "protocol_sha256": "de9339d45111776929a63f169dc160cfa03647419d9050d4e8399ab4d04b1423"
+      },
+      "sha256": "78b30338bcdb234cd53b7385bcfbc03823235471e138613991c557463dab7d47"
+    }
+  },
+  "new_experiment": false,
+  "outputs": {
+    "chambers_H2.csv": "eba2fb933e60fc4ef68c7817d969ceb382f8d4488cb8a10c7be347b7d34f1762",
+    "chambers_contrasts.csv": "a37eaf8c44aa5ab48c5b22d003c8b2b97d71c63f7f71c7765eba897b6c68197e",
+    "chambers_contrasts.svg": "2b742544ba067566f054007c28ca3540a70324f50c47a343005e868824b5c3a6",
+    "chambers_harm.csv": "2301896d0d1f0a9f3a9a81953227731d6ded7186bea40b5877751057ea2749ce",
+    "chambers_learning.csv": "6384af9971fa833dc684a082c55b3208f38995ef8af0d8e03b777ab174baad45",
+    "chambers_learning.svg": "e0ce10d752ebb5c1f8e45efc4804d90e35e1a6d28feee92c27b686f5569a0748",
+    "liuice_shift.csv": "a6b2a9181001709ddff67c47b3403f3f34394ab15069372b5581ac1b77b36584",
+    "liuice_shift.svg": "9ab00713ef0a6042eed677d21c32e8e9b58117bfc897d5ab94e655c0e436a3b1",
+    "tables.md": "9ec928697da91c8da02526fcd7fa9b8a57ceb4035f43b9269eaa4d33d630a761",
+    "tep_seed_harm.csv": "b3ef6128722859d96e411409bea2a24d5ad659db05a33a1c1c41a23cb9459359",
+    "tep_seed_harm.svg": "58722f4627011778fead3e2a7d081a6c3844ac8ee97162021159d61a0cee3874"
+  }
+}

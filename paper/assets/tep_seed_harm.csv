@@ -1,0 +1,7 @@
+gate,alpha,calibration_certified,development_quantile_position,calibration_seeds,test_seeds,observed_mean_seed_harm,ci_low,ci_high,source,json_path
+G1+,0.1,True,0.3,100,100,0.04,0.025,0.06277777777777778,results/tep/seed_ltt.json,gates.G1+.alpha=0.1
+G1+,0.05,True,0.15,100,100,0.021111111111111112,0.0077777777777777776,0.04388888888888889,results/tep/seed_ltt.json,gates.G1+.alpha=0.05
+G1+,0.02,False,0.0,100,100,,,,results/tep/seed_ltt.json,gates.G1+.alpha=0.02
+G2,0.1,True,0.3,100,100,0.04,0.025,0.06388888888888887,results/tep/seed_ltt.json,gates.G2.alpha=0.1
+G2,0.05,True,0.15,100,100,0.021111111111111112,0.0077777777777777776,0.043888888888888894,results/tep/seed_ltt.json,gates.G2.alpha=0.05
+G2,0.02,False,0.0,100,100,,,,results/tep/seed_ltt.json,gates.G2.alpha=0.02

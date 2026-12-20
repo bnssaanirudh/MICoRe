@@ -1,0 +1,5 @@
+gate,any_flip_recordings,recordings,any_flip_share,ci_low,ci_high,mean_window_flip_rate,source,json_path
+B1 (always fuse),11,20,0.55,0.31527813304054847,0.7694221032240758,0.027450000000000002,results/phase6/harm_chambers.json,harm.B1 (always fuse)
+B3,4,20,0.2,0.05733399705003277,0.4366140029966683,0.00935,results/phase6/harm_chambers.json,harm.B3
+G1+,4,20,0.2,0.05733399705003277,0.4366140029966683,0.0122,results/phase6/harm_chambers.json,harm.G1+
+G3,4,20,0.2,0.05733399705003277,0.4366140029966683,0.0119,results/phase6/harm_chambers.json,harm.G3

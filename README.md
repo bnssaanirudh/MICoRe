@@ -34,14 +34,14 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 | `experiments/` | Run scripts, one per result file in `results/` (see Setup); `fetch_data.py` downloads and verifies all datasets |
 | `tests/` | Unit tests (`pytest`), including the leakage tests |
 | `competition/` | SafeProcess 2027 `DiagnosisSystem` entry and Docker setup (planned) |
-| `workbench/` | Interactive diagnostic workbench demo (planned) |
+| `workbench/` | Frozen-evidence viewer and causal development replay; learned workbench in engineering qualification |
 | `data/` | `manifests/` tracked (sources, sizes, hashes); `raw/` and `derived/` (converted TEP arrays) are git-ignored |
 | `results/` | Frozen outputs of completed studies (`phase3`–`phase6`, `tep`), each with a provenance block |
 | [history/](history/) | Read-only record of all pre-V8 work (KG, V3, V4A, V4B, manuscripts, audits) |
 
 ## Status
 
-Phases 0–6 are done (12 Dec 2026); details and evidence in [tasklist.md](tasklist.md), reasons in [decisions.md](decisions.md).
+Core fixed-sensor experiments are complete; the full proposal and acquisition extension are not; details and evidence in [tasklist.md](tasklist.md), reasons in [decisions.md](decisions.md).
 
 - **Main claim not supported.** On held-out pairs the physics-informed gate G3 does not significantly beat its frozen comparator (H1, D-036) and the learning-curve prediction is not significant (H2, D-040); both point the predicted way. Only the structural descriptor block survives its placebo, and only descriptively (G3 − G3πI +0.0025 [−0.0004, +0.0066]). No gate beats the simple plug-in rule B3 (G3 − B3 −0.0073 [−0.0182, −0.0005]).
 - **Harm.** On the 20 Chambers test recordings, gating roughly halves negative flips compared with always fusing (recordings with a flip 4/20 vs 11/20, D-042).
@@ -94,3 +94,7 @@ See [`research/amd_2026_12/`](research/amd_2026_12/README.md) for the archived V
 ## Latest integrated research report (14 December 2026)
 
 The separate AMD extension and expanded 58-page author-review report are available in [research/amd_2026_12/](research/amd_2026_12/). [Read the compiled report](research/amd_2026_12/manuscript/expanded_report.pdf), [browse the LaTeX and assets](research/amd_2026_12/manuscript/), and [see the proposed next framework](research/amd_2026_12/docs/UNIFIED_FRAMEWORK_PLAN.md). The original V8 protocol, near-null result and separate TEP certificate remain intact. The next framework is not yet validated.
+
+## Reconciled acquisition workstream (20 Dec 2026)
+
+The three stacked feature PRs are integrated with the current main evidence in the integration branch. See [current qualification plan](docs/qualification_2026-12-20.md). The obsolete run-level TEP certificate is superseded by seed-level analysis. The prior acquisition allocation is withdrawn because AMD protected seed IDs overlap it. New acquisition training/confirmation on real TEP is blocked until provenance and a fresh cohort are verified. Synthetic engineering tests are not scientific evidence.
