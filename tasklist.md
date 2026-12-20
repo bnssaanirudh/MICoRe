@@ -203,3 +203,9 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 | SafeProcess | [~] | Provisional adapter and container contract; organiser schema, actual trained model, official Docker/harness/registration remain pending |
 | TARP and journal | [~] | Author-review report draft; Anirudh explicitly requested author-review status; no submission or Akshat approval |
 | Independent replication | [~] | Public evidence verifier rerun; fresh model training replication remains open |
+
+### Verified execution, 20 Dec
+
+- Full integrated local suite: 162 passed, no skips. Public AMD evidence regenerated successfully; fixture AppTest and competition contract tests passed.
+- Deterministic engineering experiment was run twice, the second from published commit `6c1af67b`; outputs match except the producing commit field. Exact saved output: `results/acquisition/sequential_fixture_qualification.json` (SHA-256 `0405a29b391e21ba4b56d2972488a269c62bf6a1616a5832cce67bd62af7ebf98`). Generated fixtures only; 24 fit, 8 development, 16 calibration and 12 test seed groups. All five candidates failed calibration; fallback retained the incumbent. Negative utility and non-converged graph-MLP optimisation are retained; no real-data claim.
+- PR #6 is a mergeable draft; #1–#3 remain open for review rather than being closed or merged into main without team acknowledgement.
