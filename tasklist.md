@@ -6,17 +6,19 @@ Week 1 starts Monday 7 December 2026 (week n starts 7 Dec + 7(n−1) days; week 
 
 Update this file with every piece of work and push it with the change (see [AGENTS.md](AGENTS.md)).
 
-## Where we are (17 Dec 2026)
+## Where we are (22 Dec 2026)
 
 Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman gave a run-harm certificate that holds on test (D-044), but its 1,800 runs turned out to be 100 shared seeds × 18 classes, so it was re-analysed with seeds as the unit: it still holds at α = 0.10 and 0.05, with half the fusion allowed, and fails at 0.02 (D-050, D-051). The other member's AMD extension (V1–V6, D-045 to D-049) is archived separately in `research/amd_2026_12/`. Paper evidence comes only from published datasets (D-042).
 
+22 Dec: PR #6 (the other member's V8 acquisition stack, paper assets, workbench, competition adapter and TARP report draft; PRs #1–#3 inside it) merged into `main`; every other branch deleted, the two with unmerged work kept as `archive/*` tags (D-061). The acquisition extension (phases 10–11) has engineering code tested on generated fixtures only; its real-data work is blocked until a fresh published cohort is found (D-056).
+
 **Next up, in order:**
-1. 6.10 — the paper framing (team decision); the TEP claim is the seed-level certificate at α = 0.10 and 0.05 (D-051).
-2. 0.5 — share the repository status with the other member (their 11 Dec idea packet assumes a broader, not-yet-run design).
-3. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
-4. 9.0 — verify the TEP primary sources and the new related work before any of it is cited.
-5. 9.1 — proposal revision note (V8.2 still describes synthetic evidence and has no TEP).
-6. Phase 7 — competition entry (registration from week 11; can start earlier).
+1. 6.10 — approve the paper framing in `docs/paper_framing.md` (near-null plus the seed-level TEP study; the other member chose it, EXT-045).
+2. Scope decision on the acquisition extension: freeze it as future work for this paper, or look for a fresh published cohort (D-056).
+3. 9.1 — proposal revision note, including 11.2 and 11.3 (run them, or drop them with a reason); draft in `proposal/V8_2_revision_addendum_draft.md`.
+4. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
+5. 8.1 — workbench: add the incumbent/fused comparison and gate decision on frozen Chambers outputs (replay, budget and fixture tabs work in a browser).
+6. Phase 7 — competition entry (registration from week 11; provisional adapter in `competition/`).
 
 ## Phase 0: Repository and planning (week 1)
 
@@ -26,7 +28,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 0.2 | New README, project.md, AGENTS.md, tasklist.md, decisions.md | 1 | [x] | restructure commit |
 | 0.3 | Confirm `history/tools/verify_v4b_results.py` still reproduces the nine V4B AP scores | 1 | [x] | script exits 0 after the move |
 | 0.4 | Confirm with the faculty guide: TARP review dates, report format, and each student's school affiliation | 1–2 | [ ] | pending: needs the guide's reply |
-| 0.5 | Share the repository status (phases 0–6, D-036 to D-044) with the other member and reconcile it with their 11 Dec V8 team idea packet, which proposes a broader design (temporal GNN, world model, acquisition policy, TEP as primary) that has not been run | 2 | [ ] | needs both members |
+| 0.5 | Share the repository status (phases 0–6, D-036 to D-044) with the other member and reconcile it with their 11 Dec V8 team idea packet, which proposes a broader design (temporal GNN, world model, acquisition policy, TEP as primary) that has not been run | 2 | [x] | the other member reconciled it (`docs/team_reconciliation_2026-12-12.md`, D-055); PR #6 merged into `main` on 22 Dec (D-061) |
 
 ## Phase 1: Proposal V8.2 (week 1)
 
@@ -112,7 +114,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 8.1 | Diagnostic workbench (single Streamlit app): replay a recording, compare incumbent and fused models, show descriptors and the gate decision | 14–15 | [ ] | |
+| 8.1 | Diagnostic workbench (single Streamlit app): replay a recording, compare incumbent and fused models, show descriptors and the gate decision | 14–15 | [~] | `workbench/app.py`: frozen evidence, masked development replay with query budget, fixture demo; checked in a browser 22 Dec (D-061). Incumbent/fused comparison, descriptors and gate decision not yet shown |
 | 8.2 | Whole-repository code audit and reproducibility check from a clean clone | 15 | [x] | D-054: clean clone 56/56 tests; 8 result files reproduce exactly; 3 bugs fixed (CI on main, unit-test CI, seed-audit path) |
 | 8.3 | TARP report draft | 15–16 | [ ] | |
 | 8.4 | TARP final review and demo | 16–18 | [ ] | |
@@ -178,7 +180,7 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 | 10.6 | Retain/revise/defer metrics and independent episode calibration | [~] | Offline state-checked accounting, explicit rate denominators and trace CLI implemented. Calibration feasibility calculator exposes 50-group withdrawn candidate shortfall; independent population, policy family and target still need freeze. No certificate. |
 | 10.7 | Predictor and graph ablations with complexity gates | [ ] | Persistence/linear before GRU/TCN/GNN; downstream acquisition benefit required |
 | 10.8 | Robustness, LiU-ICE exploration and independent replication | [ ] | New frozen stress schedules and grouped inference |
-| 10.9 | Tested CPU replay demo and reproducible packaging | [~] | Streamlit AppTest passed on manifest-verified Chambers development data, including query budget and reset, without Git metadata. Browser check and learned diagnostics pending. |
+| 10.9 | Tested CPU replay demo and reproducible packaging | [~] | Streamlit AppTest passed on manifest-verified Chambers development data, including query budget and reset, without Git metadata. Browser check passed 22 Dec (all three tabs, paid query 12→11, advance, fixture replay; no console or server errors). Real learned diagnostics pending. |
 | 10.10 | Conditional action-model/intervention extension | [ ] | Optional; validated simulator and separate protocol required |
 
 ## Phase 11: Proposal reconciliation and completion controls (13 December)
@@ -199,7 +201,7 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 | Learned masked baselines and policy comparisons | [~] | CPU generated-fixture qualification implementation; no real benchmark fit or research claim |
 | Risk-controlled sequential revision | [~] | Group-any-harm calibrated bounds and fail-closed retain; real independent calibration required |
 | Temporal graph and next-observation model | [~] | Minimal graph-message MLP and ridge forecast/persistence engineering ablations; no industrial GNN/world-model claim |
-| Workbench | [~] | Frozen evidence, masked replay and trained fixture demo; real learned diagnosis and review pending |
+| Workbench | [~] | Frozen evidence, masked replay and trained fixture demo; browser check passed 22 Dec; real learned diagnosis pending |
 | SafeProcess | [~] | Provisional adapter and container contract; organiser schema, actual trained model, official Docker/harness/registration remain pending |
 | TARP and journal | [~] | Author-review report draft; Anirudh explicitly requested author-review status; no submission or Akshat approval |
 | Independent replication | [~] | Public evidence verifier rerun; fresh model training replication remains open |

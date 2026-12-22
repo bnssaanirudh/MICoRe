@@ -7,7 +7,6 @@ on:
   push:
     branches:
       - main
-      - research/amd-v6-evidence
     paths:
       - 'research/amd_2026_12/**'
       - '.github/workflows/micore-research-validation.yml'

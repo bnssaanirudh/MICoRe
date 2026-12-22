@@ -2,7 +2,7 @@
 
 Status: Anirudh selected **near-null plus a separate TEP certificate study** in the working session on 12 December. This is the working writing direction; Akshat's acknowledgement is still required to close team task 6.10. It implements D-040 and D-051 without changing an endpoint.
 
-Suggested title: **When Should Added Sensors Change a Diagnosis? A Protocol-Specified Audit of Transfer Gates and Run-Level Harm Control**
+Suggested title: **When Should Added Sensors Change a Diagnosis? A Protocol-Specified Audit of Transfer Gates and Seed-Level Harm Control**
 
 ## Claims and evidence
 

@@ -28,7 +28,7 @@ with tab1:
         st.markdown("**" + title + "**")
         if (assets / filename).is_file():
             df = pd.read_csv(assets / filename)
-            st.dataframe(df, use_container_width=True, hide_index=True)
+            st.dataframe(df, width="stretch", hide_index=True)
         else:
             st.info("Frozen asset unavailable; build the paper assets first.")
     if (assets / "sources.json").is_file():
