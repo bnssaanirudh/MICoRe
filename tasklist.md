@@ -6,19 +6,21 @@ Week 1 starts Monday 7 December 2026 (week n starts 7 Dec + 7(n−1) days; week 
 
 Update this file with every piece of work and push it with the change (see [AGENTS.md](AGENTS.md)).
 
-## Where we are (22 Dec 2026)
+## Where we are (23 Dec 2026)
 
 Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman gave a run-harm certificate that holds on test (D-044), but its 1,800 runs turned out to be 100 shared seeds × 18 classes, so it was re-analysed with seeds as the unit: it still holds at α = 0.10 and 0.05, with half the fusion allowed, and fails at 0.02 (D-050, D-051). The other member's AMD extension (V1–V6, D-045 to D-049) is archived separately in `research/amd_2026_12/`. Paper evidence comes only from published datasets (D-042).
 
-22 Dec: PR #6 (the other member's V8 acquisition stack, paper assets, workbench, competition adapter and TARP report draft; PRs #1–#3 inside it) merged into `main`; every other branch deleted, the two with unmerged work kept as `archive/*` tags (D-061). The acquisition extension (phases 10–11) has engineering code tested on generated fixtures only; its real-data work is blocked until a fresh published cohort is found (D-056).
+22 Dec: PR #6 (the other member's V8 acquisition stack, paper assets, workbench, competition adapter and TARP report draft; PRs #1–#3 inside it) merged into `main`; every other branch deleted, the two with unmerged work kept as `archive/*` tags (D-061). The acquisition extension (phases 10–11) has engineering code tested on generated fixtures only; its real-data work was frozen as future work on 22 Dec (D-062). The paper framing (6.10) is approved by both members.
 
 **Next up, in order:**
-1. 6.10 — approve the paper framing in `docs/paper_framing.md` (near-null plus the seed-level TEP study; the other member chose it, EXT-045).
-2. Scope decision on the acquisition extension: freeze it as future work for this paper, or look for a fresh published cohort (D-056).
-3. 9.1 — proposal revision note, including 11.2 and 11.3 (run them, or drop them with a reason); draft in `proposal/V8_2_revision_addendum_draft.md`.
-4. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
-5. 8.1 — workbench: add the incumbent/fused comparison and gate decision on frozen Chambers outputs (replay, budget and fixture tabs work in a browser).
-6. Phase 7 — competition entry (registration from week 11; provisional adapter in `competition/`).
+1. Study C in the paper: keep the AMD sequential study as Study C of the CEP paper, or publish it as its own paper (both members; see D-062).
+2. 9.1 — the other member agrees to the addendum rows for 11.2 and 11.3 (`proposal/V8_2_revision_addendum_draft.md`); then edit the proposal LaTeX.
+3. 9.4 — read the five related-work papers behind sign-in walls before citing them; licence and number checks.
+4. Declarations in the CEP candidate (affiliations, corresponding author, CRediT, funding, competing interests, AI-use statement) and a check of the live CEP guide for authors (it blocks automated access).
+5. An archived release of the repository with a DOI (for example Zenodo) for the data availability statement, made at submission.
+6. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
+7. 8.1 — workbench: incumbent/fused comparison and gate decision on frozen Chambers outputs.
+8. Phase 7 — competition entry (registration from week 11; provisional adapter in `competition/`).
 
 ## Phase 0: Repository and planning (week 1)
 
@@ -98,7 +100,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 6.8 | Tennessee Eastman added (Amendment 10, D-043): download, manifest, loader, development run | 10 | [x] | `results/tep/development.json` (clean, 23c5f8f): f₀/f₁ hgb macro-F1 0.973/0.974, disagreement rate 0.9% (780 events), 10/153 pairs eligible; G1+ and G2 pick identical penalties and acceptances (T1 development s_d = 0); r\* 0.225 at β = 2 |
 | 6.9 | TEP calibration and test: T1 (G2 − G1+), T2, Learn-then-Test on 1,800 calibration runs | 10 | [x] | `results/tep/test.json` (clean, d29a321); D-044: T1 = 0 exactly (not supported); run harm certified at α 0.10/0.05/0.02, realised 8.8/4.0/2.1 % on 1,800 test runs |
 | 6.11 | ~~TEP certificate after D-050~~ done: re-analysed with seeds as the unit (Amendment 11, D-051); certified at α = 0.10 (30 % eligible) and 0.05 (15 %), not at 0.02. Kept at α = 0.10 and 0.05 (user, 17 Dec). **TEP certificate after D-050** (runs sharing a simulationRun share a seed; 100 independent seeds per split, not 1,800): either pre-register a cluster-level re-analysis (Amendment 11, seeds as units) before running it, or report TEP run harm empirically only, as for Chambers | 2 | [x] | `results/tep/seed_ltt.json`; kept at α = 0.10 and 0.05 |
-| 6.10 | **Decide the paper framing**: pre-registered near-null with the structural-placebo finding and the seed-level TEP certificate (D-051), or a pure negative result | 2 | [ ] | team decision; asked 11 Dec, open |
+| 6.10 | **Decide the paper framing**: pre-registered near-null with the structural-placebo finding and the seed-level TEP certificate (D-051), or a pure negative result | 2 | [x] | both members: Anirudh chose near-null plus the seed-level TEP study (EXT-045); Akshat approved 22 Dec (D-062). Framing in `docs/paper_framing.md` |
 
 ## Phase 7: SafeProcess 2027 competition entry (weeks 11–13 and 20–21; submit by 29 April)
 
@@ -127,7 +129,7 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | 9.1 | Proposal revision note (V8.3 or an addendum): synthetic benchmark and synthetic Learn-then-Test out of the evidence (D-042), TEP added (D-043, D-044), G4/G5 dropped (D-032) | 3 | [ ] | needs both members' agreement before the proposal is edited |
 | 9.2 | Figures and tables generated only from `results/` | 16–17 | [~] | TEP seed-level figure from `results/tep/seed_ltt.json` (`experiments/fig_tep_seed_ltt.py`); Study A table numbers checked against `results/phase6/` (D-054); remaining manuscript figures come from the other member's report pipeline |
 | 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
-| 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [ ] | decisions.md entry |
+| 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [~] | 23 Dec: Coursey et al. (DX 2025) and Aryal et al. (2026) read and cited in the CEP candidate (ref23, ref24). KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas and Awasthi et al. are behind sign-in walls: read before citing. Licence and number checks still open |
 | 9.5 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |
 
 ## AMD secondary research extension (14 Dec 2026)
@@ -174,12 +176,12 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 |---|---|---|---|
 | 10.1 | Engineering replay contract and implementation plan | [x] | `docs/acquisition_implementation_plan.md`, `docs/acquisition_protocol_v1.md`; protocol hash in EXT-049 |
 | 10.2 | Replay engine, fixed/random reference policies and published-development smoke | [x] | `src/micore_fuse/acquisition/`; 23 new tests (85 total pass); clean `results/acquisition/engineering_smoke.json` from `0246855`: both policies replay 64 samples, spend 12/12 proxy units and reproduce their traces |
-| 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [~] | Dataverse V1 file metadata matched 4/4; exact key-grid audit passed all four synthetic file shapes. Actual TEP grid, conversion and seed provenance, and split freeze still pending. No fitting. |
-| 10.4 | Classical/masked and simple temporal classification baselines | [~] | Causal masked-history feature extractor and leakage/missingness tests implemented. No fit or baseline research result; training still depends on 10.3. |
-| 10.5 | Matched-budget random/fixed/entropy/structural acquisition pilot | [ ] | Depends on 10.4 and verified signatures/distributions |
-| 10.6 | Retain/revise/defer metrics and independent episode calibration | [~] | Offline state-checked accounting, explicit rate denominators and trace CLI implemented. Calibration feasibility calculator exposes 50-group withdrawn candidate shortfall; independent population, policy family and target still need freeze. No certificate. |
-| 10.7 | Predictor and graph ablations with complexity gates | [ ] | Persistence/linear before GRU/TCN/GNN; downstream acquisition benefit required |
-| 10.8 | Robustness, LiU-ICE exploration and independent replication | [ ] | New frozen stress schedules and grouped inference |
+| 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [~] | Dataverse V1 file metadata matched 4/4; exact key-grid audit passed all four synthetic file shapes. Actual TEP grid, conversion and seed provenance, and split freeze still pending. No fitting. Frozen as future work (D-062). |
+| 10.4 | Classical/masked and simple temporal classification baselines | [~] | Causal masked-history feature extractor and leakage/missingness tests implemented. No fit or baseline research result; training still depends on 10.3. Frozen as future work (D-062). |
+| 10.5 | Matched-budget random/fixed/entropy/structural acquisition pilot | [ ] | Depends on 10.4 and verified signatures/distributions. Frozen as future work (D-062). |
+| 10.6 | Retain/revise/defer metrics and independent episode calibration | [~] | Offline state-checked accounting, explicit rate denominators and trace CLI implemented. Calibration feasibility calculator exposes 50-group withdrawn candidate shortfall; independent population, policy family and target still need freeze. No certificate. Frozen as future work (D-062). |
+| 10.7 | Predictor and graph ablations with complexity gates | [ ] | Persistence/linear before GRU/TCN/GNN; downstream acquisition benefit required. Frozen as future work (D-062). |
+| 10.8 | Robustness, LiU-ICE exploration and independent replication | [ ] | New frozen stress schedules and grouped inference. Frozen as future work (D-062). |
 | 10.9 | Tested CPU replay demo and reproducible packaging | [~] | Streamlit AppTest passed on manifest-verified Chambers development data, including query budget and reset, without Git metadata. Browser check passed 22 Dec (all three tabs, paid query 12→11, advance, fixture replay; no console or server errors). Real learned diagnostics pending. |
 | 10.10 | Conditional action-model/intervention extension | [ ] | Optional; validated simulator and separate protocol required |
 
@@ -188,8 +190,8 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 | # | Task | Status | Evidence |
 |---|---|---|---|
 | 11.1 | Map V8.2 and packet requirements to actual evidence and an ordered completion plan | [x] | `docs/completion_plan_2026-12-13.md`; broad phase completion wording corrected without changing historical task outcomes |
-| 11.2 | Resolve the missing V8.2 E5/RQ2 crossed-class explanatory analysis | [ ] | No dedicated script/result found; do not count descriptor/gate results as this model. Any post-outcome analysis needs explicit exploratory status and a logged analysis plan. |
-| 11.3 | Resolve outstanding full synthetic gate/world-count/corruption and recording-count curve obligations | [ ] | D-028 names unfinished gate/world replication; generator checks alone do not complete it. Remains internal under D-042; completion or explicit scope amendment required. |
+| 11.2 | Resolve the missing V8.2 E5/RQ2 crossed-class explanatory analysis | [~] | proposed drop: never run, and running it after the outcomes are known would be post hoc (addendum, D-062); needs Anirudh's agreement |
+| 11.3 | Resolve outstanding full synthetic gate/world-count/corruption and recording-count curve obligations | [~] | proposed drop: synthetic results are not paper evidence (D-042); generators stay as internal checks (addendum, D-062); needs Anirudh's agreement |
 | 11.4 | Validate current engineering source and workbench; preserve separate limits on scientific reproduction | [~] | 140 tests pass across main/preflight checks; three structural tests excluded for missing Fault Diagnosis Toolbox. Streamlit AppTest passes on manifest-verified development data. Full independent experiment rerun remains open (EXT-053). |
 
 ## 20 December integration and qualification

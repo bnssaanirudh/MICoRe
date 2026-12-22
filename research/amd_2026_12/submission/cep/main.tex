@@ -20,7 +20,7 @@ industrial fault diagnosis \sep selective sensor fusion \sep negative flips \sep
 \section{Introduction}
 An industrial monitoring system may acquire additional sensor information intermittently, for example because a composition analyser has a longer sampling interval than a pressure sensor. A more informative observation set does not ensure that every realised diagnostic update is beneficial. In particular, a correct incumbent decision can become an incorrect candidate decision after fusion. The resulting engineering problem concerns both the usefulness of new evidence and the reliability of decisions made from that evidence.
 
-Classical diagnosability analysis and sensor placement address whether faults can be separated using available measurements \cite{ref1,ref2,ref3,ref4}. Model-based and learned diagnosis can complement one another \cite{ref5}. Work on backward-compatible prediction updates and selective deferral identifies the risk of negative flips and the limitations of confidence alone \cite{ref6,ref7,ref8,ref9,ref10}. Sequential costly-feature acquisition offers another mechanism for managing limited observations \cite{ref19,ref20}. We ask whether these mechanisms demonstrably improve engineering utility under controlled, matched evaluation.
+Classical diagnosability analysis and sensor placement address whether faults can be separated using available measurements \cite{ref1,ref2,ref3,ref4}. Model-based and learned diagnosis can complement one another \cite{ref5}. Work on backward-compatible prediction updates and selective deferral identifies the risk of negative flips and the limitations of confidence alone \cite{ref6,ref7,ref8,ref9,ref10}. Sequential costly-feature acquisition offers another mechanism for managing limited observations \cite{ref19,ref20}. Recent diagnosers also combine model structure with learning: the winning entry of the DX 2025 LiU-ICE competition trained neural estimators on minimal structurally overdetermined sets of a partial engine model to isolate faults \cite{ref23}, and graph networks on the Tennessee Eastman process build sensor graphs from data correlations and report gains over learned baselines \cite{ref24}. These works improve the diagnoser itself. We study a different decision: when an update produced by added sensors should replace the incumbent diagnosis, and whether structural information helps make it. We ask whether these mechanisms demonstrably improve engineering utility under controlled, matched evaluation.
 
 The research comprises three distinct studies rather than one retrospectively declared experiment. Study A tests descriptor-based transfer under the original frozen protocol. Study B is a later, separately frozen TEP calibration study. Study C is the AMD exploratory extension and its frozen protected confirmation. We retain the original primary endpoint and negative findings. We do not pool evidence from the studies or transfer a certificate between their policies.
 
@@ -73,9 +73,9 @@ G3--statistical placebo & -.00183 & $[-.00415,-.00010]$\\
 Always accepting yields 549 negative flips across 20,000 rows, with at least one flip in 11 of 20 recordings. B3 accepts 187 flips and G3 accepts 238, with flips in four recordings each. A gate can thus reduce harm even when its physical-descriptor addition does not improve matched utility. In LiU-ICE, the relative shift criterion passes descriptively; absolute G3 utility on the cycle shift is negative ($-0.01298$). A relative pass is not operational reliability.
 
 \section{Study B: seed-level run-harm risk calibration}
-The separate TEP amendment was fixed after the physical study and before TEP signal values were examined. The published Rieth data \cite{ref16,ref17} supply 18 classes (normal and 17 faults), 900 development runs, 1,800 calibration runs (simulation indices 101--200) and 1,800 test runs (indices 1--100). Faults 3, 9 and 15, which are unobservable in the measured variables \cite{ref21}, are excluded. The incumbent uses continuous measurements and manipulated variables; the candidate adds composition analysers. The same selective-update endpoints are used, with G1+ as comparator and no structural TEP descriptors.
+The separate TEP amendment was fixed after the physical study and before TEP signal values were examined. The published Rieth data \cite{ref16,ref17,ref22} supply 18 classes (normal and 17 faults), 900 development runs, 1,800 calibration runs (simulation indices 101--200) and 1,800 test runs (indices 1--100). Faults 3, 9 and 15, which are unobservable in the measured variables \cite{ref21}, are excluded. The incumbent uses continuous measurements and manipulated variables; the candidate adds composition analysers. The same selective-update endpoints are used, with G1+ as comparator and no structural TEP descriptors.
 
-For a complete run $r$, let $Z_r=1$ if any accepted negative flip occurs. The pre-registered analysis treated the 1,800 calibration runs as independent. A read-only audit of the first ten pre-fault samples shows otherwise: in both the training and the testing files, the 21 runs (fault-free and 20 faults) with the same simulation index have byte-identical pre-fault trajectories, so they share one random seed, while training and testing seeds differ. The independent unit is therefore the seed. A second amendment, fixed before it was run and without retuning any model, gate or threshold grid, defines the seed loss $L_s$ as the share of the seed's 18 class runs with $Z_r=1$; $L_s\in[0,1]$ is independent across seeds and its mean is the same balanced-class run-harm risk. For the frozen nested grid of 20 development-score quantiles, the Learn-then-Test procedure \cite{ref11,ref12,ref13} applies fixed-sequence Hoeffding--Bentkus tests of $\mathbb{E}[L_s]\ge\alpha$ over the 100 calibration seeds at $\delta=0.10$. Test intervals resample the 100 test seeds. The original run-level binomial analysis is superseded; at its thresholds the seed-level test intervals are about twice as wide as the run-level ones it reported.
+For a complete run $r$, let $Z_r=1$ if any accepted negative flip occurs. The protocol-specified analysis treated the 1,800 calibration runs as independent. A read-only audit of the first ten pre-fault samples shows otherwise: in both the training and the testing files, the 21 runs (fault-free and 20 faults) with the same simulation index have byte-identical pre-fault trajectories, so they share one random seed, while training and testing seeds differ. The independent unit is therefore the seed. A second amendment, fixed before it was run and without retuning any model, gate or threshold grid, defines the seed loss $L_s$ as the share of the seed's 18 class runs with $Z_r=1$; $L_s\in[0,1]$ is independent across seeds and its mean is the same balanced-class run-harm risk. For the frozen nested grid of 20 development-score quantiles, the Learn-then-Test procedure \cite{ref11,ref12,ref13} applies fixed-sequence Hoeffding--Bentkus tests of $\mathbb{E}[L_s]\ge\alpha$ over the 100 calibration seeds at $\delta=0.10$. Test intervals resample the 100 test seeds. The original run-level binomial analysis is superseded; at its thresholds the seed-level test intervals are about twice as wide as the run-level ones it reported.
 
 \begin{table}[ht]
 \centering
@@ -133,7 +133,7 @@ The studies support a narrower engineering conclusion than a universal physics-i
 Threats include finite recording support, development cross-fitting dependence, physical condition confounding, simulator seeds shared across fault classes (handled by treating seeds as units in Studies B and C), absent external blind validation, and missing private raw traces and checkpoints. Historical computational jobs are not independent trials. We report all conditions, avoid protected retuning and preserve negative results. A separate supplemental master report contains the 43 figures, detailed 31 tables, historical evidence and full reproducibility register.
 
 \section*{Data and code availability}
-The public repository contains the frozen protocols, compact metric archives, source snapshots, analysis tables and scripts: \url{https://github.com/bnssaanirudh/MICoRe}. See the research branch and its public checkout instructions. Original datasets are available through their providers subject to their terms. Full checkpoints and raw traces are not included in the public bundle; private preservation and verification remain outstanding.
+The public repository contains the frozen protocols, compact metric archives, source snapshots, analysis tables and scripts: \url{https://github.com/bnssaanirudh/MICoRe}. Studies A and B (protocol, dated decisions, result files with provenance, scripts) are on the main branch; the Study C compact archives, source snapshots and verification script are under \texttt{research/amd\_2026\_12/}. Original datasets are available through their providers subject to their terms. Full checkpoints and raw traces are not included in the public bundle; private preservation and verification remain outstanding.
 
 \section*{Declarations (author review required)}
 This is a submission-preparation draft, not a submitted manuscript. Confirm affiliations, corresponding author, CRediT roles, funding and computing credits, competing interests, applicable ethics statements, dataset licences, and any required disclosure of AI-assisted writing before submission. No declaration or coauthor approval is asserted here.
@@ -247,13 +247,33 @@ Ma, C., Tschiatschek, S., Palla, K., Hern\'andez-Lobato, J. M.,
 Nowozin, S., and Zhang, C. (2019).
 EDDI: Efficient dynamic discovery of high-value information with partial VAE.
 Proceedings of ICML, PMLR 97, 4234--4243.
+\url{https://proceedings.mlr.press/v97/ma19c.html}.
 
 \bibitem{ref21}
 Chiang, L. H., and Braatz, R. D. (2003). Process monitoring using causal map and
 multivariate statistics: fault detection and identification. Chemometrics and
 Intelligent Laboratory Systems, 65(2), 159--178.
 \url{https://doi.org/10.1016/S0169-7439(02)00140-5}.
-\url{https://proceedings.mlr.press/v97/ma19c.html}.
+
+\bibitem{ref22}
+Rieth, C. A., Amsel, B. D., Tran, R., and Cook, M. B. (2018). Issues and
+advances in anomaly detection evaluation for joint human-automated systems.
+In Advances in Human Factors in Robots and Unmanned Systems (AHFE 2017),
+Advances in Intelligent Systems and Computing, 595, 52--63. Springer.
+\url{https://doi.org/10.1007/978-3-319-60384-1_6}.
+
+\bibitem{ref23}
+Coursey, A., Diaz-Gonzalez, A., Quinones-Grueiro, M., and Biswas, G. (2025).
+Data-driven fault detection and isolation enhanced with system structural
+relationships (DX Competition). 36th International Conference on Principles
+of Diagnosis and Resilient Systems (DX 2025), OASIcs 136, 15:1--15:17.
+\url{https://doi.org/10.4230/OASIcs.DX.2025.15}.
+
+\bibitem{ref24}
+Aryal, B., Modekwe, G., and Lu, Q. (2026). Multi-level temporal graph
+networks with local-global fusion for industrial fault diagnosis.
+Measurement Science and Technology, 37(23), 235109.
+\url{https://doi.org/10.1088/1361-6501/ae739a}.
 
 \end{thebibliography}
 \end{document}
