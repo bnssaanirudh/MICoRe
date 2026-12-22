@@ -163,3 +163,49 @@ The original V8 phases, primary near-null result and TEP results remain unchange
 | Simulator independence | [x] | Resolved 17 Dec (D-050): runs sharing a simulationRun share one seed across all 21 classes; independent units are the 500 seeds per file. Study B re-analysed with seeds as the unit (D-051). Manuscript candidate updated to D-051 on 17 Dec (abstract, Study B, table, discussion, threats, highlight); the stale `tep_certificate.pdf` figure was removed from the candidate and should be regenerated from `results/tep/seed_ltt.json` if wanted. The 58-page master report is unchanged and still shows the run-level analysis. |
 | Private evidence backup | [ ] | Backup helper committed; execute on AMD and verify off-instance archive. |
 | Both authors' sign-off | [ ] | Issue #5 created; genuine author approval required. |
+
+## Phase 10: V8 budgeted acquisition extension (started 12 Dec 2026)
+
+This workstream implements the supplied packet under EXT-048/EXT-049. It does not relabel prior opened test sets or change the old study. Detailed acceptance criteria: [implementation plan](docs/acquisition_implementation_plan.md).
+
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| 10.1 | Engineering replay contract and implementation plan | [x] | `docs/acquisition_implementation_plan.md`, `docs/acquisition_protocol_v1.md`; protocol hash in EXT-049 |
+| 10.2 | Replay engine, fixed/random reference policies and published-development smoke | [x] | `src/micore_fuse/acquisition/`; 23 new tests (85 total pass); clean `results/acquisition/engineering_smoke.json` from `0246855`: both policies replay 64 samples, spend 12/12 proxy units and reproduce their traces |
+| 10.3 | TEP source/data readiness; prior-use audit; freeze extension splits and research protocol | [~] | Dataverse V1 file metadata matched 4/4; exact key-grid audit passed all four synthetic file shapes. Actual TEP grid, conversion and seed provenance, and split freeze still pending. No fitting. |
+| 10.4 | Classical/masked and simple temporal classification baselines | [~] | Causal masked-history feature extractor and leakage/missingness tests implemented. No fit or baseline research result; training still depends on 10.3. |
+| 10.5 | Matched-budget random/fixed/entropy/structural acquisition pilot | [ ] | Depends on 10.4 and verified signatures/distributions |
+| 10.6 | Retain/revise/defer metrics and independent episode calibration | [~] | Offline state-checked accounting, explicit rate denominators and trace CLI implemented. Calibration feasibility calculator exposes 50-group withdrawn candidate shortfall; independent population, policy family and target still need freeze. No certificate. |
+| 10.7 | Predictor and graph ablations with complexity gates | [ ] | Persistence/linear before GRU/TCN/GNN; downstream acquisition benefit required |
+| 10.8 | Robustness, LiU-ICE exploration and independent replication | [ ] | New frozen stress schedules and grouped inference |
+| 10.9 | Tested CPU replay demo and reproducible packaging | [~] | Streamlit AppTest passed on manifest-verified Chambers development data, including query budget and reset, without Git metadata. Browser check and learned diagnostics pending. |
+| 10.10 | Conditional action-model/intervention extension | [ ] | Optional; validated simulator and separate protocol required |
+
+## Phase 11: Proposal reconciliation and completion controls (13 December)
+
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| 11.1 | Map V8.2 and packet requirements to actual evidence and an ordered completion plan | [x] | `docs/completion_plan_2026-12-13.md`; broad phase completion wording corrected without changing historical task outcomes |
+| 11.2 | Resolve the missing V8.2 E5/RQ2 crossed-class explanatory analysis | [ ] | No dedicated script/result found; do not count descriptor/gate results as this model. Any post-outcome analysis needs explicit exploratory status and a logged analysis plan. |
+| 11.3 | Resolve outstanding full synthetic gate/world-count/corruption and recording-count curve obligations | [ ] | D-028 names unfinished gate/world replication; generator checks alone do not complete it. Remains internal under D-042; completion or explicit scope amendment required. |
+| 11.4 | Validate current engineering source and workbench; preserve separate limits on scientific reproduction | [~] | 140 tests pass across main/preflight checks; three structural tests excluded for missing Fault Diagnosis Toolbox. Streamlit AppTest passes on manifest-verified development data. Full independent experiment rerun remains open (EXT-053). |
+
+## 20 December integration and qualification
+| Workstream | Status | Evidence |
+|---|---|---|
+| Reconcile PRs #1–#3 | [x] | Integration branch merges stacked head and current main; corrected seed-level exporter and historical decision namespaces; frozen evidence untouched |
+| Private archive backup | [~] | FAST and Dense V2 recovered privately; 660 inner files + exact outer hashes verified; V3–V6 full files still unlocated |
+| Acquisition cohort and protocol | [~] | Candidate withdrawn due to prior AMD overlap; qualification protocol drafted; new cohort/protocol freeze required before real fitting |
+| Learned masked baselines and policy comparisons | [~] | CPU generated-fixture qualification implementation; no real benchmark fit or research claim |
+| Risk-controlled sequential revision | [~] | Group-any-harm calibrated bounds and fail-closed retain; real independent calibration required |
+| Temporal graph and next-observation model | [~] | Minimal graph-message MLP and ridge forecast/persistence engineering ablations; no industrial GNN/world-model claim |
+| Workbench | [~] | Frozen evidence, masked replay and trained fixture demo; real learned diagnosis and review pending |
+| SafeProcess | [~] | Provisional adapter and container contract; organiser schema, actual trained model, official Docker/harness/registration remain pending |
+| TARP and journal | [~] | Author-review report draft; Anirudh explicitly requested author-review status; no submission or Akshat approval |
+| Independent replication | [~] | Public evidence verifier rerun; fresh model training replication remains open |
+
+### Verified execution, 20 Dec
+
+- Full integrated local suite: 162 passed, no skips. Public AMD evidence regenerated successfully; fixture AppTest and competition contract tests passed.
+- Deterministic engineering experiment was run twice, the second from published commit `6c1af67b`; outputs match except the producing commit field. Exact saved output: `results/acquisition/sequential_fixture_qualification.json` (SHA-256 `0405a29b391e21ba4b56d2972488a269c62bf6a1616a5832cce67bd62af7ebf98`). Generated fixtures only; 24 fit, 8 development, 16 calibration and 12 test seed groups. All five candidates failed calibration; fallback retained the incumbent. Negative utility and non-converged graph-MLP optimisation are retained; no real-data claim.
+- PR #6 is a mergeable draft; #1–#3 remain open for review rather than being closed or merged into main without team acknowledgement.

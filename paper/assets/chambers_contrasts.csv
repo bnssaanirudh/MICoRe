@@ -1,0 +1,9 @@
+contrast,primary,mean,ci_low,ci_high,p_bootstrap,p_holm,source,json_path
+G3-G1+,True,0.0013500000000000016,-0.00075,0.004800000000000004,0.461,0.461,results/phase6/test_chambers_heldout.json,chambers_test_heldout.contrasts_beta2.G3-G1+
+G3-G2S,False,0.002050000000000002,-0.0005,0.005650000000000005,0.227,0.454,results/phase6/test_chambers_heldout.json,chambers_test_heldout.contrasts_beta2.G3-G2S
+G3-G2,False,-0.000999999999999998,-0.0023499999999999936,-5e-05,0.0398,,results/phase6/test_chambers_heldout.json,chambers_test_heldout.contrasts_beta2.G3-G2
+G2-G1+,False,0.0023499999999999992,-0.0004,0.006899999999999998,0.1982,,results/phase6/test_chambers_heldout.json,chambers_test_heldout.contrasts_beta2.G2-G1+
+G2S-G1+,False,-0.0007000000000000004,-0.0019000000000000017,1.3010426069826053e-19,0.1082,,results/phase6/test_chambers_heldout.json,chambers_test_heldout.contrasts_beta2.G2S-G1+
+G3-B3,False,-0.007299999999999999,-0.0182,-0.00045000000000000004,0.017,,results/phase6/test_chambers_heldout.json,chambers_test_heldout.contrasts_beta2.G3-B3
+G3-G3piI,False,0.0024940000000000222,-0.00035199999999998015,0.006622050000000037,0.163,0.163,results/phase6/test_chambers_heldout.json,chambers_test_heldout.contrasts_beta2.G3-G3piI
+G3-G3piD,False,-0.001831999999999986,-0.00415210000000001,-0.00010194999999993682,0.0184,0.0368,results/phase6/test_chambers_heldout.json,chambers_test_heldout.contrasts_beta2.G3-G3piD

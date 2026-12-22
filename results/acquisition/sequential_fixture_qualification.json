@@ -1,0 +1,133 @@
+{
+  "development_policy_comparison": {
+    "entropy": {
+      "accuracy": 0.6527777777777778,
+      "cost": 4.0,
+      "harm": 0.375,
+      "utility": -0.027777777777777776
+    },
+    "fixed": {
+      "accuracy": 0.5694444444444444,
+      "cost": 4.0,
+      "harm": 0.20833333333333334,
+      "utility": -0.013888888888888888
+    },
+    "none": {
+      "accuracy": 0.5416666666666666,
+      "cost": 0.0,
+      "harm": 0.16666666666666666,
+      "utility": -0.010416666666666666
+    },
+    "random": {
+      "accuracy": 0.6458333333333334,
+      "cost": 4.0,
+      "harm": 0.7916666666666666,
+      "utility": -0.08680555555555554
+    },
+    "utility": {
+      "accuracy": 0.6458333333333334,
+      "cost": 4.0,
+      "harm": 0.5833333333333334,
+      "utility": -0.0625
+    }
+  },
+  "fixture_calibration": {
+    "candidates": {
+      "0.0": {
+        "groups": 16,
+        "harm_groups": 16,
+        "mean_utility": -0.0954861111111111,
+        "passes": false,
+        "upper_bound": 1.0
+      },
+      "0.1": {
+        "groups": 16,
+        "harm_groups": 16,
+        "mean_utility": -0.09375,
+        "passes": false,
+        "upper_bound": 1.0
+      },
+      "0.2": {
+        "groups": 16,
+        "harm_groups": 16,
+        "mean_utility": -0.09201388888888888,
+        "passes": false,
+        "upper_bound": 1.0
+      },
+      "0.4": {
+        "groups": 16,
+        "harm_groups": 16,
+        "mean_utility": -0.0798611111111111,
+        "passes": false,
+        "upper_bound": 1.0
+      },
+      "0.6": {
+        "groups": 16,
+        "harm_groups": 16,
+        "mean_utility": -0.0625,
+        "passes": false,
+        "upper_bound": 1.0
+      }
+    },
+    "fallback": "retain",
+    "scientific_certificate": false,
+    "selected": null
+  },
+  "locked_fixture_test": {
+    "accuracy": 0.5,
+    "cost": 0.0,
+    "harm": 0.0,
+    "utility": 0.0
+  },
+  "masked_baseline_comparison": {
+    "current_only": {
+      "accuracy": 0.71875,
+      "cost": 4.0,
+      "harm": 0.7083333333333334,
+      "utility": -0.048611111111111105
+    },
+    "temporal": {
+      "accuracy": 0.5694444444444444,
+      "cost": 4.0,
+      "harm": 0.20833333333333334,
+      "utility": -0.013888888888888888
+    }
+  },
+  "provenance": {
+    "extension_protocol_sha256": "8343e658f1916ec1e52102215cd3c612bbdc88e9947ecc34358de9af9c977756",
+    "git_commit": "6c1af67b2b5f010bb402e72b88fa5f601098c58a",
+    "git_dirty": false,
+    "manifests": {},
+    "protocol_sha256": "de9339d45111776929a63f169dc160cfa03647419d9050d4e8399ab4d04b1423"
+  },
+  "python": "3.12.16",
+  "seed_counts": {
+    "calibration": 16,
+    "development": 8,
+    "test": 12,
+    "train": 24
+  },
+  "status": "engineering_only_not_paper_evidence",
+  "temporal_graph_world_model": {
+    "evidence": "synthetic_fixture_only",
+    "graph": {
+      "fixture_edges": {
+        "accuracy": 0.9340277777777778,
+        "development_samples": 288
+      },
+      "no_edges": {
+        "accuracy": 0.8888888888888888,
+        "development_samples": 288
+      },
+      "random_edges": {
+        "accuracy": 0.9166666666666666,
+        "development_samples": 288
+      }
+    },
+    "world_model": {
+      "evaluated_targets": 528,
+      "persistence_mae": 0.7912190204321338,
+      "ridge_next_observation_mae": 0.5810311442960171
+    }
+  }
+}
