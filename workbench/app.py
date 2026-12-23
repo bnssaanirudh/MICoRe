@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 st.set_page_config(page_title="MICoRe-FUSE | Diagnostic workbench", layout="wide")
 st.title("MICoRe-FUSE")
 st.caption("Offline research workbench — not a plant controller or safety certification.")
-tab1, tab2, tab3 = st.tabs(["Frozen evidence", "Development replay", "Learned engineering demo"])
+tab1, tab4, tab2, tab3 = st.tabs(["Frozen evidence", "Incumbent vs fused", "Development replay", "Learned engineering demo"])
 with tab1:
     st.subheader("Published-benchmark results")
     st.warning("Primary physics superiority hypothesis not supported. TEP correction: 100 calibration seeds; 10% and 5% targets certified under stated assumptions, 2% not certified.")
@@ -34,6 +34,28 @@ with tab1:
     if (assets / "sources.json").is_file():
         with st.expander("Source manifest"):
             st.json(json.loads((assets / "sources.json").read_text()))
+with tab4:
+    st.subheader("Incumbent vs fused: Chambers development disagreements")
+    st.info("Development data only, held-out-pair predictions with frozen gate settings (beta = 2). Not test evidence.")
+    path = ROOT / "results/workbench/chambers_development_events.json"
+    if not path.is_file():
+        st.info("Run experiments/workbench_export.py first.")
+    else:
+        data = json.loads(path.read_text())
+        st.dataframe(pd.DataFrame(data["summary"]).T, width="stretch")
+        ev = pd.DataFrame(data["rows"])
+        pick = st.selectbox("Development recording", sorted(ev["recording"].unique()))
+        gate = st.selectbox("Gate", list(data["summary"]), index=list(data["summary"]).index("G3"))
+        sub = ev[ev["recording"] == pick]
+        view = sub[["timestamp", "true", "incumbent_f0", "fused_f1", "outcome"]].assign(
+            score=sub["score"].map(lambda d: d.get(gate)), accepted=sub["accept"].map(lambda d: d[gate]),
+            structural=sub["structural_descriptor"], statistical=sub["statistical_descriptor"])
+        view["diagnosis_shown"] = view["fused_f1"].where(view["accepted"], view["incumbent_f0"])
+        a, b, c = st.columns(3)
+        a.metric("Disagreements", len(view))
+        b.metric("Accepted corrections", int(((view.outcome == "correction") & view.accepted).sum()))
+        c.metric("Accepted flips (harm)", int(((view.outcome == "flip") & view.accepted).sum()))
+        st.dataframe(view, hide_index=True, width="stretch")
 with tab2:
     st.subheader("Causal replay: Causal Chambers development recordings")
     st.info("Engineering only. No learned diagnoses, accuracy or risk guarantee. Costs are proxy units.")
