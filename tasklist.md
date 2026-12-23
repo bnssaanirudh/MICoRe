@@ -138,7 +138,7 @@ Everything below is on `main` (last change: this handoff). Since your PR #6:
 |---|---|---|---|---|
 | 8.1 | Diagnostic workbench (single Streamlit app): replay a recording, compare incumbent and fused models, show descriptors and the gate decision | 14–15 | [x] | `workbench/app.py`: frozen evidence, incumbent vs fused (development events from `experiments/workbench_export.py`, frozen gate settings, self-checked against phase 5), masked development replay with query budget, fixture demo; smoke check and browser check 23 Dec (D-064) |
 | 8.2 | Whole-repository code audit and reproducibility check from a clean clone | 15 | [x] | D-054: clean clone 56/56 tests; 8 result files reproduce exactly; 3 bugs fixed (CI on main, unit-test CI, seed-audit path); 23 Dec re-audit after the merge (D-064): clean clone 162/162, all 12 re-run phase 2–6 and TEP-seed results, including the primary held-out run, reproduce exactly, figures regenerated with the locked matplotlib |
-| 8.3 | TARP report draft | 15–16 | [ ] | |
+| 8.3 | TARP report draft | 15–16 | [~] | `tarp/author_review_report.md` (other member, 20 Dec); 23 Dec aligned with Paper 1 (D-063): protocol wording, always-fuse utility trade-off, D-064 audit, journal scope. Format and length wait for the guide |
 | 8.4 | TARP final review and demo | 16–18 | [ ] | |
 
 ## Phase 9: Manuscript (weeks 16–21, submit in May if gate E passes)
