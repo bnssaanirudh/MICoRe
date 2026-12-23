@@ -45,7 +45,7 @@ Out of scope:
 5. SafeProcess 2027 LiU-ICE competition entry: code, results, and a technical description of at most 2 pages, due 29 April 2027.
 6. Diagnostic workbench demo (`workbench/`).
 7. TARP final report and review (around April 2027).
-8. Journal manuscript for Control Engineering Practice. It is submitted only if the evidence gates pass.
+8. Journal manuscript for Control Engineering Practice (Paper 1: Studies A and B, D-063). It is submitted only if the evidence gates pass. The AMD sequential study is a separate future paper.
 
 ## Constraints
 
@@ -61,5 +61,7 @@ Out of scope:
 Akshat Agrawal (23MIC0079) and Badampudi Agasthya Anirudh (23MID0054). No fixed roles: tasks are done in the order of `tasklist.md`, and each member reviews the other's results before a gate is marked passed.
 
 ## Acquisition extension authorised 12 December 2026
+
+**Status 22 Dec: frozen as future work (D-062).** Its engineering code and fixture tests stay; no real-data fitting and no paper claim.
 
 The supplied V8 packet is now being implemented as a separate workstream (EXT-048), following [the staged plan](docs/acquisition_implementation_plan.md). Its objective is budgeted evidence acquisition and calibrated retain/revise/defer decisions, with predictive/graph components included only after justified ablations. The earlier scope and benchmark roles above describe the completed fixed-sensor study. The extension needs its own split and research-protocol freeze; its initial [engineering contract](docs/acquisition_protocol_v1.md) permits only a development replay smoke, without model fitting or scientific performance claims.

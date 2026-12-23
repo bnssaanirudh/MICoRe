@@ -33,7 +33,7 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 | `src/micore_fuse/` | Library code: data loading (Chambers, LiU-ICE, TEP) and manifests, structural analysis, splits, leakage guards, provenance, baselines, descriptors, gates, statistics, Learn-then-Test, synthetic worlds |
 | `experiments/` | Run scripts, one per result file in `results/` (see Setup); `fetch_data.py` downloads and verifies all datasets |
 | `tests/` | Unit tests (`pytest`), including the leakage tests |
-| `competition/` | SafeProcess 2027 `DiagnosisSystem` entry and Docker setup (planned) |
+| `competition/` | SafeProcess 2027 `DiagnosisSystem` adapter and Docker contract (provisional until the 2027 rules are out) |
 | `workbench/` | Frozen-evidence viewer and causal development replay; learned workbench in engineering qualification |
 | `data/` | `manifests/` tracked (sources, sizes, hashes); `raw/` and `derived/` (converted TEP arrays) are git-ignored |
 | `results/` | Frozen outputs of completed studies (`phase3`–`phase6`, `tep`), each with a provenance block |
@@ -44,12 +44,14 @@ An industrial diagnoser running on its existing sensors (the *incumbent*) can be
 Core fixed-sensor experiments are complete; the full proposal and acquisition extension are not; details and evidence in [tasklist.md](tasklist.md), reasons in [decisions.md](decisions.md).
 
 - **Main claim not supported.** On held-out pairs the physics-informed gate G3 does not significantly beat its frozen comparator (H1, D-036) and the learning-curve prediction is not significant (H2, D-040); both point the predicted way. Only the structural descriptor block survives its placebo, and only descriptively (G3 − G3πI +0.0025 [−0.0004, +0.0066]). No gate beats the simple plug-in rule B3 (G3 − B3 −0.0073 [−0.0182, −0.0005]).
-- **Harm.** On the 20 Chambers test recordings, gating roughly halves negative flips compared with always fusing (recordings with a flip 4/20 vs 11/20, D-042).
+- **Harm.** On the 20 Chambers test recordings, gating roughly halves negative flips compared with always fusing (recordings with a flip 4/20 vs 11/20, D-042). This costs some mean utility: always fusing has the highest held-out utility (0.1842 vs 0.1786 for B3 and 0.1713 for G3, D-063).
 - **Shift (H5).** Passes on LiU-ICE for the gap between gates, but absolute utility collapses under shift (D-041).
 - **Risk certificate (Tennessee Eastman, D-043/D-044).** Run harm certified on 1,800 calibration runs at α = 0.10, 0.05 and 0.02, realised at 8.8, 4.0 and 2.1 % on 1,800 test runs; the descriptor gate again equals its comparator. **Superseded:** the runs are 100 seeds shared across 18 classes (D-050). Re-analysed with seeds as the unit (Amendment 11, D-051): certified at α = 0.10 with 30 % of events eligible (test 4.0 % [2.5, 6.4]) and at 0.05 with 15 % (test 2.1 % [0.8, 4.4]); not at 0.02.
 - **Data rule.** Paper evidence comes only from published datasets (D-042); the synthetic studies stay here as internal checks.
 
-Open: the paper framing (task 6.10) and the cross-checks that need both members (0.5, 1.5, 3.4).
+- **Paper 1 (D-062, D-063).** Framing approved by both members. The Control Engineering Practice candidate covers Study A (Chambers, LiU-ICE) and Study B (TEP, seed level) only: [`research/amd_2026_12/submission/cep/main.tex`](research/amd_2026_12/submission/cep/main.tex). The AMD sequential study is a separate future paper; the acquisition extension is future work.
+
+Open: see **Handoff** and **Next up** at the top of [tasklist.md](tasklist.md).
 
 ## Setup
 
@@ -97,4 +99,4 @@ The separate AMD extension and expanded 58-page author-review report are availab
 
 ## Reconciled acquisition workstream (20 Dec 2026)
 
-The three stacked feature PRs are integrated with the current main evidence in the integration branch. See [current qualification plan](docs/qualification_2026-12-20.md). The obsolete run-level TEP certificate is superseded by seed-level analysis. The prior acquisition allocation is withdrawn because AMD protected seed IDs overlap it. New acquisition training/confirmation on real TEP is blocked until provenance and a fresh cohort are verified. Synthetic engineering tests are not scientific evidence.
+The three stacked feature PRs were integrated and merged into `main` through PR #6 on 22 Dec (D-061); other branches are deleted, two kept as `archive/*` tags. The workstream is frozen as future work (D-062). See [current qualification plan](docs/qualification_2026-12-20.md). The obsolete run-level TEP certificate is superseded by seed-level analysis. The prior acquisition allocation is withdrawn because AMD protected seed IDs overlap it. New acquisition training/confirmation on real TEP is blocked until provenance and a fresh cohort are verified. Synthetic engineering tests are not scientific evidence.

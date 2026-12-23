@@ -14,6 +14,24 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 22 Dec: PR #6 (the other member's V8 acquisition stack, paper assets, workbench, competition adapter and TARP report draft; PRs #1–#3 inside it) merged into `main`; every other branch deleted, the two with unmerged work kept as `archive/*` tags (D-061). The acquisition extension (phases 10–11) has engineering code tested on generated fixtures only; its real-data work was frozen as future work on 22 Dec (D-062). The paper framing (6.10) is approved by both members.
 
+## Handoff to Anirudh (23 Dec 2026)
+
+Everything below is on `main` (last change: this handoff). Since your PR #6:
+
+1. **Merged and cleaned up (D-061).** PR #6 merged with a merge commit; PRs #2 and #3 closed as included; all branches except `main` deleted. Two had commits not in `main` and are kept as tags: `archive/micore-fuse-complete-2026-12-04` and `archive/micore-fuse-phase5-reproducibility-2026-12-09` (`git fetch --tags` to get them). Research CI no longer lists the deleted `research/amd-v6-evidence` branch.
+2. **Decisions taken (D-062, D-063).** Akshat approved your framing (6.10 closed). The acquisition extension (phases 10–11) is frozen as future work: code and fixture tests stay, no real-data fitting. Paper 1 = Study A + Study B only; your AMD sequential study becomes its own future paper, with you as the natural lead.
+3. **Paper 1 draft rewritten** in `research/amd_2026_12/submission/cep/main.tex` (12 pages, about 4,500 words; highlights updated). Every number re-checked against `results/`. New in the text: always fusing has the highest held-out Chambers utility (0.1842 vs 0.1786 B3, 0.1713 G3), so gating trades utility for fewer harmed recordings; on TEP the analysers rarely change the diagnosis (0.9 % disagreement), which weakens the null descriptor endpoint. Two related-work papers that could be read in full are cited (Coursey et al., DX 2025; Aryal et al., 2026), plus the Rieth dataset paper. CI builds it with the Elsevier class.
+4. **Workbench** works in a browser (all three tabs). Install with `pip install -e ".[workbench]"`; `use_container_width` replaced by `width="stretch"`.
+
+**Please do, in this order:**
+- Read the Paper 1 draft end to end and confirm the scope (D-063), or log a superseding decision.
+- Agree or object to dropping 11.2 and 11.3 (rows marked "proposed" in `proposal/V8_2_revision_addendum_draft.md`); then task 9.1 can edit the proposal LaTeX.
+- 3.4: cross-check gates A/B (the cross-check you own).
+- 9.4: read KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas and Awasthi et al. (sign-in walls blocked automated reading) before any of them is cited; check the live CEP guide for authors in a browser.
+- Fill the declarations block together (affiliations, corresponding author, CRediT, funding, AI-use statement), then issue #5 sign-off.
+
+**Notes.** The 58-page master report (`research/amd_2026_12/manuscript/main.tex`) is checksum-locked by `validate_public_bundle.py`, so it still names the deleted branch; its PR #4 link works. Checks before pushing: `.venv/bin/python -m pytest` (162 pass) and `.venv/bin/python research/amd_2026_12/scripts/validate_public_bundle.py` (PASS).
+
 **Next up, in order:**
 1. 9.1 — the other member agrees to the addendum rows for 11.2 and 11.3 (`proposal/V8_2_revision_addendum_draft.md`); then edit the proposal LaTeX.
 2. 9.4 — read the five related-work papers behind sign-in walls before citing them; licence and number checks.
