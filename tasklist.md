@@ -8,19 +8,20 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 ## Where we are (23 Dec 2026)
 
+Paper scope (D-063): Paper 1 is Study A plus Study B, drafted in `research/amd_2026_12/submission/cep/`; the AMD sequential study is a separate future paper.
+
 Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman gave a run-harm certificate that holds on test (D-044), but its 1,800 runs turned out to be 100 shared seeds × 18 classes, so it was re-analysed with seeds as the unit: it still holds at α = 0.10 and 0.05, with half the fusion allowed, and fails at 0.02 (D-050, D-051). The other member's AMD extension (V1–V6, D-045 to D-049) is archived separately in `research/amd_2026_12/`. Paper evidence comes only from published datasets (D-042).
 
 22 Dec: PR #6 (the other member's V8 acquisition stack, paper assets, workbench, competition adapter and TARP report draft; PRs #1–#3 inside it) merged into `main`; every other branch deleted, the two with unmerged work kept as `archive/*` tags (D-061). The acquisition extension (phases 10–11) has engineering code tested on generated fixtures only; its real-data work was frozen as future work on 22 Dec (D-062). The paper framing (6.10) is approved by both members.
 
 **Next up, in order:**
-1. Study C in the paper: keep the AMD sequential study as Study C of the CEP paper, or publish it as its own paper (both members; see D-062).
-2. 9.1 — the other member agrees to the addendum rows for 11.2 and 11.3 (`proposal/V8_2_revision_addendum_draft.md`); then edit the proposal LaTeX.
-3. 9.4 — read the five related-work papers behind sign-in walls before citing them; licence and number checks.
-4. Declarations in the CEP candidate (affiliations, corresponding author, CRediT, funding, competing interests, AI-use statement) and a check of the live CEP guide for authors (it blocks automated access).
-5. An archived release of the repository with a DOI (for example Zenodo) for the data availability statement, made at submission.
-6. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
-7. 8.1 — workbench: incumbent/fused comparison and gate decision on frozen Chambers outputs.
-8. Phase 7 — competition entry (registration from week 11; provisional adapter in `competition/`).
+1. 9.1 — the other member agrees to the addendum rows for 11.2 and 11.3 (`proposal/V8_2_revision_addendum_draft.md`); then edit the proposal LaTeX.
+2. 9.4 — read the five related-work papers behind sign-in walls before citing them; licence and number checks.
+3. Declarations in the CEP candidate (affiliations, corresponding author, CRediT, funding, competing interests, AI-use statement) and a check of the live CEP guide for authors (it blocks automated access).
+4. An archived release of the repository with a DOI (for example Zenodo) for the data availability statement, made at submission.
+5. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
+6. 8.1 — workbench: incumbent/fused comparison and gate decision on frozen Chambers outputs.
+7. Phase 7 — competition entry (registration from week 11; provisional adapter in `competition/`).
 
 ## Phase 0: Repository and planning (week 1)
 
@@ -163,7 +164,7 @@ The original V8 phases, primary near-null result and TEP results remain unchange
 | Public evidence and master report clean checkout | [x] | Both jobs passed in Actions run 49457708458; 58 pages compiled. |
 | Physical raw-source split audit | [x] | Run 49458410797; exact UCI archive, zero duplicate processed cycles, 489/780 test cycles share fitting condition combinations. |
 | Bibliography metadata review | [~] | 20 entries reviewed; corrections recorded; full citation-to-claim review and source licence checks remain. 17 Dec: ref21 (Chiang & Braatz 2003) added; CVPR pages and UCI year corrected; Learn-then-Test entry confirmed (D-052, D-054). |
-| Journal candidate | [~] | `research/amd_2026_12/submission/cep/` separate draft and highlights; build and live journal guide/author declarations still need verification. 17 Dec: Elsevier build passes in CI on main (D-054); Study B on D-051. Live journal guide and declarations still open. |
+| Journal candidate | [~] | `research/amd_2026_12/submission/cep/` separate draft and highlights; build and live journal guide/author declarations still need verification. 17 Dec: Elsevier build passes in CI on main (D-054); Study B on D-051. Live journal guide and declarations still open. 23 Dec: rewritten as Paper 1 (Studies A and B only, D-063): methods, harm, learning-curve and LiU-ICE tables added from `results/`, every number re-checked, the always-fuse utility trade-off stated; 12 pages, compiles with no undefined references. |
 | Simulator independence | [x] | Resolved 17 Dec (D-050): runs sharing a simulationRun share one seed across all 21 classes; independent units are the 500 seeds per file. Study B re-analysed with seeds as the unit (D-051). Manuscript candidate updated to D-051 on 17 Dec (abstract, Study B, table, discussion, threats, highlight); the stale `tep_certificate.pdf` figure was removed from the candidate and should be regenerated from `results/tep/seed_ltt.json` if wanted. The 58-page master report is unchanged and still shows the run-level analysis. |
 | Private evidence backup | [ ] | Backup helper committed; execute on AMD and verify off-instance archive. |
 | Both authors' sign-off | [ ] | Issue #5 created; genuine author approval required. |

@@ -1,6 +1,6 @@
 # Paper framing decision — 12 December 2026
 
-Status: **approved by both members.** Anirudh selected near-null plus a separate TEP study on 12 December; Akshat approved it on 22 December (D-062), closing task 6.10. It implements D-040 and D-051 without changing an endpoint.
+Status: **approved by both members.** Scope (D-063): Paper 1 contains Study A and Study B only; the CEP candidate in `research/amd_2026_12/submission/cep/` implements this framing. Anirudh selected near-null plus a separate TEP study on 12 December; Akshat approved it on 22 December (D-062), closing task 6.10. It implements D-040 and D-051 without changing an endpoint.
 
 Suggested title: **When Should Added Sensors Change a Diagnosis? A Protocol-Specified Audit of Transfer Gates and Seed-Level Harm Control**
 
@@ -28,7 +28,7 @@ Amendment 11 supersedes the run-level analysis: there are 100 calibration and 10
 | 0.05 | 15% | 2.11% | 0.8–4.4% |
 | 0.02 | none certified | — | — |
 
-Source: `results/tep/seed_ltt.json` (D-050/D-051). Both gates give identical results; no transfer to the AMD joint policy, physical deployment, or arbitrary prevalence is claimed. The old run-level numbers remain descriptive history only. The separately reported AMD Study C must retain its limited matched-control and physical confounding conclusions.
+Source: `results/tep/seed_ltt.json` (D-050/D-051). Both gates give identical results; no transfer to the AMD joint policy, physical deployment, or arbitrary prevalence is claimed. The old run-level numbers remain descriptive history only. The AMD sequential study is not part of this paper (D-063); it is future work for a separate paper.
 
 ## Draft result paragraph
 

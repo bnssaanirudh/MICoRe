@@ -19,7 +19,7 @@ Prepared 12 December 2026 against repository `443653f`. **Not an approved V8.3 a
 | Implementation / work plan | Distinguish completed research from planned workbench, competition entry, report and manuscript | Current task list |
 | Publication / final decision | Use the selected near-null framing; no architectural or universal safety claim | `docs/paper_framing.md`; both members (D-062) |
 | Statistical risk control (TEP unit) | State that the 21 class runs per simulation index share one seed; seeds (100 calibration, 100 test) are the independent unit; run-level certificate superseded | D-050, D-051, Amendment 11 |
-| Sequential diagnosis extension | Add the AMD study (V1–V6, protected confirmation on numeric groups 451–500) as a separate Study C with its own limits | D-045–D-049 |
+| Sequential diagnosis extension | Add the AMD study (V1–V6, protected confirmation on numeric groups 451–500) as a separate study with its own limits; reported in its own paper, not in Paper 1 (D-063) | D-045–D-049 |
 | Acquisition extension (V8 packet: acquisition policy, temporal GNN, world model) | Future work for this paper; engineering code kept, no real-data claim | D-056, D-062 |
 | E5/RQ2 crossed-class explanatory analysis (task 11.2) | Proposed: drop from this study. It was never run, and running it now, after all outcomes are known, would be post hoc | D-062 (proposed) |
 | Full synthetic gate, world-count and corruption replication (task 11.3) | Proposed: drop. Synthetic results are not paper evidence (D-042); the generators stay as internal software checks | D-042, D-062 (proposed) |

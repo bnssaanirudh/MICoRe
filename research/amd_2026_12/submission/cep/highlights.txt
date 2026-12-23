@@ -1,5 +1,5 @@
-Matched controls do not establish a physics-descriptor utility advantage.
-Selective fusion reduces harmful updates on physical recordings.
-Run-harm risk is certified over independent simulator seeds.
-Drift training improves protected diagnosis under simulated sensor drift.
-Expert routing recovers clean accuracy but offers modest average gains.
+Fused diagnoses can overturn correct ones; we score updates with a flip penalty.
+Physics descriptors do not beat a matched comparator on held-out fault pairs.
+Gating cuts recordings harmed by fusion from 11 of 20 to 4 of 20.
+TEP runs sharing a simulation index share one seed across all fault classes.
+Run-harm risk is certified at 10% and 5% over independent simulator seeds.
