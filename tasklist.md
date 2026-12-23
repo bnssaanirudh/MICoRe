@@ -23,6 +23,8 @@ Everything below is on `main` (last change: this handoff). Since your PR #6:
 3. **Paper 1 draft rewritten** in `research/amd_2026_12/submission/cep/main.tex` (12 pages, about 4,500 words; highlights updated). Every number re-checked against `results/`. New in the text: always fusing has the highest held-out Chambers utility (0.1842 vs 0.1786 B3, 0.1713 G3), so gating trades utility for fewer harmed recordings; on TEP the analysers rarely change the diagnosis (0.9 % disagreement), which weakens the null descriptor endpoint. Two related-work papers that could be read in full are cited (Coursey et al., DX 2025; Aryal et al., 2026), plus the Rieth dataset paper. CI builds it with the Elsevier class.
 4. **Workbench** works in a browser (all three tabs). Install with `pip install -e ".[workbench]"`; `use_container_width` replaced by `width="stretch"`.
 
+5. **Full audit (D-064).** Clean clone passes 162/162 tests; every reproduced result matches the committed files, including the primary held-out run; paper figures regenerated with the locked matplotlib. Task 8.1 done: the workbench has an 'Incumbent vs fused' tab (run `python experiments/workbench_export.py` once, about 15 min, then `streamlit run workbench/app.py`).
+
 **Please do, in this order:**
 - Read the Paper 1 draft end to end and confirm the scope (D-063), or log a superseding decision.
 - Agree or object to dropping 11.2 and 11.3 (rows marked "proposed" in `proposal/V8_2_revision_addendum_draft.md`); then task 9.1 can edit the proposal LaTeX.
@@ -38,8 +40,7 @@ Everything below is on `main` (last change: this handoff). Since your PR #6:
 3. Declarations in the CEP candidate (affiliations, corresponding author, CRediT, funding, competing interests, AI-use statement) and a check of the live CEP guide for authors (it blocks automated access).
 4. An archived release of the repository with a DOI (for example Zenodo) for the data availability statement, made at submission.
 5. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
-6. 8.1 — workbench: incumbent/fused comparison and gate decision on frozen Chambers outputs.
-7. Phase 7 — competition entry (registration from week 11; provisional adapter in `competition/`).
+6. Phase 7 — competition entry (registration from week 11; provisional adapter in `competition/`).
 
 ## Phase 0: Repository and planning (week 1)
 
@@ -135,8 +136,8 @@ Everything below is on `main` (last change: this handoff). Since your PR #6:
 
 | # | Task | Week | Status | Evidence |
 |---|---|---|---|---|
-| 8.1 | Diagnostic workbench (single Streamlit app): replay a recording, compare incumbent and fused models, show descriptors and the gate decision | 14–15 | [~] | `workbench/app.py`: frozen evidence, masked development replay with query budget, fixture demo; checked in a browser 22 Dec (D-061). Incumbent/fused comparison, descriptors and gate decision not yet shown |
-| 8.2 | Whole-repository code audit and reproducibility check from a clean clone | 15 | [x] | D-054: clean clone 56/56 tests; 8 result files reproduce exactly; 3 bugs fixed (CI on main, unit-test CI, seed-audit path) |
+| 8.1 | Diagnostic workbench (single Streamlit app): replay a recording, compare incumbent and fused models, show descriptors and the gate decision | 14–15 | [x] | `workbench/app.py`: frozen evidence, incumbent vs fused (development events from `experiments/workbench_export.py`, frozen gate settings, self-checked against phase 5), masked development replay with query budget, fixture demo; smoke check and browser check 23 Dec (D-064) |
+| 8.2 | Whole-repository code audit and reproducibility check from a clean clone | 15 | [x] | D-054: clean clone 56/56 tests; 8 result files reproduce exactly; 3 bugs fixed (CI on main, unit-test CI, seed-audit path); 23 Dec re-audit after the merge (D-064): clean clone 162/162, all 12 re-run phase 2–6 and TEP-seed results, including the primary held-out run, reproduce exactly, figures regenerated with the locked matplotlib |
 | 8.3 | TARP report draft | 15–16 | [ ] | |
 | 8.4 | TARP final review and demo | 16–18 | [ ] | |
 
