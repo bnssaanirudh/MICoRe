@@ -1,0 +1,307 @@
+{
+  "groups": [
+    {
+      "cohort": "development",
+      "seed": 1,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 2,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 3,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 4,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 5,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 6,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 7,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 8,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 9,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 10,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 11,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 12,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 13,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 14,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 15,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 16,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 17,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 18,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 19,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 20,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 21,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 22,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 23,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 24,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 25,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 26,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 27,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 28,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 29,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 30,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 31,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 32,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 33,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 34,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 35,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 36,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 37,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 38,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 39,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 40,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 41,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 42,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 43,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 44,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 45,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 46,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 47,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 48,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 49,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 50,
+      "prefixes": 1,
+      "n_class_runs": 18
+    }
+  ],
+  "cross_or_within_seed_collisions": [],
+  "distinct_prefixes": 50,
+  "note": "Exact prefix collisions detect dependence; absence does not prove independence."
+}

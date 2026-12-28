@@ -241,3 +241,13 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 - Full integrated local suite: 162 passed, no skips. Public AMD evidence regenerated successfully; fixture AppTest and competition contract tests passed.
 - Deterministic engineering experiment was run twice, the second from published commit `6c1af67b`; outputs match except the producing commit field. Exact saved output: `results/acquisition/sequential_fixture_qualification.json` (SHA-256 `0405a29b391e21ba4b56d2972488a269c62bf6a1616a5832cce67bd62af7ebf98`). Generated fixtures only; 24 fit, 8 development, 16 calibration and 12 test seed groups. All five candidates failed calibration; fallback retained the incumbent. Negative utility and non-converged graph-MLP optimisation are retained; no real-data claim.
 - PR #6 is a mergeable draft; #1–#3 remain open for review rather than being closed or merged into main without team acknowledgement.
+
+## Paper 1 expanded validation (28 December 2026)
+
+| Workstream | Status | Evidence |
+|---|---|---|
+| Notebook A: group-held-out TEP retrospective benchmark | [x] | 20/20 shards, 50 historical seed groups, four classifiers; integrity audit of 92 files and 558,000 metric rows passed. Exact aggregate tables and receipt: `results/paper1/tep_grouped_notebook_a/`; interpretation: `docs/PAPER1_NOTEBOOK_A_EVIDENCE_2026-12-28.md`. Scientific replication and source notebook archival still open. |
+| Notebook B risk calibration | [ ] | Evidence pending; previously exposed cohorts are retrospective. |
+| Notebook C Chambers structural ablations | [ ] | Evidence pending. |
+| Notebook D LiU-ICE recording-held-out validation | [ ] | Evidence pending. |
+| Independent confirmation and author approval | [ ] | No new independent cohort; corresponding author details and coauthor approval pending. |
