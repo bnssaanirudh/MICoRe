@@ -1,16 +1,15 @@
-\documentclass[preprint,12pt,numbers]{elsarticle}
+\documentclass[final,5p,times,twocolumn,numbers]{elsarticle}
 \usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
-\usepackage[margin=1in]{geometry}
 \graphicspath{{../../manuscript/figures/}{../../manuscript/atlas_figures/}}
 \journal{Control Engineering Practice}
 \begin{document}
 \begin{frontmatter}
 \title{When should added sensors change a diagnosis? A protocol-specified audit of transfer gates and seed-level harm control}
-\author{Badampudi Agasthya Anirudh}
 \author{Akshat Agrawal}
-\address{Vellore Institute of Technology, Vellore, India (author affiliations and corresponding author to be confirmed)}
+\author{Badampudi Agasthya Anirudh}
+\address{Author affiliations and corresponding author to be confirmed}
 \begin{abstract}
-Additional measurements can improve industrial fault diagnosis, yet they can also overturn a correct diagnosis. We study the decision of when a diagnosis produced with an added sensor group should replace the incumbent one, scored by a utility that penalises such negative flips twice as heavily as it rewards corrections. Study A tests, under a protocol frozen before any test data were read, whether structural and statistical descriptors of each fault pair improve a learned acceptance gate. On 20 held-out recordings of the Causal Chambers testbed, the descriptor gate improves utility over the development-selected comparator by 0.00135 (95\% interval $[-0.00075,0.00480]$), so superiority is not established, and a simple posterior rule is better. Gating nevertheless reduces harm, at a small cost in mean utility: always accepting the fused diagnosis flips a correct decision in 11 of 20 recordings, against 4 of 20 for the gates. Study B, added later under a separate amendment, calibrates the risk that a run suffers any negative flip on the Tennessee Eastman process. An audit showed that runs with the same simulation index share one random seed across all fault classes, so the independent unit is the seed, not the run. Over 100 calibration seeds, Learn-then-Test certifies the 10\% and 5\% targets but not 2\%; at 5\% the gate accepts 15\% of development disagreements, and the mean test harm is 2.1\% (95\% interval 0.8--4.4\% over 100 test seeds). Explicit harm accounting and calibration over truly independent units matter more in practice than the physics descriptors tested here.
+Added measurements may improve industrial fault diagnosis yet overturn a correct incumbent decision. We study selective acceptance of updated diagnoses with utility penalising negative flips twice as heavily as corrections. Study A evaluates descriptor-based gates on held-out fault pairs in the Causal Chambers testbed. Across 20 test recordings, the descriptor gate's utility advantage over the development-selected comparator is 0.00135 (95\% recording-bootstrap interval $[-0.00075,0.00480]$); superiority is not established. A simple posterior score performs better. At a matched retrospective override rate, three gates harm 4 of 20 recordings rather than 11 of 20 with unconditional fusion, at a cost in mean utility. LiU-ICE shift experiments provide exploratory evidence. Study B separately calibrates the mean run-harm risk of a non-descriptor gate on simulated Tennessee Eastman data. Shared pre-fault trajectories reveal dependence among fault runs with the same simulation index. Using 100 calibration seed groups, Learn-then-Test certifies the 10\% and 5\% targets, but not 2\%, conditional on independent, identically distributed seed groups. At the 5\% target, 15\% of development disagreements are eligible and observed test harm is 2.1\% (95\% seed-bootstrap interval 0.8--4.4\%). A code audit identifies a descriptor-block mismatch in the historical TEP comparison, which is not evidence about descriptor effectiveness. The results support explicit harm accounting, matched baselines and dependence-aware risk calibration, not a plant-safety guarantee.
 \end{abstract}
 \begin{keyword}
 industrial fault diagnosis \sep selective sensor fusion \sep negative flips \sep risk control \sep learn then test \sep Tennessee Eastman process
@@ -26,9 +25,9 @@ Distribution-free risk control offers a route to stating how often an accepted u
 
 This paper reports two studies. Study A is a protocol-specified evaluation of descriptor-based acceptance gates on two physical benchmarks, with the primary endpoint, comparator rule and held-out units fixed before any test recording was read. Study B is a separately specified risk-calibration study on simulated Tennessee Eastman process (TEP) data. Its contributions are:
 \begin{itemize}
-\item a decision-level formulation of selective sensor fusion with an asymmetric utility, and a matched-comparator design that separates the value of descriptors from the value of shared class effects;
-\item a held-out-pair evaluation showing that structural and statistical descriptors do not improve the acceptance decision over a matched non-physical comparator, while gating of any kind roughly halves the share of recordings harmed by fusion;
-\item the finding that TEP runs with the same simulation index share one random seed across all fault classes, and a seed-level Learn-then-Test calibration of run harm that remains valid under this dependence.
+\item a decision-level formulation of selective sensor fusion with an asymmetric utility, and a matched-comparator design that evaluates descriptors beyond shared class and pair effects;
+\item a held-out-pair evaluation that does not establish descriptor superiority over a matched non-physical comparator; selected gates reduce the empirical share of harmed recordings at a cost in utility;
+\item the finding that TEP runs with the same simulation index share one random seed across all fault classes, and a seed-level Learn-then-Test calibration of run harm conditional on independence across seed groups.
 \end{itemize}
 We report the negative primary result as found. We do not pool evidence across the two studies or transfer a certificate between them.
 
@@ -39,25 +38,23 @@ Since the expected utility of accepting is $\Pr(Y=j\mid X)-\beta\Pr(Y=i\mid X)$,
 
 For an ordered pair $i\to j$, the incremental statistical distinguishability is
 \begin{equation}
-\Delta D_{ji} = D_{\mathrm{KL}}(P_j(X_S,X_G)\Vert P_i(X_S,X_G)) -
-D_{\mathrm{KL}}(P_j(X_S)\Vert P_i(X_S)),
+\begin{aligned}\Delta D_{ji} & = D_{\mathrm{KL}}(P_j(X_S,X_G)\Vert P_i(X_S,X_G)) \\ &\quad -D_{\mathrm{KL}}(P_j(X_S)\Vert P_i(X_S)),\end{aligned}
 \end{equation}
 which is nonnegative by the chain rule for divergence. The structural block records, from the documented physical graph, whether the pair is isolable under $S$ and whether adding $G$ makes it isolable. Structural signatures and statistical distinguishability are distinct blocks: the former come from the documented physical graph, and the latter from class-conditional Gaussian models with a shared Ledoit--Wolf covariance fitted on development data. Neither is evidence of a causal physical law.
 
 For outcome $o\in\{\text{correction},\text{flip},\text{neutral}\}$, the multinomial gate uses the linear predictor
 \begin{equation}
-\eta_o=\alpha_o+\theta_o^\top\phi+a_{o,i}+c_{o,j}+
-\gamma_{o,I}^\top d^I_{ij}+\gamma_{o,D}^\top d^D_{ij}+u_{o,ij},
+\begin{aligned}\eta_o &=\alpha_o+\theta_o^\top\phi+a_{o,i}+c_{o,j}\\ &\quad+\gamma_{o,I}^\top d^I_{ij}+\gamma_{o,D}^\top d^D_{ij}+u_{o,ij},\end{aligned}
 \end{equation}
-where $\phi$ holds clipped posterior and reliability features shared by all learned gates, $a$ and $c$ are class effects, $d^I$ and $d^D$ are the structural and statistical descriptor blocks, and $u$ is a pair effect. Ridge penalties on the class, descriptor and pair groups are each chosen from $\{0.01,0.1,1,10,100\}$, using all 125 combinations for every gate and multinomial log-loss on inner held-out pair folds. A held-out pair has no estimated pair effect. G1+ uses class effects only; G2S adds the statistical block; G3 includes both blocks. B3 accepts when the fused posterior utility is positive. B0 and B1 never and always accept. The retrospective oracle accepts exactly the corrections and is not deployable.
+where $\phi$ holds clipped posterior and reliability features shared by all learned gates, $a$ and $c$ are class effects, $d^I$ and $d^D$ are the structural and statistical descriptor blocks, and $u$ is a pair effect. Ridge penalties on the class, descriptor and pair groups are each chosen from $\{0.01,0.1,1,10,100\}$, using all 125 combinations for every gate and multinomial log-loss on inner held-out pair folds. A held-out pair has no estimated pair effect. G1+ uses class and pair effects without either descriptor block; G2S adds the statistical block; G3 includes both blocks. B3 scores disagreements by the fused posterior utility contrast. B0 and B1 never and always accept. The retrospective oracle accepts exactly the corrections and is not deployable.
 
-All gates are compared at a common override rate: the rate at which B3 overrides the incumbent at its development-optimal threshold, with every other gate's threshold set to reach the same development rate. The comparator for the primary endpoint is the better of G1+ and G2S by development utility, with ties within $10^{-3}$ going to G1+; it was recorded before any test recording was opened.
+Study A compares gates at a common override rate selected on development data using B3. An implementation audit found that evaluation uses label-free retrospective ranking within the evaluation batch: for $m$ disagreements and the development-selected rate $r$, the top $\operatorname{round}(rm)$ scores are accepted. This differs from the fixed-threshold transfer wording of the protocol and requires access to the batch; it is not a deployed causal online threshold. In contrast, the seed-risk calibration in Study B uses fixed development-score quantiles transferred to calibration and test. The comparator for the primary endpoint is the better of G1+ and G2S by development utility, with ties within $10^{-3}$ going to G1+; it was recorded before any test recording was opened.
 
 \section{Benchmarks and protocol}
 \subsection{Causal Chambers}
 The primary benchmark is the light-tunnel intervention release of the Causal Chambers testbed \cite{ref14}: 20 intervention targets observed at two or more strengths, each recording having 1,000 rows. The incumbent set is the six optical sensors (three infrared and three visible); the added group is two polariser angle sensors and the light-source current. Each target is one class. Development uses the weaker strengths (29 recordings) and test the strongest strength of each target (20 recordings), so the test set is also a magnitude shift. Features are standardised raw values using a separate reference recording. Because most classes have a single development recording, out-of-fold predictions come from five contiguous time blocks per recording. A recording-identity probe, run before any model was fitted, stayed near chance (accuracy about 0.5 against a failure threshold of 0.6).
 
-Two classifier families with matched tuning budgets were compared on development data: multinomial logistic regression and histogram gradient boosting. Boosting was selected (development macro-F1 0.50 for $f_0$ and 0.77 for $f_1$; the classifiers disagree on 36\% of development rows). Of 152 class pairs with any disagreement, 52 met the support threshold of 20 development events from at least two recordings: 13 that the added group makes structurally isolable, 8 never isolable, and 31 others. These 52 pairs were split into five folds stratified by structural status. In each fold, both directions of every held-out pair are removed from gate fitting, penalty tuning, threshold setting and descriptor regression, and each test event is scored by the gate that did not see its pair. A held-out pair is scored only with at least 10 test events from two recordings.
+Two classifier families with matched tuning budgets were compared on development data: multinomial logistic regression and histogram gradient boosting. Boosting was selected (development macro-F1 0.50 for $f_0$ and 0.77 for $f_1$; the classifiers disagree on 36\% of development rows). Of 152 class pairs with any disagreement, 52 met the support threshold of 20 development events from at least two recordings: 13 that the added group makes structurally isolable, 8 never isolable, and 31 others. These 52 pairs were split into five folds stratified by structural status. In each fold, both directions of every held-out pair are removed from gate fitting, penalty tuning, threshold setting and descriptor regression, and each test event is scored by the gate that did not see its pair. The scored set contains 6,060 disagreement events across 52 eligible pairs; utility is normalised over all 20,000 test rows. A held-out pair is scored only with at least 10 test events from two recordings.
 
 The primary endpoint is the mean over the 20 test recordings of the per-recording utility difference between G3 and the comparator at $\beta=2$, with 10,000 recording-clustered bootstrap draws. It is supported only if the 95\% interval excludes zero and the development minimum detectable effect is at most 0.02. Secondary endpoints are G3 against G1+ and G2S, and G3 against its two placebos (G3$\pi$I and G3$\pi$D permute the structural and statistical blocks across pairs within support strata, 25 refits each), each Holm-corrected as a family of two. A learning curve varies how many class-sharing development pairs remain when a pair is held out (0, 1, 2 or all).
 
@@ -68,9 +65,9 @@ The LiU-ICE engine benchmark \cite{ref15} provides exploratory evidence: 41 reco
 The protocol was frozen on 7 December 2026 as a hashed file in the public repository, before any test recording was opened. Eleven dated amendments followed, each recorded with its reason before the analysis it affects; they fix details such as the bootstrap p-value, the learning-curve and shift-study implementations, and drop two gates that could not be built. Among them, the tuning budget was raised from 25 random draws to the full grid of 125 penalty combinations after development data showed that the smaller budget changed held-out log-loss by more than the gaps being compared (Amendment 4), and the TEP study was added and later re-analysed (Amendments 10 and 11). The protocol was registered in the authors' repository rather than with an external registry.
 
 \section{Study A results}
-The primary endpoint is not supported (Table~\ref{tab:a}). The development minimum detectable effect was 0.01299, within the 0.02 planning target, but the primary interval contains zero; it does not establish equivalence either. The plug-in posterior rule B3 has higher utility than G3, with an interval that excludes zero. The structural placebo contrast is positive but its interval contains zero (Holm-adjusted $p=0.163$), so it is descriptive only. The statistical descriptor block performs worse than its own permuted version ($p_{\text{Holm}}=0.037$): the statistical descriptors did not help the decision.
+The primary endpoint is not supported (Table~\ref{tab:a}). The development minimum detectable effect was 0.01299, within the 0.02 planning target, but the primary interval contains zero; it does not establish equivalence either. The plug-in posterior rule B3 has higher utility than G3, with an interval that excludes zero. The structural placebo contrast is positive but its interval contains zero (Holm-adjusted $p=0.163$), so it is descriptive only. The statistical descriptor block performs worse than its own permuted version ($p_{\text{Holm}}=0.037$): the statistical placebo comparison does not support a benefit in this design.
 
-\begin{table}[ht]
+\begin{table*}[ht]
 \centering
 \caption{Study A: held-out-pair contrasts on the 20 Causal Chambers test recordings, recording-averaged utility at $\beta=2$, recording-clustered 95\% bootstrap intervals.}
 \label{tab:a}
@@ -85,12 +82,12 @@ G3--structural placebo & .00249 & $[-.00035,.00662]$\\
 G3--statistical placebo & -.00183 & $[-.00415,-.00010]$\\
 \bottomrule
 \end{tabular}
-\end{table}
-\begin{figure}[ht]\centering\includegraphics[width=.85\linewidth]{primary_forest.pdf}\caption{Study A: primary and secondary selective-fusion contrasts on held-out pairs. The physical-descriptor advantage is not established.}\end{figure}
+\end{table*}
+\begin{figure*}[ht]\centering\includegraphics[width=.85\linewidth]{paper1_contrasts.pdf}\caption{Study A: primary and secondary selective-fusion contrasts on held-out pairs. The physical-descriptor advantage is not established.}\end{figure*}
 
-Harm tells a different story (Table~\ref{tab:harm}). Always accepting the fused diagnosis produces 549 negative flips across the 20,000 test rows and at least one flip in 11 of 20 recordings. At the common override rate, B3, G1+ and G3 each harm 4 of 20 recordings; B3 accepts 187 flips and G3 accepts 238. A gate can therefore reduce harm substantially even when its descriptor blocks add nothing to matched utility. The reduction is not free. Because the added sensors are very informative on this testbed, always accepting has the highest mean utility on the held-out pairs (0.1842, against 0.1786 for B3 and 0.1713 for G3): at the common override rate of 0.71, the gates give up some corrections to avoid flips. Whether that trade is worth making depends on how the plant values a harmed recording, which a mean utility with fixed $\beta$ does not capture. The recording-level shares are empirical, with wide intervals over 20 recordings; they are not a safety certificate.
+Harm tells a different story (Table~\ref{tab:harm}). Always accepting the fused diagnosis produces 549 negative flips across the 20,000 test rows and at least one flip in 11 of 20 recordings. At the common override rate, B3, G1+ and G3 each harm 4 of 20 recordings; B3 accepts 187 flips and G3 accepts 238. These gates can reduce empirical harm even without established descriptor superiority. The reduction is not free. Because the added sensors are very informative on this testbed, always accepting has the highest mean utility on the held-out pairs (0.1842, against 0.1786 for B3 and 0.1713 for G3): at the common override rate of 0.71, the gates give up some corrections to avoid flips. Whether that trade is worth making depends on how the plant values a harmed recording, which a mean utility with fixed $\beta$ does not capture. The recording-level shares are empirical, with wide descriptive binomial intervals over 20 selected recordings; they are not a safety certificate.
 
-\begin{table}[ht]
+\begin{table*}[ht]
 \centering
 \caption{Study A: empirical harm on the 20 Causal Chambers test recordings. The interval is an exact binomial 95\% interval for the share of recordings with any accepted negative flip.}
 \label{tab:harm}
@@ -104,11 +101,13 @@ G1+ & 4/20 & [0.06, 0.44] & 0.0122\\
 G3 & 4/20 & [0.06, 0.44] & 0.0119\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
+
+\begin{figure*}[ht]\centering\includegraphics[width=.85\linewidth]{paper1_harm_utility.pdf}\caption{Study A: the trade-off between recording-level harm and mean utility at the matched override rate. Unconditional fusion (B1) has the highest utility but harms more recordings.}\end{figure*}
 
 The learning curve does not support the scarcity hypothesis that descriptors help most when few related pairs remain (Table~\ref{tab:lc}). With no class-sharing pairs retained, G3 exceeds G1+ by 0.00395, but the interval includes zero; with all retained, the difference is $-0.00200$. The pre-specified contrast between the two ends is $+0.00595$ (95\% interval $[-0.00320,0.01940]$), so the pattern is directional only.
 
-\begin{table}[ht]
+\begin{table*}[ht]
 \centering
 \caption{Study A: G3--G1+ held-out utility as the number of retained class-sharing development pairs varies.}
 \label{tab:lc}
@@ -122,11 +121,11 @@ Retained related pairs & G3--G1+ & 95\% interval\\
 all & -.00200 & $[-.00560,.00055]$\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-On LiU-ICE (Table~\ref{tab:liu}), boosting was again selected, but the added temperature did not raise development macro-F1 (0.589 for $f_0$, 0.575 for $f_1$), and the development comparator was G2S. Both shift studies pass the relative criterion. In absolute terms, however, G3 has negative utility under the cycle shift ($-0.01298$), as does its comparator. A relative pass is not operational reliability: under the cycle shift, accepting the fused diagnosis at the frozen rate loses utility for both gates.
+On LiU-ICE (Table~\ref{tab:liu}), boosting was again selected, but the added temperature did not raise development macro-F1 (0.589 for $f_0$, 0.575 for $f_1$), and the development comparator was G2S. Both shift studies pass the relative criterion. In absolute terms, however, G3 has negative utility under the cycle shift ($-0.01298$), as does its comparator. A relative pass is not operational reliability: under the cycle shift, accepting the fused diagnosis at the development-selected retrospective override rate loses utility for both gates.
 
-\begin{table}[ht]
+\begin{table*}[ht]
 \centering
 \caption{LiU-ICE shift studies (exploratory). Gap = G3 minus G2S utility, 95\% recording-clustered interval; the in-distribution development gap is $-0.00290$; the criterion passes if the gap deteriorates by at most 0.02.}
 \label{tab:liu}
@@ -138,62 +137,65 @@ Magnitude & 12 & .00253 & .00005 & .00248 $[-.00646,.01240]$ & yes\\
 Cycle & 19 & -.01298 & -.01478 & .00179 $[-.00260,.00780]$ & yes\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \section{Study B: seed-level run-harm calibration on TEP}
 \subsection{Design}
-The physical benchmarks have too few independent recordings for a distribution-free risk statement, so a separate amendment added the published Rieth TEP data \cite{ref16,ref17,ref22} after the Study A results were known and before any TEP signal value was read. The study uses 18 classes, normal operation and 17 faults; faults 3, 9 and 15, which are unobservable in the measured variables \cite{ref21}, are excluded. The incumbent set is the 22 continuous process measurements and 11 manipulated variables; the added group is the 19 composition-analyser outputs, sampled every 6 or 15 minutes with dead time. Causal one-hour windows with a 15-minute stride use the same four summaries per signal as LiU-ICE. Development uses simulation indices 1--50 of the training file (900 runs). Calibration and test use indices 101--200 and 1--100 of the testing file (1,800 runs each), opened once after the development results were committed. No structural model of TEP gives isolability under both sensor sets, so the structural gates are not fitted; the comparator is G1+, and G2 adds the statistical block.
+The physical benchmarks have too few independent recordings for a distribution-free risk statement, so a separate amendment added the published Rieth TEP data \cite{ref16,ref17,ref22} after the Study A results were known and before any TEP signal value was read. The study uses 18 classes, normal operation and 17 faults; faults 3, 9 and 15, previously reported difficult to diagnose \cite{ref21}, are excluded. The incumbent set is the 22 continuous process measurements and 11 manipulated variables; the added group is the 19 composition-analyser outputs, sampled every 6 or 15 minutes with dead time. Causal one-hour windows with a 15-minute stride use the same four summaries per signal as LiU-ICE. Development uses simulation indices 1--50 of the training file (900 runs). Calibration and test use indices 101--200 and 1--100 of the testing file (1,800 runs each), opened once after the development results were committed. No structural model of TEP gives isolability under both sensor sets, so the structural gates are not fitted; the risk-calibration analysis focuses on G1+. The historical TEP comparison labelled G2 intended to add statistical descriptors, but the implementation selects the structural block, which is zero for TEP; the computed statistical block is not included. Consequently the G2 contrast and its placebo cannot establish the value of statistical descriptors. The affected outputs are retained unchanged for provenance and excluded from the paper's descriptor conclusions.
 
 The added analysers change the diagnosis rarely. With boosting selected again, development macro-F1 is 0.973 for $f_0$ and 0.974 for $f_1$, the classifiers disagree on 0.9\% of development windows, and only 10 of 153 class pairs meet the support threshold. The test set has 1,934 scored disagreement events across 335,100 windows.
 
 \subsection{Seed audit and the calibration unit}
-For run $r$, let $Z_r=1$ if any accepted negative flip occurs. The original amendment treated the 1,800 calibration runs as independent. A read-only audit of the first ten pre-fault samples of all 10,500 runs showed otherwise: in both the training and the testing files, the 21 runs (fault-free and 20 faults) with the same simulation index have byte-identical pre-fault trajectories, so they share one random seed, while training and testing seeds differ. The independent unit is therefore the seed. A second amendment, fixed before it was run and without retuning any model, gate or threshold grid, defines the seed loss $L_s$ as the share of the seed's 18 class runs with $Z_r=1$. $L_s\in[0,1]$ is independent across seeds, and its mean is the same balanced-class run-harm risk.
+For run $r$, let $Z_r=1$ if any accepted negative flip occurs. The original amendment treated the 1,800 calibration runs as independent. A read-only audit of the first ten pre-fault samples of all 10,500 runs showed otherwise: in both training and testing files, the 21 runs (fault-free and 20 faults) with the same simulation index have byte-identical audited pre-fault trajectories. Each file has 500 distinct prefix groups; the audit establishes within-index dependence, not independence of every pair of random generator states. The analysis treats simulation-index seed groups as the calibration units rather than individual class runs. A second amendment, fixed before it was run and without retuning any model, gate or threshold grid, defines the seed loss $L_s$ as the share of the seed's 18 class runs with $Z_r=1$. $L_s\in[0,1]$; assuming independent, identically distributed seed groups under the simulator sampling design, its expectation is the balanced-class run-harm risk.
 
-The threshold grid is the 20 upper quantiles of the gate's development scores (5\%, 10\%, \ldots, 100\% of development disagreements accepted), tested from conservative to permissive. For each grid point and target $\alpha$, the Learn-then-Test procedure \cite{ref11} tests $\mathbb{E}[L_s]\ge\alpha$ on the $n=100$ calibration seeds with the Hoeffding--Bentkus p-value
+The threshold grid is the 20 upper quantiles of the gate's development scores (5\%, 10\%, \ldots, 100\% of development disagreements accepted), tested from conservative to permissive. For each grid point and target $\alpha$, the Learn-then-Test procedure \cite{ref11} tests $\mathbb{E}[L_s]\ge\alpha$ on the $n=100$ calibration seeds using the conservative implemented Hoeffding--Bentkus p-value
 \begin{equation}
-p=\min\Bigl(\exp\{-n\,h(\min(\bar L,\alpha),\alpha)\},\; e\,\Pr\bigl(\mathrm{Bin}(n,\alpha)\le\lceil n\bar L\rceil\bigr)\Bigr),
+\begin{aligned}p=\min\bigl(&\exp\{-n\,h(\min(\bar L,\alpha),\alpha)\},\\ &e\,\Pr(\mathrm{Bin}(n,\alpha)\le\lceil n\bar L\rceil)\bigr),\end{aligned}
 \end{equation}
 with $h(a,b)=a\log(a/b)+(1-a)\log\{(1-a)/(1-b)\}$, and fixed-sequence testing at $\delta=0.10$. If no grid point is certified, the gate keeps the incumbent. Test harm is the mean of $L_s$ over the 100 test seeds, with 10,000 bootstrap draws of seeds. The analysis reproduces every run-level count of the original amendment before computing seed-level quantities.
 
 \subsection{Results}
-Table~\ref{tab:tep} and Fig.~\ref{fig:tep} show the result. The 10\% and 5\% targets are certified, and realised test harm is within target at both. No threshold is certified at 2\%. Compared with the superseded run-level analysis, the certified operating points accept about half as many development disagreements, and at its thresholds the seed-level test intervals are about twice as wide as the run-level ones it reported. The calibration statement holds with probability $1-\delta$ over calibration seeds; it is not a deterministic guarantee on the test fraction, and it applies to this simulator, fault set and balanced class mix only.
+Table~\ref{tab:tep} and Fig.~\ref{fig:tep} show the result. The 10\% and 5\% targets are certified, and realised test harm is within target at both. No threshold is certified at 2\%. Compared with the superseded run-level analysis, the certified operating points accept about half as many development disagreements, and at its thresholds the seed-level test intervals are about twice as wide as the run-level ones it reported. For each target separately, the fixed-sequence procedure controls the probability of certifying an unsafe threshold at $\delta=0.10$ under the stated seed-sampling assumptions; this is not a simultaneous 90\% guarantee across all three targets, nor a deterministic guarantee on the test fraction. Its scope is this simulator, fault set and balanced class mix only.
 
-\begin{table}[ht]
+\begin{table*}[ht]
 \centering
-\caption{Study B: TEP seed-level run-harm calibration (100 calibration seeds, $\delta=0.10$) and realised test harm (100 test seeds, 95\% seed-bootstrap interval). The eligible share is the share of development disagreements above the certified threshold, not a test acceptance rate. G1+ and G2 give identical results.}
+\caption{Study B: TEP seed-level run-harm calibration (100 calibration seeds, $\delta=0.10$) and realised test harm (100 test seeds, 95\% seed-bootstrap interval). The eligible share is the share of development disagreements above the certified threshold, not a test acceptance rate. Results are for G1+ only.}
 \label{tab:tep}
 \begin{tabular}{rrrr}
 \toprule
 Target & Eligible share & Harmed test runs / 1800 & Mean test run harm\\
 \midrule
-10\% & 30\% & 72 & 4.0\% [2.5, 6.4]\\
+10\% & 30\% & 72 & 4.0\% [2.5, 6.3]\\
 5\% & 15\% & 38 & 2.1\% [0.8, 4.4]\\
 2\% & -- & -- & not certified\\
 \bottomrule
 \end{tabular}
-\end{table}
-\begin{figure}[ht]\centering\includegraphics[width=.85\linewidth]{tep_seed_certificate.pdf}\caption{Study B: seed-level run-harm calibration on TEP. Grey: mean run harm per calibration seed along the frozen threshold grid; dashed lines: targets; squares: realised test harm over 100 test seeds (95\% seed-bootstrap interval) at the certified thresholds. No threshold is certified at 2\%.}\label{fig:tep}\end{figure}
+\end{table*}
+\begin{figure*}[ht]\centering\includegraphics[width=.85\linewidth]{paper1_seed_calibration.pdf}\caption{Study B: seed-level run-harm calibration on TEP. Grey: mean run harm per calibration seed along the frozen threshold grid; dashed lines: targets; squares: realised test harm over 100 test seeds (95\% seed-bootstrap interval) at the certified thresholds. No threshold is certified at 2\%.}\label{fig:tep}\end{figure*}
 
-The descriptor endpoint is null. G1+ and G2 accept exactly the same events, so their utility difference is zero. At the common override rate their test utility is 0.0008064, against 0.0007764 for B3 and $-0.0016346$ for always accepting. Given how rarely the analysers change the diagnosis, this is a weak test of descriptors rather than evidence that they never help.
+For context, the historical matched-rate G1+ utility is 0.0008064, against 0.0007764 for B3 and $-0.0016346$ for unconditional fusion. These are retrospective matched-rate results, not the certified fixed-threshold operating points.
 
 \section{Discussion}
 \subsection{Implications for practice}
-Three points carry over to practice. First, the harm of fusion should be measured directly. Always accepting the fused diagnosis harmed more than half of the Chambers test recordings, while any of the tested gates harmed a fifth, even though always accepting had the highest mean utility. Average accuracy or utility alone would not show this; the recording-level harm and the utility should be reported together so that the plant owner can choose the trade. Second, a simple posterior rule is a strong baseline. On Chambers, B3 outperformed the descriptor gate, and a learned gate should be compared with it before more structure is added. Third, the independent unit of a calibration set must be established from the data, not from the file layout. The TEP files present 1,800 calibration runs, but they contain 100 independent seeds; a certificate computed over runs overstates the evidence. A short audit of shared pre-fault trajectories detects this and is cheap to run on any simulator dataset.
+Three points carry over to practice. First, the harm of fusion should be measured directly. Always accepting the fused diagnosis harmed more than half of the Chambers test recordings, while B3, G1+ and G3 harmed a fifth, even though always accepting had the highest mean utility. Average accuracy or utility alone would not show this; the recording-level harm and the utility should be reported together so that the plant owner can choose the trade. Second, a simple posterior rule is a strong baseline. On Chambers, B3 outperformed the descriptor gate, and a learned gate should be compared with it before more structure is added. Third, the independent unit of a calibration set must be established from the data, not from the file layout. The TEP calibration cohort presents 1,800 runs but contains only 100 seed groups; treating class runs as independent overstates the available evidence. A short audit of shared pre-fault trajectories detects this and is cheap to run on any simulator dataset.
 
 \subsection{Limitations and threats to validity}
-Study A has 20 test recordings, so its intervals are wide, and a null primary result does not establish equivalence. Cross-fitting over time blocks of the same development recording may leave residual dependence; the identity probe found none detectable. The Chambers test set is also a magnitude shift. LiU-ICE results are exploratory and are not the external competition evaluation. Study B was added after Study A's results were known; it is reported separately, and its seed-level re-analysis followed the discovery of seed sharing, although it was fixed before it was run and nothing was retuned. TEP is a simulator: the calibration statement covers its fault set and balanced class mix, not a plant. Both learned gates in Study B use the same features apart from the statistical block, and the added analysers change the diagnosis rarely, which limits what the null descriptor result can show.
+Study A has 20 test recordings, so its intervals are wide, and a null primary result does not establish equivalence. Cross-fitting over time blocks of the same development recording may leave residual dependence; the identity probe found none detectable. The Chambers test set is also a magnitude shift. LiU-ICE results are exploratory and are not the external competition evaluation. Study B was added after Study A's results were known; it is reported separately, and its seed-level re-analysis followed the discovery of seed sharing, although it was fixed before it was run and nothing was retuned. TEP is a simulator: the calibration statement covers its fault set and balanced class mix, not a plant. The TEP descriptor-block implementation mismatch invalidates the intended descriptor comparison, and the added analysers rarely change the diagnosis. Study A matched-rate results require retrospective ranking and do not demonstrate online threshold transfer. Seed-prefix checks cannot prove independent simulator draws, so the risk statement remains conditional.
 
 \subsection{Future work}
 A separate study by the authors examines sequential diagnosis on TEP under a query budget and sensor corruption, with recurrent models, paid sensor queries and corruption-aware training; it will be reported on its own, with its own protocol and protected test groups. A budget-aware acquisition and revision policy, calibrated over a fresh and independently audited set of simulator seeds, is the natural next step. It requires a new frozen protocol and calibration data not used in either study here.
 
 \section{Conclusions}
-Under a protocol fixed before testing, structural and statistical descriptors did not improve the decision of when to accept a diagnosis update from added sensors, and a simple posterior rule did better. Gating of any kind, however, reduced the share of recordings harmed by fusion from 11 of 20 to 4 of 20, at a small cost in mean utility. On TEP, run harm can be calibrated at 10\% and 5\% targets once the calibration unit is corrected from runs to shared simulator seeds. Reporting harm explicitly, using strong simple baselines and auditing the independence of calibration units are the practical lessons of this study.
+In Study A, descriptor superiority was not established, and a simple posterior score performed better. Three retrospective matched-rate gates reduced the share of recordings harmed by fusion from 11 of 20 to 4 of 20, at a cost in mean utility. On TEP, G1+ run harm was certified at 10\% and 5\% targets conditional on independent, identically distributed seed groups. The historical TEP descriptor comparison is not interpretable as intended. Reporting harm explicitly, using strong simple baselines and auditing the independence of calibration units are the practical lessons of this study.
 
 \section*{Data and code availability}
-The public repository \url{https://github.com/bnssaanirudh/MICoRe} contains the frozen protocol and its amendments, the dated decision record, the result files with their provenance, and the scripts that produce every number and figure in this paper. The datasets are available from their providers under their terms \cite{ref14,ref15,ref17}.
+The public repository \url{https://github.com/bnssaanirudh/MICoRe} contains the frozen protocol and its amendments, the dated decision record, the result files with their provenance, and the analysis scripts and a read-only aggregate preflight script producing the revised figures. A versioned archive and DOI are pending. The datasets are available from their providers under their terms \cite{ref14,ref15,ref17}.
 
 \section*{Declarations (author review required)}
-This is a submission-preparation draft, not a submitted manuscript. Confirm affiliations, corresponding author, CRediT roles, funding and computing credits, competing interests, applicable ethics statements, dataset licences, and any required disclosure of AI-assisted writing before submission. No declaration or coauthor approval is asserted here.
+This is an author-review draft, not a submitted manuscript. Author order: Akshat Agrawal, then Badampudi Agasthya Anirudh. The separate corresponding author's identity, authorship position, affiliation and contact details remain to be confirmed. Funding: no funding was received for this study (reported by the second author; all-author confirmation pending). CRediT roles, affiliations, competing interests, applicable ethics determination, data licences and final author approval remain pending.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+Draft disclosure for author review: ChatGPT was used to assist with manuscript editing, code and evidence review, and figure preparation. The authors must independently review and verify the final content and approve the disclosure before submission.
 \begin{thebibliography}{99}
 \bibitem{ref1}
 Eriksson, D., Frisk, E., and Krysander, M. (2013). A method for

@@ -1,5 +1,5 @@
-Fused diagnoses can overturn correct ones; we score updates with a flip penalty.
-Physics descriptors do not beat a matched comparator on held-out fault pairs.
-Gating cuts recordings harmed by fusion from 11 of 20 to 4 of 20.
-TEP runs sharing a simulation index share one seed across all fault classes.
-Run-harm risk is certified at 10% and 5% over independent simulator seeds.
+Selective fusion exposes a trade-off between harm and mean diagnostic utility.
+Descriptor superiority is not established on held-out fault pairs.
+Posterior scoring is a strong baseline at a matched retrospective rate.
+Shared simulation-index groups change the unit of risk calibration.
+Conditional seed-level calibration supports 10% and 5% risk targets.

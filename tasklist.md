@@ -14,6 +14,10 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 22 Dec: PR #6 (the other member's V8 acquisition stack, paper assets, workbench, competition adapter and TARP report draft; PRs #1–#3 inside it) merged into `main`; every other branch deleted, the two with unmerged work kept as `archive/*` tags (D-061). The acquisition extension (phases 10–11) has engineering code tested on generated fixtures only; its real-data work was frozen as future work on 22 Dec (D-062). The paper framing (6.10) is approved by both members.
 
+## Paper 1 P0/P1 preflight (28 Dec 2026)
+
+Anirudh confirmed the two-paper route and author order: Akshat first, Anirudh second; separate corresponding author details pending. No funding reported. See `docs/PAPER1_PREFLIGHT_2026-12-28.md` (D-066–D-068). Aggregate checks passed, and the candidate now discloses the TEP G2 descriptor mismatch and retrospective matched-rate implementation. G1+ risk evidence is retained conditionally. No frozen results modified. All-author approval, full citation/licence checks, raw-data cross-check, final template build and DOI remain open.
+
 ## Handoff to Anirudh (23 Dec 2026)
 
 Everything below is on `main` (last change: this handoff). Since your PR #6:
@@ -83,7 +87,7 @@ Everything below is on `main` (last change: this handoff). Since your PR #6:
 | 3.1 | Windowing and features (causal 5 s windows, 1 s stride; per-run balancing) | 3 | [x] | `src/micore_fuse/data/liuice.py`, `data/chambers.py`; window tests |
 | 3.2 | Incumbent f0 and fused f1 (logistic regression, histogram gradient boosting) with matched budgets | 3 | [x] | `src/micore_fuse/baselines.py`; `experiments/phase3_*_audit.py`; D-027, rerun after the HGB fix in D-029 |
 | 3.3 | Audit disagreements: actual eligible pairs, recordings per pair, correction and flip counts | 4 | [x] | `results/phase3/chambers_audit.json` (52 eligible pairs after the D-029 fix, folds committed), `liuice_audit.json` |
-| 3.4 | **Go/no-go A (data integrity) and B (enough correction opportunities)** | 4 | [~] | D-029 (supersedes D-027): criteria for A and B met; awaiting the other member's cross-check before marking passed |
+| 3.4 | **Go/no-go A (data integrity) and B (enough correction opportunities)** | 4 | [~] | D-029 (supersedes D-027): criteria for A and B met; aggregate split/support/utility cross-check passed 28 Dec (D-067); raw-data and human cross-check still required |
 
 ## Phase 4: Analytical and synthetic validation (week 5)
 
@@ -147,9 +151,9 @@ Everything below is on `main` (last change: this handoff). Since your PR #6:
 |---|---|---|---|---|
 | 9.0 | Verify before citing: the TEP faults 3, 9, 15 exclusion against its primary source (currently "common practice", D-043), Downs & Vogel (1993) for the process, Rieth et al. (2017) dataset citation; and the related work from the 11 Dec idea packet (KG-EIGNN 2026, IPIGN 2026, multi-level temporal graph networks 2026, physics-guided calibrated residual CRNNs 2026, two active sensor-selection papers) | 3 | [x] | D-052 (TEP: Chiang & Braatz 2003 for faults 3/9/15, Downs & Vogel 1993, Rieth et al. 2017) and D-053 (seven related-work papers, metadata). Each paper's content still to be read when it is cited (9.4) |
 | 9.1 | Proposal revision note (V8.3 or an addendum): synthetic benchmark and synthetic Learn-then-Test out of the evidence (D-042), TEP added (D-043, D-044), G4/G5 dropped (D-032) | 3 | [ ] | needs both members' agreement before the proposal is edited |
-| 9.2 | Figures and tables generated only from `results/` | 16–17 | [~] | TEP seed-level figure from `results/tep/seed_ltt.json` (`experiments/fig_tep_seed_ltt.py`); Study A table numbers checked against `results/phase6/` (D-054); remaining manuscript figures come from the other member's report pipeline |
-| 9.3 | Draft in Control Engineering Practice format | 17–19 | [ ] | |
-| 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [~] | 23 Dec: Coursey et al. (DX 2025) and Aryal et al. (2026) read and cited in the CEP candidate (ref23, ref24). KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas and Awasthi et al. are behind sign-in walls: read before citing. Licence and number checks still open |
+| 9.2 | Figures and tables generated only from `results/` | 16–17 | [~] | TEP seed-level figure from `results/tep/seed_ltt.json` (`experiments/fig_tep_seed_ltt.py`); Study A table numbers checked against `results/phase6/` (D-054); 28 Dec: three revised vector figures generated from frozen metrics; locked-environment build pending (D-068) |
+| 9.3 | Draft in Control Engineering Practice format | 17–19 | [~] | double-column candidate, abstract/highlights/declarations revised; actual Elsevier build and author approval pending (D-068) |
+| 9.4 | **Go/no-go E (replication or transparent limitations)**; author checks of every citation, licence and number | 21 | [~] | 23 Dec: Coursey et al. (DX 2025) and Aryal et al. (2026) read and cited in the CEP candidate (ref23, ref24). KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas and Awasthi et al. are behind sign-in walls: read before citing. 28 Dec: key aggregate checks passed, official journal guide reviewed, TEP mismatch and matched-rate limitation documented; full citation/licence and author checks still open (D-067/068) |
 | 9.5 | Submit to Control Engineering Practice (or record the decision to narrow or redirect) | May | [ ] | |
 
 ## AMD secondary research extension (14 Dec 2026)
