@@ -1,5 +1,5 @@
 Selective fusion exposes a trade-off between harm and mean diagnostic utility.
-Descriptor superiority is not established on held-out fault pairs.
+Descriptor superiority is not established on held-out gate-fit pairs.
 Posterior scoring is a strong baseline at a matched retrospective rate.
 Shared simulation-index groups change the unit of risk calibration.
-Conditional seed-level calibration supports 10% and 5% risk targets.
+Retrospective seed-level calibration passes conditional 10% and 5% targets.

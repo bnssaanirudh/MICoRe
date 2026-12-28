@@ -18,6 +18,10 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 Anirudh confirmed the two-paper route and author order: Akshat first, Anirudh second; separate corresponding author details pending. No funding reported. See `docs/PAPER1_PREFLIGHT_2026-12-28.md` (D-066–D-068). Aggregate checks passed, and the candidate now discloses the TEP G2 descriptor mismatch and retrospective matched-rate implementation. G1+ risk evidence is retained conditionally. No frozen results modified. All-author approval, full citation/licence checks, raw-data cross-check, final template build and DOI remain open.
 
+## Second Paper 1 review (28 Dec 2026; D-069)
+
+Independent source-code/aggregate re-review narrows D-067/068: primary held-out gate fits share globally selected hyperparameters, test floor omitted, B1 all scored pairs only; batch-fixed bootstrap descriptive. TEP development folds cross seed groups, seed analysis retrospective after prior test access. New penalty sensitivity and deletion diagnostic PASS, 2% unattainable at n=100 for implemented test even at zero loss. Candidate and highlights corrected; prospective validation design proposed, not frozen. See `docs/PAPER1_SECOND_REVIEW_2026-12-28.md`. Gates A/B and E author review, raw verification, fresh seed provenance, complete citation/licence audit and template build remain open.
+
 ## Handoff to Anirudh (23 Dec 2026)
 
 Everything below is on `main` (last change: this handoff). Since your PR #6:
