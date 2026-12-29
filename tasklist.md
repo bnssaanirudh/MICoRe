@@ -246,8 +246,9 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 
 | Workstream | Status | Evidence |
 |---|---|---|
-| Notebook A: group-held-out TEP retrospective benchmark | [x] | 20/20 shards, 50 historical seed groups, four classifiers; integrity audit of 92 files and 558,000 metric rows passed. Exact aggregate tables and receipt: `results/paper1/tep_grouped_notebook_a/`; interpretation: `docs/PAPER1_NOTEBOOK_A_EVIDENCE_2026-12-28.md`. Scientific replication and source notebook archival still open. |
-| Notebook B risk calibration | [ ] | Evidence pending; previously exposed cohorts are retrospective. |
-| Notebook C Chambers structural ablations | [ ] | Evidence pending. |
-| Notebook D LiU-ICE recording-held-out validation | [ ] | Evidence pending. |
+| Notebook A: group-held-out TEP retrospective benchmark | [x] | 20/20 shards, 50 historical seed groups, four classifiers; integrity audit of 92 files and 558,000 metric rows passed. Exact aggregate tables and receipt: `results/paper1/tep_grouped_notebook_a/`; interpretation: `docs/PAPER1_NOTEBOOK_A_EVIDENCE_2026-12-28.md`. Source notebook archived; independent scientific replication remains open. |
+| Notebook B risk calibration | [x] | 80 operating points, 240 recalculated tests, 24 recalculated decisions; 187,200 records; historical calibration only. |
+| Notebook C Chambers structural ablations | [x] | 8/8 shards; 68,800 records; matched structural-vs-placebo effects small; no robust superiority. |
+| Notebook D LiU-ICE recording-held-out validation | [x] | 20/20 shards, 41 recordings evaluated once per classifier across outer folds, 88,480 records; mixed results. |
+| Consolidated manuscript and evidence | [~] | 902,480 metric records, 269 manifest hashes, all four notebook sources and compact summaries archived; manuscript and figure updated; actual Elsevier PDF build and final review pending. |
 | Independent confirmation and author approval | [ ] | No new independent cohort; corresponding author details and coauthor approval pending. |

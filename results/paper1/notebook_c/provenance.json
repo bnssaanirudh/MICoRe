@@ -1,0 +1,66 @@
+{
+  "config": {
+    "dataset": "C",
+    "mode": "retrospective",
+    "families": [
+      "LR",
+      "HGB",
+      "ET",
+      "RF"
+    ],
+    "betas": [
+      1,
+      2,
+      3,
+      5,
+      10
+    ],
+    "rates": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "seed": 20261228,
+    "manifest": {
+      "url": "https://causalchamber.s3.eu-central-1.amazonaws.com/downloadables/lt_interventions_standard_v1.zip",
+      "bytes": 3909455,
+      "md5": "476664d024f88e8b7640998bb5e9ee33",
+      "sha256": "8781960b5fff5d752f57566393d4b0f8706cac9b2cd2a3d3226442f17c7bab60"
+    },
+    "version": 2
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "scipy": "1.16.3"
+  },
+  "historical": true,
+  "class_names": [
+    "blue",
+    "diode_ir_1",
+    "diode_ir_2",
+    "diode_ir_3",
+    "green",
+    "osr_angle_1",
+    "osr_angle_2",
+    "osr_c",
+    "pol_1",
+    "pol_2",
+    "red",
+    "t_ir_1",
+    "t_ir_2",
+    "t_ir_3",
+    "t_vis_1",
+    "t_vis_2",
+    "t_vis_3",
+    "v_angle_1",
+    "v_angle_2",
+    "v_c"
+  ],
+  "source": "https://github.com/juangamella/causal-chamber/tree/main/datasets/lt_interventions_standard_v1"
+}

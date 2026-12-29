@@ -1,0 +1,18 @@
+{
+  "MICoRe_Paper1_B_Seed_Risk_Calibration_PAPER_MODE_V3_KAGGLE.ipynb": {
+    "sha256": "538a5351e189f2f9f0346b80cc16ee537ca05b7b3584ef39def7d443e7faff12",
+    "bytes": 53603
+  },
+  "MICoRe_Paper1_A_Expanded_Sensor_Fusion_Benchmarks_PAPER_MODE_FIXED_V2.ipynb": {
+    "sha256": "011465a397eb92bc494e8cb74236f7ae42aa5d54f54db47467130cdfcb3e7714",
+    "bytes": 46314
+  },
+  "MICoRe_Paper1_D_LiUICE_Recording_Heldout_Calibration_PAPER_MODE.ipynb": {
+    "sha256": "4776b24fd84c3ba048c2f85992e146a0f58a134139f7b95a4e77fee584a9a5e9",
+    "bytes": 38678
+  },
+  "MICoRe_Paper1_C_Chambers_Structural_Ablations_PAPER_MODE.ipynb": {
+    "sha256": "b41b8e2192f8e41212c2d0bb7f4c9d6603ac783d793c84f361a0a028c3832758",
+    "bytes": 57359
+  }
+}
