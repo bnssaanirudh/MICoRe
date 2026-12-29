@@ -52,7 +52,8 @@ def rel(Gx, lo, hi):
     return ((Gx >= lo) & (Gx <= hi)).all(1)
 
 
-def study(is_test):
+def prepare(is_test):
+    """Classifiers, events and held-out-pair gate scores of one shift study, before any acceptance rule."""
     tr_recs = sorted(r for r in REC if not is_test(r))
     te_recs = sorted(r for r in REC if is_test(r))
     df = pd.concat([li.recording_windows(r) for r in tr_recs], ignore_index=True)
@@ -88,20 +89,28 @@ def study(is_test):
     fold = np.array([pf[(min(a, b), max(a, b))] for a, b in zip(ev["i"], ev["j"])])
     sel = np.arange(n_ev, len(ev["i"]))
     T = {int(r) + n_tr: int((rec_te == r).sum()) for r in range(len(te_names))}
-    U = {}
+    scores = {}
     for name in (C, "G3"):
         P = np.zeros((len(sel), 3))
         for f in sorted(set(pf.values())):
             tr, m = np.flatnonzero(fold[:n_ev] != f), fold[sel] == f
             if m.any():
                 P[m] = g.fit_predict(g.fold_blocks(ev, tr, sel[m], dI, dD), g.SPEC[name], LAM[name])
-        U[name] = g.run_utility(ev, sel, g.accept_top(g.score(P, BETA), RATE), BETA, T)
-    d = U["G3"] - U[C]
+        scores[name] = g.score(P, BETA)
     strat = np.searchsorted(classes, [liuice_class(r) for r in te_names])
+    return {"ev": ev, "sel": sel, "T": T, "scores": scores, "strat": strat, "te_names": te_names, "train_recordings": len(tr_recs),
+            "primary": primary, "labels": [fam["f0"], fam["f1"]], "classes": classes, "P0": P0t, "P1": P1t, "y": yti}
+
+
+def study(is_test):
+    s = prepare(is_test)
+    ev, sel, T, te_names, strat = s["ev"], s["sel"], s["T"], s["te_names"], s["strat"]
+    U = {n: g.run_utility(ev, sel, g.accept_top(x, RATE), BETA, T) for n, x in s["scores"].items()}
+    d = U["G3"] - U[C]
     dist = cluster_boot(d, strat, stream("bootstrap"))
     in_dist = DEV["contrasts_beta2"][f"G3-{C}"]["mean"]
-    return {"train_recordings": len(tr_recs), "test_recordings": te_names.tolist(), "primary_family": primary,
-            "f0_f1_labels": [fam["f0"], fam["f1"]], "test_events": int(len(sel)),
+    return {"train_recordings": s["train_recordings"], "test_recordings": te_names.tolist(), "primary_family": s["primary"],
+            "f0_f1_labels": s["labels"], "test_events": int(len(sel)),
             "utility": {n: float(u.mean()) for n, u in U.items()}, "shifted_G3_minus_C": float(d.mean()),
             "shifted_ci95": [float(np.percentile(dist, 2.5)), float(np.percentile(dist, 97.5))],
             "in_distribution_G3_minus_C": in_dist, "delta_hat": float(in_dist - d.mean()), "pass": bool(in_dist - d.mean() <= DELTA),
