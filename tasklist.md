@@ -28,8 +28,8 @@ A–D archives are complete (D-071/072). Previous PR head compiled the actual CE
 
 | Task | Status | Evidence / remaining gate |
 |---|---|---|
-| Paper 1 A–D archive closure | [~] | Dedicated read-only verifier, three local failure-behavior tests passed, CI full run pending |
-| Final CEP candidate / figure inspection | [~] | New citation and scope clarifications, PDF and figure artifact upload configured; new build and all-page human check pending |
+| Paper 1 A–D archive closure | [x] | Dedicated CI full archive check passed, 38 summaries reconstructed and 165 tests passed; see release plan |
+| Final CEP candidate / figure inspection | [~] | Candidate compiled to 10 pages, artifacts uploaded, font/overfull warnings identified; pdfLaTeX build and human visual check pending |
 | Journal selection and requirements | [x] | Publisher scope and guide checked; recommendation CEP, pending authors' final publication decision |
 | Cover letter and submission checklist | [~] | Author draft and release gates recorded; no submission authorized |
 | Independent raw-data rerun, seed provenance, complete rights/citation clearance | [ ] | Prior evidence is retrospective and archive checks do not establish scientific reproduction |

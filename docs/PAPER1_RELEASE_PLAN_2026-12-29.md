@@ -39,8 +39,28 @@ Direct precedent: Jung et al., *Control Engineering Practice* 164 (2025), 106427
 ## Status
 - [x] Existing frozen Study A/B and A–D archive integration; historical integrity audit per D-071/072.
 - [x] Publisher scope and CEP requirements rechecked; first-target recommendation documented.
-- [~] Dedicated release validator and CI configured; local failure-behavior tests pass, full remote evidence run pending.
-- [~] Candidate source clarified; author-review cover letter drafted; final PDF visual review pending.
+- [x] Full dedicated release validator passed in CI: four original archives, four notebook byte receipts and 38 regenerated compact files; 902,480 metric rows. 165/165 unit tests passed, and all four vector figures regenerated without changing frozen results.
+- [~] Candidate source clarified; author-review cover letter drafted; revised Elsevier candidate compiled to 10 pages in CI; font substitutions and a 2.22pt overfull box identified, so use pdfLaTeX for the journal build and recheck. Final PDF visual review still pending.
 - [ ] Independent raw-data reproduction, execution provenance limitations, data rights and full citation audit.
 - [ ] Authors approve review candidate and declarations; gate E, versioned release and DOI.
 - [ ] Submit only after explicit approval.
+
+## Verified CI receipt (commit 2231619dd98fe6a0043ec817e918be3402f70420)
+- Evidence rebuild and figures: https://github.com/bnssaanirudh/MICoRe/actions/runs/52463140448 (success, 38 rebuilt summaries; four archived notebooks/ZIPs). Figures artifact `paper1-regenerated-figures`.
+- Unit tests: https://github.com/bnssaanirudh/MICoRe/actions/runs/52463140426 (165 tests, 3 warnings).
+- Actual Elsevier PDF and AMD report: https://github.com/bnssaanirudh/MICoRe/actions/runs/52463140385 (success, 10-page CEP PDF, `paper1-cep-author-review` artifact). XE-LaTeX logs show font substitutions and a 2.22pt overfull box, so change the journal-only compiler to PDF-LaTeX with T1 encoding; the next CI receipt must be checked. The 58-page AMD build remains XeLaTeX. Local download from artifact storage failed DNS; no claim of page-by-page visual review.
+- The first candidate and evidence artifacts are tied to the producing commit above. Rebuild from the latest commit before release.
+
+## Additional citation checks (metadata and claim scope; not all full texts)
+| References | Primary-source or author-hosted verification | Claim boundary |
+|---|---|---|
+| 1 | https://doi.org/10.1016/j.automatica.2013.02.045 | KL-based stochastic diagnosability, not empirical proof of our gate |
+| 2 | https://doi.org/10.1016/j.automatica.2008.08.013 | Sensor placement to meet detectability/isolation requirements |
+| 3 | https://www.diva-portal.org/smash/get/diva2%3A806672/FULLTEXT01.pdf | Sensor selection under uncertain diagnosis performance |
+| 4 | https://doi.org/10.1016/j.ifacol.2017.08.504 | Structural diagnosability toolbox and automotive example |
+| 9 | https://proceedings.mlr.press/v119/mozannar20b.html | Learning to defer to an expert, not sensor-specific calibration |
+| 12 | https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html | Expected monotone-loss risk control, not a claim that our simulator satisfies assumptions |
+| 19 | https://cdn.aaai.org/ojs/4287/4287-13-7341-1-10-20190706.pdf | Sequential acquisition with feature costs |
+| 25 | https://www.diva-portal.org/smash/get/diva2%3A1988436/FULLTEXT01.pdf | Engine diagnosis comparison under incomplete model information |
+ 
+Earlier reviews cover additional citations. Ref 22 publisher DOI was inaccessible and the full paper was not reviewed here; retain only bibliographic dataset context until final source inspection. Do not infer completion of the comprehensive claim audit.
