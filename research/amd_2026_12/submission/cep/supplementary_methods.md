@@ -64,4 +64,4 @@ The follow-up job https://github.com/bnssaanirudh/MICoRe/actions/runs/5246637872
 | Feature order reversed, default tolerance | 0.487506 | 0.267740 |
 | Tolerance 1e-7, either feature order | 0.487610 | 0.267804 |
 
-The default solver stops before full convergence, so rounding-level differences change a few predictions; a tighter tolerance removes the order dependence. This explains how differences of this size arise. It does not prove which platform component caused the CI difference. The archived values and the strict check are unchanged, so that check stays red.
+The default solver stops before full convergence, so rounding-level differences change a few predictions; a tighter tolerance removes the order dependence. This explains how differences of this size arise. It does not prove which platform component caused the CI difference. CI run 52474816499 of the same workflow gave a third pair of values (0.487085 and 0.267703), so the scores vary between CI runs too. In that run `results/phase6/harm_chambers.json` matched exactly; only the two logistic-regression blocks failed. The archived values and the strict check are unchanged, so that check stays red.
