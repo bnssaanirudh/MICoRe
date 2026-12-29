@@ -6,6 +6,7 @@ on:
       - 'notebooks/paper1/**'
       - 'experiments/**'
       - 'tests/test_verify_paper1_release.py'
+      - 'tests/test_paper1_fasttrack_preflight.py'
       - 'requirements-lock.txt'
       - 'research/amd_2026_12/submission/cep/**'
       - '.github/workflows/micore-paper1-evidence.yml'
@@ -16,6 +17,7 @@ on:
       - 'notebooks/paper1/**'
       - 'experiments/**'
       - 'tests/test_verify_paper1_release.py'
+      - 'tests/test_paper1_fasttrack_preflight.py'
       - 'requirements-lock.txt'
       - 'research/amd_2026_12/submission/cep/**'
       - '.github/workflows/micore-paper1-evidence.yml'
@@ -34,7 +36,13 @@ jobs:
       - name: Install locked environment
         run: python -m pip install -r requirements-lock.txt
       - name: Check validator failure behavior
-        run: python -m pytest -q tests/test_verify_paper1_release.py
+        run: python -m pytest -q tests/test_verify_paper1_release.py tests/test_paper1_fasttrack_preflight.py
+      - name: Verify deterministic archive-only fast-track audit
+        run: |
+          python -m experiments.paper1_fasttrack_preflight > "$RUNNER_TEMP/fast-a.json"
+          python -m experiments.paper1_fasttrack_preflight > "$RUNNER_TEMP/fast-b.json"
+          cmp "$RUNNER_TEMP/fast-a.json" "$RUNNER_TEMP/fast-b.json"
+          cat "$RUNNER_TEMP/fast-a.json"
       - name: Rebuild and compare all four archived notebook evidence bundles
         run: python -m experiments.verify_paper1_release
       - name: Check frozen primary results and rebuild figures

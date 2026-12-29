@@ -285,3 +285,15 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 
 - [x] D-078: Document extended raw reproduction discrepancies and verified selected HGB audit fields; correct physical harm rerun prerequisite ordering.
 - [ ] D-078: Review next raw receipt; investigate both non-selected LR deviations and the harm output without retuning. Final full-PDF visual review, rights and author approval remain open.
+
+## Paper 1 accelerated evidence pass (29 Dec 2026; D-081)
+
+See `docs/PAPER1_ACCELERATED_PLAN_2026-12-29.md`. Proposed 24–48-hour work window, not a deadline; no primary endpoint, protocol or frozen results changed.
+
+| Task | Status | Evidence / remaining gate |
+|---|---|---|
+| P0: archive-only preflight | [x] | 6,036 compact beta-2 rows checked; two targeted tests passed; two local audit runs returned identical receipts. New remote CI pending. |
+| P1: actual coverage–harm–utility grid views and penalty sensitivity | [ ] | Inventory full archives, select no new test threshold; group by recording/seed, benchmark/family. |
+| P2: calibration audit and omitted metrics inventory | [~] | Raw/temperature shard/head ECE, Brier and NLL counts reproduced; tables, interpretation and availability review pending. |
+| P3: conditional perturbation and timing checks | [ ] | Only with verified runnable models/raw data, rights, provenance and a documented prior protocol amendment if necessary. Otherwise defer. |
+| P4: cross-review and CEP package | [ ] | Raw LR strict check remains red; rights, all-page human inspection and both-author approval pending. No merge/submission. |
