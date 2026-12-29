@@ -272,3 +272,6 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 - [ ] D-076: Resolve independent physical checkpoint mismatch (first raw run failed strict non-selected LR macro-F1; do not relax checks); review follow-up receipt, all PDF pages, unresolved rights, author declarations and final approval. No new cohort or protected tuning.
 
 - [x] D-077: Render/inspect four standalone manuscript figures; repair expanded summary legend overlap and check regenerated plot. Whole manuscript page review remains open.
+
+- [x] D-078: Document extended raw reproduction discrepancies and verified selected HGB audit fields; correct physical harm rerun prerequisite ordering.
+- [ ] D-078: Review next raw receipt; investigate both non-selected LR deviations and the harm output without retuning. Final full-PDF visual review, rights and author approval remain open.

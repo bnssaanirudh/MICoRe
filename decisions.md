@@ -113,3 +113,7 @@ The first raw-data CI job validated 59 Chambers files and the graph and matched 
 ## D-077 — Repair expanded Figure legend (2026-12-29)
 
 Visual review of the four committed vector PDFs found an overlapping legend on the RF accuracy-change bar. Move it below both panels using a shared legend; regenerate from unchanged consolidated data and inspect it. Do not change data or axis estimates. CI rebuild with locked dependencies remains authoritative and final page-level visual review remains pending.
+
+## D-078 — Follow-up audit result and prerequisite ordering (2026-12-29)
+
+Second independent job matched all 102 pinned files, locked split, structure and identity; both selected HGB development audits and other non-provenance fields match (LiU-ICE confirmed via printed JSON), while non-selected LR incumbent macro-F1 differs slightly in both benchmarks. Exact comparison remains failed without tolerance changes. Harm runner imports a provenance check of LiU-ICE data, even when checking Chambers, so move the command after the required LiU-ICE download. Receipt documents command failure separately from metric discrepancies. Update manuscript and supplement transparently. Do not infer results from a pending run.

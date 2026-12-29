@@ -76,7 +76,7 @@ def reproduce(root, runner, output):
             except AssertionError:
                 # This diagnostic does not waive an exact mismatch. It identifies
                 # whether the historical selected-family checkpoint itself matched.
-                if runner == 'phase3_chambers_audit.py':
+                if runner in ('phase3_chambers_audit.py', 'phase3_liuice_audit.py'):
                     selected = expected['primary_family']
                     nonselected = sorted(set(expected['families']) - {selected})
                     a, b = dict(expected), dict(actual)
@@ -115,11 +115,11 @@ def main(receipt):
                     report['datasets'].append(download_pinned(root, name))
                 for runner, output in [('structure_chambers.py', 'structure/chambers_signatures.json'),
                                        ('identity_probe.py', 'protocol/identity_probe.json'),
-                                       ('phase3_chambers_audit.py', 'phase3/chambers_audit.json'),
-                                       ('phase6_harm.py', 'phase6/harm_chambers.json')]:
+                                       ('phase3_chambers_audit.py', 'phase3/chambers_audit.json')]:
                     report['reruns'].append(reproduce(root, runner, output))
                 report['datasets'].append(download_pinned(root, 'liuice_trainingdata_2027'))
                 for runner, output in [('lock_splits.py', 'protocol/splits.json'),
+                                       ('phase6_harm.py', 'phase6/harm_chambers.json'),
                                        ('phase3_liuice_audit.py', 'phase3/liuice_audit.json')]:
                     report['reruns'].append(reproduce(root, runner, output))
             finally:
