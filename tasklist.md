@@ -6,15 +6,11 @@ Week 1 starts Monday 7 December 2026 (week n starts 7 Dec + 7(n−1) days; week 
 
 Update this file with every piece of work and push it with the change (see [AGENTS.md](AGENTS.md)).
 
-## Where we are (23 Dec 2026)
+## Where we are (29 Dec 2026)
 
-Paper scope (D-063): Paper 1 is Study A plus Study B, drafted in `research/amd_2026_12/submission/cep/`; the AMD sequential study is a separate future paper.
+**Read [docs/HANDOFF.md](docs/HANDOFF.md) first.** It has what happened, the results, the decisions still open and who does what next. This file holds the full task record.
 
-Phases 0–6 are done, well ahead of the week plan; all results are frozen in `results/` with clean provenance. Headline: the physics-informed gate (G3) does not beat its frozen comparator on held-out pairs (H1, H2 not supported, D-036, D-040); gating roughly halves harm compared with always fusing; Tennessee Eastman gave a run-harm certificate that holds on test (D-044), but its 1,800 runs turned out to be 100 shared seeds × 18 classes, so it was re-analysed with seeds as the unit: it still holds at α = 0.10 and 0.05, with half the fusion allowed, and fails at 0.02 (D-050, D-051). The other member's AMD extension (V1–V6, D-045 to D-049) is archived separately in `research/amd_2026_12/`. Paper evidence comes only from published datasets (D-042).
-
-22 Dec: PR #6 (the other member's V8 acquisition stack, paper assets, workbench, competition adapter and TARP report draft; PRs #1–#3 inside it) merged into `main`; every other branch deleted, the two with unmerged work kept as `archive/*` tags (D-061). The acquisition extension (phases 10–11) has engineering code tested on generated fixtures only; its real-data work was frozen as future work on 22 Dec (D-062). The paper framing (6.10) is approved by both members.
-
-## Fixes and full audit (29 Dec 2026, D-079, D-080)
+## Fixes and full audit (29 Dec 2026, D-079, D-080, D-082, D-083)
 
 | Task | Status | Evidence / remaining gate |
 |---|---|---|
@@ -22,6 +18,9 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 | Measure the missing test-pair floor and development-fixed thresholds | [x] | `results/phase6/protocol_sensitivity_chambers.json`: primary null unchanged; harm 6–8/20 instead of 4/20 at development-fixed thresholds (D-079) |
 | Explain the logistic-regression mismatch | [x] | `results/phase3/logreg_reproducibility.json`: solver tolerance; strict CI check stays red (D-079) |
 | TEP licence | [x] | Public-domain dedication; authors re-read it in a browser before submission (D-080) |
+| Run the listed secondary analyses never carried out (Amendment 12) | [x] | `results/phase6/protocol_completion.json` (D-082, D-083): calibration, logistic-regression gates, native LiU-ICE metrics, recording-count curve, fixed-threshold shifts |
+| Correct the LiU-ICE shift claim | [x] | Pass holds only with batch ranking; paper, supplement, README, TARP draft and assets say so (D-083) |
+| Latency and RQ2 mixed model | [ ] | Need both members' decision: docs/HANDOFF.md, decisions 3 and 4 |
 | LiU-ICE derived-data permission | [ ] | Ask the organisers; no redistribution terms are published |
 
 ## Paper 1 P0/P1 preflight (28 Dec 2026)
@@ -39,40 +38,12 @@ A–D archives are complete (D-071/072). Previous PR head compiled the actual CE
 | Task | Status | Evidence / remaining gate |
 |---|---|---|
 | Paper 1 A–D archive closure | [x] | Dedicated CI full archive check passed, 38 summaries reconstructed and 165 tests passed; see release plan |
-| Final CEP candidate / figure inspection | [~] | Candidate compiled to 10 pages, artifacts uploaded, font/overfull warnings identified; pdfLaTeX build and human visual check pending |
+| Final CEP candidate / figure inspection | [~] | Builds in CI on every push (manuscript job); a person still has to read every page |
 | Journal selection and requirements | [x] | Publisher scope and guide checked; recommendation CEP, pending authors' final publication decision |
 | Cover letter and submission checklist | [~] | Author draft and release gates recorded; no submission authorized |
-| Selected raw-data rerun | [~] | D-075: new pinned-provider, disposable-checkout CPU workflow for six historical Study A outputs; local comparison tests pass; remote run pending |
+| Selected raw-data rerun | [~] | D-075: new pinned-provider, disposable-checkout CPU workflow for six historical Study A outputs; ran in CI: everything matches except the two non-selected logistic-regression blocks (cause found, D-079). Whether the job stays red is an open decision (HANDOFF) |
 | Seed provenance, complete rights/citation clearance | [ ] | Historical seed grouping remains conditional; no new cohort or prospective certificate |
 | Author approval and archival DOI | [ ] | Issue #5 and gate E remain open |
-
-## Handoff to Anirudh (23 Dec 2026)
-
-Everything below is on `main` (last change: this handoff). Since your PR #6:
-
-1. **Merged and cleaned up (D-061).** PR #6 merged with a merge commit; PRs #2 and #3 closed as included; all branches except `main` deleted. Two had commits not in `main` and are kept as tags: `archive/micore-fuse-complete-2026-12-04` and `archive/micore-fuse-phase5-reproducibility-2026-12-09` (`git fetch --tags` to get them). Research CI no longer lists the deleted `research/amd-v6-evidence` branch.
-2. **Decisions taken (D-062, D-063).** Akshat approved your framing (6.10 closed). The acquisition extension (phases 10–11) is frozen as future work: code and fixture tests stay, no real-data fitting. Paper 1 = Study A + Study B only; your AMD sequential study becomes its own future paper, with you as the natural lead.
-3. **Paper 1 draft rewritten** in `research/amd_2026_12/submission/cep/main.tex` (12 pages, about 4,500 words; highlights updated). Every number re-checked against `results/`. New in the text: always fusing has the highest held-out Chambers utility (0.1842 vs 0.1786 B3, 0.1713 G3), so gating trades utility for fewer harmed recordings; on TEP the analysers rarely change the diagnosis (0.9 % disagreement), which weakens the null descriptor endpoint. Two related-work papers that could be read in full are cited (Coursey et al., DX 2025; Aryal et al., 2026), plus the Rieth dataset paper. CI builds it with the Elsevier class.
-4. **Workbench** works in a browser (all three tabs). Install with `pip install -e ".[workbench]"`; `use_container_width` replaced by `width="stretch"`.
-
-5. **Full audit (D-064).** Clean clone passes 162/162 tests; every reproduced result matches the committed files, including the primary held-out run; paper figures regenerated with the locked matplotlib. Task 8.1 done: the workbench has an 'Incumbent vs fused' tab (run `python experiments/workbench_export.py` once, about 15 min, then `streamlit run workbench/app.py`).
-
-**Please do, in this order:**
-- Read the Paper 1 draft end to end and confirm the scope (D-063), or log a superseding decision.
-- Agree or object to dropping 11.2 and 11.3 (rows marked "proposed" in `proposal/V8_2_revision_addendum_draft.md`); then task 9.1 can edit the proposal LaTeX.
-- 3.4: cross-check gates A/B (the cross-check you own).
-- 9.4: read KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas and Awasthi et al. (sign-in walls blocked automated reading) before any of them is cited; check the live CEP guide for authors in a browser.
-- Fill the declarations block together (affiliations, corresponding author, CRediT, funding, AI-use statement), then issue #5 sign-off.
-
-**Notes.** The 58-page master report (`research/amd_2026_12/manuscript/main.tex`) is checksum-locked by `validate_public_bundle.py`, so it still names the deleted branch; its PR #4 link works. Checks before pushing: `.venv/bin/python -m pytest` (162 pass) and `.venv/bin/python research/amd_2026_12/scripts/validate_public_bundle.py` (PASS).
-
-**Next up, in order:**
-1. 9.1 — the other member agrees to the addendum rows for 11.2 and 11.3 (`proposal/V8_2_revision_addendum_draft.md`); then edit the proposal LaTeX.
-2. 9.4 — read the five related-work papers behind sign-in walls before citing them; licence and number checks.
-3. Declarations in the CEP candidate (affiliations, corresponding author, CRediT, funding, competing interests, AI-use statement) and a check of the live CEP guide for authors (it blocks automated access).
-4. An archived release of the repository with a DOI (for example Zenodo) for the data availability statement, made at submission.
-5. 3.4 and 1.5 — the other member's cross-check of gates A/B and a human read of the proposal.
-6. Phase 7 — competition entry (registration from week 11; provisional adapter in `competition/`).
 
 ## Phase 0: Repository and planning (week 1)
 
@@ -146,7 +117,7 @@ Everything below is on `main` (last change: this handoff). Since your PR #6:
 | 6.2 | Learning curves over independent recordings | 9 | [x] | `results/phase6/learning_curve_chambers.json`; D-037, D-040: H2 not supported (+0.0060 [−0.0032, +0.0194]); gain over G2S shrinks monotonically with data |
 | 6.3 | **Go/no-go C (G3 beats the frozen comparator and the placebos)** | 9 | [x] | D-040: no-go for the headline claim; write up as a pre-registered near-null |
 | 6.4 | Learn-then-Test risk control on synthetic data | 10 | [x] | `results/phase6/ltt_synthetic.json`; D-039, D-041: valid (worst violation 0.055 ≤ 0.10). Internal check only, excluded from the paper (D-042) |
-| 6.5 | H5 robustness: LiU-ICE leave-magnitude-out and WLTP→FTP-75 cycle shift | 10 | [x] | `results/phase6/h5_liuice.json`; D-038, D-041: passes both shifts (δ̂ −0.0054, −0.0047); absolute utility collapses under shift |
+| 6.5 | H5 robustness: LiU-ICE leave-magnitude-out and WLTP→FTP-75 cycle shift | 10 | [x] | `results/phase6/h5_liuice.json`; D-038, D-041: passes both shifts (δ̂ −0.0054, −0.0047); absolute utility collapses under shift. **29 Dec: with development-fixed thresholds both fail the tolerance (0.057, 0.038; D-083)** |
 | 6.6 | **Go/no-go D (risk claims backed by enough independent units)** | 10 | [x] | D-041, revised by D-042: no synthetic evidence in the paper; risk on published data comes from 6.9 (TEP certificate, D-044, re-analysed with seeds as the unit in D-051) |
 | 6.7 | Empirical harm on the 20 Chambers test recordings (D-010, D-042) | 10 | [x] | `results/phase6/harm_chambers.json`: recordings with a flip B1 11/20, B3/G1+/G3 4/20 [0.06, 0.44] |
 | 6.8 | Tennessee Eastman added (Amendment 10, D-043): download, manifest, loader, development run | 10 | [x] | `results/tep/development.json` (clean, 23c5f8f): f₀/f₁ hgb macro-F1 0.973/0.974, disagreement rate 0.9% (780 events), 10/153 pairs eligible; G1+ and G2 pick identical penalties and acceptances (T1 development s_d = 0); r\* 0.225 at β = 2 |
@@ -243,7 +214,7 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 |---|---|---|---|
 | 11.1 | Map V8.2 and packet requirements to actual evidence and an ordered completion plan | [x] | `docs/completion_plan_2026-12-13.md`; broad phase completion wording corrected without changing historical task outcomes |
 | 11.2 | Resolve the missing V8.2 E5/RQ2 crossed-class explanatory analysis | [~] | proposed drop: never run, and running it after the outcomes are known would be post hoc (addendum, D-062); needs Anirudh's agreement |
-| 11.3 | Resolve outstanding full synthetic gate/world-count/corruption and recording-count curve obligations | [~] | proposed drop: synthetic results are not paper evidence (D-042); generators stay as internal checks (addendum, D-062); needs Anirudh's agreement |
+| 11.3 | Resolve outstanding full synthetic gate/world-count/corruption and recording-count curve obligations | [~] | proposed drop: synthetic results are not paper evidence (D-042); generators stay as internal checks (addendum, D-062); needs Anirudh's agreement. The LiU-ICE recording-count curve was run on 29 Dec (D-083), so only the synthetic part is left |
 | 11.4 | Validate current engineering source and workbench; preserve separate limits on scientific reproduction | [~] | 140 tests pass across main/preflight checks; three structural tests excluded for missing Fault Diagnosis Toolbox. Streamlit AppTest passes on manifest-verified development data. Full independent experiment rerun remains open (EXT-053). |
 
 ## 20 December integration and qualification
@@ -279,12 +250,12 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 | Independent confirmation and author approval | [ ] | No new independent cohort; corresponding author details and coauthor approval pending. |
 
 - [x] D-076: Add explicit scoring/estimands, all-reference citation/rights ledger, author-review supplement and simulated referee checklist; standalone CEP packaging/PNG rendering CI.
-- [ ] D-076: Resolve independent physical checkpoint mismatch (first raw run failed strict non-selected LR macro-F1; do not relax checks); review follow-up receipt, all PDF pages, unresolved rights, author declarations and final approval. No new cohort or protected tuning.
+- [x] D-076 (cause found in D-079; remaining human checks are in docs/HANDOFF.md): Resolve independent physical checkpoint mismatch (first raw run failed strict non-selected LR macro-F1; do not relax checks); review follow-up receipt, all PDF pages, unresolved rights, author declarations and final approval. No new cohort or protected tuning.
 
 - [x] D-077: Render/inspect four standalone manuscript figures; repair expanded summary legend overlap and check regenerated plot. Whole manuscript page review remains open.
 
 - [x] D-078: Document extended raw reproduction discrepancies and verified selected HGB audit fields; correct physical harm rerun prerequisite ordering.
-- [ ] D-078: Review next raw receipt; investigate both non-selected LR deviations and the harm output without retuning. Final full-PDF visual review, rights and author approval remain open.
+- [x] D-078 (done in D-079: harm output matches, LR cause found; remaining human checks are in docs/HANDOFF.md): Review next raw receipt; investigate both non-selected LR deviations and the harm output without retuning. Final full-PDF visual review, rights and author approval remain open.
 
 ## Paper 1 accelerated evidence pass (29 Dec 2026; D-081)
 
@@ -292,8 +263,8 @@ See `docs/PAPER1_ACCELERATED_PLAN_2026-12-29.md`. Proposed 24–48-hour work win
 
 | Task | Status | Evidence / remaining gate |
 |---|---|---|
-| P0: archive-only preflight | [x] | 6,036 compact beta-2 rows checked; two targeted tests passed; two local audit runs returned identical receipts. New remote CI pending. |
+| P0: archive-only preflight | [x] | 6,036 compact beta-2 rows checked; two targeted tests passed; two local audit runs returned identical receipts. |
 | P1: actual coverage–harm–utility grid views and penalty sensitivity | [ ] | Inventory full archives, select no new test threshold; group by recording/seed, benchmark/family. |
-| P2: calibration audit and omitted metrics inventory | [~] | Raw/temperature shard/head ECE, Brier and NLL counts reproduced; tables, interpretation and availability review pending. |
+| P2: calibration audit and omitted metrics inventory | [~] | Omitted metrics inventoried and run where the raw data allow (D-083). Tables of the notebook C/D raw/temperature results still pending. |
 | P3: conditional perturbation and timing checks | [ ] | Only with verified runnable models/raw data, rights, provenance and a documented prior protocol amendment if necessary. Otherwise defer. |
 | P4: cross-review and CEP package | [ ] | Raw LR strict check remains red; rights, all-page human inspection and both-author approval pending. No merge/submission. |

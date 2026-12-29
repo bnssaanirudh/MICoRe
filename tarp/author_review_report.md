@@ -22,9 +22,10 @@ physical safety or a unique G3 advantage. Always-fuse has the highest mean
 held-out utility (0.1842, against 0.1786 for B3 and 0.1713 for G3), so gating
 buys fewer harmed recordings at a utility cost. That holds at a matched override
 rate; with thresholds fixed on development data the gates harm 6–8/20 recordings
-and have higher utility than always-fuse (post hoc check, D-079). LiU-ICE relative shift tolerance
-passes while absolute utility deteriorates. Source:
-`results/phase6/test_chambers_heldout.json`, `harm_chambers.json`, `h5_liuice.json`.
+and have higher utility than always-fuse (post hoc check, D-079). The LiU-ICE relative
+shift tolerance is met when the test batch is ranked, but not with thresholds
+fixed on development data (D-083), and absolute utility deteriorates. Source:
+`results/phase6/test_chambers_heldout.json`, `harm_chambers.json`, `h5_liuice.json`, `protocol_completion.json`.
 
 ## Study B: independently grouped TEP analysis
 The original 1,800-run certificate is superseded because fault classes share

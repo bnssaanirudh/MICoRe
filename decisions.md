@@ -139,3 +139,15 @@ Prioritise transparent descriptive analysis of the existing A–D archives and e
 ## D-082 — Run the listed secondary analyses that were never carried out (2026-12-29)
 
 D-080 disclosed protocol section 6 items that had never been run. Akshat asked for the audit gaps to be fixed, so the ones that the raw data supports are run once under Protocol Amendment 12, whose rules were committed before the run: classifier calibration, gate results for the non-selected classifier family, native LiU-ICE metrics, the LiU-ICE recording-count curve, and the LiU-ICE shift studies under the protocol's own floor and development-fixed threshold. All are late and descriptive; the primary result, frozen files and D-081's scope limits stay as they are. This supplies items D-081 P2 lists as omitted; it adds no tuning on test data and no new benchmark. Rejected: running the RQ2 mixed model (its drop still needs Anirudh's agreement) and timing tests (D-081 P3 needs both members' agreement on a protocol first).
+
+## D-083 — Amendment 12 results: the LiU-ICE shift pass does not survive fixed thresholds (2026-12-29)
+
+`results/phase6/protocol_completion.json`, clean provenance at 244b360. The frozen Chambers and LiU-ICE development, held-out and shift utilities were reproduced through the same code first.
+
+1. **H5 is corrected.** As pre-specified in Amendment 8 (top r\* of the test batch) both shift studies still meet the 0.02 tolerance. With thresholds fixed on development scores both exceed it: G3 − G2S is −0.0595 [−0.1748, +0.0120] for magnitude and −0.0406 [−0.0739, −0.0119] for cycle, a deterioration of 0.057 and 0.038. The 3 % threshold lets G3 accept 24 % and 13 % of shifted disagreements. The pair floor alone changes nothing. D-041's "passes both shifts" holds only for batch ranking; the paper and all summaries say so.
+2. **Second classifier family.** Logistic regression at a converged solver has 27 eligible Chambers pairs (below gate B's 30). The null repeats: G3 − G1+ 0.0000 [−0.0063, +0.0063] at the matched rate, +0.0004 [−0.0003, +0.0013] with floor and fixed thresholds.
+3. **Calibration.** Boosting's expected calibration error on Chambers rises from 0.084 to 0.228 (f₀) and 0.048 to 0.178 (f₁) from development to test.
+4. **Native LiU-ICE metrics.** Score about 0.72 in grouped folds for every rule, with a false-alarm rate near 0.47 (above 0.80 under the cycle shift). The current classifiers are not a viable competition entry without better nominal detection.
+5. **Recording-count curve.** No trend in favour of descriptors; every G3 − G2S interval includes zero.
+
+The primary result is unchanged. Still not run: latency and the RQ2 mixed model. Open decisions for both members are listed in `docs/HANDOFF.md`.

@@ -163,7 +163,7 @@ def _figures(tables, output):
                     ylabel="G3 minus comparator; saved 95% interval", title="Relative gap under shift")
         for ax in axes:
             ax.axhline(0, color="#888888", lw=1, ls="--")
-        fig.suptitle("LiU-ICE exploratory shifts: a stable gap is not stable absolute performance")
+        fig.suptitle("LiU-ICE exploratory shifts at the matched rate: a stable gap is not stable absolute performance")
         fig.savefig(output / "liuice_shift.svg", metadata={"Date": None})
         plt.close(fig)
 
@@ -190,7 +190,7 @@ def write_assets(root, output, figures=True):
         lines += [f"## {name}", "", "| " + " | ".join(display) + " |", "| " + " | ".join("---" for _ in display) + " |"]
         lines += ["| " + " | ".join(fmt(row[c]) for c in display) + " |" for row in rows]
         lines += ["", f"Source: {rows[0]['source']}; exact JSON paths are included in the CSV.", ""]
-    lines += ["## Interpretation", "", "The primary contrast includes zero; it does not establish equivalence. Structural placebos are descriptive. Holm values are shown only for their saved families. Physical harm is empirical. TEP was added separately after the physical results; development quantile positions are not test acceptance rates. Amendment 11 treats 100 simulator seeds per split as independent units; 10% and 5% targets pass retrospectively under stated assumptions, 2% does not. The TEP G2 rows used an all-zero structural block, so they repeat G1+ and are not a descriptor test (D-080). The old independent-run analysis is superseded. TEP's near-zero placebo p-value is excluded as a documented rounding artefact (D-044).", ""]
+    lines += ["## Interpretation", "", "The primary contrast includes zero; it does not establish equivalence. Structural placebos are descriptive. Holm values are shown only for their saved families. Physical harm is empirical. TEP was added separately after the physical results; development quantile positions are not test acceptance rates. Amendment 11 treats 100 simulator seeds per split as independent units; 10% and 5% targets pass retrospectively under stated assumptions, 2% does not. The TEP G2 rows used an all-zero structural block, so they repeat G1+ and are not a descriptor test (D-080). The LiU-ICE shift rows rank the test batch at the development rate; with development-fixed thresholds both studies exceed the 0.02 tolerance (D-083). The old independent-run analysis is superseded. TEP's near-zero placebo p-value is excluded as a documented rounding artefact (D-044).", ""]
     (output / "tables.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     if figures:
         _figures(tables, output)
