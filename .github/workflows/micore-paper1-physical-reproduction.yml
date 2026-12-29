@@ -1,0 +1,37 @@
+name: MICoRe Paper 1 selected raw-data reproduction
+on:
+  pull_request:
+    paths:
+      - 'experiments/paper1_raw_reproduction.py'
+      - 'tests/test_paper1_raw_reproduction.py'
+      - '.github/workflows/micore-paper1-physical-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install frozen dependencies
+        run: python -m pip install -r requirements-lock.txt
+      - name: Test strict comparison
+        run: python -m pytest -q tests/test_paper1_raw_reproduction.py
+      - name: Download pinned physical data and reproduce existing results in isolated checkout
+        run: python -m experiments.paper1_raw_reproduction --receipt "$RUNNER_TEMP/paper1-raw-reproduction.json"
+      - name: Verify frozen source checkout unchanged
+        if: always()
+        run: git diff --exit-code HEAD --
+      - name: Upload audit receipt only (no raw data)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-selected-raw-reproduction-receipt
+          path: ${{ runner.temp }}/paper1-raw-reproduction.json
+          if-no-files-found: warn

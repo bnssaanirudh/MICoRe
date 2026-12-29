@@ -64,3 +64,11 @@ Direct precedent: Jung et al., *Control Engineering Practice* 164 (2025), 106427
 | 25 | https://www.diva-portal.org/smash/get/diva2%3A1988436/FULLTEXT01.pdf | Engine diagnosis comparison under incomplete model information |
  
 Earlier reviews cover additional citations. Ref 22 publisher DOI was inaccessible and the full paper was not reviewed here; retain only bibliographic dataset context until final source inspection. Do not infer completion of the comprehensive claim audit.
+
+## Selected physical raw-data reproduction (D-075)
+
+Run from a clean clone (Python 3.12 with `requirements-lock.txt` installed):
+```bash
+PYTHONPATH=src python -m experiments.paper1_raw_reproduction --receipt /tmp/micore-paper1-repro-receipt.json
+```
+Choose a new receipt path outside the source checkout. The runner makes a disposable detached worktree, verifies provider bytes and extracted file inventories against committed manifests, repopulates six original Study A outputs using the existing runners, and compares all comparison fields (integer counts and ordered split IDs exact, only float roundoff at 1e-12 permitted; locked split bytes exact). It captures the producing commit, hashes, stages and any failure; deletes the disposable worktree; does not overwrite or export raw data or frozen evidence. The dedicated CI run uploads only the audit receipt. Source bytes and historic settings are unchanged. Do not treat this selected CPU rerun as a new cohort, prospective validation, or reproduction of all TEP/GPU fits. The TEP raw conversion/seed audit remains separate. Remote execution pending.

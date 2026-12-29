@@ -32,7 +32,8 @@ A–D archives are complete (D-071/072). Previous PR head compiled the actual CE
 | Final CEP candidate / figure inspection | [~] | Candidate compiled to 10 pages, artifacts uploaded, font/overfull warnings identified; pdfLaTeX build and human visual check pending |
 | Journal selection and requirements | [x] | Publisher scope and guide checked; recommendation CEP, pending authors' final publication decision |
 | Cover letter and submission checklist | [~] | Author draft and release gates recorded; no submission authorized |
-| Independent raw-data rerun, seed provenance, complete rights/citation clearance | [ ] | Prior evidence is retrospective and archive checks do not establish scientific reproduction |
+| Selected raw-data rerun | [~] | D-075: new pinned-provider, disposable-checkout CPU workflow for six historical Study A outputs; local comparison tests pass; remote run pending |
+| Seed provenance, complete rights/citation clearance | [ ] | Historical seed grouping remains conditional; no new cohort or prospective certificate |
 | Author approval and archival DOI | [ ] | Issue #5 and gate E remain open |
 
 ## Handoff to Anirudh (23 Dec 2026)
