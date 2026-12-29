@@ -19,7 +19,9 @@ Anirudh supplied `c59821328a0073b9_evidence.zip` from the real-data paper-mode N
 | ET | 94.606% | 94.457% | -0.149 |
 | RF | 94.995% | 95.025% | +0.030 |
 
-## Primary descriptive comparison
+## Descriptive comparison with B3
+
+The notebook's own declared primary contrast is G2S minus G1+ (second table), not this one.
 
 At beta=2, development-B3-optimal nominal coverage, G2S minus B3 (utility fractions expressed as percentage points; paired seed-bootstrap conditional 95% intervals):
 
@@ -29,6 +31,15 @@ At beta=2, development-B3-optimal nominal coverage, G2S minus B3 (utility fracti
 | HGB | -0.06222 | [-0.11465, -0.01976] |
 | LR | +0.01979 | [-0.04751, 0.08666] |
 | RF | -0.00156 | [-0.05262, 0.04834] |
+
+Declared primary contrast, G2S minus G1+, same units and operating point:
+
+| Family | Difference | Interval |
+|---|---:|---:|
+| ET | +0.0071 | [-0.0024, 0.0177] |
+| HGB | +0.0061 | [-0.0055, 0.0180] |
+| LR | +0.0040 | [-0.0181, 0.0251] |
+| RF | -0.0173 | [-0.0336, -0.0013] |
 
 G2S versus G1+ intervals straddle zero for ET, HGB and LR; RF is negative. The descriptor does not demonstrate consistent incremental benefit. Realized coverage differs even at matched nominal targets; report it, not exact matching. No multiplicity-adjusted claim is made. Report classifier dependence and negative results; do not select a winner after opening the data or modify the frozen primary estimand.
 

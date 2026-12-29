@@ -83,7 +83,7 @@ still required. Do not infer authorship or approval beyond this.
   (https://causalchamber.org/). LiU-ICE organizer provides data and
   citation guidance; no verified explicit redistribution licence in
   accessible source. TEP Dataverse record requires JS, prior licence
-  review recorded D-019/D-043; exact provider terms need confirmation.
+  review recorded D-019/D-043; terms confirmed as a public-domain dedication (D-080).
   Raw data excluded. No new permissions assumed.
 - The already cited related-work material was narrowed where needed.
   Five sign-in-wall papers (KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas,

@@ -20,7 +20,9 @@ are unsupported. Always-fuse has an accepted harmful flip on 11/20 recordings,
 compared with 4/20 for B3, G1+ and G3. This is empirical harm, not proof of
 physical safety or a unique G3 advantage. Always-fuse has the highest mean
 held-out utility (0.1842, against 0.1786 for B3 and 0.1713 for G3), so gating
-buys fewer harmed recordings at a utility cost. LiU-ICE relative shift tolerance
+buys fewer harmed recordings at a utility cost. That holds at a matched override
+rate; with thresholds fixed on development data the gates harm 6–8/20 recordings
+and have higher utility than always-fuse (post hoc check, D-079). LiU-ICE relative shift tolerance
 passes while absolute utility deteriorates. Source:
 `results/phase6/test_chambers_heldout.json`, `harm_chambers.json`, `h5_liuice.json`.
 
@@ -28,8 +30,9 @@ passes while absolute utility deteriorates. Source:
 The original 1,800-run certificate is superseded because fault classes share
 simulation seeds. Amendment 11 uses 100 calibration and 100 test seeds.
 The 10% target permits the 30% development-grid operating point (mean test
-seed harm 4.0%); the 5% target permits 15% (2.11% harm). No level is
-certified at 2%. Source: `results/tep/seed_ltt.json`. Claims are restricted
+seed harm 4.0%); the 5% target permits 15% (2.11% harm). No level
+passes at 2%. These passes are retrospective and conditional. The TEP descriptor
+comparison is withdrawn (D-080). Source: `results/tep/seed_ltt.json`. Claims are restricted
 to the defined balanced target population and assumptions.
 
 ## Study C: separate AMD extension

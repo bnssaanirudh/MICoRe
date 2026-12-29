@@ -14,6 +14,16 @@ Phases 0–6 are done, well ahead of the week plan; all results are frozen in `r
 
 22 Dec: PR #6 (the other member's V8 acquisition stack, paper assets, workbench, competition adapter and TARP report draft; PRs #1–#3 inside it) merged into `main`; every other branch deleted, the two with unmerged work kept as `archive/*` tags (D-061). The acquisition extension (phases 10–11) has engineering code tested on generated fixtures only; its real-data work was frozen as future work on 22 Dec (D-062). The paper framing (6.10) is approved by both members.
 
+## Fixes and full audit (29 Dec 2026, D-079, D-080)
+
+| Task | Status | Evidence / remaining gate |
+|---|---|---|
+| Withdraw the old TEP descriptor claim everywhere | [x] | README, framing, TARP draft, workbench, paper assets (D-080) |
+| Measure the missing test-pair floor and development-fixed thresholds | [x] | `results/phase6/protocol_sensitivity_chambers.json`: primary null unchanged; harm 6–8/20 instead of 4/20 at development-fixed thresholds (D-079) |
+| Explain the logistic-regression mismatch | [x] | `results/phase3/logreg_reproducibility.json`: solver tolerance; strict CI check stays red (D-079) |
+| TEP licence | [x] | Public-domain dedication; authors re-read it in a browser before submission (D-080) |
+| LiU-ICE derived-data permission | [ ] | Ask the organisers; no redistribution terms are published |
+
 ## Paper 1 P0/P1 preflight (28 Dec 2026)
 
 Anirudh confirmed the two-paper route and author order: Akshat first, Anirudh second; separate corresponding author details pending. No funding reported. See `docs/PAPER1_PREFLIGHT_2026-12-28.md` (D-066–D-068). Aggregate checks passed, and the candidate now discloses the TEP G2 descriptor mismatch and retrospective matched-rate implementation. G1+ risk evidence is retained conditionally. No frozen results modified. All-author approval, full citation/licence checks, raw-data cross-check, final template build and DOI remain open.

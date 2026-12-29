@@ -17,7 +17,7 @@ st.caption("Offline research workbench — not a plant controller or safety cert
 tab1, tab4, tab2, tab3 = st.tabs(["Frozen evidence", "Incumbent vs fused", "Development replay", "Learned engineering demo"])
 with tab1:
     st.subheader("Published-benchmark results")
-    st.warning("Primary physics superiority hypothesis not supported. TEP correction: 100 calibration seeds; 10% and 5% targets certified under stated assumptions, 2% not certified.")
+    st.warning("Primary physics superiority hypothesis not supported. TEP correction: 100 calibration seeds; 10% and 5% targets pass retrospectively under stated assumptions, 2% does not. The TEP G2 rows are not a descriptor test (D-080).")
     assets = ROOT / "paper/assets"
     for title, filename in [
         ("Chambers — harmful flips", "chambers_harm.csv"),

@@ -29,7 +29,7 @@ Claim-level editorial audit of all 24 cited reference keys; not a systematic rev
 | ref24 | https://iopscience.iop.org/article/10.1088/1361-6501/ae739a ; https://arxiv.org/abs/2604.18765 | Dynamic Pearson graph, local/global features and TEP diagnosis comparisons; distinct task |
 | ref25 | https://www.diva-portal.org/smash/get/diva2%3A1988436/FULLTEXT01.pdf | Six fault diagnosis solutions on incomplete engine system data, not a replication of this study |
 
-Reference 18 was removed in an earlier revision; LaTeX numbering is contiguous. Citation support of ref17 remains limited to DOI attribution and independent repository evidence, not provider licence or simulator independence. Final reference proof and metadata review by authors is required.
+Reference 18 was removed in an earlier revision; LaTeX numbering is contiguous. Citation support of ref17 remains limited to DOI attribution and independent repository evidence, not simulator independence; the data terms are recorded below. Final reference proof and metadata review by authors is required.
 
 ## Data and artwork rights
 
@@ -37,7 +37,7 @@ Reference 18 was removed in an earlier revision; LaTeX numbering is contiguous. 
 |---|---|---|
 | Chambers light tunnel release | https://www.causalchamber.ai/get_started.html ; https://github.com/juangamella/causal-chamber | Provider declares CC BY 4.0 for data. Cite creators, identifier and modifications; preserve terms. |
 | LiU-ICE competition training corpus | https://vehsys.gitlab-pages.liu.se/diagnostic_competition/ | Download and citation invitation verified; explicit redistribution/derived-data terms not confirmed. Hold redistribution rights open. |
-| Rieth TEP data | https://doi.org/10.7910/DVN/6C3JR1 | Direct provider licence not verified; do not substitute secondary indexes for consent. |
+| Rieth TEP data | https://doi.org/10.7910/DVN/6C3JR1 | Public-domain dedication in the dataset's own Dataverse terms (read through the Dataverse API on 11 Dec 2026, D-043): copying, modification and distribution are allowed for any lawful purpose without asking permission; users must not imply endorsement by Pacific Science & Engineering Group, Inc. DataCite labels it only "Custom terms specific to this dataset". Authors re-read the terms in a browser before submission. |
 | Analysis figures | Four local, data-derived vector PDFs, rebuilt from preserved summaries | No externally copied graphical artwork intended. Retain scripts and output receipts; authors must verify licences and figure provenance, including journal AI policy. |
 
 Do not publish new source-data or full artifact mirrors while provider permissions remain unresolved. Review already archived derived material for retained source observations/identifiers and applicable conditions before public DOI deposit. Contact the data providers for clarification through an author-approved request if needed. No permission request has been sent.

@@ -33,7 +33,7 @@ Out of scope:
 |---|---|---|---|---|
 | Causal Chambers `lt_interventions_standard_v1` | Primary methodological | ir_1..3, vis_1..3 | angle_1, angle_2, current | Gamella et al., Nat. Mach. Intell. 2025; MD5 `476664d024f88e8b7640998bb5e9ee33` |
 | LiU-ICE 2027 training data | Industrial validation (exploratory) | y_p_ic, y_p_im, y_W_af, y_omega_e, y_alpha_th, y_u_wg, y_wfc (D-022; CSV names in D-020) | y_T_ic (D-022) | Linköping University diagnostic competition page; 41 CSV recordings |
-| Tennessee Eastman (Rieth et al. 2017) | Risk certificate over 100 independent seeds (Amendments 10 and 11, reported separately) | xmeas_1–22, xmv_1–11 | xmeas_23–41 (composition analysers) | Harvard Dataverse doi:10.7910/DVN/6C3JR1, public domain |
+| Tennessee Eastman (Rieth et al. 2017) | Retrospective risk calibration over 100 seed groups (Amendments 10 and 11, reported separately) | xmeas_1–22, xmv_1–11 | xmeas_23–41 (composition analysers) | Harvard Dataverse doi:10.7910/DVN/6C3JR1, public domain |
 | Synthetic Gaussian and structured worlds | Internal analytical checks only; not paper evidence (D-042) | Generated | Generated | This project |
 
 ## Deliverables
