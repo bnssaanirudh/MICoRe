@@ -8,6 +8,8 @@ import argparse
 import json
 import math
 import os
+import platform
+import importlib.metadata
 from pathlib import Path
 import subprocess
 import sys
@@ -60,15 +62,41 @@ def reproduce(root, runner, output):
     expected = json.loads(frozen_bytes)
     env = dict(os.environ, PYTHONPATH=str(root / 'src'), OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='2', MKL_NUM_THREADS='2')
     start = time.monotonic()
-    subprocess.run([sys.executable, str(root / 'experiments' / runner)], cwd=root, env=env, check=True)
-    actual = json.loads(dest.read_bytes())
-    if runner == 'lock_splits.py':
-        assert dest.read_bytes() == frozen_bytes, 'frozen split bytes changed'
-    else:
-        expected.pop('provenance')
-        actual.pop('provenance')
-        compare_frozen(expected, actual, output)
-    return {'runner': runner, 'frozen_result': f'results/{output}', 'status': 'match', 'seconds': round(time.monotonic()-start, 2)}
+    result = {'runner': runner, 'frozen_result': f'results/{output}', 'status': 'match'}
+    try:
+        subprocess.run([sys.executable, str(root / 'experiments' / runner)], cwd=root, env=env, check=True)
+        actual = json.loads(dest.read_bytes())
+        if runner == 'lock_splits.py':
+            assert dest.read_bytes() == frozen_bytes, 'frozen split bytes changed'
+        else:
+            expected.pop('provenance')
+            actual.pop('provenance')
+            try:
+                compare_frozen(expected, actual, output)
+            except AssertionError:
+                # This diagnostic does not waive an exact mismatch. It identifies
+                # whether the historical selected-family checkpoint itself matched.
+                if runner == 'phase3_chambers_audit.py':
+                    selected = expected['primary_family']
+                    nonselected = sorted(set(expected['families']) - {selected})
+                    a, b = dict(expected), dict(actual)
+                    a['families'] = {selected: expected['families'][selected]}
+                    b['families'] = {selected: actual['families'][selected]}
+                    try:
+                        compare_frozen(a, b, output)
+                        result['selected_family_and_other_fields_match'] = True
+                    except AssertionError:
+                        result['selected_family_and_other_fields_match'] = False
+                    result['nonselected_families'] = nonselected
+                raise
+    except Exception as exc:
+        result.update(status='mismatch_or_error', failure=f'{type(exc).__name__}: {exc}')
+    finally:
+        # Later checkpoints consume the committed input evidence, never a
+        # regenerated file. The mismatch is preserved in the audit receipt.
+        dest.write_bytes(frozen_bytes)
+    result['seconds'] = round(time.monotonic()-start, 2)
+    return result
 
 
 def main(receipt):
@@ -77,7 +105,7 @@ def main(receipt):
     source = Path(__file__).resolve().parents[1]
     subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--'], cwd=source, check=True)
     sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=source, text=True).strip()
-    report = {'source_commit': sha, 'scope': 'selected historical physical Study A reruns; no new cohort', 'status': 'running', 'datasets': [], 'reruns': []}
+    report = {'source_commit': sha, 'scope': 'selected historical physical Study A reruns; no new cohort', 'status': 'running', 'datasets': [], 'reruns': [], 'environment': {'platform': platform.platform(), 'python': sys.version, 'fit_threads': 2, 'packages': {p: importlib.metadata.version(p) for p in ('numpy', 'pandas', 'scikit-learn', 'scipy')}}}
     try:
         with tempfile.TemporaryDirectory(prefix='micore-paper1-repro-') as tmp:
             root = Path(tmp) / 'checkout'
@@ -87,16 +115,19 @@ def main(receipt):
                     report['datasets'].append(download_pinned(root, name))
                 for runner, output in [('structure_chambers.py', 'structure/chambers_signatures.json'),
                                        ('identity_probe.py', 'protocol/identity_probe.json'),
-                                       ('phase3_chambers_audit.py', 'phase3/chambers_audit.json')]:
+                                       ('phase3_chambers_audit.py', 'phase3/chambers_audit.json'),
+                                       ('phase6_harm.py', 'phase6/harm_chambers.json')]:
                     report['reruns'].append(reproduce(root, runner, output))
                 report['datasets'].append(download_pinned(root, 'liuice_trainingdata_2027'))
                 for runner, output in [('lock_splits.py', 'protocol/splits.json'),
-                                       ('phase3_liuice_audit.py', 'phase3/liuice_audit.json'),
-                                       ('phase6_harm.py', 'phase6/harm_chambers.json')]:
+                                       ('phase3_liuice_audit.py', 'phase3/liuice_audit.json')]:
                     report['reruns'].append(reproduce(root, runner, output))
             finally:
                 # Only the newly created disposable worktree is removed, never the source checkout.
                 subprocess.run(['git', 'worktree', 'remove', '--force', str(root)], cwd=source, check=True)
+        failed = [r['runner'] for r in report['reruns'] if r['status'] != 'match']
+        if failed:
+            raise AssertionError(f'Historical checkpoint mismatch/error: {failed}')
         report['status'] = 'pass'
     except Exception as exc:
         report['status'] = 'failed'

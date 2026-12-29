@@ -37,7 +37,7 @@ jobs:
       - name: Install TeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern fonts-lmodern fonts-liberation fonts-liberation2 texlive-lang-english texlive-publishers
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern fonts-lmodern fonts-liberation fonts-liberation2 texlive-lang-english texlive-publishers poppler-utils
       - name: Compile report
         run: latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
       - name: Check build log
@@ -50,6 +50,16 @@ jobs:
           latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
           test -s main.pdf
           if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined|Missing character:' main.log; then exit 1; fi
+      - name: Build self-contained author-review package and render all journal pages
+        working-directory: research/amd_2026_12/submission/cep
+        run: |
+          python ../../scripts/package_cep_review.py --source . --output "$RUNNER_TEMP/paper1-cep-review"
+      - name: Preserve self-contained package and page renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-cep-submission-review
+          path: ${{ runner.temp }}/paper1-cep-review
+          if-no-files-found: error
       - name: Preserve journal PDF and build log for author review
         uses: actions/upload-artifact@v4
         with:

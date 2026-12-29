@@ -267,3 +267,6 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 | Consolidated manuscript and evidence | [~] | 902,480 metric records, 269 manifest hashes, all four notebook sources and compact summaries archived; manuscript and figure updated; actual Elsevier PDF build and final review pending. |
 | Complete A–D experiment-output archive | [x] | All four original ZIPs and four individual PDF figures, with SHA-256 manifest, in `results/paper1/full_evidence/`; no source data or smoke inputs; no change to retrospective claims. |
 | Independent confirmation and author approval | [ ] | No new independent cohort; corresponding author details and coauthor approval pending. |
+
+- [x] D-076: Add explicit scoring/estimands, all-reference citation/rights ledger, author-review supplement and simulated referee checklist; standalone CEP packaging/PNG rendering CI.
+- [ ] D-076: Resolve independent physical checkpoint mismatch (first raw run failed strict non-selected LR macro-F1; do not relax checks); review follow-up receipt, all PDF pages, unresolved rights, author declarations and final approval. No new cohort or protected tuning.

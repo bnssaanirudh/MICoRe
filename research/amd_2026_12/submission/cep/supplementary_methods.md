@@ -1,0 +1,55 @@
+# Paper 1 supplementary methods and evidence map
+Author-review supplement; not a new experiment. Use with the candidate manuscript, locked requirements and immutable results in the producing Git commit. All paths are relative to repository root. Do not interpret repeated windows, policy records or overlapping folds as independently sampled units.
+
+## S1. Estimands and gate calculations
+
+For each eligible disagreement, define correction C=1 if the added-sensor classifier is correct, and flip H=1 if the incumbent is correct; both are zero if both diagnoses are wrong. With acceptance A, the incremental utility is A(C−βH). Unscored and agreeing rows contribute zero, including when B1 accepts every scored disagreement. The primary Study A statistic is the mean of recording-level utilities (each divided by all rows of that recording), not the utility per override. Recording harm is any accepted negative flip; it is not a plant-failure event. Report correction and negative-flip counts, actual coverage, utility and harm together.
+
+The multinomial gate outcome order is neutral, correction, flip. The code uses clipped probabilities (ε=0.001), top-two margins, odds change, reliability flag, log1p pair event count and pair recording count. Standardization uses the gate training subset. Separate class, directed pair and structural/statistical block penalties are applied by scaling the corresponding columns; scikit-learn multinomial logistic regression uses C=1.0, max_iter=500, tol=0.001 and event weights. See `src/micore_fuse/gates.py`. The posterior-only B3 uses clipped fused probability of the proposed class minus β times that of the incumbent class; learned gate uses the estimated correction minus β times estimated flip probability. Study A top-rank acceptance is a batch quota (stable tie ordering); Study B transfers development numerical quantiles. These are different operational decisions.
+
+## S2. Study A record
+
+| Evidence | Repository location |
+|---|---|
+| Frozen protocol/amendments and dates | `docs/protocol.md`, `decisions.md` |
+| Exact split and source inventories | `results/protocol/splits.json`, `data/manifests/` |
+| Development pair eligibility and identity audits | `results/phase3/`, `experiments/phase3_chambers_audit.py`, `experiments/phase3_liuice_audit.py`, `experiments/identity_probe.py` |
+| Penalties, common rate, classifier selection, comparator | `results/phase5/development_chambers.json`, `experiments/phase5_development.py` |
+| Primary and secondary contrasts, permutation controls | `results/phase6/test_chambers_heldout.json`, `experiments/phase6_heldout.py` |
+| Per-recording harm and utility | `results/phase6/harm_chambers.json`, `experiments/phase6_harm.py` |
+| Learning curve and exploratory LiU-ICE shifts | `results/phase6/learning_curve_chambers.json`, `results/phase6/h5_liuice.json` |
+
+20 Chambers test recordings are the primary uncertainty units. No new fit, threshold tuning or comparison has been performed for this editorial supplement. Pooled development selection and all-development descriptor estimation mean the held-out pair is unseen to the final gate fit, not all model choices. The shared quota couples test recordings and the bootstrap conditions on realised assignments. The implementation omitted the additional test pair floor. The interval crossing zero is neither evidence for superiority nor equivalence.
+
+## S3. Study B record
+
+| Evidence | Repository location |
+|---|---|
+| Development model decisions and threshold grid | `results/tep/development.json` |
+| Original opened test counts | `results/tep/test.json` |
+| Seed dependence audit | `results/tep/seed_audit.json`, `experiments/tep_seed_audit.py` |
+| Seed-level retrospective calibration | `results/tep/seed_ltt.json` |
+
+Each seed contributes an average of 18 binary class-run harm events. Test targets are 10%, 5%, and 2%, each with its own fixed-sequence family at δ=0.10. There is no joint 90% claim across all targets, gate variants, or studies. The 100-group calibration cohort can pass 10% and 5% but not 2% in the archived retrospective analysis. The all-incumbent fallback has zero incremental damage by construction; it is not evidence of nontrivial fusion. Only G1+ is used for the historical risk conclusion. The recorded G2 gate uses the wrong block, so its original descriptor comparison is not interpretable. Prefix identity establishes dependence within index groups but does not prove independent random states across groups or independent sampling between splits.
+
+## S4. Four later notebook sensitivities
+
+| Notebook | Archived aggregate directory | Evaluation/uncertainty unit |
+|---|---|---|
+| A | `results/paper1/tep_grouped_notebook_a/` | Five outer development folds of TEP seed groups |
+| B | `results/paper1/notebook_b/` | 100 previously opened TEP test seed groups |
+| C | `results/paper1/notebook_c/` | 20 reused Chambers test recordings, each of two block profiles |
+| D | `results/paper1/notebook_d/` | 41 LiU-ICE historical recordings in out-of-fold evaluation |
+
+Source notebooks and full original output archives are indexed under `results/paper1/full_evidence/`. Consolidated accuracy and utility tables: `results/paper1/consolidated_accuracy.csv` and `results/paper1/consolidated_utility_beta2.csv`. Audit: `results/paper1/consolidated_audit.json`. The 902,480 metric records are repeated policy/run results, not independent samples. Different actual coverage can occur at the same nominal development operating point. No pooling across studies, independent confirmation, or universal gate superiority is claimed.
+
+## S5. Rebuild and verification
+
+- From an isolated checkout, install `requirements-lock.txt`, set PYTHONPATH=src, and use `python -m experiments.verify_paper1_release` to verify the original notebook and archive digests and reconsolidate all four archives.
+- Rebuild the manuscript figures using the existing preflight and second-review scripts; they compare data-derived metrics, not portable PDF bytes.
+- Run `python -m experiments.paper1_raw_reproduction --receipt /tmp/micore-paper1-repro-receipt.json` to attempt selected physical-source historical checkpoints (provider availability required). A successful receipt is not a reproduction of all GPU/TEP fits.
+- Every PDF/package must identify a producing Git commit. Source benchmark data are not included. Provider licence confirmation, independent all-fit reproduction and author approval remain open unless documented by a later receipt.
+
+## S6. First independent raw checkpoint receipt
+
+CI run 52465288152 verified 59 Chambers source files and one graph file, matched the full structure and identity-probe outputs, then failed the strict comparison at archived logistic-regression f0 macro-F1 0.4869569694184257 vs recomputed 0.4875535878876748. The selected HGB macro-F1s and disagreement count printed by the runner matched the archive; the first failure prevented comparison of the remaining fields and checkpoints. No tolerance was relaxed. See https://github.com/bnssaanirudh/MICoRe/actions/runs/52465288152. The follow-up runner reports each checkpoint even when another differs, restores all frozen input bytes between runs and leaves the strict test failed on any mismatch. Exact reproducibility is not established.
