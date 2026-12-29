@@ -251,4 +251,5 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 | Notebook C Chambers structural ablations | [x] | 8/8 shards; 68,800 records; matched structural-vs-placebo effects small; no robust superiority. |
 | Notebook D LiU-ICE recording-held-out validation | [x] | 20/20 shards, 41 recordings evaluated once per classifier across outer folds, 88,480 records; mixed results. |
 | Consolidated manuscript and evidence | [~] | 902,480 metric records, 269 manifest hashes, all four notebook sources and compact summaries archived; manuscript and figure updated; actual Elsevier PDF build and final review pending. |
+| Complete A–D experiment-output archive | [x] | All four original ZIPs and four individual PDF figures, with SHA-256 manifest, in `results/paper1/full_evidence/`; no source data or smoke inputs; no change to retrospective claims. |
 | Independent confirmation and author approval | [ ] | No new independent cohort; corresponding author details and coauthor approval pending. |
