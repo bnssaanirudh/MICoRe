@@ -109,3 +109,7 @@ These are historical branch records from 0baee71; the original D-045–D-053 in 
 ## D-076 — Preserve independent raw-rerun discrepancy; prepare bounded CEP editorial package (2026-12-29)
 
 The first raw-data CI job validated 59 Chambers files and the graph and matched structure and identity-probe outputs; strict phase-3 comparison failed (archived non-selected LR incumbent macro-F1 0.4869569694184257; rerun 0.4875535878876748). Selected HGB printed macro-F1 and event summary matched, but full comparison stopped. The follow-up runner logs all independent checkpoint outcomes, preserves mismatch and frozen output bytes, records software environment, and fails overall if any strict comparison fails. No retuning, no changing results or weakening tolerance. Manuscript edits clarify implemented gate scores and estimands, supplement and reference rights ledger, and simulate reviewer objections. Package the exact candidate and local vector assets with PDF, log, manifest and page renders in CI; author review still required. No merge, DOI deposit, or submission authorized.
+
+## D-077 — Repair expanded Figure legend (2026-12-29)
+
+Visual review of the four committed vector PDFs found an overlapping legend on the RF accuracy-change bar. Move it below both panels using a shared legend; regenerate from unchanged consolidated data and inspect it. Do not change data or axis estimates. CI rebuild with locked dependencies remains authoritative and final page-level visual review remains pending.

@@ -270,3 +270,5 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 
 - [x] D-076: Add explicit scoring/estimands, all-reference citation/rights ledger, author-review supplement and simulated referee checklist; standalone CEP packaging/PNG rendering CI.
 - [ ] D-076: Resolve independent physical checkpoint mismatch (first raw run failed strict non-selected LR macro-F1; do not relax checks); review follow-up receipt, all PDF pages, unresolved rights, author declarations and final approval. No new cohort or protected tuning.
+
+- [x] D-077: Render/inspect four standalone manuscript figures; repair expanded summary legend overlap and check regenerated plot. Whole manuscript page review remains open.
