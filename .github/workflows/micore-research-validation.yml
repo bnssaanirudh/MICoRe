@@ -50,3 +50,11 @@ jobs:
           latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
           test -s main.pdf
           if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined|Missing character:' main.log; then exit 1; fi
+      - name: Preserve journal PDF and build log for author review
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-cep-author-review
+          path: |
+            research/amd_2026_12/submission/cep/main.pdf
+            research/amd_2026_12/submission/cep/main.log
+          if-no-files-found: error

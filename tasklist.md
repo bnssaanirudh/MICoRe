@@ -22,6 +22,19 @@ Anirudh confirmed the two-paper route and author order: Akshat first, Anirudh se
 
 Independent source-code/aggregate re-review narrows D-067/068: primary held-out gate fits share globally selected hyperparameters, test floor omitted, B1 all scored pairs only; batch-fixed bootstrap descriptive. TEP development folds cross seed groups, seed analysis retrospective after prior test access. New penalty sensitivity and deletion diagnostic PASS, 2% unattainable at n=100 for implemented test even at zero loss. Candidate and highlights corrected; prospective validation design proposed, not frozen. See `docs/PAPER1_SECOND_REVIEW_2026-12-28.md`. Gates A/B and E author review, raw verification, fresh seed provenance, complete citation/licence audit and template build remain open.
 
+## Paper 1 release qualification (29 Dec 2026, D-073)
+
+A–D archives are complete (D-071/072). Previous PR head compiled the actual CEP candidate in GitHub Actions (10 pages, run 52458399461). CEP remains recommended after journal scope comparison. See `docs/PAPER1_RELEASE_PLAN_2026-12-29.md`.
+
+| Task | Status | Evidence / remaining gate |
+|---|---|---|
+| Paper 1 A–D archive closure | [~] | Dedicated read-only verifier, three local failure-behavior tests passed, CI full run pending |
+| Final CEP candidate / figure inspection | [~] | New citation and scope clarifications, PDF and figure artifact upload configured; new build and all-page human check pending |
+| Journal selection and requirements | [x] | Publisher scope and guide checked; recommendation CEP, pending authors' final publication decision |
+| Cover letter and submission checklist | [~] | Author draft and release gates recorded; no submission authorized |
+| Independent raw-data rerun, seed provenance, complete rights/citation clearance | [ ] | Prior evidence is retrospective and archive checks do not establish scientific reproduction |
+| Author approval and archival DOI | [ ] | Issue #5 and gate E remain open |
+
 ## Handoff to Anirudh (23 Dec 2026)
 
 Everything below is on `main` (last change: this handoff). Since your PR #6:

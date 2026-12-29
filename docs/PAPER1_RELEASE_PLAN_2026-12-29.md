@@ -1,0 +1,46 @@
+# Paper 1 release gates and journal selection — 29 December 2026
+
+Author review only. Baseline: `434ab0c9f9ab36ee852e390c5edf6df8989c77c1` (draft PR #7). No submission, merge, fresh model fitting, protocol changes or protected retuning authorized.
+
+## Journal selection
+
+**Recommended first submission: Control Engineering Practice (Elsevier/IFAC).** Its scope values practical automation applications, reproducible experimental comparisons, and analysis of design/implementation failures. It includes sensor fusion and fault diagnosis. Our documented near-null result, harm/utility trade-off, and grouped risk audit fit better than a new-AI-superiority story. A major review risk is that the retrospective ranking is not an online controller and prospective risk validation is unavailable; do not imply deployment.
+
+| Journal | Publisher-listed impact factor / CiteScore | Fit and decision |
+|---|---|---|
+| Control Engineering Practice | 5.3 / 9.1 | First choice; physical testbeds, application, practical failure analysis |
+| Engineering Applications of Artificial Intelligence | 9.0 / 11.7 | Conditional second option; requires clearly novel AI and practical validation; inconsistent descriptor advantage weakens fit |
+| Journal of Process Control | 4.4 / 7.8 | Only if narrowed to process monitoring; official scope excludes engine/robotics work without clear process-control relevance |
+| Measurement | 6.1 / 10.2 | Conditional; sensor fusion is relevant, but measurement-science novelty must be central |
+| Reliability Engineering & System Safety | 13.7 / 21.9 | Stretch; prospective evidence or substantive system reliability link would be needed; retrospective diagnosis harm is not plant safety |
+
+Official references checked 29 Dec:
+- https://www.sciencedirect.com/journal/control-engineering-practice
+- https://www.sciencedirect.com/journal/control-engineering-practice/publish/guide-for-authors
+- https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence
+- https://www.sciencedirect.com/journal/journal-of-process-control
+- https://www.sciencedirect.com/journal/measurement
+- https://www.sciencedirect.com/journal/reliability-engineering-and-system-safety
+
+CEP requires LaTeX, double column, maximum 20 pages, abstract <=250 words, 1–6 keywords, 3–5 highlights <=85 characters each. Graphical abstract encouraged, not required; check publisher artwork/AI policy. Publisher currently lists subscription publication with no author publication fee and optional OA APC USD 3,070 excluding tax. Listed turnaround figures (2 days first decision, 62 days reviewed decision, 149 days acceptance) are reported journal statistics, not guarantees. No quartile or indexing category asserted without current category-specific verification. Recheck before actual submission.
+
+Direct precedent: Jung et al., *Control Engineering Practice* 164 (2025), 106427, https://doi.org/10.1016/j.conengprac.2025.106427, describes an engine diagnostic benchmark and six comparative solutions. Full-text open copy: https://www.diva-portal.org/smash/get/diva2%3A1988436/FULLTEXT01.pdf. This is relevant scope evidence, not a claim that our retrospective experiment is equivalent to official competition evaluation.
+
+## Verification and handoff
+
+1. Run `python -m experiments.verify_paper1_release` from a clean checkout with the repository lock. It checks source notebook bytes, original archive digests, member counts and separately archived figure bytes, verifies the original A split/receipt, reconsolidates the four archives in a temporary directory, compares all rebuilt compact outputs, and verifies 902,480 repeated metric rows. A/B notebook code identifiers are linked to supplied evidence; C/D source files lack an embedded executing-notebook hash. Never imply that hash checking proves model execution or sampling independence.
+2. Run original `paper1_preflight.py` and `paper1_second_review.py`, rebuild four vector figures in an isolated checkout using the lock, and inspect them. Figure bytes are not expected to be portable across rendering toolchains; comparison uses data values, not byte equality of regenerated PDFs.
+3. Inspect new CI logs and download exact compiled candidate and build log. Previous PR #7 head compiled to 10 pages in run https://github.com/bnssaanirudh/MICoRe/actions/runs/52458399461; the earlier local-build failure is not the current CI state. Final revised build and all-page author inspection remain pending.
+4. Raw-data cross-check: verify provider bytes against data/manifests, re-run independently on CPU without tuning for selected historical checkpoints and splits; compare output counts and metrics. Preserve frozen outputs. Fresh seed sampling provenance and a new frozen design are required only to make a prospective claim; do not reuse exposed cohorts as confirmation.
+5. Citation/license checks: Causal Chambers provider explicitly declares CC BY 4.0 (https://www.causalchamber.ai/get_started.html and https://github.com/juangamella/causal-chamber). LiU-ICE organizer makes training data accessible and requests citation (https://vehsys.gitlab-pages.liu.se/diagnostic_competition/); redistribution terms remain unconfirmed. TEP dataset DOI https://doi.org/10.7910/DVN/6C3JR1; exact provider terms remain unverified because Dataverse access was blocked; a secondary index is not clearance. Keep source data excluded and review derived bundle rights. Check remaining bibliography against primary sources and delete any unsupported claim rather than adding unread citations.
+6. Complete author-signed affiliations, corresponding author eligibility/identity/contact, CRediT, conflicts, funding/compute, ethics applicability, AI disclosure, and source/artwork permissions. Do not infer authorship or agreement from earlier scope approval. Author-reviewed data-derived plots only; graphical abstract optional and subject to publisher AI artwork policy.
+7. Final external review: verify figures, equations, table references, conditional claims, cross-benchmark estimands, and manuscript length. Finalize an archive version and DOI and cover letter after author approval. No automatic submission.
+
+## Status
+- [x] Existing frozen Study A/B and A–D archive integration; historical integrity audit per D-071/072.
+- [x] Publisher scope and CEP requirements rechecked; first-target recommendation documented.
+- [~] Dedicated release validator and CI configured; local failure-behavior tests pass, full remote evidence run pending.
+- [~] Candidate source clarified; author-review cover letter drafted; final PDF visual review pending.
+- [ ] Independent raw-data reproduction, execution provenance limitations, data rights and full citation audit.
+- [ ] Authors approve review candidate and declarations; gate E, versioned release and DOI.
+- [ ] Submit only after explicit approval.

@@ -1,0 +1,51 @@
+name: MICoRe Paper 1 evidence validation
+on:
+  pull_request:
+    paths:
+      - 'results/**'
+      - 'notebooks/paper1/**'
+      - 'experiments/**'
+      - 'tests/test_verify_paper1_release.py'
+      - 'requirements-lock.txt'
+      - 'research/amd_2026_12/submission/cep/**'
+      - '.github/workflows/micore-paper1-evidence.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'results/**'
+      - 'notebooks/paper1/**'
+      - 'experiments/**'
+      - 'tests/test_verify_paper1_release.py'
+      - 'requirements-lock.txt'
+      - 'research/amd_2026_12/submission/cep/**'
+      - '.github/workflows/micore-paper1-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install locked environment
+        run: python -m pip install -r requirements-lock.txt
+      - name: Check validator failure behavior
+        run: python -m pytest -q tests/test_verify_paper1_release.py
+      - name: Rebuild and compare all four archived notebook evidence bundles
+        run: python -m experiments.verify_paper1_release
+      - name: Check frozen primary results and rebuild figures
+        run: |
+          python experiments/paper1_preflight.py
+          python experiments/paper1_second_review.py
+          python experiments/figure_paper1_expanded.py --results results/paper1 --out research/amd_2026_12/submission/cep/paper1_expanded_summary.pdf
+          git diff --exit-code -- results notebooks
+      - name: Preserve regenerated figures for human inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-regenerated-figures
+          path: research/amd_2026_12/submission/cep/paper1_*.pdf
+          if-no-files-found: error

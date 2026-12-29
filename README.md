@@ -51,6 +51,8 @@ Core fixed-sensor experiments are complete; the full proposal and acquisition ex
 
 - **Paper 1 (D-062, D-063).** Framing approved by both members. The Control Engineering Practice candidate covers Study A (Chambers, LiU-ICE) and Study B (TEP, seed level) only: [`research/amd_2026_12/submission/cep/main.tex`](research/amd_2026_12/submission/cep/main.tex). The AMD sequential study is a separate future paper; the acquisition extension is future work.
 
+**Paper 1 review (29 Dec, draft PR #7):** Four additional retrospective notebook experiments (A–D) and their original derived evidence archives are complete. They do not establish prospective risk certification or descriptor superiority. The historical TEP descriptor comparison used the zero structural block instead of the intended statistical block; see `docs/PAPER1_SECOND_REVIEW_2026-12-28.md`. The seed-level passes are retrospective and conditional. See [release gates and journal comparison](docs/PAPER1_RELEASE_PLAN_2026-12-29.md). Original results remain frozen.
+
 Open: see **Handoff** and **Next up** at the top of [tasklist.md](tasklist.md).
 
 ## Setup
