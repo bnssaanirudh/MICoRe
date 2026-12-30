@@ -34,16 +34,18 @@ Updated 30 December 2026. This is the first file to read. Task record: [tasklist
 
 8. **Archive-only P1/P2 tables (30 Dec, D-085).** CI regenerated and compared the entire A–D archive report twice, with 5,284 configuration summaries and 11,860 coverage rows. All 186 unit tests passed. See [operating-point review](PAPER1_OPERATING_POINTS_2026-12-30.md) and [evidence run](https://github.com/bnssaanirudh/MICoRe/actions/runs/52713826211). Author interpretation, figure/PDF review and any manuscript integration remain open; no thresholds, claims or frozen evidence changed.
 
+9. **Scope response and visual review (30 Dec, D-086).** Anirudh supports retaining both harm estimates, the exploratory LiU-ICE limitations, documented LR-only warnings, and deferring timing and synthetic experiments from Paper 1. D-084 and the synthetic scope reduction are agreed. Joint wording, timing, RQ2 and declarations remain open. A six-panel beta=2 operating-point figure is wired into the candidate build, subject to real-archive CI and human PDF inspection. Selected raw-data CI run 52713826230 passed with the recorded LR warnings.
+
 ## Decisions that are still open
 
 | # | Decision | Who | Recommendation |
 |---|---|---|---|
-| 1 | Which harm number leads the abstract: 4/20 (matched rate) or 6–8/20 (development-fixed)? It now gives both. | Both | Keep both. The second is what a deployed gate would see. |
-| 2 | Raw-data CI job: **decided by Akshat on 30 Dec (D-084)**, Anirudh to confirm or object. Logistic-regression scores are now reported as a warning; every other difference still fails the job. | Anirudh | Confirm. This replaces the "stays red" part of D-078, D-079 and D-081; no tolerance was added and no frozen value changed. |
-| 3 | Drop tasks 11.2 (RQ2 mixed model) and 11.3 (synthetic leftovers)? | Anirudh (Akshat agreed, D-062) | Drop both. The paper already says the RQ2 model was not run. |
-| 4 | Timing and sensor-fault tests (your P3)? | Both | Skip for this paper unless a reviewer asks. If run, agree the protocol first. |
+| 1 | Which harm number leads the abstract: 4/20 (matched rate) or 6–8/20 (development-fixed)? It now gives both. | Akshat to review; Anirudh supports both | Keep both; fixed thresholds are only a retrospective transfer check. |
+| 2 | Raw-data CI policy (D-084/D-086) | Both agreed | Document non-selected LR metric warnings; every other discrepancy remains a failure. |
+| 3 | RQ2 mixed model (11.2) and proposal addendum | Anirudh | Explicitly confirm the RQ2 drop; synthetic leftovers (11.3) deferred by both (D-062/D-086). |
+| 4 | Timing and sensor-fault tests (your P3)? | Akshat to review; Anirudh supports deferral | Skip for this paper unless a reviewer asks. If run, agree the protocol first. |
 | 5 | LiU-ICE derived files are already public on the PR branch, but the organisers state no sharing terms. Keep or remove? | Both | Ask the organisers now; decide on their answer. |
-| 6 | Does the paper's LiU-ICE part stay, now that the shift tests fail with fixed thresholds? | Both | Keep it, as an honest exploratory limit. |
+| 6 | Does the paper's LiU-ICE part stay, now that the shift tests fail with fixed thresholds? | Akshat to review; Anirudh supports retention | Keep it, as an honest exploratory limit. |
 | 7 | Corresponding author, affiliations, CRediT roles, funding, competing interests | Both | Needed before submission. |
 | 8 | AI-use statement names only ChatGPT | Both | Each author lists every AI tool they used; the journal needs all of them. |
 
@@ -52,7 +54,7 @@ Updated 30 December 2026. This is the first file to read. Task record: [tasklist
 **Anirudh**
 1. Pull this branch. Read this file, then D-079 to D-084.
 2. Read the paper PDF from the latest `manuscript` CI job, every page. Check above all the harm paragraph and Table `tab:floor`, and the new secondary analyses.
-3. Answer decisions 1–6 (for 2, confirm or object to D-084) with a new entry in `decisions.md`.
+3. Resolve the remaining RQ2 decision and proposal addendum; confirm data-rights response with Akshat. The D-086 scope response is recorded.
 4. Inspect the D-085 aggregate harm–utility–coverage tables from the A–D archives and decide whether to integrate visual summaries into the paper.
 5. Read the five papers behind sign-in walls (KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas, Awasthi et al.) before any is cited.
 6. Cross-check gates A and B (task 3.4), the check you own.

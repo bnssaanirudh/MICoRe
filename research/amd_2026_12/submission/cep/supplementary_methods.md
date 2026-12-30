@@ -44,10 +44,14 @@ Each seed contributes an average of 18 binary class-run harm events. Test target
 
 Source notebooks and full original output archives are indexed under `results/paper1/full_evidence/`. Consolidated accuracy and utility tables: `results/paper1/consolidated_accuracy.csv` and `results/paper1/consolidated_utility_beta2.csv`. Audit: `results/paper1/consolidated_audit.json`. The 902,480 metric records are repeated policy/run results, not independent samples. Different actual coverage can occur at the same nominal development operating point. No pooling across studies, independent confirmation, or universal gate superiority is claimed.
 
+### Operating-point visualisation (D-085/D-086)
+
+The new figure shows every beta=2 configuration from the aggregate archive report, without selecting a test-optimal point. Coverage is the mean unit-level accepted-window fraction (all evaluated windows); the unit is a seed, with equal class-run contributions, in TEP and a recording in C/D. Harm is run harm averaged within seed, or any-flip recording harm, respectively. Plot panels keep B calibration distinct from selected test, C block profiles separate, and D out-of-fold recordings separate. Shapes show classifier family (oracle separately marked); colour shows harm. Coincident marks may overlap. The full multi-penalty tables and per-shard window/disagreement coverage denominators remain the authoritative point inventory. The thresholds and eligible sets may differ; the plot is descriptive, not a matched-estimand comparison or evidence of prospective safety.
+
 ## S5. Rebuild and verification
 
 - From an isolated checkout, install `requirements-lock.txt`, set PYTHONPATH=src, and use `python -m experiments.verify_paper1_release` to verify the original notebook and archive digests and reconsolidate all four archives.
-- Rebuild the manuscript figures using the existing preflight and second-review scripts; they compare data-derived metrics, not portable PDF bytes.
+- Rebuild the manuscript figures using the existing preflight and second-review scripts; they compare data-derived metrics, not portable PDF bytes. For the fifth figure, run `python -m experiments.paper1_operating_points --output <new-absolute-directory-outside-repo>`, then `python -m experiments.figure_paper1_operating_points --aggregates <that-directory> --output research/amd_2026_12/submission/cep/paper1_operating_points.pdf`. The CI author-review ZIP contains all vector figures, including the generated one; no raw data or unit IDs are exported.
 - Run `python -m experiments.paper1_raw_reproduction --receipt /tmp/micore-paper1-repro-receipt.json` to attempt selected physical-source historical checkpoints (provider availability required). A successful receipt is not a reproduction of all GPU/TEP fits.
 - Every PDF/package must identify a producing Git commit. Source benchmark data are not included. LiU-ICE redistribution terms, independent all-fit reproduction and author approval remain open unless documented by a later receipt.
 

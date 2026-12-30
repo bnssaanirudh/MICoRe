@@ -16,6 +16,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 |---|---|---|
 | P1 full archive operating-point and coverage tables | [x] | CI run 52713826211: 5,284 configuration summaries and 11,860 coverage rows; deterministic two-run comparison passed; author interpretation/visual integration pending |
 | P2 raw/temperature matched score tables | [x] | CI run 52713826211 passed; prior D-083 secondary analyses retained; no unsupported reliability or latency claim |
+| P1 archive operating-point figure and CEP integration | [~] | D-086: six-panel beta=2 plot, five local fixture tests passed; real archive build and human page inspection pending |
 | Gate A/B aggregate cross-check | [~] | Split/support counts reconciled with existing audits; author and feature/raw-data integrity review remain open |
 
 ## Fixes and full audit (29 Dec 2026, D-079, D-080, D-082, D-083)
@@ -28,7 +29,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 | TEP licence | [x] | Public-domain dedication; authors re-read it in a browser before submission (D-080) |
 | Run the listed secondary analyses never carried out (Amendment 12) | [x] | `results/phase6/protocol_completion.json` (D-082, D-083): calibration, logistic-regression gates, native LiU-ICE metrics, recording-count curve, fixed-threshold shifts |
 | Correct the LiU-ICE shift claim | [x] | Pass holds only with batch ranking; paper, supplement, README, TARP draft and assets say so (D-083) |
-| Latency and RQ2 mixed model | [ ] | Need both members' decision: docs/HANDOFF.md, decisions 3 and 4 |
+| Latency and RQ2 mixed model | [ ] | Anirudh supports deferring timing/sensor tests (D-086); joint timing approval and explicit RQ2 disposition still open |
 | LiU-ICE derived-data permission | [ ] | Ask the organisers; no redistribution terms are published |
 
 ## Paper 1 P0/P1 preflight (28 Dec 2026)
@@ -222,7 +223,7 @@ This workstream implements the supplied packet under EXT-048/EXT-049. It does no
 |---|---|---|---|
 | 11.1 | Map V8.2 and packet requirements to actual evidence and an ordered completion plan | [x] | `docs/completion_plan_2026-12-13.md`; broad phase completion wording corrected without changing historical task outcomes |
 | 11.2 | Resolve the missing V8.2 E5/RQ2 crossed-class explanatory analysis | [~] | proposed drop: never run, and running it after the outcomes are known would be post hoc (addendum, D-062); needs Anirudh's agreement |
-| 11.3 | Resolve outstanding full synthetic gate/world-count/corruption and recording-count curve obligations | [~] | proposed drop: synthetic results are not paper evidence (D-042); generators stay as internal checks (addendum, D-062); needs Anirudh's agreement. The LiU-ICE recording-count curve was run on 29 Dec (D-083), so only the synthetic part is left |
+| 11.3 | Resolve outstanding full synthetic gate/world-count/corruption and recording-count curve obligations | [-] | D-062/D-086: synthetic leftovers deferred from Paper 1; generators remain internal; LiU-ICE recording-count curve already completed (D-083). No new synthetic paper evidence. |
 | 11.4 | Validate current engineering source and workbench; preserve separate limits on scientific reproduction | [~] | 140 tests pass across main/preflight checks; three structural tests excluded for missing Fault Diagnosis Toolbox. Streamlit AppTest passes on manifest-verified development data. Full independent experiment rerun remains open (EXT-053). |
 
 ## 20 December integration and qualification

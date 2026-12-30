@@ -295,6 +295,15 @@ Notebook C (Chambers) uses two purged contiguous development block allocations o
 
 Notebook D (LiU-ICE) uses five historical recording-held-out folds with disjoint classifier, gate, threshold and test recordings within each fold. Each of the 41 recordings contributes to evaluation once per classifier, yielding 55,448 causal windows after transition exclusion. At $\beta=2$ and development-B3-selected nominal coverage, G2S has positive recording-weighted utility only for LR (0.574\%); HGB, ET and RF utilities are respectively $-1.647\%$, $-1.639\%$ and $-2.452\%$. The no-override policy has zero incremental utility. The statistical descriptor does not consistently outperform its shuffled placebo or the simple B3 comparator. This is exploratory use of the published competition training corpus, not the external competition test.
 
+Figure~\ref{fig:operatingpoints} displays all archived configurations at $\beta=2$, with actual rather than nominal override coverage; the same gate at a different grid point is a different configuration, not a replicate. The six panels keep the two TEP calibration/evaluation stages, both overlapping Chambers profiles and the LiU-ICE evaluation separate. The complete grid for all three utility penalties and the per-shard disagreement denominators are available in the aggregate review tables. No operating point is selected from this plot.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\linewidth]{paper1_operating_points.pdf}
+\caption{Retrospective operating points, $\beta=2$. Each mark is one archived configuration; overlapping marks may coincide. Horizontal axis: mean fraction of all evaluated windows overridden, not nominal threshold quantile or disagreement-only coverage. Vertical axis: mean incremental utility in percentage points (pp). Colour: mean fraction of class runs harmed within a seed in panels (a--c), or fraction of recordings with at least one accepted negative flip in panels (d--f). The two Chambers profiles each reuse the same 20 recordings. TEP calibration and selected test configurations are shown separately. Symbols identify classifier families; outcome-dependent oracle points are references only. Axis ranges vary by panel; no benchmark pooling, independent replication, or threshold choice from test outcomes is implied.}
+\label{fig:operatingpoints}
+\end{figure*}
+
 Across notebooks A--D, the internally checked archives contain 902,480 metric records (repeated policy/run evaluations, not independent measurement windows). These analyses preserve negative findings: performance depends on sensor group, classifier, operating point and dataset. No prospective certificate, plant-safety claim, or universal advantage of physical descriptors follows. 
 
 \section{Discussion}

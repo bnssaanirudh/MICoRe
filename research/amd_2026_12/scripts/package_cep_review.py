@@ -11,7 +11,7 @@ import zipfile
 
 SOURCES = (
     'main.tex', 'paper1_contrasts.pdf', 'paper1_harm_utility.pdf',
-    'paper1_seed_calibration.pdf', 'paper1_expanded_summary.pdf',
+    'paper1_seed_calibration.pdf', 'paper1_expanded_summary.pdf', 'paper1_operating_points.pdf',
     'highlights.txt', 'cover_letter_draft.md', 'supplementary_methods.md',
     'citation_rights_ledger.md', 'referee_review_and_author_checklist.md',
 )
@@ -34,7 +34,7 @@ def package(source, output):
         (stage / 'README_AUTHOR_REVIEW.txt').write_text(
             'AUTHOR REVIEW ONLY — not for submission. See referee_review_and_author_checklist.md.\n'
             'Build in this directory: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex\n'
-            'All four referenced vector figures are included. No raw benchmark data.\n'
+            'All five referenced vector figures are included. No raw benchmark data.\n'
             f'Producing Git commit: {sha}\n', encoding='utf-8')
         subprocess.run(['latexmk', '-pdf', '-interaction=nonstopmode', '-halt-on-error', 'main.tex'], cwd=stage, check=True)
         log = (stage / 'main.log').read_text(encoding='utf-8', errors='replace')
