@@ -14,8 +14,8 @@ Update this file with every piece of work and push it with the change (see [AGEN
 
 | Task | Status | Evidence / remaining gate |
 |---|---|---|
-| P1 full archive operating-point and coverage tables | [~] | `experiments/paper1_operating_points.py` and `docs/PAPER1_OPERATING_POINTS_2026-12-30.md`; four targeted local tests passed; full archive CI pending |
-| P2 raw/temperature matched score tables | [~] | Same report; prior D-083 secondary analyses retained, no unsupported reliability or latency claim |
+| P1 full archive operating-point and coverage tables | [x] | CI run 52713826211: 5,284 configuration summaries and 11,860 coverage rows; deterministic two-run comparison passed; author interpretation/visual integration pending |
+| P2 raw/temperature matched score tables | [x] | CI run 52713826211 passed; prior D-083 secondary analyses retained; no unsupported reliability or latency claim |
 | Gate A/B aggregate cross-check | [~] | Split/support counts reconciled with existing audits; author and feature/raw-data integrity review remain open |
 
 ## Fixes and full audit (29 Dec 2026, D-079, D-080, D-082, D-083)

@@ -32,6 +32,8 @@ Updated 30 December 2026. This is the first file to read. Task record: [tasklist
 6. **Never-run protocol analyses completed (29 Dec, D-082, D-083).** Rules fixed first in Protocol Amendment 12, then run once. This **corrected a claim**: the paper said both LiU-ICE shift tests pass, and it now says they pass only with batch ranking.
 7. **Raw-data CI job separated (30 Dec, D-084).** Logistic-regression scores are a warning; anything else still fails.
 
+8. **Archive-only P1/P2 tables (30 Dec, D-085).** CI regenerated and compared the entire A–D archive report twice, with 5,284 configuration summaries and 11,860 coverage rows. All 186 unit tests passed. See [operating-point review](PAPER1_OPERATING_POINTS_2026-12-30.md) and [evidence run](https://github.com/bnssaanirudh/MICoRe/actions/runs/52713826211). Author interpretation, figure/PDF review and any manuscript integration remain open; no thresholds, claims or frozen evidence changed.
+
 ## Decisions that are still open
 
 | # | Decision | Who | Recommendation |
@@ -51,7 +53,7 @@ Updated 30 December 2026. This is the first file to read. Task record: [tasklist
 1. Pull this branch. Read this file, then D-079 to D-084.
 2. Read the paper PDF from the latest `manuscript` CI job, every page. Check above all the harm paragraph and Table `tab:floor`, and the new secondary analyses.
 3. Answer decisions 1–6 (for 2, confirm or object to D-084) with a new entry in `decisions.md`.
-4. Do P1 from your plan (harm–utility–coverage views from the A–D archives), if you still want it in this paper.
+4. Inspect the D-085 aggregate harm–utility–coverage tables from the A–D archives and decide whether to integrate visual summaries into the paper.
 5. Read the five papers behind sign-in walls (KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas, Awasthi et al.) before any is cited.
 6. Cross-check gates A and B (task 3.4), the check you own.
 7. Once decision 3 is made, approve the proposal addendum (`proposal/V8_2_revision_addendum_draft.md`) so task 9.1 can edit the proposal.
