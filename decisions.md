@@ -151,3 +151,9 @@ D-080 disclosed protocol section 6 items that had never been run. Akshat asked f
 5. **Recording-count curve.** No trend in favour of descriptors; every G3 − G2S interval includes zero.
 
 The primary result is unchanged. Still not run: latency and the RQ2 mixed model. Open decisions for both members are listed in `docs/HANDOFF.md`.
+
+## D-084 — Raw-data CI job reports the logistic-regression scores separately (2026-12-30)
+
+Akshat chose this from the two options in `docs/HANDOFF.md`; Anirudh still has to confirm. It replaces the parts of D-078, D-079 and D-081 that keep the job red for this one known difference. `experiments/paper1_raw_reproduction.py` still compares every field strictly. If the only differences are metric values of the non-selected family (logistic regression) in the two phase 3 audits, the receipt status is `pass_except_nonselected_family` and CI shows a warning with the archived and rerun values. The selected family, the family choice, penalties, counts, pairs, splits, structure, identity probe and harm still fail the job on any difference, as does a missing family or a non-finite score.
+
+Reason: a job that is always red hides a new failure. Rejected: a numerical tolerance (it would be chosen after seeing the differences) and regenerating the frozen values. Known limit: a large change in the logistic-regression scores would also only warn, so the warning has to be read. No result, threshold or paper claim changes.

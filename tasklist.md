@@ -16,7 +16,7 @@ Update this file with every piece of work and push it with the change (see [AGEN
 |---|---|---|
 | Withdraw the old TEP descriptor claim everywhere | [x] | README, framing, TARP draft, workbench, paper assets (D-080) |
 | Measure the missing test-pair floor and development-fixed thresholds | [x] | `results/phase6/protocol_sensitivity_chambers.json`: primary null unchanged; harm 6–8/20 instead of 4/20 at development-fixed thresholds (D-079) |
-| Explain the logistic-regression mismatch | [x] | `results/phase3/logreg_reproducibility.json`: solver tolerance; strict CI check stays red (D-079) |
+| Explain the logistic-regression mismatch | [x] | `results/phase3/logreg_reproducibility.json`: solver tolerance (D-079); CI reports this family as a warning (D-084) |
 | TEP licence | [x] | Public-domain dedication; authors re-read it in a browser before submission (D-080) |
 | Run the listed secondary analyses never carried out (Amendment 12) | [x] | `results/phase6/protocol_completion.json` (D-082, D-083): calibration, logistic-regression gates, native LiU-ICE metrics, recording-count curve, fixed-threshold shifts |
 | Correct the LiU-ICE shift claim | [x] | Pass holds only with batch ranking; paper, supplement, README, TARP draft and assets say so (D-083) |
@@ -41,7 +41,7 @@ A–D archives are complete (D-071/072). Previous PR head compiled the actual CE
 | Final CEP candidate / figure inspection | [~] | Builds in CI on every push (manuscript job); a person still has to read every page |
 | Journal selection and requirements | [x] | Publisher scope and guide checked; recommendation CEP, pending authors' final publication decision |
 | Cover letter and submission checklist | [~] | Author draft and release gates recorded; no submission authorized |
-| Selected raw-data rerun | [~] | D-075: new pinned-provider, disposable-checkout CPU workflow for six historical Study A outputs; ran in CI: everything matches except the two non-selected logistic-regression blocks (cause found, D-079). Whether the job stays red is an open decision (HANDOFF) |
+| Selected raw-data rerun | [~] | D-075: new pinned-provider, disposable-checkout CPU workflow for six historical Study A outputs; ran in CI: everything matches except the two non-selected logistic-regression blocks (cause found, D-079). The job now reports those scores as a warning and fails on anything else (D-084) |
 | Seed provenance, complete rights/citation clearance | [ ] | Historical seed grouping remains conditional; no new cohort or prospective certificate |
 | Author approval and archival DOI | [ ] | Issue #5 and gate E remain open |
 
@@ -267,4 +267,4 @@ See `docs/PAPER1_ACCELERATED_PLAN_2026-12-29.md`. Proposed 24–48-hour work win
 | P1: actual coverage–harm–utility grid views and penalty sensitivity | [ ] | Inventory full archives, select no new test threshold; group by recording/seed, benchmark/family. |
 | P2: calibration audit and omitted metrics inventory | [~] | Omitted metrics inventoried and run where the raw data allow (D-083). Tables of the notebook C/D raw/temperature results still pending. |
 | P3: conditional perturbation and timing checks | [ ] | Only with verified runnable models/raw data, rights, provenance and a documented prior protocol amendment if necessary. Otherwise defer. |
-| P4: cross-review and CEP package | [ ] | Raw LR strict check remains red; rights, all-page human inspection and both-author approval pending. No merge/submission. |
+| P4: cross-review and CEP package | [ ] | Raw LR scores still differ (reported as a CI warning, D-084); rights, all-page human inspection and both-author approval pending. No merge/submission. |

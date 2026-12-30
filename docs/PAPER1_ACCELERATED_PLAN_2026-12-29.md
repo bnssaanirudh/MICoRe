@@ -31,7 +31,7 @@ post-result descriptive extension, not a preregistered confirmation.
   twice and compare the JSON receipts; it records SHA-256 of source files.
   This check uses archived aggregates only, not raw data or fits.
 - Prior 171 unit tests, evidence verification and the 11-page PDF build
-  passed; strict raw LR reproducibility remains red (D-079). No weakening
+  passed; raw LR scores still differ (D-079; a CI warning since D-084). No
   tolerance; raw TEP replay, all-page human visual review, rights and
   both-author approval remain open.
 

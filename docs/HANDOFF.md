@@ -1,6 +1,6 @@
 # Handoff: where the project stands and what to do next
 
-Updated 29 December 2026. This is the first file to read. Task record: [tasklist.md](../tasklist.md). Reasons: [decisions.md](../decisions.md).
+Updated 30 December 2026. This is the first file to read. Task record: [tasklist.md](../tasklist.md). Reasons: [decisions.md](../decisions.md).
 
 ## In one minute
 
@@ -30,13 +30,14 @@ Updated 29 December 2026. This is the first file to read. Task record: [tasklist
 4. **Fixes and full audit (29 Dec, D-079, D-080).** Old TEP claim withdrawn everywhere; effect of the missing floor and thresholds measured; logistic-regression cause found (the solver stops slightly early).
 5. **Your accelerated plan (29 Dec, D-081).** Archive-only check added; P1–P4 still open.
 6. **Never-run protocol analyses completed (29 Dec, D-082, D-083).** Rules fixed first in Protocol Amendment 12, then run once. This **corrected a claim**: the paper said both LiU-ICE shift tests pass, and it now says they pass only with batch ranking.
+7. **Raw-data CI job separated (30 Dec, D-084).** Logistic-regression scores are a warning; anything else still fails.
 
 ## Decisions that are still open
 
 | # | Decision | Who | Recommendation |
 |---|---|---|---|
 | 1 | Which harm number leads the abstract: 4/20 (matched rate) or 6–8/20 (development-fixed)? It now gives both. | Both | Keep both. The second is what a deployed gate would see. |
-| 2 | Raw-data CI job stays red because of logistic regression. Keep it strict, or make that one family advisory? | Both | Keep the comparison strict and unchanged, but report this family separately so a new failure is visible. Not done, because D-078 and D-081 say not to relax it. |
+| 2 | Raw-data CI job: **decided by Akshat on 30 Dec (D-084)**, Anirudh to confirm or object. Logistic-regression scores are now reported as a warning; every other difference still fails the job. | Anirudh | Confirm. This replaces the "stays red" part of D-078, D-079 and D-081; no tolerance was added and no frozen value changed. |
 | 3 | Drop tasks 11.2 (RQ2 mixed model) and 11.3 (synthetic leftovers)? | Anirudh (Akshat agreed, D-062) | Drop both. The paper already says the RQ2 model was not run. |
 | 4 | Timing and sensor-fault tests (your P3)? | Both | Skip for this paper unless a reviewer asks. If run, agree the protocol first. |
 | 5 | LiU-ICE derived files are already public on the PR branch, but the organisers state no sharing terms. Keep or remove? | Both | Ask the organisers now; decide on their answer. |
@@ -47,16 +48,16 @@ Updated 29 December 2026. This is the first file to read. Task record: [tasklist
 ## What to do next
 
 **Anirudh**
-1. Pull this branch. Read this file, then D-079 to D-082.
+1. Pull this branch. Read this file, then D-079 to D-084.
 2. Read the paper PDF from the latest `manuscript` CI job, every page. Check above all the harm paragraph and Table `tab:floor`, and the new secondary analyses.
-3. Answer decisions 1–6 with a new entry in `decisions.md`.
+3. Answer decisions 1–6 (for 2, confirm or object to D-084) with a new entry in `decisions.md`.
 4. Do P1 from your plan (harm–utility–coverage views from the A–D archives), if you still want it in this paper.
 5. Read the five papers behind sign-in walls (KG-EIGNN, IPIGN, Khan et al., Palmer & Bollas, Awasthi et al.) before any is cited.
 6. Cross-check gates A and B (task 3.4), the check you own.
 7. Once decision 3 is made, approve the proposal addendum (`proposal/V8_2_revision_addendum_draft.md`) so task 9.1 can edit the proposal.
 
 **Akshat**
-1. Read the same PDF and answer decisions 1, 2, 4, 5 and 6.
+1. Read the same PDF and answer decisions 1, 4, 5 and 6.
 2. Email the LiU-ICE organisers about sharing derived data, and register interest in the competition (draft text in [competition/README.md](../competition/README.md)).
 3. Re-read the TEP terms on the Dataverse page in a browser. Automated access is blocked.
 4. Check the live Control Engineering Practice guide for authors in a browser (it blocks automated access).
@@ -87,4 +88,4 @@ Updated 29 December 2026. This is the first file to read. Task record: [tasklist
 .venv/bin/python research/amd_2026_12/scripts/validate_public_bundle.py
 ```
 
-In CI, `pytest`, `evidence`, `manuscript` and `public-evidence` should be green. `reproduce` is red for logistic regression only (decision 2).
+In CI, all five jobs should be green. `reproduce` shows warnings for the logistic-regression scores (D-084); if it is red, something else changed and needs a look.

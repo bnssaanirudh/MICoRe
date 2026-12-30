@@ -35,6 +35,13 @@ def compare_frozen(expected, actual, path='result'):
         assert expected == actual, (path, expected, actual)
 
 
+def mask_nonselected(audit, selected):
+    """Copy of an audit with the finite metric values of non-selected families blanked."""
+    return dict(audit, families={
+        f: v if f == selected else {k: None if isinstance(x, float) and math.isfinite(x) else x for k, x in v.items()}
+        for f, v in audit['families'].items()})
+
+
 def download_pinned(root, name):
     from micore_fuse.data.manifest import build_manifest, fetch, safe_extract
     from micore_fuse.provenance import verify_manifest
@@ -73,22 +80,16 @@ def reproduce(root, runner, output):
             actual.pop('provenance')
             try:
                 compare_frozen(expected, actual, output)
-            except AssertionError:
-                # This diagnostic does not waive an exact mismatch. It identifies
-                # whether the historical selected-family checkpoint itself matched.
-                if runner in ('phase3_chambers_audit.py', 'phase3_liuice_audit.py'):
-                    selected = expected['primary_family']
-                    nonselected = sorted(set(expected['families']) - {selected})
-                    a, b = dict(expected), dict(actual)
-                    a['families'] = {selected: expected['families'][selected]}
-                    b['families'] = {selected: actual['families'][selected]}
-                    try:
-                        compare_frozen(a, b, output)
-                        result['selected_family_and_other_fields_match'] = True
-                    except AssertionError:
-                        result['selected_family_and_other_fields_match'] = False
-                    result['nonselected_families'] = nonselected
-                raise
+            except AssertionError as exc:
+                if runner not in ('phase3_chambers_audit.py', 'phase3_liuice_audit.py'):
+                    raise
+                # D-084: only the metric values of the non-selected family are reported
+                # instead of failing. Its settings and every other field stay strict.
+                selected = expected['primary_family']
+                compare_frozen(mask_nonselected(expected, selected), mask_nonselected(actual, selected), output)
+                result.update(status='nonselected_mismatch', failure=str(exc), nonselected_families={
+                    f: {'frozen': v, 'rerun': actual['families'][f]}
+                    for f, v in expected['families'].items() if f != selected})
     except Exception as exc:
         result.update(status='mismatch_or_error', failure=f'{type(exc).__name__}: {exc}')
     finally:
@@ -125,10 +126,13 @@ def main(receipt):
             finally:
                 # Only the newly created disposable worktree is removed, never the source checkout.
                 subprocess.run(['git', 'worktree', 'remove', '--force', str(root)], cwd=source, check=True)
-        failed = [r['runner'] for r in report['reruns'] if r['status'] != 'match']
+        advisory = [r for r in report['reruns'] if r['status'] == 'nonselected_mismatch']
+        for r in advisory:
+            print(f"::warning title=Non-selected classifier family differs::{r['runner']}: {json.dumps(r['nonselected_families'])}")
+        failed = [r['runner'] for r in report['reruns'] if r['status'] not in ('match', 'nonselected_mismatch')]
         if failed:
             raise AssertionError(f'Historical checkpoint mismatch/error: {failed}')
-        report['status'] = 'pass'
+        report['status'] = 'pass_except_nonselected_family' if advisory else 'pass'
     except Exception as exc:
         report['status'] = 'failed'
         report['failure'] = f'{type(exc).__name__}: {exc}'
