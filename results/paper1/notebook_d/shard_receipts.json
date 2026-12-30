@@ -1,0 +1,122 @@
+{
+  "fold0_ET/done.json": {
+    "classifier.csv": "8f741b733a7fadbd60af12274e85297266fd6a6ca70c81376640c2e8dcbb15a0",
+    "run_metrics.csv": "a4aafcbc2d5bfe32d4ada1fd8472e0a7e48c46672213bcb2732cfa917daed17b",
+    "temperature.json": "e7b4076954f050a00955fc631b286cabfd4fe864cb24fdfcd886890c0da72ac2",
+    "thresholds.csv": "2abf477c4c1c83b1f99caa7451e598dd8800746493a9fc893f906856bfed9f52"
+  },
+  "fold0_HGB/done.json": {
+    "classifier.csv": "7a77b74e159d840320e8cd0728583895da9bcf78d45e146c4832d6ea4e9e75c4",
+    "run_metrics.csv": "c3a2517057939e79d0c7a63de4571c14275252be8f5b1ca4859889ef124c8fa6",
+    "temperature.json": "413b96bb887c992250400d1a918b0a7103d3ecd489159e84c0adf0990a52f35c",
+    "thresholds.csv": "6bfed9423eb09e140c5a98174b2141ef6710247ba5c7aa4c8d17041c139ae91f"
+  },
+  "fold0_LR/done.json": {
+    "classifier.csv": "9dcc587c0b5993fe36e769f5a2270bb33ab0271a5b08c771e1c55733a9f3bfed",
+    "run_metrics.csv": "08514b82a66b88782ebb86588f492b67c655320f16045f218a05fdb703ba6496",
+    "temperature.json": "fa0feee8b5b9d05c0e7a0addcdd1e8f1ac511303d9ebf82d13f27de653f790f3",
+    "thresholds.csv": "f993661886575263d842cdb77d83148838d06c36c1162b416d320bd07204a2af"
+  },
+  "fold0_RF/done.json": {
+    "classifier.csv": "5d55d4b90cdcf2578ac63c4eca5f59f06669d9121bd2cb5b86a2d7e143aacb3b",
+    "run_metrics.csv": "89c0d2dcddac3e8f7955c87ffd524c1f09a32726491d4481fecd09ee43061f73",
+    "temperature.json": "4328b1b9ca7fc1be9bd757478a513860c27b86c2181dde0954e1f7a288db1c61",
+    "thresholds.csv": "516dc6ac56125f5ace34438ffeb5763857bfe40c78fa7a161abfb5cbca887300"
+  },
+  "fold1_ET/done.json": {
+    "classifier.csv": "bfd41e00782deb7b059ca9ef091cfbc21289bb4a48d18b4413963c68cd0a8d93",
+    "run_metrics.csv": "a58f08fa160e4c70bf33d9fce6e0fe6c557d8d2e893645b7f6434ec25a7460b3",
+    "temperature.json": "552c0a843822e0988490e483f6c991f4307b0f885dc440ed0c586a0446de642d",
+    "thresholds.csv": "9ce4bca875979c6811bf277aee42e0e40de17ee1967f31af32252a9bf1411daf"
+  },
+  "fold1_HGB/done.json": {
+    "classifier.csv": "e6f1531bc2bc3c888027f16822c15145438651b2232586e1b506e2a6c8b0b598",
+    "run_metrics.csv": "19fbd9826cc948c2bdda6f9e9efffff5ab9045802c8fd82415ab81a432586c23",
+    "temperature.json": "900d6a64737f15f6957938b61c409db01e3f64842279e7d1f061317252e57518",
+    "thresholds.csv": "6c1913302a7344044d6fe767e4aa2ec0d13ae9680980391a1bbc04ec64eb61e4"
+  },
+  "fold1_LR/done.json": {
+    "classifier.csv": "6d9a8deb2419f8a9190d80ba6b166129552556b667e5a73e3c4ecf63536d664e",
+    "run_metrics.csv": "7b5e29a316aed94a8a65399e9b771292b22691b39f9627514d6a01b44284b7bb",
+    "temperature.json": "ace27dea06ab3bd3e9fef1407ca6c7728ab1f23c0a169fe1edd7a82564a42ec7",
+    "thresholds.csv": "fd1de7adcdeb60c6c81b6f00e0b99ebf03034d3f5e0aa6d1a2177230c7c24144"
+  },
+  "fold1_RF/done.json": {
+    "classifier.csv": "1970bc8ed6f87c1a3c902011fc52b07dabf4ccdfd991e492c3ca642389eb47a5",
+    "run_metrics.csv": "b94752893d5b89d3a1dc812fa97192f13e939ec00e710bef8fb03c4124e26d8c",
+    "temperature.json": "c9dd6bb965203d33adefe7a396e28b8daa33606c49fcf29cd3e1e5126da27925",
+    "thresholds.csv": "19881fc09f5d83e28125fc7346a121a756983d5a3b58e8c63b36f3fa68398efb"
+  },
+  "fold2_ET/done.json": {
+    "classifier.csv": "66fbd658b122e2c30db291161d87c29702f4f7fd670d24aa0b1da55781e046b2",
+    "run_metrics.csv": "fb96f0a346092bad4914a8dfa3446842a5adc138e0337a17d55f0551376bfd87",
+    "temperature.json": "f24bfaeaa880d4a834c3a65341aec0c1d0bb10ecca3d4a2c30c1df7b0996d52b",
+    "thresholds.csv": "2ed0d8ecc90e755c1a6a98fed1a105d52e254519fd5954e26cd451627779af86"
+  },
+  "fold2_HGB/done.json": {
+    "classifier.csv": "0b619b626fda0ab9262224dc4207d22633cdc54e2f01010cc8996ae84e3e861b",
+    "run_metrics.csv": "86e6ff1255d598404f5f71069d691a465cf1c6d65fec58e08c1ba553427288c1",
+    "temperature.json": "0a10974d7f07417658fc042655721199dada0493c6cc879562bebdfcd4c928b8",
+    "thresholds.csv": "ada3a60f5037140882c41be5f07f9659ee630075321b9d1afe3abe93742c08a0"
+  },
+  "fold2_LR/done.json": {
+    "classifier.csv": "15ef42ba702f6aabc9e95d11bf089114d430670006107168787408f2be1deb70",
+    "run_metrics.csv": "b3649b77ee40bdc786e887ba4b04e26de5c602c8cd08f2ceb90fb00649e03d5f",
+    "temperature.json": "9305e70a7af2a379e45fb9ea7b6c357b2d9094f27ad55e9b2146c7d78615c5b2",
+    "thresholds.csv": "de45bfffac8627f31e38c68d21c9908cfa60db83242637d2a4a0719adf8af7d4"
+  },
+  "fold2_RF/done.json": {
+    "classifier.csv": "40ca569782cf7563c7448c5a3d433d50e5d174a260c4b78ce981a6505933d8e4",
+    "run_metrics.csv": "4e5cccc9b3b64a23f80fd82d1724a622673369b75b377ce7137dd9d09233d4fa",
+    "temperature.json": "0a4e9dd2f0544601e6ad3ed9db917d34e04a145a9d4ad9e82a1a8484756f2c26",
+    "thresholds.csv": "f8aad47d9711cda72342658b7aac3806b9d121b33ba4ea726c66ea4aba5d601c"
+  },
+  "fold3_ET/done.json": {
+    "classifier.csv": "68561b24e7635feda8bc05bde2c1f4bb529edf7b38ed4a335258ef51a80ec9eb",
+    "run_metrics.csv": "37ac3384e654fbd4bf16bffca02f589cbe0126ec346acebbd3940cf95f4d09aa",
+    "temperature.json": "f4dd54f3bd3886752e431954a42946e7dcaf327b9ed3e21e9669d4eb5389975a",
+    "thresholds.csv": "98156f32a74c13ecc6d2e54a9f79aac71a624167dc727a4d5624830b216cec24"
+  },
+  "fold3_HGB/done.json": {
+    "classifier.csv": "92853a5fed11357f84760745a7921c0dd4a2020ba9c3c95e974ccd250c7c365d",
+    "run_metrics.csv": "136a0d0a1c331cadaa5440bca40d35152ef4b0bf0f4d715db2948c07bd0be74e",
+    "temperature.json": "4561e1606139bc6b874194c21d31a95226b175e5ab80618bcd64f92735906f46",
+    "thresholds.csv": "08baa5aca14eed817c018e2b7866b86e6b67d947dc3c8a5ea2160e0f2856d0dd"
+  },
+  "fold3_LR/done.json": {
+    "classifier.csv": "02dfd922269d9c9b4505ee03ef550194ed2b2ba4f873433b124f3393dd480b1f",
+    "run_metrics.csv": "34e0b1edd590536ff81e3f05e75d383a2e6e6956bf2414abc0e017266f760d43",
+    "temperature.json": "242b10f96a6d0c2b4cbe64e57d901fa28de6f3263ab6c6f177151b74c1bd0dee",
+    "thresholds.csv": "8e448ed5830561908bb206d36460b59e5414ad616168fff1ab5d1b03e12215b3"
+  },
+  "fold3_RF/done.json": {
+    "classifier.csv": "a52a9f662dd77c795c665c8ca108facea4de6f1af2d653d8d90db544a11b315d",
+    "run_metrics.csv": "7d964cdd58de76d41dc156474bd027c1f9ee075e31e99cfc877206d86d3160af",
+    "temperature.json": "ef4935a5d351c7967b15b34b10e774b3b3b27b709232f5a54e52a10c2dcd8d4d",
+    "thresholds.csv": "16660f53f3ef6edb8fee14b76277bc1f8cccbb70df552b5fa201f72d561f165f"
+  },
+  "fold4_ET/done.json": {
+    "classifier.csv": "bf5b5397babef63caae052c354228468c03bdb52008423bb68bb9ee88de0e696",
+    "run_metrics.csv": "5be454feef3763b9ce32a78d1da88c1bd2808e4e31490f42f26dcad9bf16625d",
+    "temperature.json": "8d63cce06865ff94dab537c4da86657bd016c9704795deb4b0d43bd2c7b4f9c1",
+    "thresholds.csv": "e81ccecd4c69fdfaac71f5156e83494c3ae2e47e1f33dc04fde3ea05837365de"
+  },
+  "fold4_HGB/done.json": {
+    "classifier.csv": "7ef5ecbd45e2a60d9ab14798ff34f36fe109665083dabdec933bd7d4fd91115e",
+    "run_metrics.csv": "0302f4dec2083dcc4cb0069708d53b8a3a1590a970cbecaeb4734cf9cfebc6e3",
+    "temperature.json": "2525b5360d2eadf7cecbb61488271276ef7b8f09286827b79b07f84a107ed57e",
+    "thresholds.csv": "d751627d5a3724956b77172e555dd2e6a0d5dc537b02446f789e04a9d5df27dd"
+  },
+  "fold4_LR/done.json": {
+    "classifier.csv": "275ea4aecd915385c3899ca580946963f62b76e65a8b0f1193f6a1c5952e2f09",
+    "run_metrics.csv": "fdf2355a5b4f52974436891fa669e8e51b2949ff690b985793ef13bb9d598e09",
+    "temperature.json": "5b019860b9015234e41585778576538c3e1d158f164b5e23607a646289087977",
+    "thresholds.csv": "f04cb00e0e1c22b42f70bce59b61ad4e89cffdbe7c6d12e6cf6cfc7803c69ccc"
+  },
+  "fold4_RF/done.json": {
+    "classifier.csv": "56dd1d536bd0dcb62d1ec9293649b37c0a0cc9e9cd437c5ede52035078fa9980",
+    "run_metrics.csv": "d71f1687122d7e1e9d8baa38f8e81aaa7d5cfa127dc9c6dcdb7b0bbea72b080f",
+    "temperature.json": "ac23c3ceb3c74098ad1fbbda427afa24268754f0a0592a69f34d9b0d75d841cc",
+    "thresholds.csv": "1a2d37f3740e69aa52733c55473f10d99c2f1c947a0ab2653f6efa5d3454b888"
+  }
+}

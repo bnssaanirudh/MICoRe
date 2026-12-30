@@ -1,0 +1,12 @@
+{
+  "mode": "retrospective",
+  "paper_evidence": "retrospective supplemental evidence only, subject to audit",
+  "prospective_certificate": false,
+  "expected_operating_points": 80,
+  "calibration_tests": 240,
+  "selected_outcomes": 24,
+  "selection_sha256": "40528195ce4260e813c99faf69965fad5a2eac1acddf9e2d4bf71e495bea3564",
+  "test_summary_sha256": "1080042219b7ffbdf482f7b5a9f5de5eda2f44de8e1dd1aa85738e7949d86ea7",
+  "primary": "G1+, alpha=.05, targetwise delta=.10",
+  "note": "Historical data were already opened. Naive run-binomial column is intentionally invalid comparison, not a certificate."
+}

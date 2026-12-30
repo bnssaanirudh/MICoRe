@@ -1,0 +1,344 @@
+{
+ "status": "post hoc sensitivity, written after the test results were known; the primary analysis is unchanged (D-079)",
+ "provenance": {
+  "git_commit": "880cd9c7f57dd1925169354f26bbac362768903d",
+  "git_dirty": false,
+  "protocol_sha256": "de9339d45111776929a63f169dc160cfa03647419d9050d4e8399ab4d04b1423",
+  "manifests": {
+   "chambers_lt_interventions_standard_v1": "890bac841182c6b9c158a71632d486eed7b592117bb3c66a166432c6762f0aab",
+   "chambers_ground_truth": "8e705c7d53c9dc93acba3daeea0e7309eb908abfbdfb68d29df1d7ac694327fa",
+   "liuice_trainingdata_2027": "017551992e694605d71a8c5daa71d6cf7d84bab17197b51169267c3da4e01eaa"
+  }
+ },
+ "beta": 2.0,
+ "override_rate": 0.7058175628316812,
+ "floor": {
+  "events": 10,
+  "recordings": 2
+ },
+ "development_thresholds": {
+  "B3": 0.12220363177926458,
+  "G1+": -0.4036209690352297,
+  "G2S": 0.31585941377261806,
+  "G3": -0.14234826605078132
+ },
+ "comparator": "G1+",
+ "variants": {
+  "as_run": {
+   "events": 6060,
+   "pairs": 52,
+   "gates": {
+    "B1": {
+     "utility": 0.1842,
+     "override_rate": 1.0,
+     "corrections_accepted": 4782,
+     "flips_accepted": 549,
+     "recordings_with_a_flip": 11
+    },
+    "B3": {
+     "utility": 0.1786,
+     "override_rate": 0.7057755775577558,
+     "corrections_accepted": 3946,
+     "flips_accepted": 187,
+     "recordings_with_a_flip": 4
+    },
+    "G1+": {
+     "utility": 0.16995,
+     "override_rate": 0.7057755775577558,
+     "corrections_accepted": 3887,
+     "flips_accepted": 244,
+     "recordings_with_a_flip": 4
+    },
+    "G2S": {
+     "utility": 0.16924999999999998,
+     "override_rate": 0.7057755775577558,
+     "corrections_accepted": 3885,
+     "flips_accepted": 250,
+     "recordings_with_a_flip": 4
+    },
+    "G3": {
+     "utility": 0.1713,
+     "override_rate": 0.7057755775577558,
+     "corrections_accepted": 3902,
+     "flips_accepted": 238,
+     "recordings_with_a_flip": 4
+    }
+   },
+   "contrasts": {
+    "G3-G1+": {
+     "mean": 0.0013500000000000016,
+     "ci95": [
+      -0.00075,
+      0.004800000000000004
+     ],
+     "sd_per_recording": 0.006998308066202415,
+     "p_bootstrap_two_sided": 0.461
+    },
+    "G3-G2S": {
+     "mean": 0.002050000000000002,
+     "ci95": [
+      -0.0005,
+      0.005650000000000005
+     ],
+     "sd_per_recording": 0.007514722392183163,
+     "p_bootstrap_two_sided": 0.227
+    },
+    "G3-B3": {
+     "mean": -0.007299999999999999,
+     "ci95": [
+      -0.01795,
+      -0.0004
+     ],
+     "sd_per_recording": 0.021834545299159597,
+     "p_bootstrap_two_sided": 0.0216
+    },
+    "G3-B1": {
+     "mean": -0.0129,
+     "ci95": [
+      -0.03385,
+      0.00455
+     ],
+     "sd_per_recording": 0.04547978151130225,
+     "p_bootstrap_two_sided": 0.1786
+    }
+   }
+  },
+  "floor": {
+   "events": 5969,
+   "pairs": 40,
+   "gates": {
+    "B1": {
+     "utility": 0.18205,
+     "override_rate": 1.0,
+     "corrections_accepted": 4727,
+     "flips_accepted": 543,
+     "recordings_with_a_flip": 9
+    },
+    "B3": {
+     "utility": 0.17595,
+     "override_rate": 0.7058133690735466,
+     "corrections_accepted": 3889,
+     "flips_accepted": 185,
+     "recordings_with_a_flip": 4
+    },
+    "G1+": {
+     "utility": 0.1674,
+     "override_rate": 0.7058133690735466,
+     "corrections_accepted": 3832,
+     "flips_accepted": 242,
+     "recordings_with_a_flip": 4
+    },
+    "G2S": {
+     "utility": 0.1661,
+     "override_rate": 0.7058133690735466,
+     "corrections_accepted": 3822,
+     "flips_accepted": 250,
+     "recordings_with_a_flip": 4
+    },
+    "G3": {
+     "utility": 0.1682,
+     "override_rate": 0.7058133690735466,
+     "corrections_accepted": 3840,
+     "flips_accepted": 238,
+     "recordings_with_a_flip": 4
+    }
+   },
+   "contrasts": {
+    "G3-G1+": {
+     "mean": 0.0007999999999999997,
+     "ci95": [
+      -0.0006499999999999999,
+      0.0030499999999999985
+     ],
+     "sd_per_recording": 0.004549146825736145,
+     "p_bootstrap_two_sided": 0.5018
+    },
+    "G3-G2S": {
+     "mean": 0.0021000000000000003,
+     "ci95": [
+      -0.0004,
+      0.005700000000000001
+     ],
+     "sd_per_recording": 0.007468530469136554,
+     "p_bootstrap_two_sided": 0.2228
+    },
+    "G3-B3": {
+     "mean": -0.00775,
+     "ci95": [
+      -0.018949999999999998,
+      -0.00035
+     ],
+     "sd_per_recording": 0.022661989971617322,
+     "p_bootstrap_two_sided": 0.0188
+    },
+    "G3-B1": {
+     "mean": -0.013850000000000001,
+     "ci95": [
+      -0.03635,
+      0.0045512499999999885
+     ],
+     "sd_per_recording": 0.04850206181184467,
+     "p_bootstrap_two_sided": 0.1766
+    }
+   }
+  },
+  "dev_threshold": {
+   "events": 6060,
+   "pairs": 52,
+   "gates": {
+    "B1": {
+     "utility": 0.1842,
+     "override_rate": 1.0,
+     "corrections_accepted": 4782,
+     "flips_accepted": 549,
+     "recordings_with_a_flip": 11
+    },
+    "B3": {
+     "utility": 0.1923,
+     "override_rate": 0.8572607260726073,
+     "corrections_accepted": 4434,
+     "flips_accepted": 294,
+     "recordings_with_a_flip": 8
+    },
+    "G1+": {
+     "utility": 0.18955000000000002,
+     "override_rate": 0.8704620462046204,
+     "corrections_accepted": 4443,
+     "flips_accepted": 326,
+     "recordings_with_a_flip": 6
+    },
+    "G2S": {
+     "utility": 0.18655,
+     "override_rate": 0.8643564356435643,
+     "corrections_accepted": 4453,
+     "flips_accepted": 361,
+     "recordings_with_a_flip": 8
+    },
+    "G3": {
+     "utility": 0.18935,
+     "override_rate": 0.8569306930693069,
+     "corrections_accepted": 4425,
+     "flips_accepted": 319,
+     "recordings_with_a_flip": 6
+    }
+   },
+   "contrasts": {
+    "G3-G1+": {
+     "mean": -0.0001999999999999991,
+     "ci95": [
+      -0.0069500000000000004,
+      0.005450000000000003
+     ],
+     "sd_per_recording": 0.0151191756946009,
+     "p_bootstrap_two_sided": 0.966
+    },
+    "G3-G2S": {
+     "mean": 0.0028000000000000004,
+     "ci95": [
+      0.00039999999999999964,
+      0.0059
+     ],
+     "sd_per_recording": 0.006542170893518451,
+     "p_bootstrap_two_sided": 0.0054
+    },
+    "G3-B3": {
+     "mean": -0.0029499999999999995,
+     "ci95": [
+      -0.008050000000000005,
+      0.0006500000000000024
+     ],
+     "sd_per_recording": 0.010600273084863632,
+     "p_bootstrap_two_sided": 0.157
+    },
+    "G3-B1": {
+     "mean": 0.00515,
+     "ci95": [
+      -0.0020512499999999993,
+      0.013201249999999982
+     ],
+     "sd_per_recording": 0.01809703377846622,
+     "p_bootstrap_two_sided": 0.1768
+    }
+   }
+  },
+  "floor_dev_threshold": {
+   "events": 5969,
+   "pairs": 40,
+   "gates": {
+    "B1": {
+     "utility": 0.18205,
+     "override_rate": 1.0,
+     "corrections_accepted": 4727,
+     "flips_accepted": 543,
+     "recordings_with_a_flip": 9
+    },
+    "B3": {
+     "utility": 0.1901,
+     "override_rate": 0.8579326520355168,
+     "corrections_accepted": 4386,
+     "flips_accepted": 292,
+     "recordings_with_a_flip": 7
+    },
+    "G1+": {
+     "utility": 0.1874,
+     "override_rate": 0.8718378287820405,
+     "corrections_accepted": 4396,
+     "flips_accepted": 324,
+     "recordings_with_a_flip": 6
+    },
+    "G2S": {
+     "utility": 0.18455000000000002,
+     "override_rate": 0.8688222482827944,
+     "corrections_accepted": 4411,
+     "flips_accepted": 360,
+     "recordings_with_a_flip": 7
+    },
+    "G3": {
+     "utility": 0.18714999999999998,
+     "override_rate": 0.8597755067850561,
+     "corrections_accepted": 4381,
+     "flips_accepted": 319,
+     "recordings_with_a_flip": 6
+    }
+   },
+   "contrasts": {
+    "G3-G1+": {
+     "mean": -0.0002499999999999995,
+     "ci95": [
+      -0.006900000000000001,
+      0.005250000000000003
+     ],
+     "sd_per_recording": 0.014588658175734365,
+     "p_bootstrap_two_sided": 0.9678
+    },
+    "G3-G2S": {
+     "mean": 0.0026000000000000003,
+     "ci95": [
+      0.00034999999999999967,
+      0.005499999999999999
+     ],
+     "sd_per_recording": 0.0061336002993004814,
+     "p_bootstrap_two_sided": 0.0084
+    },
+    "G3-B3": {
+     "mean": -0.0029499999999999995,
+     "ci95": [
+      -0.008049999999999998,
+      0.0006000000000000025
+     ],
+     "sd_per_recording": 0.010565460111534244,
+     "p_bootstrap_two_sided": 0.1512
+    },
+    "G3-B1": {
+     "mean": 0.0050999999999999995,
+     "ci95": [
+      -0.0021000000000000007,
+      0.013301249999999983
+     ],
+     "sd_per_recording": 0.01818298800064442,
+     "p_bootstrap_two_sided": 0.182
+    }
+   }
+  }
+ }
+}

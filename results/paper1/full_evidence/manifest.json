@@ -1,0 +1,42 @@
+{
+  "A": {
+    "archive": "notebook_a/c59821328a0073b9_evidence.zip",
+    "sha256": "853d9b877a35763577f7652e8440ab4e2b0d650811befc748cd98e8864583600",
+    "bytes": 4498937,
+    "files": 93,
+    "metric_records": 558000,
+    "figures": [
+      "notebook_a/harm_utility.pdf"
+    ]
+  },
+  "B": {
+    "archive": "notebook_b/a4c1ce50b101a63f_evidence.zip",
+    "sha256": "c5405687d5759210d3ca9bd810c0a84c55015a3d9789262a75b6524aef34ece8",
+    "bytes": 675455,
+    "files": 15,
+    "metric_records": 187200,
+    "figures": [
+      "notebook_b/calibration_risk.pdf"
+    ]
+  },
+  "C": {
+    "archive": "notebook_c/1ed6003ddb040eb6_evidence.zip",
+    "sha256": "03f7fde407438ae70c86755ccee82671c8ed9f39fd39ccb075b562057959c1c9",
+    "bytes": 1620560,
+    "files": 51,
+    "metric_records": 68800,
+    "figures": [
+      "notebook_c/utility.pdf"
+    ]
+  },
+  "D": {
+    "archive": "notebook_d/fb3e4ea905299343_evidence.zip",
+    "sha256": "16e264c2424a993743502ad1ea5bc486d51948f33917de16ff78f458a8b4d1c1",
+    "bytes": 3629593,
+    "files": 114,
+    "metric_records": 88480,
+    "figures": [
+      "notebook_d/utility.pdf"
+    ]
+  }
+}

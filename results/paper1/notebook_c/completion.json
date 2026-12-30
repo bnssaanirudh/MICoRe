@@ -1,0 +1,7 @@
+{
+  "mode": "retrospective",
+  "completed_shards": 8,
+  "expected_shards": 8,
+  "historical_only": true,
+  "warning": "Overlapping windows and previously exposed evaluation data; C block profiles reuse recordings, D folds share development data. No fresh confirmation."
+}

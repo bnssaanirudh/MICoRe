@@ -1,0 +1,51 @@
+{
+  "config": {
+    "dataset": "D",
+    "mode": "retrospective",
+    "families": [
+      "LR",
+      "HGB",
+      "ET",
+      "RF"
+    ],
+    "betas": [
+      1,
+      2,
+      3,
+      5,
+      10
+    ],
+    "rates": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "seed": 20261228,
+    "manifest": {
+      "url": "https://vehsys.gitlab-pages.liu.se/diagnostic_competition/competition/training_data/trainingdata_2027.zip",
+      "bytes": 61341355,
+      "md5": "44238eb080fd2334c50b98256cd78437",
+      "sha256": "5b6ecfcad96a202789ad8c3fc31d4af0fb6e6dbed5e550a6fba926cf5528dcc2"
+    },
+    "version": 2
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "sklearn": "1.6.1",
+    "scipy": "1.16.3"
+  },
+  "historical": true,
+  "class_names": [
+    "nominal",
+    "f_pic",
+    "f_pim",
+    "f_waf",
+    "f_iml"
+  ],
+  "source": "https://vehsys.gitlab-pages.liu.se/diagnostic_competition/"
+}

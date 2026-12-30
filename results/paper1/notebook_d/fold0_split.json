@@ -1,0 +1,67 @@
+{
+  "fit": {
+    "recording_ids": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      11,
+      13,
+      16,
+      17,
+      19,
+      21,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      40
+    ],
+    "rows": 37084,
+    "digest": "c5d0ca5eb6eb75a3d5fc384345e780fdc1a27f8b0d0573a972418a053cb5efcf"
+  },
+  "gate": {
+    "recording_ids": [
+      6,
+      8,
+      39
+    ],
+    "rows": 3493,
+    "digest": "b8f776be26108df52dbd7c3df6349df850e5c40988e0eb5a76a3d9f297c80c3a"
+  },
+  "threshold": {
+    "recording_ids": [
+      5,
+      12,
+      15
+    ],
+    "rows": 2550,
+    "digest": "e5ff5c5fa8c25c77ff0252bc334687673fe4bc1599382bdfa5f0baf71fdb5eed"
+  },
+  "test": {
+    "recording_ids": [
+      4,
+      7,
+      14,
+      18,
+      20,
+      22,
+      28,
+      30,
+      31
+    ],
+    "rows": 12321,
+    "digest": "d0fd532a91b92ef93d4248afd1311355eb35322e6e9e6ab2c91777d40b748966"
+  }
+}

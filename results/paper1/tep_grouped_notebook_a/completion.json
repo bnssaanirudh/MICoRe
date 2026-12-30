@@ -1,0 +1,10 @@
+{
+  "completed_shards": 20,
+  "row_count": 558000,
+  "source_mode": "retrospective",
+  "warnings": [
+    "All real rows use historical development cohort; no confirmation.",
+    "Cross-fold bootstrap conditions on fitted out-of-fold predictions.",
+    "No structural descriptor for TEP."
+  ]
+}

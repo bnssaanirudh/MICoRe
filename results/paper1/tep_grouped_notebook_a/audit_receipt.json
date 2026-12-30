@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "853d9b877a35763577f7652e8440ab4e2b0d650811befc748cd98e8864583600",
+  "mode": "retrospective",
+  "manifest_entries_verified": 92,
+  "shards_verified": 20,
+  "metric_records_checked": 558000,
+  "windows_per_family": {
+    "LR": 84750,
+    "HGB": 84750,
+    "ET": 84750,
+    "RF": 84750
+  },
+  "heldout_seed_groups": 50,
+  "cross_seed_prefix_collisions": 0,
+  "scope": "Internal evidence integrity only; source raw bytes and training not independently rerun."
+}

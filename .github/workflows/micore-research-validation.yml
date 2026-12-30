@@ -34,10 +34,19 @@ jobs:
         working-directory: research/amd_2026_12/manuscript
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Reconstruct and plot archived operating points
+        working-directory: .
+        run: |
+          python -m pip install numpy==2.5.5 pandas==3.1.2 matplotlib==3.11.2
+          python -m experiments.paper1_operating_points --output "$RUNNER_TEMP/cep-operating-points"
+          python -m experiments.figure_paper1_operating_points --aggregates "$RUNNER_TEMP/cep-operating-points" --output research/amd_2026_12/submission/cep/paper1_operating_points.pdf
       - name: Install TeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern fonts-lmodern fonts-liberation fonts-liberation2 texlive-lang-english texlive-publishers
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern fonts-lmodern fonts-liberation fonts-liberation2 texlive-lang-english texlive-publishers poppler-utils
       - name: Compile report
         run: latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
       - name: Check build log
@@ -47,6 +56,24 @@ jobs:
       - name: Compile separate journal candidate
         working-directory: research/amd_2026_12/submission/cep
         run: |
-          latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
           test -s main.pdf
           if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined|Missing character:' main.log; then exit 1; fi
+      - name: Build self-contained author-review package and render all journal pages
+        working-directory: research/amd_2026_12/submission/cep
+        run: |
+          python ../../scripts/package_cep_review.py --source . --output "$RUNNER_TEMP/paper1-cep-review"
+      - name: Preserve self-contained package and page renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-cep-submission-review
+          path: ${{ runner.temp }}/paper1-cep-review
+          if-no-files-found: error
+      - name: Preserve journal PDF and build log for author review
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper1-cep-author-review
+          path: |
+            research/amd_2026_12/submission/cep/main.pdf
+            research/amd_2026_12/submission/cep/main.log
+          if-no-files-found: error

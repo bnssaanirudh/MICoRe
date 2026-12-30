@@ -1,0 +1,907 @@
+{
+  "groups": [
+    {
+      "cohort": "development",
+      "seed": 1,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 2,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 3,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 4,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 5,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 6,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 7,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 8,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 9,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 10,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 11,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 12,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 13,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 14,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 15,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 16,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 17,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 18,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 19,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 20,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 21,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 22,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 23,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 24,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 25,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 26,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 27,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 28,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 29,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 30,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 31,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 32,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 33,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 34,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 35,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 36,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 37,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 38,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 39,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 40,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 41,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 42,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 43,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 44,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 45,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 46,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 47,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 48,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 49,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "development",
+      "seed": 50,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 101,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 102,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 103,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 104,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 105,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 106,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 107,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 108,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 109,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 110,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 111,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 112,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 113,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 114,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 115,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 116,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 117,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 118,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 119,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 120,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 121,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 122,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 123,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 124,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 125,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 126,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 127,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 128,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 129,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 130,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 131,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 132,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 133,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 134,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 135,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 136,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 137,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 138,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 139,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 140,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 141,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 142,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 143,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 144,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 145,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 146,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 147,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 148,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 149,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 150,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 151,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 152,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 153,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 154,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 155,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 156,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 157,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 158,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 159,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 160,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 161,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 162,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 163,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 164,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 165,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 166,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 167,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 168,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 169,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 170,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 171,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 172,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 173,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 174,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 175,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 176,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 177,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 178,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 179,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 180,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 181,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 182,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 183,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 184,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 185,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 186,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 187,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 188,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 189,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 190,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 191,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 192,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 193,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 194,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 195,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 196,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 197,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 198,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 199,
+      "prefixes": 1,
+      "n_class_runs": 18
+    },
+    {
+      "cohort": "calibration",
+      "seed": 200,
+      "prefixes": 1,
+      "n_class_runs": 18
+    }
+  ],
+  "cross_or_within_seed_collisions": [],
+  "distinct_prefixes": 150,
+  "note": "Exact prefix collisions detect dependence; absence does not prove independence."
+}

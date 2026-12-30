@@ -1,0 +1,5 @@
+# Complete Paper 1 experimental output archives
+
+These are the original four retrospective A–D evidence ZIPs, byte-for-byte preserved from the supplied runs. They contain derived classifier/policy metrics, thresholds, summaries, split and completion receipts, provenance, and four original PDF figures. No source benchmark recordings, sensor arrays, model weights or synthetic smoke inputs are included. The original figures are also available individually. The metric records are repeated policy/run records, not independent observations. The earlier synthetic smoke run is excluded from paper evidence. Retrospective limitations and negative results are unchanged. These archives supplement the compact tables and do not replace frozen Studies A/B or qualify any prospective claim.
+
+Run `sha256sum notebook_*/*.zip` from this directory and compare with `manifest.json`. Unzip each original archive separately. The pre-existing consolidation script verifies its internal manifest and regenerates compact analysis. Source dataset licences and independent scientific replication remain separate review gates.
